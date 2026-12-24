@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Engine</h1>
+    <div class="head-links">
+      <a class="back extra" href="extra-engineering.html">Dive deeper</a>
+      <a class="back" href="engine-bay.html">Back to the engine bay</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter" id="engine-in-3d" aria-labelledby="engine-in-3d-title">
+      <div class="explorer">
+        <div class="explorer-groups" role="group" aria-label="Parts to show">
+          <button type="button" class="chip" data-group="all" aria-pressed="true">Whole engine</button>
+          <button type="button" class="chip" data-group="head" aria-pressed="false">Head and valves</button>
+          <button type="button" class="chip" data-group="crank" aria-pressed="false">Pistons and crank</button>
+          <button type="button" class="chip" data-group="block" aria-pressed="false">Block and oil</button>
+          <button type="button" class="chip" data-group="timing" aria-pressed="false">Timing</button>
+          <button type="button" class="chip" data-group="air" aria-pressed="false">Air, fuel, exhaust</button>
+          <button type="button" class="chip" data-group="extras" aria-pressed="false">Cooling and electrics</button>
+        </div>
+        <div class="explorer-view">
+          <canvas tabindex="0" role="application" aria-label="3D model of an inline-4 engine. Arrow keys turn it, plus and minus zoom. Use the Next part button to go through the parts."></canvas>
+          <p class="loading">Building the engine…</p>
+          <p class="sorry">This browser can't show 3D. You can still go through the parts with the Next part button.</p>
+          <div class="zoom">
+            <button type="button" class="chip zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="chip zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" class="chip reset">Reset view</button>
+          </div>
+        </div>
+        <div class="explorer-tools">
+          <button type="button" class="play take-apart">Take apart</button>
+          <input type="range" class="apart" min="0" max="100" value="0" aria-label="How far apart the parts are">
+        </div>
+        <div class="explorer-panel">
+          <h2 id="engine-in-3d-title">Engine in 3D</h2>
+          <div class="hints">
+            <p>An inline-4 petrol engine with 74 kinds of parts. Click any part to see what it does.</p>
+            <ul>
+              <li><strong>Drag</strong> to turn the engine</li>
+              <li><strong>Scroll</strong> or pinch to zoom</li>
+              <li><strong>Shift and drag</strong>, or two fingers, to move it</li>
+              <li><strong>Take apart</strong> to see what is inside</li>
+            </ul>
+            <button type="button" class="chip begin">Start with the first part</button>
+          </div>
+          <div class="about" hidden>
+            <div aria-live="polite">
+              <h3></h3>
+              <p class="part-group"></p>
+              <h4>What it does</h4>
+              <p class="what"></p>
+              <h4>When it goes wrong</h4>
+              <p class="fails"></p>
+            </div>
+            <a class="part-page" hidden>Explore further</a>
+            <div class="about-tools">
+              <button type="button" class="chip previous">Previous part</button>
+              <button type="button" class="chip next">Next part</button>
+              <button type="button" class="chip alone" aria-pressed="false">Show on its own</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/solid.js"></script>
+  <script src="js/engine-parts.js"></script>
+  <script src="js/engine-model.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/model-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primary and secondary forces</title>
+<meta name="claude:search" content="An animated app showing where the primary and secondary forces in a piston engine come from. Three synchronized mechanisms show the crank's circle, the connecting rod's lean and the real engine, with force arrows that add up. Set the crank angle, rod length and rpm, read the force in newtons, drag along a graph of one turn, and follow the force from piston to engine block. Teal workshop look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--hero:light-dark(#0a666d,#073f44);--deep:light-dark(#07494f,#052c30);--bg:light-dark(#fff,#0b1a1c);--soft:light-dark(#e3f1f1,#11292c);--ink:light-dark(#0b2629,#e6f3f3);--mut:light-dark(#45615f,#a3bfbf);--line:light-dark(#b4cfcf,#2f5053);--p:light-dark(#a86d00,#ffd84a);--s:light-dark(#cf3a12,#ff8a68);--metal:light-dark(#7f9a9c,#8ca5a6);--pale:light-dark(#c3d4d4,#3b5a5d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,48px)}h2{font-size:clamp(32px,3.6vw,42px)}h3{font-size:24px}
+p{margin:0;max-width:68ch}svg{display:block;width:100%}svg text{font-family:Barlow,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.lead{color:var(--mut);margin-top:10px}.soft{background:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding-top:clamp(20px,2.6vw,34px)}
+.hero .sub{margin-top:8px;color:#d5eeee}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center;margin-top:18px}
+.three h3{font-size:clamp(17px,2.4vw,26px)}
+.val{font-weight:700;font-size:clamp(15px,1.8vw,20px);font-variant-numeric:tabular-nums;margin-top:4px}
+.p{color:#ffd84a}.s{color:#ff9d80}
+.why{margin-top:10px;text-align:left;gap:28px}.why p{color:#e4f5f5}
+#now{margin:14px 0 0;padding:12px 16px;background:var(--deep);border-radius:6px;font-weight:600;max-width:none;min-height:50px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;border:0;border-radius:6px;padding:0 14px;cursor:pointer;background:var(--deep);color:#fff}
+#play{background:#ffd84a;color:#0b2629;width:92px}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.btn{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 28px;margin-top:10px}
+.sl label{font-size:15px}.sl b{float:right;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:40px;accent-color:#ffd84a;margin:0}
+.unit{font-size:14px;color:#cfe9e9;margin-top:6px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr);gap:10px}.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero"><div class="in">
+<h1>Where primary and secondary forces come from</h1>
+<p class="sub">The crank's circle makes one force and the rod's lean makes the other. All three engines below are at the same crank angle.</p>
+<div class="three"><div><h3>The crank goes round</h3><div class="val p" id="v1"></div></div><div><h3>The rod leans</h3><div class="val s" id="v2"></div></div><div><h3>The real engine</h3><div class="val" id="v3"></div></div></div>
+<svg id="stage" role="img" aria-label="Three piston mechanisms with force arrows: primary, plus secondary, equals total"></svg>
+<p id="now"></p>
+<div class="btn"><button id="play" type="button">Pause</button><button type="button" data-a="0">Top, 0°</button><button type="button" data-a="90">90°</button><button type="button" data-a="180">Bottom, 180°</button><button type="button" data-a="270">270°</button></div>
+<div class="sl">
+<label for="ang">Crank angle <b id="oa"></b><input id="ang" type="range" min="0" max="360" value="30"></label>
+<label for="rod">Rod length <b id="or"></b><input id="rod" type="range" min="2.5" max="4.5" step="0.1" value="3.3"></label>
+<label for="rpm">Engine rpm <b id="om"></b><input id="rpm" type="range" min="1000" max="7000" step="100" value="3000"></label>
+<label for="spd">Animation speed<input id="spd" type="range" min="10" max="240" value="55"></label></div>
+<div class="three why">
+<p><b class="p">Primary.</b> Imagine a rod that always stays upright, held by a slotted bar that the yellow crank pin slides in. The piston copies the crank pin's height exactly, so it speeds up and stops once per turn.</p>
+<p><b class="s">Secondary.</b> A real rod (orange) leans, so it reaches less far up. The piston sits lower than the dashed outline, which marks where an upright rod would hold it. The lens magnifies that gap 4 times. The force comes from how sharply the gap changes, not its size, so it is still strong at the top and bottom, where the gap is zero.</p>
+<p><b>Total.</b> Both act along the cylinder's centreline, so they simply add. Follow the yellow arrow, then the orange one. The white arrow is the result, and it shakes the engine.</p></div>
+<p class="unit">Arrows show the push on the engine, opposite to the piston's acceleration. They stay the same size when you change engine speed, while the newtons change.</p>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>One turn, two rhythms</h2>
+<p class="lead">Drag along the graph to turn the crank. Primary completes one wave per turn. Secondary completes two, because the rod leans once to each side.</p>
+<svg id="graph" style="margin-top:14px;touch-action:pan-y;cursor:ew-resize" role="img" aria-label="Primary, secondary and total force over one crank turn"></svg>
+</div></section>
+
+<style>
+.way{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:center;margin-top:16px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:a}
+li{counter-increment:a;padding-left:46px;position:relative}li::before{content:counter(a);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--ink);color:var(--bg)}
+li b{display:block;font-size:18px}
+@media(max-width:760px){.way{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band soft"><div class="in">
+<h2>How the force reaches the engine block</h2>
+<div class="way"><svg id="path" role="img" aria-label="Force path from piston through rod to main bearing and cylinder wall"></svg>
+<ol>
+<li><b>It starts at the piston</b>The piston resists being sped up and stopped. Primary and secondary together appear here, along the cylinder's centreline.</li>
+<li><b>It runs along the rod</b>The rod carries the force to the crank pin, so the arrow tilts with the rod.</li>
+<li><b>It lands on the main bearing</b>The crank passes the force to its bearings, which are bolted into the block. This is where the engine gets shaken.</li>
+<li><b>The lean also pushes sideways</b>The tilted rod presses the piston against the cylinder wall. The bearing gets an equal sideways push the other way, so the engine isn't shoved sideways, but it is twisted slightly. This arrow is drawn 3 times larger.</li>
+</ol></div></div></section>
+
+<style>
+.eq{font:700 clamp(24px,4.4vw,46px)/1.2 "Barlow Condensed",sans-serif;margin-top:16px}.eq span{white-space:nowrap}.eq .p{color:var(--p)}.eq .s{color:var(--s)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:22px}
+.two h3{margin-bottom:6px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-top:10px}.bar i{display:block;height:22px;background:var(--s);border-radius:3px}.bar b{text-align:right}
+.bar.y i{background:var(--p)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:120px minmax(0,1fr) 48px}}
+</style>
+<section class="band"><div class="in">
+<h2>What makes them stronger</h2>
+<p class="eq">Force = m r ω² × ( <span class="p">cos θ</span> + <span class="s">(r/L) cos 2θ</span> )</p>
+<p class="lead">m is the piston's mass, r the crank radius, L the rod length, ω the crank speed and θ the crank angle.</p>
+<div class="two">
+<div><h3>A shorter rod raises only the secondary</h3><p>It leans further. These are the secondary's peak as a share of the primary's.</p><div id="b1"></div></div>
+<div><h3>Engine speed raises both, by its square</h3><p>These are peak primary forces, compared with 1,000 rpm.</p><div id="b2"></div></div>
+</div>
+<p class="lead" style="margin-top:28px">The numbers assume 0.5 kg moving up and down and an 86 mm stroke. The model uses the standard two-part formula, leaves out much smaller higher-order ripples, and ignores combustion pressure and the crank's own spinning weight.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,ST=43,MASS=.5,Y='#ffd84a',O='#ff7d5c',WH='#fff';
+let deg=30,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0;
+const q=()=>+$('rod').value,F=(d,l)=>{const a=Math.cos(d*R),b=Math.cos(2*d*R)/l;return[a,b,a+b]};
+const arr=(x1,y1,x2,y2,w,c,o)=>{const l=Math.hypot(x2-x1,y2-y1);if(l<1)return'';w*=Math.min(1,l/(w*1.5));const h=w*1.6,a=Math.atan2(y2-y1,x2-x1)/R;
+ return`<path transform="translate(${x1} ${y1}) rotate(${a})" d="M0 ${-w/2}H${Math.max(0,l-h)}V${-w*1.15}L${l} 0L${Math.max(0,l-h)} ${w*1.15}V${w/2}H0Z" style="fill:${c};${o?`stroke:${o};stroke-width:2;paint-order:stroke`:''}"/>`};
+const up=(x,y,l,w,c,o)=>arr(x,y,x,y-l,w,c,o);
+// shared slider-crank drawing; mode 'yoke' keeps the rod upright
+function mech(cx,cy,r,l,mode,k){
+ const t=deg*R,X=cx+r*Math.sin(t),Yp=cy-r*Math.cos(t),drop=mode==='yoke'?0:l-Math.sqrt(l*l-Math.sin(t)**2),pin=Yp-(l-drop)*r,b=r*.8,w=r*.14,top=cy-(l+1)*r-r*.62;
+ let g=`<path d="M${cx-b-w} ${top}H${cx-b}V${cy-(l-1)*r+r*.55}H${cx-b-w}ZM${cx+b} ${top}H${cx+b+w}V${cy-(l-1)*r+r*.55}H${cx+b}Z" style="fill:${k.wall}"/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" style="stroke:${k.line}" stroke-dasharray="4 5"/>`;
+ g+=`<g transform="rotate(${deg} ${cx} ${cy})"><path d="M${cx-r*.26} ${cy-r}A${r*.26} ${r*.26} 0 0 1 ${cx+r*.26} ${cy-r}L${cx+r*.36} ${cy}H${cx+r*.95}A${r*.95} ${r*.95} 0 0 1 ${cx-r*.95} ${cy}H${cx-r*.36}Z" style="fill:${k.crank}"/></g>`;
+ const lx=mode==='yoke'?cx:X;
+ if(mode==='yoke')g+=`<rect x="${cx-r*1.35}" y="${Yp-r*.27}" width="${r*2.7}" height="${r*.54}" rx="${r*.27}" fill="none" style="stroke:${k.rod}" stroke-width="${r*.12}"/><path d="M${cx} ${Yp-r*.27}V${pin}" style="stroke:${k.rod}" stroke-width="${r*.2}"/>`;
+ else g+=`<path d="M${cx} ${pin}L${X} ${Yp}" style="stroke:${k.rod}" stroke-width="${r*.2}" stroke-linecap="round"/><circle cx="${X}" cy="${Yp}" r="${r*.27}" style="fill:${k.rod}"/>`;
+ g+=`<rect x="${cx-b+1}" y="${pin-r*.5}" width="${b*2-2}" height="${r*.95}" rx="3" style="fill:${k.pis}"/><path d="M${cx-b+1} ${pin-r*.32}H${cx+b-1}" style="stroke:${k.crank}" stroke-width="${r*.07}"/><circle cx="${cx}" cy="${pin}" r="${r*.13}" style="fill:${k.crank}"/>`;
+ g+=`<circle cx="${lx===cx&&mode==='yoke'?X:lx}" cy="${Yp}" r="${r*.17}" style="fill:${k.dot}"/><circle cx="${cx}" cy="${cy}" r="${r*.2}" style="fill:${k.hub}"/>`;
+ return{g,pin,X,Yp,drop,b,w,top};
+}
+const K={wall:'#a9bfc0',line:'#9fd0d3',crank:'#7f9a9c',rod:'#d3e0e0',pis:'#f3f8f8',dot:'#07353a',hub:'#07353a'};
+const K2={wall:'var(--metal)',line:'var(--metal)',crank:'var(--metal)',rod:'var(--pale)',pis:'var(--pale)',dot:'var(--ink)',hub:'var(--ink)'};
+function draw(){
+ const l=q(),[a,b,c]=F(deg,l),sv=$('stage'),W=sv.clientWidth||600,w=W/3,r=Math.min(50,w/5.5),Z=2.35,H=r*(3.1+l+(1+1/l)*Z),cy=H-r*1.5,U=r*Z,aw=Math.max(7,r*.3);
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
+ const box=(x,m,dash)=>`<path d="M${x-m.b-m.w*2} ${m.top-6}H${x+m.b+m.w*2}V${cy-r*1.6}H${x+r*1.4}V${cy+r*1.35}H${x-r*1.4}V${cy-r*1.6}H${x-m.b-m.w*2}Z" ${dash?'fill="none" stroke="#fff" stroke-opacity=".7" stroke-dasharray="5 5"':'fill="#052f34"'}/>`;
+ const base=(x,y,z)=>`<path d="M${x-z} ${y}H${x+z}" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>`;
+ // 1 primary
+ let x=w*.55,m=mech(x,cy,r,l,'yoke',{...K,dot:Y,crank:'#a89a4a'}),g=box(x,m)+m.g;
+ g+=`<path d="M${m.X} ${m.Yp}V${cy}" stroke="${Y}" stroke-width="3"/>`;
+ g+=base(x-r*1.75,m.pin,r*.45)+up(x-r*1.75,m.pin,a*U,aw,Y);
+ // 2 secondary
+ x=w*1.42;m=mech(x,cy,r,l,'rod',{...K,rod:O});const gh=m.pin-m.drop*r;
+ g+=box(x,m)+m.g+`<path d="M${m.X} ${m.Yp}V${m.Yp-l*r}" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-dasharray="4 4"/>`;
+ g+=`<rect x="${x-m.b+1}" y="${gh-r*.5}" width="${m.b*2-2}" height="${m.drop*r}" fill="${O}"/><rect x="${x-m.b+1}" y="${gh-r*.5}" width="${m.b*2-2}" height="${r*.95}" rx="3" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ g+=base(x-r*1.6,m.pin,r*.4)+up(x-r*1.6,m.pin,b*U,aw,O);
+ const lx=x+r*2.05,ly=cy-r*(l-.75),lr=r*.95,gap=m.drop*r*4;
+ g+=`<path d="M${x+m.b} ${gh-r*.5}L${lx-lr*.8} ${ly-lr*.6}M${x+m.b} ${m.pin-r*.5}L${lx-lr*.8} ${ly+lr*.6}" stroke="#fff" stroke-opacity=".6"/><clipPath id="lc"><circle cx="${lx}" cy="${ly}" r="${lr}"/></clipPath><g clip-path="url(#lc)"><circle cx="${lx}" cy="${ly}" r="${lr}" fill="#17484d"/><rect x="${lx-lr}" y="${ly-lr*.45+gap}" width="${lr*2}" height="${lr*3}" fill="#f3f8f8"/><rect x="${lx-lr}" y="${ly-lr*.45}" width="${lr*2}" height="${gap}" fill="${O}"/><path d="M${lx-lr} ${ly-lr*.45}h${lr*2}" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/></g><circle cx="${lx}" cy="${ly}" r="${lr}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+ g+=`<text x="${lx}" y="${ly-lr-8}" text-anchor="middle" font-size="${W<500?13:15}" font-weight="700" fill="#ff9d80">${(m.drop*ST).toFixed(1)} mm</text>`;
+ // 3 total
+ x=w*2.52;m=mech(x,cy,r,l,'rod',K);const s=-c*r*.28;
+ g+=box(x,m,1)+`<g transform="translate(0 ${s})">${box(x,m)+m.g}</g>`;
+ const y=m.pin+s,x1=x-r*2.05,x2=x-r*1.5,x3=x+r*1.75;
+ g+=base((x1+x2)/2,y,r*.6)+up(x1,y,a*U,aw,Y)+(W>500?`<path d="M${x1} ${y-a*U}H${x2}" stroke="#fff" stroke-opacity=".6" stroke-dasharray="3 3"/>`:'')+up(x2,y-a*U,b*U,aw,O)+base(x3,y,r*.5)+up(x3,y,c*U,aw*1.3,WH);
+ g+=`<text x="${w*.985}" y="${H*.62}" text-anchor="middle" font-size="${r*.95}" font-weight="700" fill="#fff">+</text><text x="${w*1.975}" y="${H*.86}" text-anchor="middle" font-size="${r*.95}" font-weight="700" fill="#fff">=</text>`;
+ sv.innerHTML=g;
+ const N=MASS*ST/1000*($('rpm').value*Math.PI/30)**2,f=v=>{const n=Math.round(Math.abs(v*N)/10)*10;return n?n.toLocaleString('en-US')+' N '+(v>0?'up':'down'):'0 N'};
+ $('v1').textContent=f(a);$('v2').textContent=f(b);$('v3').textContent=f(c);
+ const same=a*b>0,z=Math.abs(a)<.03,z2=Math.abs(b)<.012;
+ $('now').textContent=z?'Quarter turn: primary is zero as it changes direction. Only the rod’s lean acts, and it pushes down.':z2?'Secondary is zero as it changes direction. Only the crank’s motion is pushing.':same&&a>0?'Near the top: both push up, so they add. The total peaks at the very top.':same?'Lower half of the crank’s circle: both push down, so they add.':a>0?'Upper half of the crank’s circle: primary pushes up while secondary pushes down, so they partly cancel.':'Near the bottom: primary pushes down while secondary pushes up. That makes the bottom gentler than the top.';
+ $('oa').textContent=Math.round(deg)+'°';$('or').textContent=l.toFixed(1)+' × r';$('om').textContent=(+$('rpm').value).toLocaleString('en-US');
+ if(run)$('ang').value=deg;
+ graph(l);path(l);
+}
+let gx=0,gw=1;
+function graph(l){
+ const sv=$('graph'),W=sv.clientWidth||600,H=W<500?250:290,m=H*.5-6,k=H*.31;gx=8;gw=W-16;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
+ const X=d=>gx+d/360*gw,yy=v=>m-v*k,cur=(i,c,w)=>{let d='';for(let a=0;a<=360;a+=3)d+=(a?'L':'M')+X(a).toFixed(1)+' '+yy(F(a,l)[i]).toFixed(1);return`<path d="${d}" fill="none" style="stroke:${c}" stroke-width="${w}"/>`};
+ let g=`<path d="M${gx} ${m}H${gx+gw}" style="stroke:var(--line)"/>`+[0,90,180,270,360].map((d,i)=>`<path d="M${X(d)} 20V${H-30}" style="stroke:var(--line)" stroke-dasharray="3 5"/><text x="${X(d)}" y="${H-8}" text-anchor="${i?i===4?'end':'middle':'start'}" font-size="14" style="fill:var(--mut)">${['Top','90°','Bottom','270°','Top'][i]}</text>`).join('');
+ g+=cur(0,'var(--p)',3)+cur(1,'var(--s)',3)+cur(2,'var(--ink)',4.5);
+ const T=(d,v,t,c,an)=>`<text x="${X(d)}" y="${v}" text-anchor="${an||'middle'}" font-size="15" font-weight="700" style="fill:${c}">${t}</text>`;
+ g+=T(180,yy(1/l)-10,'Secondary','var(--s)')+T(180,yy(-1)+21,'Primary','var(--p)')+T(330,yy(1.16),'Total','var(--ink)','end');
+ const v=F(deg,l);g+=`<path d="M${X(deg)} 14V${H-28}" style="stroke:var(--ink)" stroke-width="1.5"/>`+['var(--p)','var(--s)','var(--ink)'].map((c,i)=>`<circle cx="${X(deg)}" cy="${yy(v[i])}" r="6.5" style="fill:${c};stroke:var(--bg)" stroke-width="2"/>`).join('');
+ sv.innerHTML=g;
+}
+function path(l){
+ const sv=$('path'),W=sv.clientWidth||400,r=Math.min(50,W/7.4),H=r*(2.8+l+(1+1/l)*2),cx=W/2,cy=H-r*1.6,U=r*2,c=F(deg,l)[2],t=deg*R,m=mech(cx,cy,r,l,'rod',K2),tan=Math.sin(t)/Math.sqrt(l*l-Math.sin(t)**2),sd=c*tan,o='var(--soft)',aw=r*.27;
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
+ const bd=(x,y,n,tx,ty)=>`<path d="M${x} ${y}L${tx} ${ty}" style="stroke:var(--mut)"/><circle cx="${x}" cy="${y}" r="13" style="fill:var(--ink)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--bg)">${n}</text>`;
+ const sx=Math.sign(sd)||1,wx=cx+sx*(m.b+m.w),len=Math.abs(sd)*3*U,side=Math.sin(t)>=0?1:-1;
+ let g=m.g+up(cx,m.pin,c*U,aw,'var(--ink)',o)+arr(m.X,m.Yp,m.X-sd*U,m.Yp-c*U,aw,'var(--ink)',o)+up(cx,cy,c*U,aw,'var(--ink)',o)+arr(wx,m.pin,wx+sx*len,m.pin,aw,'var(--ink)',o);
+ g+=bd(cx-sx*r*2.1,m.pin,1,cx-sx*r*.95,m.pin)+bd(cx+side*r*2.2,m.Yp,2,m.X+side*r*.3,m.Yp)+bd(cx-side*r*2.2,cy,3,cx-side*r*.2,cy)+bd(wx+sx*(len+r*.6),m.pin,4,wx+sx*len,m.pin);
+ sv.innerHTML=g;
+}
+const bars=(el,c,a)=>$(el).innerHTML=a.map(([n,v,t])=>`<div class="bar ${c}"><span>${n}</span><i style="width:${v}%"></i><b>${t}</b></div>`).join('');
+bars('b1','',[['Short, 2.5 × r',100,'40%'],['Typical, 3.3 × r',75.8,'30%'],['Long, 4.5 × r',55.6,'22%'],['Always upright',0,'0%']]);
+bars('b2','y',[['1,000 rpm',2.04,'1×'],['3,000 rpm',18.4,'9×'],['5,000 rpm',51,'25×'],['7,000 rpm',100,'49×']]);
+const lab=()=>$('play').textContent=run?'Pause':'Play',stop=d=>{run=false;lab();deg=d;$('ang').value=d;draw()};
+$('play').onclick=()=>{run=!run;lab()};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>stop(+b.dataset.a));
+$('ang').oninput=e=>stop(+e.target.value);$('rod').oninput=$('rpm').oninput=()=>draw();
+const drag=e=>stop(Math.max(0,Math.min(360,(e.clientX-$('graph').getBoundingClientRect().left-gx)/gw*360)));
+$('graph').onpointerdown=e=>{$('graph').setPointerCapture(e.pointerId);drag(e)};$('graph').onpointermove=e=>{if(e.buttons)drag(e)};
+const loop=t=>{if(run){deg=(deg+Math.min(50,t-last)/1000*+$('spd').value)%360;draw()}last=t;requestAnimationFrame(loop)};
+const boot=s=>{if(s?.rod){for(const k of['rod','rpm','spd'])$(k).value=s[k];deg=s.deg;run=s.run;$('ang').value=deg}lab();draw();requestAnimationFrame(loop)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({rod:$('rod').value,rpm:$('rpm').value,spd:$('spd').value,deg,run}));
+h?.ready?h.ready(boot):boot(h?.data);
+const ro=new ResizeObserver(()=>draw());ro.observe($('stage').parentNode);
+}
+</script></body></html>

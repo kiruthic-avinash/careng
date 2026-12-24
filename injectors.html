@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel injectors | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Fuel injectors</h1>
+    <a class="back" href="engine.html">Back to the engine</a>
+  </header>
+
+  <main>
+    <section class="chapter" id="fuel-injectors" aria-labelledby="fuel-injectors-title">
+      <div class="stage squirt" data-open="5" data-pace="1">
+        <div class="intro">
+          <h2 id="fuel-injectors-title">What a fuel injector is</h2>
+          <p>A fuel injector is a tiny electric valve. Petrol waits behind it under pressure. When the engine's computer switches it on, it opens and sprays a fine mist for the air to carry into the cylinder. The pressure stays the same, so the only thing that sets the amount of fuel is how long it stays open.</p>
+        </div>
+        <div class="controls">
+          <div class="chips" role="group" aria-label="Driving">
+            <button type="button" class="chip" data-open-time="3">Idle</button>
+            <button type="button" class="chip" data-open-time="5">Cruising</button>
+            <button type="button" class="chip" data-open-time="13">Full throttle</button>
+          </div>
+          <label class="revs">Open time <input type="range" data-open-slider min="2" max="14" step="1" value="5"> <output data-out="open">5 ms</output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="squirt-body">
+          <svg class="injector-view" data-engine="injector" viewBox="20 0 250 550" role="group" aria-label="Fuel injector cut open, animated">
+              <g data-tag="Fuel rail" role="img" aria-label="Fuel rail"><path class="alloy" d="M30 4H230V46H30Z"/><path class="fuel-in" d="M30 14H230V36H142V48H118V36H30Z"/></g>
+              <g data-tag="Fuel spray" role="img" aria-label="Fuel spray"><path data-move="cone" opacity="0" fill="#ffcb52" fill-opacity="0.12" d="M124 450H136L182 546H78Z"/></g>
+              <g data-tag="Injector body" role="img" aria-label="Injector body"><path class="alloy-shade" d="M104 44H156V132H190Q196 132 196 138V276Q196 282 190 282H160V446H100V282H70Q64 282 64 276V138Q64 132 70 132H104Z"/></g>
+              <g data-tag="Plug" role="img" aria-label="Plug"><path class="plastic-light" d="M196 150H214L238 118L256 132L224 176H196Z"/><path class="copper" d="M238 128L252 109L256 112L242 131ZM246 134L260 115L264 118L250 137Z"/></g>
+              <g data-tag="Coil" role="img" aria-label="Coil"><path class="coil" d="M74 142H104V262H74ZM156 142H186V262H156Z"/><path class="wind" d="M74 154H104M74 166H104M74 178H104M74 190H104M74 202H104M74 214H104M74 226H104M74 238H104M74 250H104M156 154H186M156 166H186M156 178H186M156 190H186M156 202H186M156 214H186M156 226H186M156 238H186M156 250H186"/></g>
+              <g data-tag="Petrol" role="img" aria-label="Petrol"><path class="fuel-in" d="M116 44H144V282H148V416L136 438V448H124V438L112 416V282H116Z"/></g>
+              <g class="gas" data-move="flow"></g>
+              <g data-tag="Fuel filter" role="img" aria-label="Fuel filter"><path class="mesh" d="M116 62L144 78M116 72L144 88M116 82L144 98M144 62L116 78M144 72L116 88M144 82L116 98"/></g>
+              <g data-tag="Fixed core" role="img" aria-label="Fixed core"><path class="plastic" d="M108 142H120V200H108ZM140 142H152V200H140Z"/></g>
+              <g data-tag="Spring" role="img" aria-label="Spring"><path class="line" data-move="spring" stroke="#dcebec" stroke-width="3" vector-effect="non-scaling-stroke" d="M-9 0L9 7L-9 14L9 21L-9 28L9 35L-9 42L9 49L-9 58"/></g>
+              <g data-move="needle"><g data-tag="Needle" role="img" aria-label="Needle"><path class="alloy" d="M126 258H134V420L130 440L126 420Z"/></g><g data-tag="Moving core" role="img" aria-label="Moving core"><path class="plastic-light" d="M108 208H152V262H108Z"/></g></g>
+              <g data-tag="Seat" role="img" aria-label="Seat"><path class="plastic" d="M100 424H116L125 441V452H100ZM160 424H144L135 441V452H160Z"/></g>
+              <g data-tag="O-ring" role="img" aria-label="O-ring"><path class="trim" d="M96 56H106V70H96ZM154 56H164V70H154ZM92 384H102V398H92ZM158 384H168V398H158Z"/></g>
+              <g data-move="field" opacity="0" pointer-events="none"><path class="field" d="M114 148V256Q114 274 96 274H76Q57 274 57 256V148Q57 126 76 126H96Q114 126 114 148ZM146 148V256Q146 274 164 274H184Q203 274 203 256V148Q203 126 184 126H164Q146 126 146 148Z"/></g>
+              <g class="gas" data-move="mist"></g>
+          </svg>
+          <div>
+            <h3>One spray, in ms</h3>
+            <svg class="graph" data-engine="pulse-graph" data-scrub="720" role="img" aria-label="Graph: the coil gets power, and the needle opens and shuts just after it">
+              <path class="grid" data-move="grid" d=""/>
+              <path class="opening-area" data-move="opening" d=""/>
+              <path class="power-line" data-move="power" d=""/>
+              <text class="lane" x="12" y="18">Power to the coil</text>
+              <text class="lane" x="12" y="96">Needle open</text>
+              <path class="now" data-move="now" d=""/>
+              <circle class="on-power" data-move="power-dot" r="6"/><circle class="on-opening" data-move="opening-dot" r="6"/>
+              <text data-ms="0">0</text><text data-ms="5">5</text><text data-ms="10">10</text><text data-ms="15">15</text><text data-ms="20">20</text>
+            </svg>
+            <p class="fuel-sum">Fuel = flow × open time<br>4 mm³ per ms × <output data-out="open">5 ms</output> = <output data-out="fuel">20 mm³</output></p>
+            <svg class="drops" data-engine="fuel-drops" viewBox="0 0 336 34" role="group" aria-label="Fuel sprayed so far, one drop for each millisecond"><g data-tag="4 mm³ each" role="img" aria-label="4 mm³ each"><path fill-opacity="0" d="M12 4C12 4 3 15 3 21A9 9 0 0 0 21 21C21 15 12 4 12 4Z"/><path fill-opacity="0" d="M36 4C36 4 27 15 27 21A9 9 0 0 0 45 21C45 15 36 4 36 4Z"/><path fill-opacity="0" d="M60 4C60 4 51 15 51 21A9 9 0 0 0 69 21C69 15 60 4 60 4Z"/><path fill-opacity="0" d="M84 4C84 4 75 15 75 21A9 9 0 0 0 93 21C93 15 84 4 84 4Z"/><path fill-opacity="0" d="M108 4C108 4 99 15 99 21A9 9 0 0 0 117 21C117 15 108 4 108 4Z"/><path fill-opacity="0" d="M132 4C132 4 123 15 123 21A9 9 0 0 0 141 21C141 15 132 4 132 4Z"/><path fill-opacity="0" d="M156 4C156 4 147 15 147 21A9 9 0 0 0 165 21C165 15 156 4 156 4Z"/><path fill-opacity="0" d="M180 4C180 4 171 15 171 21A9 9 0 0 0 189 21C189 15 180 4 180 4Z"/><path fill-opacity="0" d="M204 4C204 4 195 15 195 21A9 9 0 0 0 213 21C213 15 204 4 204 4Z"/><path fill-opacity="0" d="M228 4C228 4 219 15 219 21A9 9 0 0 0 237 21C237 15 228 4 228 4Z"/><path fill-opacity="0" d="M252 4C252 4 243 15 243 21A9 9 0 0 0 261 21C261 15 252 4 252 4Z"/><path fill-opacity="0" d="M276 4C276 4 267 15 267 21A9 9 0 0 0 285 21C285 15 276 4 276 4Z"/><path fill-opacity="0" d="M300 4C300 4 291 15 291 21A9 9 0 0 0 309 21C309 15 300 4 300 4Z"/><path fill-opacity="0" d="M324 4C324 4 315 15 315 21A9 9 0 0 0 333 21C333 15 324 4 324 4Z"/></g></svg>
+            <ol class="steps" data-kind="injector">
+              <li><button type="button" data-phase="shut"><strong>1. Shut</strong><span>The spring and the fuel pressure hold the needle down on its seat. Nothing gets out.</span></button></li>
+              <li><button type="button" data-phase="pull"><strong>2. The coil pulls</strong><span>Power turns the coil into a magnet. It pulls the moving core up, and the needle with it.</span></button></li>
+              <li><button type="button" data-phase="spray"><strong>3. Spray</strong><span>Petrol rushes through the tiny opening and breaks up into mist.</span></button></li>
+              <li><button type="button" data-phase="close"><strong>4. The spring shuts it</strong><span>The power stops, the magnet lets go and the spring pushes the needle back down.</span></button></li>
+            </ol>
+          </div>
+        </div>
+        <p class="aside">Slowed down 400 times: the whole graph lasts a fiftieth of a second. The needle's movement is drawn much bigger than it is. In a real injector it is about as small as the width of a hair. The flow and open times are typical examples for a small petrol engine.</p>
+      </div>
+
+      <div class="notes">
+        <h2>How the computer picks the open time</h2>
+        <div class="sums">
+          <div>
+            <p class="sum">Air coming in</p>
+            <p>A sensor in the intake measures the air. Petrol burns cleanly with about 14.7 times its weight in air, so the air decides the fuel.</p>
+          </div>
+          <div>
+            <p class="sum">Throttle and engine speed</p>
+            <p>If the driver suddenly asks for more, the computer lengthens the very next spray. When the car slows down in gear, it can stop spraying altogether.</p>
+          </div>
+          <div>
+            <p class="sum">Temperature</p>
+            <p>Cold petrol hardly turns to vapour, so a cold engine gets longer sprays until it warms up.</p>
+          </div>
+          <div>
+            <p class="sum">Oxygen in the exhaust</p>
+            <p>A sensor in the exhaust checks the result. Oxygen left over means too little fuel, so the computer adds a bit. It keeps correcting like this all the time.</p>
+          </div>
+        </div>
+        <h2>Where the spray goes</h2>
+        <div class="versus">
+          <section>
+            <h3>Port injection</h3>
+            <p>The injector sprays into the intake port, just before the intake valve. The 3D engine on this site works this way. The pressure is only about 3 to 4 times that of the air around us, and the spray keeps the intake valve clean.</p>
+          </section>
+          <section>
+            <h3>Direct injection</h3>
+            <p>The injector sprays straight into the cylinder, at 50 to 100 times the pressure of port injection. The fuel cools the air inside the cylinder, which allows more squeeze and saves fuel. Diesel engines work this way too.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="stage mixing" id="carburetor" data-case="cruise">
+        <div class="intro">
+          <h2>Injector vs carburetor</h2>
+          <p>Before injectors, a carburetor mixed the fuel in. It has no computer and no electric valve. The air rushing through it sucks the fuel up by itself. Pick a situation and watch how each one copes. The green zone on the gauge is the mix the engine needs.</p>
+        </div>
+        <div class="controls" data-kind="mix">
+          <div class="chips" role="group" aria-label="Situation">
+            <button type="button" class="chip" data-drive="cruise">Cruising</button>
+            <button type="button" class="chip" data-drive="idle">Idle</button>
+            <button type="button" class="chip" data-drive="sudden">Sudden full throttle</button>
+            <button type="button" class="chip" data-drive="cold">Cold start</button>
+            <button type="button" class="chip" data-drive="high">High in the mountains</button>
+          </div>
+        </div>
+        <div class="pair">
+          <div>
+            <h3>Carburetor</h3>
+            <svg class="intake-view" data-engine="intake" data-layout="carb" viewBox="0 -34 560 336" role="group" aria-label="Carburetor feeding a cylinder, cut open, animated">
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="alloy-shade" d="M388 236H552V302H388Z"/><path class="bay-floor" d="M402 236H538V302H402Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M385 74H555V240H385Z"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="alloy-shade" d="M336 68H386V152H336Z"/></g>
+              <g data-tag="Carburetor body" role="img" aria-label="Carburetor body"><path class="plastic" d="M14 64H338V254Q338 260 332 260H266V276Q266 284 258 284H90Q82 284 82 276V156H14Z"/></g>
+              <g data-tag="Air channel" role="img" aria-label="Air channel"><path class="channel" d="M0 110H410A60 60 0 0 1 470 170V237"/></g>
+              <g data-tag="Venturi" role="img" aria-label="Venturi"><path class="plastic-light" d="M107 77L107 78.0L111 78.2L115 78.8L119 79.8L123 81.2L127 82.8L131 84.6L135 86.5L139 88.5L143 90.3L147 92.1L151 93.5L155 94.7L159 95.5L163 95.9L167 95.9L171 95.5L175 94.7L179 93.5L183 92.1L187 90.3L191 88.5L195 86.5L199 84.6L203 82.8L207 81.2L211 79.8L215 78.8L219 78.2L223 78.0L223 77ZM107 143L107 142.0L111 141.8L115 141.2L119 140.2L123 138.8L127 137.2L131 135.4L135 133.5L139 131.5L143 129.7L147 127.9L151 126.5L155 125.3L159 124.5L163 124.1L167 124.1L171 124.5L175 125.3L179 126.5L183 127.9L187 129.7L191 131.5L195 133.5L199 135.4L203 137.2L207 138.8L211 140.2L215 141.2L219 141.8L223 142.0L223 143Z"/></g>
+              <ellipse class="low" data-move="low" cx="165" cy="110" rx="30" ry="13" opacity="0"/>
+              <g data-tag="Float bowl" role="img" aria-label="Float bowl"><path class="bay-floor" d="M92 166H256V274H92Z"/></g>
+              <g data-tag="Fuel line" role="img" aria-label="Fuel line"><path class="alloy-shade" d="M50 174H92V194H50Z"/><path class="fuel-in" d="M50 179H94V189H50Z"/></g>
+              <g data-tag="Petrol" role="img" aria-label="Petrol"><path class="fuel-in" d="M92 200H256V274H92Z"/></g>
+              <g data-tag="Float" role="img" aria-label="Float"><path class="line" stroke="#d3dcde" stroke-width="4" d="M98 184L124 196"/><path class="tail" d="M112 190H148Q152 190 152 194V206Q152 210 148 210H112Q108 210 108 206V194Q108 190 112 190Z"/></g>
+              <g data-tag="Float valve" role="img" aria-label="Float valve"><path class="alloy" d="M92 178L104 184L92 190Z"/></g>
+              <g data-tag="Main jet" role="img" aria-label="Main jet"><path class="alloy" d="M157 112H173V262H157Z"/><path class="fuel-in" d="M161 112H169V262H161Z"/><path class="copper" d="M153 248H163V264H153ZM167 248H177V264H167Z"/></g>
+              <g data-tag="Accelerator pump" role="img" aria-label="Accelerator pump"><path class="alloy" d="M194 196H228V266H194Z"/><path class="fuel-in" d="M199 196H223V261H199Z"/><path class="passage" d="M222 257H240V142"/><g data-move="plunger"><path class="alloy-shade" d="M208 160H214V212H208Z"/><path class="trim" d="M199 210H223V218H199Z"/></g><path class="plastic" d="M192 146H230V166H192Z"/></g>
+              <g data-tag="Idle passage" role="img" aria-label="Idle passage"><path class="passage" d="M256 236H322V142"/></g>
+              <g class="gas"><g data-move="air"></g><g data-move="fuel"></g><g data-move="shot"></g></g>
+              <g transform="translate(50 110)"><g data-tag="Choke" role="img" aria-label="Choke"><path class="flap" data-move="choke" d="M-30 -3H30V3H-30Z"/><circle class="trim" r="5"/></g></g>
+              <g transform="translate(300 110)"><g data-tag="Throttle" role="img" aria-label="Throttle"><path class="flap" data-move="throttle" d="M-30 -3H30V3H-30Z"/><circle class="trim" r="5"/></g></g>
+              <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="spring" stroke="#6b838d" stroke-width="3" vector-effect="non-scaling-stroke" d="M-11 0L11 -5L-11 -10L11 -15L-11 -20L11 -25"/></g>
+              <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="valve"><path class="washer" d="M-31 0H31L26 -5C10 -10 4 -18 4 -32V-212H-4V-32C-4 -18 -10 -10 -26 -5Z"/><path class="alloy-shade" d="M-14 -214H14V-203H-14Z"/></g>
+              <g data-tag="Camshaft" role="img" aria-label="Camshaft" data-move="cam"><path class="plastic-light" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/><circle class="trim" r="4"/></g>
+            </svg>
+            <div class="mix-bar" role="img" aria-label="Mix gauge, from too little fuel to too much"><span class="mix-zone"></span><span class="mix-needle" data-needle="carb"></span></div>
+            <p class="mix-ends"><span>Too little fuel</span><span>Too much fuel</span></p>
+            <div class="swap" aria-live="polite">
+              <p data-about="cruise" class="is-on"><b>Suction does the measuring</b>Air speeds up in the narrow part, the venturi, and its pressure drops. That sucks petrol up from the bowl through a small jet. At a steady speed this works well.</p>
+              <p data-about="idle"><b>Not enough suction</b>The throttle is almost shut, so the slow air can't lift petrol out of the main jet. A separate small passage feeds the engine behind the throttle instead.</p>
+              <p data-about="sudden"><b>The fuel lags behind</b>Air rushes in at once, but petrol is heavier and takes a moment to follow. A small pump squirts in extra to fill the gap.</p>
+              <p data-about="cold"><b>A flap blocks the air</b>The choke shuts off most of the air, so the engine sucks in more petrol instead. It is a rough guess, and usually too much.</p>
+              <p data-about="high"><b>Too much fuel</b>Mountain air is thin, but the jet still lets almost as much petrol through. To fix it, someone has to fit a smaller jet.</p>
+            </div>
+          </div>
+          <div>
+            <h3>Fuel injector</h3>
+            <svg class="intake-view" data-engine="intake" data-layout="injected" viewBox="0 -34 560 336" role="group" aria-label="Fuel injector feeding a cylinder, cut open, animated">
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="alloy-shade" d="M388 236H552V302H388Z"/><path class="bay-floor" d="M402 236H538V302H402Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M385 74H555V240H385Z"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="alloy-shade" d="M232 68H386V152H232Z"/></g>
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="plastic" d="M0 68H138V152H0Z"/></g>
+              <g data-tag="Throttle body" role="img" aria-label="Throttle body"><path class="plastic-light" d="M138 62H232V158H138Z"/></g>
+              <g data-tag="Air channel" role="img" aria-label="Air channel"><path class="channel" d="M0 110H410A60 60 0 0 1 470 170V237"/></g>
+              <g data-tag="Sensor wires" role="img" aria-label="Sensor wires"><path class="wire" d="M70 162V230H176M185 158V204M246 240H376V214H388"/></g>
+              <g data-tag="Injector wire" role="img" aria-label="Injector wire"><path class="wire" data-live d="M246 220H364V22H398"/></g>
+              <g data-tag="Air sensor" role="img" aria-label="Air sensor"><path class="plastic-light" d="M58 148H82V168H58Z"/><path class="alloy" d="M66 104H74V148H66Z"/><circle class="copper" cx="70" cy="104" r="7"/></g>
+              <g data-tag="Temperature sensor" role="img" aria-label="Temperature sensor"><path class="copper" d="M384 207H404L410 214L404 221H384Z"/></g>
+              <g data-tag="Engine computer" role="img" aria-label="Engine computer"><path class="plastic" d="M176 202H246V258H176Z"/><path class="chip-core" data-live d="M196 216H226V244H196Z"/></g>
+              <g class="gas"><g data-move="air"></g><g data-move="fuel"></g></g>
+              <g transform="translate(185 110)"><g data-tag="Throttle" role="img" aria-label="Throttle"><path class="flap" data-move="throttle" d="M-30 -3H30V3H-30Z"/><circle class="trim" r="5"/></g></g>
+              <g data-tag="Fuel rail" role="img" aria-label="Fuel rail"><circle class="alloy-shade" cx="397" cy="-3" r="15"/><circle class="fuel-in" cx="397" cy="-3" r="9"/></g>
+              <g data-tag="Fuel injector" role="img" aria-label="Fuel injector"><g transform="translate(426 82) rotate(-20)"><path class="alloy-shade" d="M-10 -78H10V-18L5 -10V0H-5V-10L-10 -18Z"/><path class="coil" data-live d="M-10 -60H10V-42H-10Z"/></g></g>
+              <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="spring" stroke="#6b838d" stroke-width="3" vector-effect="non-scaling-stroke" d="M-11 0L11 -5L-11 -10L11 -15L-11 -20L11 -25"/></g>
+              <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="valve"><path class="washer" d="M-31 0H31L26 -5C10 -10 4 -18 4 -32V-212H-4V-32C-4 -18 -10 -10 -26 -5Z"/><path class="alloy-shade" d="M-14 -214H14V-203H-14Z"/></g>
+              <g data-tag="Camshaft" role="img" aria-label="Camshaft" data-move="cam"><path class="plastic-light" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/><circle class="trim" r="4"/></g>
+            </svg>
+            <div class="mix-bar" role="img" aria-label="Mix gauge, from too little fuel to too much"><span class="mix-zone"></span><span class="mix-needle" data-needle="injected"></span></div>
+            <p class="mix-ends"><span>Too little fuel</span><span>Too much fuel</span></p>
+            <div class="swap" aria-live="polite">
+              <p data-about="cruise" class="is-on"><b>A computer does the measuring</b>The air sensor reports how much air is coming in. The computer works out the open time, and the injector sprays right at the intake valve.</p>
+              <p data-about="idle"><b>A shorter spray</b>The same injector does the job. It just opens for less time.</p>
+              <p data-about="sudden"><b>A longer spray, right away</b>The computer sees the throttle move and makes the next spray longer. The petrol only has a few centimetres to go, so it hardly lags.</p>
+              <p data-about="cold"><b>Extra, but measured</b>A temperature sensor tells the computer how cold the engine is. It adds what is needed and cuts back as the engine warms up.</p>
+              <p data-about="high"><b>It corrects itself</b>The sensor notices that there is less air, so the computer shortens the spray.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.8"></label>
+        </div>
+        <p class="aside">Blue dots are air and yellow dots are petrol. The gauge shows the direction and rough size of the error, not measured values. One cylinder is shown. A carburetor usually feeds several, while each injector looks after just one.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Carburetor</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Simple and cheap, with no computer or sensors.</li><li>Works without electricity and with a weak fuel pump, or none at all.</li><li>Can be cleaned and adjusted with hand tools.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The mix is only a rough match, so it uses more fuel and pollutes more.</li><li>Hard to start in the cold, and needs time to warm up.</li><li>Has to be adjusted for height and weather.</li><li>Cylinders further away often get less fuel than those close by.</li></ul>
+          </section>
+          <section>
+            <h3>Fuel injectors</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>The right amount of fuel in every situation, so more power from less fuel.</li><li>Clean enough for the exhaust catalyst to do its work.</li><li>Starts easily and runs smoothly from the first second.</li><li>Every cylinder gets the same amount.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Needs a computer, sensors and a strong electric fuel pump.</li><li>Costs more, and faults often need a diagnostic tool to find.</li><li>The tiny holes can clog up with dirty fuel.</li></ul>
+          </section>
+        </div>
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Carburetor and fuel injectors compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Carburetor</th><th scope="col">Fuel injectors</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">What moves the fuel</th><td>Suction from passing air</td><td>Pressure from a pump</td></tr>
+          <tr><th scope="row">What sets the amount</th><td>The size of the jets</td><td>How long the injector is open</td></tr>
+          <tr><th scope="row">Where fuel meets air</th><td>In one place, far from the cylinders</td><td>At each intake valve, or inside the cylinder</td></tr>
+          <tr><th scope="row">Drops of fuel</th><td>Larger</td><td>Very fine</td></tr>
+          <tr><th scope="row">Cold start</th><td>Choke flap</td><td>Longer sprays</td></tr>
+          <tr><th scope="row">Sudden acceleration</th><td>Accelerator pump</td><td>Longer sprays</td></tr>
+          <tr><th scope="row">Checks its own work</th><td>No</td><td>Yes, with an oxygen sensor</td></tr>
+          <tr><th scope="row">Found in</th><td>Classic cars, small planes, lawnmowers</td><td>Practically every new car</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">Exhaust rules ended the carburetor in cars. A catalyst only works well when the mix is almost exactly right, and a plain carburetor can't hold it there. By the early 1990s nearly all new cars had injectors.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/engine-animation.js"></script>
+</body>
+</html>

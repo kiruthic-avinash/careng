@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intake and exhaust valves | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Intake and exhaust valves</h1>
+    <a class="back" href="engine.html">Back to the engine</a>
+  </header>
+
+  <main>
+    <section class="chapter" id="four-or-two" aria-labelledby="four-or-two-title">
+      <div class="stage areas" data-valve="intake" data-pace="0.5">
+        <div class="intro">
+          <h2 id="four-or-two-title">4 valves vs 2 valves</h2>
+          <p>Every cylinder needs an intake valve to let fresh air in and an exhaust valve to let burned gas out. Many older engines have one of each. Most new ones have two of each, and they breathe much better.</p>
+          <p class="more-intro">Air has to pass through two openings. One is the round hole that the valve disc covers. The other is the gap all around the edge of the disc when the valve is open, drawn as a pale band below. Both get bigger with four valves, even though each valve is smaller.</p>
+        </div>
+        <div class="controls">
+          <div class="chips" role="group" aria-label="Valves to compare">
+            <button type="button" class="chip" data-pick-valve="intake" aria-pressed="true">Intake valves</button>
+            <button type="button" class="chip" data-pick-valve="exhaust" aria-pressed="false">Exhaust valves</button>
+          </div>
+          <label class="revs">Valve lift <input type="range" data-lift min="0" max="12" step="0.1" value="6"> <output data-out="lift">6.0 mm</output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="areas-body">
+          <div class="heads">
+            <div>
+              <h3>2 valves</h3>
+              <svg data-engine="valve-areas" data-layout="two" viewBox="0 0 100 139" role="group" aria-label="Two valves seen from below, and one valve hanging open">
+                <g data-tag="Cylinder, from below" role="img" aria-label="Cylinder, from below"><circle class="bore" cx="50" cy="46" r="43"/></g>
+                <circle class="valve-in" data-kind-of="intake" data-tag="Intake valve" role="img" aria-label="Intake valve" cx="30.5" cy="46" r="21"/><circle class="valve-out" data-kind-of="exhaust" data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" cx="72.5" cy="46" r="18"/><g data-tag="Spark plug" role="img" aria-label="Spark plug"><circle class="lens" cx="52" cy="23" r="6"/><circle class="trim-soft" cx="52" cy="23" r="2.2"/></g>
+                <path class="stem" data-move="stem" d=""/>
+                <g data-tag="Valve seat" role="img" aria-label="Valve seat"><path class="seat" data-move="seat" d=""/></g>
+                <g data-tag="Valve disc" role="img" aria-label="Valve disc"><path data-move="disc" d=""/></g>
+                <g data-tag="Gap" role="img" aria-label="Gap"><path class="gap-area" data-move="gap" d=""/></g>
+                <g data-tag="Valve width D" role="img" aria-label="Valve width D"><path class="measure" style="stroke: #9fd4f5" data-move="wide" d=""/><text class="sym" fill="#9fd4f5" data-move="wide-text">D</text></g>
+                <g data-tag="Valve lift L" role="img" aria-label="Valve lift L"><path class="measure" style="stroke: #ff8577" data-move="lift" d=""/><text class="sym" fill="#ff8577" data-move="lift-text">L</text></g>
+              </svg>
+            </div>
+            <div>
+              <h3>4 valves</h3>
+              <svg data-engine="valve-areas" data-layout="four" viewBox="0 0 100 139" role="group" aria-label="Four valves seen from below, and two valves hanging open">
+                <g data-tag="Cylinder, from below" role="img" aria-label="Cylinder, from below"><circle class="bore" cx="50" cy="46" r="43"/></g>
+                <circle class="valve-in" data-kind-of="intake" data-tag="Intake valve" role="img" aria-label="Intake valve" cx="34.7" cy="27.5" r="17.5"/><circle class="valve-in" data-kind-of="intake" data-tag="Intake valve" role="img" aria-label="Intake valve" cx="34.7" cy="64.5" r="17.5"/><circle class="valve-out" data-kind-of="exhaust" data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" cx="70.7" cy="29.5" r="15"/><circle class="valve-out" data-kind-of="exhaust" data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" cx="70.7" cy="62.5" r="15"/><g data-tag="Spark plug" role="img" aria-label="Spark plug"><circle class="lens" cx="52" cy="46" r="6"/><circle class="trim-soft" cx="52" cy="46" r="2.2"/></g>
+                <path class="stem" data-move="stem" d=""/>
+                <g data-tag="Valve seat" role="img" aria-label="Valve seat"><path class="seat" data-move="seat" d=""/></g>
+                <g data-tag="Valve disc" role="img" aria-label="Valve disc"><path data-move="disc" d=""/></g>
+                <g data-tag="Gap" role="img" aria-label="Gap"><path class="gap-area" data-move="gap" d=""/></g>
+                <g data-tag="Valve width D" role="img" aria-label="Valve width D"><path class="measure" style="stroke: #9fd4f5" data-move="wide" d=""/><text class="sym" fill="#9fd4f5" data-move="wide-text">D</text></g>
+                <g data-tag="Valve lift L" role="img" aria-label="Valve lift L"><path class="measure" style="stroke: #ff8577" data-move="lift" d=""/><text class="sym" fill="#ff8577" data-move="lift-text">L</text></g>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3>Disc area, one square for each cm²</h3>
+            <div class="bars">
+                <span>2 valves</span><svg data-engine="area-bar" data-what="disc" data-layout="two" viewBox="0 0 224 10" role="group" aria-label="Disc area, 2 valves"><g data-tag="Disc area" role="img" aria-label="Disc area"><path data-move="same" d=""/></g></svg><b data-value="disc"></b>
+                <span>4 valves</span><svg data-engine="area-bar" data-what="disc" data-layout="four" viewBox="0 0 224 10" role="group" aria-label="Disc area, 4 valves"><g data-tag="Disc area" role="img" aria-label="Disc area"><path data-move="same" d=""/></g><g data-tag="Extra area" role="img" aria-label="Extra area"><path class="more" data-move="more" d=""/></g><path class="fold" data-move="fold" d=""/></svg><b data-value="disc"></b>
+              </div>
+            <h3>Gap around the edge, rolled out flat</h3>
+            <div class="bars">
+                <span>2 valves</span><svg data-engine="area-bar" data-what="gap" data-layout="two" viewBox="0 0 224 12" role="group" aria-label="Gap area, 2 valves"><g data-tag="Gap area" role="img" aria-label="Gap area"><path data-move="same" d=""/></g></svg><b data-value="gap"></b>
+                <span>4 valves</span><svg data-engine="area-bar" data-what="gap" data-layout="four" viewBox="0 0 224 12" role="group" aria-label="Gap area, 4 valves"><g data-tag="Gap area" role="img" aria-label="Gap area"><path data-move="same" d=""/></g><g data-tag="Extra area" role="img" aria-label="Extra area"><path class="more" data-move="more" d=""/></g><path class="fold" data-move="fold" d=""/></svg><b data-value="gap"></b>
+              </div>
+            <h3>Room for the air as the valves open, in mm</h3>
+            <svg class="graph area-graph" data-engine="area-graph" viewBox="0 0 600 190" role="group" aria-label="Room for the air at each valve lift, two valves against four">
+              <path class="grid" data-move="grid" d=""/><path class="zero" data-move="zero" d=""/>
+              <g data-tag="Extra room" role="img" aria-label="Extra room"><path class="gain-area" data-move="gain" d=""/></g>
+              <g data-tag="2 valves" role="img" aria-label="2 valves" data-line="two"><path class="hit" d=""/><path class="pull two" d=""/></g>
+              <g data-tag="4 valves" role="img" aria-label="4 valves" data-line="four"><path class="hit" d=""/><path class="pull four" d=""/></g>
+              <text data-lift-tick="0">0</text><text data-lift-tick="3">3</text><text data-lift-tick="6">6</text><text data-lift-tick="9">9</text><text data-lift-tick="12">12</text>
+              <path class="now" data-move="now" d=""/><circle class="two" data-move="two-dot" r="6"/><circle class="four" data-move="four-dot" r="6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="formula" data-kind="valves">
+          <table>
+            <thead><tr><th scope="col">Formula, right now</th><th scope="col">2 valves</th><th scope="col">4 valves</th><th scope="col">Gain</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><b>n</b> <span>Valves of this kind in one cylinder</span></th><td data-value="n"></td><td data-value="n"></td><td></td></tr>
+              <tr><th scope="row"><b><span class="c-phi">D</span></b> <span>Width of one valve</span></th><td data-value="D"></td><td data-value="D"></td><td></td></tr>
+              <tr><th scope="row"><b>A = n × π ÷ 4 × <span class="c-phi">D</span>²</b> <span>Disc area</span></th><td data-value="A"></td><td data-value="A"></td><td class="up" data-value="A"></td></tr>
+              <tr><th scope="row"><b>G = n × π × <span class="c-phi">D</span> × <span class="c-d">L</span></b> <span>Gap area, at a lift L of <output data-out="lift"></output></span></th><td data-value="G"></td><td data-value="G"></td><td class="up" data-value="G"></td></tr>
+              <tr class="result"><th scope="row"><b>The smaller of A and G</b> <span>Room the air really gets</span></th><td data-value="R"></td><td data-value="R"></td><td class="up" data-value="R"></td></tr>
+            </tbody>
+          </table>
+          <p class="point" data-out="why"></p>
+        </div>
+        <p class="aside">Yellow is what the four valves add. Both cylinders are 86 mm wide, with typical valve sizes for that width. The sums leave out the thin stem and the shape of the port, which make the real openings a little smaller.</p>
+      </div>
+
+      <div class="notes">
+        <h2>What the formulas say</h2>
+        <div class="sums">
+          <div>
+            <p class="sum">A = n × π ÷ 4 × D²</p>
+            <p>One 42 mm intake valve: 1 × π ÷ 4 × 42² = 1,385 mm², or 13.9 cm².</p>
+            <p>Two 35 mm intake valves: 2 × π ÷ 4 × 35² = 1,924 mm², or 19.2 cm². That is 39% more.</p>
+          </div>
+          <div>
+            <p class="sum">G = n × π × D × L</p>
+            <p>The gap is as long as the edge of the disc and as tall as the lift. One big valve has 132 mm of edge. Two small ones have 220 mm.</p>
+            <p>So at every lift, the gap is 67% bigger.</p>
+          </div>
+          <div>
+            <p class="sum">G = A when L = D ÷ 4</p>
+            <p>From this lift on, the gap is no longer the tightest spot. The 42 mm valve has to open 10.5 mm. The 35 mm valves only need 8.75 mm, so they are fully useful sooner.</p>
+          </div>
+          <div>
+            <p class="sum">Share of the cylinder = all discs ÷ bore area</p>
+            <p>An 86 mm cylinder has 58.1 cm² of roof. Two valves cover 41% of it and four cover 57%. Round shapes leave corners, and small circles fill them better.</p>
+          </div>
+        </div>
+
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>2 valves</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Fewer parts, so it is cheaper and simpler.</li><li>One camshaft can easily work both valves.</li><li>Air moves fast through the small openings at low revs, which helps it mix and pull well.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Runs short of air at high revs.</li><li>Big valves are heavy, so the springs struggle to shut them in time at high revs.</li><li>The spark plug has to sit off to one side, so the flame has further to travel.</li></ul>
+          </section>
+          <section>
+            <h3>4 valves</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Much more room for air in and exhaust out, so more power at high revs.</li><li>Each valve is smaller and lighter, so the springs can shut it faster.</li><li>The spark plug sits in the middle, so the mix burns evenly.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Twice the valves, springs and seals to pay for and look after.</li><li>Usually needs two camshafts, or a complicated set of rocker arms.</li><li>Air moves more slowly at low revs, so it needs help such as variable valve timing.</li></ul>
+          </section>
+        </div>
+
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Two and four valves per cylinder compared">
+        <table>
+          <thead><tr><td></td><th scope="col">2 valves</th><th scope="col">4 valves</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Intake valves here</th><td>One, 42 mm wide</td><td>Two, 35 mm wide</td></tr>
+          <tr><th scope="row">Exhaust valves here</th><td>One, 36 mm wide</td><td>Two, 30 mm wide</td></tr>
+          <tr><th scope="row">Intake disc area</th><td>13.9 cm²</td><td>19.2 cm²</td></tr>
+          <tr><th scope="row">Exhaust disc area</th><td>10.2 cm²</td><td>14.1 cm²</td></tr>
+          <tr><th scope="row">Edge of the intake valves</th><td>132 mm</td><td>220 mm</td></tr>
+          <tr><th scope="row">Edge of the exhaust valves</th><td>113 mm</td><td>188 mm</td></tr>
+          <tr><th scope="row">Share of the cylinder covered</th><td>41%</td><td>57%</td></tr>
+          <tr><th scope="row">Spark plug</th><td>Off to one side</td><td>In the middle</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">The intake valves are bigger than the exhaust valves in both. Exhaust gas leaves under high pressure, but without a turbo only the pressure of the air outside pushes the fresh air in.</p>
+        <p class="note">Four valves are easiest to fit with two camshafts, but some engines manage it with one. The <a href="camshaft.html#sohc-dohc">camshaft page</a> compares the two. The 3D <a href="engine.html">engine</a> on this site has four valves per cylinder, 16 in all.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/engine-animation.js"></script>
+</body>
+</html>

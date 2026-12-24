@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camshaft | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Camshaft</h1>
+    <a class="back" href="engine.html">Back to the engine</a>
+  </header>
+
+  <main>
+    <nav class="chapters" aria-label="Chapters">
+      <a href="#flathead-ohv-ohc"><span>1</span>Flathead, OHV and OHC</a>
+      <a href="#vtec"><span>2</span>VTEC</a>
+    </nav>
+
+    <section class="chapter" id="flathead-ohv-ohc" aria-labelledby="flathead-ohv-ohc-title">
+      <div class="stage trains">
+        <div class="intro">
+          <h2 id="flathead-ohv-ohc-title">Flathead, overhead valve and overhead cam</h2>
+          <p>A camshaft is a spinning shaft with egg-shaped lobes that push the valves open. It turns once for every two turns of the crank. What sets these three V engines apart is where the camshaft and the valves sit, and how many camshafts they need. Pick something to compare, and it lights up in all three.</p>
+        </div>
+        <div class="controls compare" role="group" aria-label="Compare">
+          <button type="button" class="chip" data-focus="cam" aria-pressed="true">Camshaft</button>
+          <button type="button" class="chip" data-focus="valve" aria-pressed="false">Valves</button>
+          <button type="button" class="chip" data-focus="link" aria-pressed="false">From cam to valve</button>
+          <button type="button" class="chip" data-focus="air" aria-pressed="false">Air's path</button>
+          <button type="button" class="chip" data-focus="room" aria-pressed="false">Combustion chamber</button>
+          <button type="button" class="chip" data-focus="drive" aria-pressed="false">Cam drive</button>
+        </div>
+        <div class="mechs">
+          <div class="mech">
+            <h3>Flathead</h3>
+            <p class="mech-note">Side valve</p>
+            <svg class="train-view" data-engine="valvetrain" data-layout="flathead" viewBox="-248 -252 496 346" role="group" aria-label="Flathead V engine cut open and seen from the front, animated">
+            <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="alloy-shade" d="M0 -78A78 78 0 0 1 78 0V24L56 78Q53 86 44 86H-44Q-53 86 -56 78L-78 24V0A78 78 0 0 1 0 -78Z"/><circle class="bay-floor" r="66"/><path class="bay-floor" d="M-66 0H66V22L46 76H-46L-66 22Z"/></g>
+            <g data-tag="Engine oil" role="img" aria-label="Engine oil"><path class="copper" d="M-52 60H52L46 76H-46Z"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-74 -142H74L0 -62Z"/></g>
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft" data-move="crank"><path class="plastic" d="M-12 -34Q-12 -46 0 -46Q12 -46 12 -34L15 -6L46 20A52 52 0 0 1 -46 20L-15 -6Z"/></g>
+            <g transform="scale(-1 1) rotate(45)">
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-48 -174H48V-60H-48ZM-104 -174H-47V-70H-104Z"/></g>
+              <g data-tag="Exhaust port" role="img" aria-label="Exhaust port"><path class="v-port rear-port" d="M-79 -170V-160Q-79 -150 -67 -150H60"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M-38 -175H38V-56H-38Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M-104 -174V-194Q-104 -202 -96 -202H48V-174Z"/></g>
+              <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="v-port" d="M-79 -170Q-80 -158 -96 -158H-112"/></g>
+              <path class="bay-floor" d="M-93 -148H-65V-92H-93Z"/>
+              <g data-tag="Combustion chamber" role="img" aria-label="Combustion chamber" data-part="room"><path class="bay-floor" d="M-38 -173V-174H-97V-184Q-97 -188 -93 -188H-42L-10 -179H38V-173Z"/><path class="room" data-move="left-room" d=""/></g>
+              <path class="gas burning" data-move="left-burn" d=""/>
+              <g class="side rear">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="left-exhaust-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-part="valve" data-move="left-exhaust-valve"><path class="hot-light" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Lifter" role="img" aria-label="Lifter" data-part="link" data-move="left-exhaust-lifter"><path class="lifter" d="M-88 -92H-70V-96H-75V-112H-83V-96H-88Z"/></g>
+              </g>
+              <g class="side">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="left-intake-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-part="valve" data-move="left-intake-valve"><path class="washer" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Lifter" role="img" aria-label="Lifter" data-part="link" data-move="left-intake-lifter"><path class="lifter" d="M-88 -92H-70V-96H-75V-112H-83V-96H-88Z"/></g>
+              </g>
+              <g class="gas" data-part="air" data-move="left-dots"></g>
+              <g data-tag="Spark plug" role="img" aria-label="Spark plug"><g transform="translate(-34 -186)"><path class="alloy-shade" d="M-1.5 -1h3v6h-3z"/><path class="plastic" d="M-5 -16H5V0H-5Z"/><path class="plastic-light" d="M-8 -24H8V-15H-8Z"/><path class="lens" d="M-5 -46H5V-23H-5Z"/></g></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="left-piston"><path class="alloy" d="M-37 0H37V34Q37 38 33 38H22Q17 27 0 27Q-17 27 -22 38H-33Q-37 38 -37 34Z"/><path stroke="#34474f" stroke-width="2" d="M-37 6H37M-37 11H37M-37 16H37"/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="v-rod" data-move="left-rod" d=""/></g>
+            </g>
+            <g transform="rotate(45)">
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-48 -174H48V-60H-48ZM-104 -174H-47V-70H-104Z"/></g>
+              <g data-tag="Exhaust port" role="img" aria-label="Exhaust port"><path class="v-port rear-port" d="M-79 -170V-160Q-79 -150 -67 -150H60"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M-38 -175H38V-56H-38Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M-104 -174V-194Q-104 -202 -96 -202H48V-174Z"/></g>
+              <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="v-port" d="M-79 -170Q-80 -158 -96 -158H-112"/></g>
+              <path class="bay-floor" d="M-93 -148H-65V-92H-93Z"/>
+              <g data-tag="Combustion chamber" role="img" aria-label="Combustion chamber" data-part="room"><path class="bay-floor" d="M-38 -173V-174H-97V-184Q-97 -188 -93 -188H-42L-10 -179H38V-173Z"/><path class="room" data-move="right-room" d=""/></g>
+              <path class="gas burning" data-move="right-burn" d=""/>
+              <g class="side rear">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="right-exhaust-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-part="valve" data-move="right-exhaust-valve"><path class="hot-light" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Lifter" role="img" aria-label="Lifter" data-part="link" data-move="right-exhaust-lifter"><path class="lifter" d="M-88 -92H-70V-96H-75V-112H-83V-96H-88Z"/></g>
+              </g>
+              <g class="side">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="right-intake-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-part="valve" data-move="right-intake-valve"><path class="washer" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Lifter" role="img" aria-label="Lifter" data-part="link" data-move="right-intake-lifter"><path class="lifter" d="M-88 -92H-70V-96H-75V-112H-83V-96H-88Z"/></g>
+              </g>
+              <g class="gas" data-part="air" data-move="right-dots"></g>
+              <g data-tag="Spark plug" role="img" aria-label="Spark plug"><g transform="translate(-34 -186)"><path class="alloy-shade" d="M-1.5 -1h3v6h-3z"/><path class="plastic" d="M-5 -16H5V0H-5Z"/><path class="plastic-light" d="M-8 -24H8V-15H-8Z"/><path class="lens" d="M-5 -46H5V-23H-5Z"/></g></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="right-piston"><path class="alloy" d="M-37 0H37V34Q37 38 33 38H22Q17 27 0 27Q-17 27 -22 38H-33Q-37 38 -37 34Z"/><path stroke="#34474f" stroke-width="2" d="M-37 6H37M-37 11H37M-37 16H37"/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="v-rod" data-move="right-rod" d=""/></g>
+            </g>
+            <circle class="bay-floor" cx="0" cy="-112" r="24"/>
+            <g data-tag="Camshaft" role="img" aria-label="Camshaft" data-part="cam"><g class="side rear"><g transform="scale(-1 1) rotate(45) translate(-79.2 -79.2)"><g data-move="left-exhaust-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="rotate(45) translate(-79.2 -79.2)"><g data-move="right-exhaust-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g></g><g transform="scale(-1 1) rotate(45) translate(-79.2 -79.2)"><g data-move="left-intake-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="rotate(45) translate(-79.2 -79.2)"><g data-move="right-intake-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><circle class="trim" cx="0" cy="-112" r="5"/></g>
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><g data-move="pin"><circle class="alloy" cy="-34" r="10"/></g><circle class="alloy" r="12"/><circle class="trim-soft" r="4"/></g>
+            <g class="only" data-only="drive"><g data-tag="Timing chain" role="img" aria-label="Timing chain"><circle class="sprocket" r="14"/><circle class="sprocket" cy="-112" r="28"/><path class="chain" data-move="chain" d="M13.9 1.8L27.8 -108.5A28 28 0 1 0 -27.8 -108.5L-13.9 1.8A14 14 0 0 0 13.9 1.8Z"/></g></g>
+            <g class="only" data-only="air"><g transform="scale(-1 1) rotate(45)"><g data-tag="Path of air" role="img" aria-label="Path of air"><path class="air-edge" d="M-118 -158H-98C-84 -158 -79 -164 -79 -182C-70 -188 -40 -184 -22 -178C-4 -172 0 -160 0 -138"/><path class="air-line" d="M-118 -158H-98C-84 -158 -79 -164 -79 -182C-70 -188 -40 -184 -22 -178C-4 -172 0 -160 0 -138"/><path class="air-line" d="M-9 -148L0 -136L9 -148"/></g></g><g transform="rotate(45)"><g data-tag="Path of air" role="img" aria-label="Path of air"><path class="air-edge" d="M-118 -158H-98C-84 -158 -79 -164 -79 -182C-70 -188 -40 -184 -22 -178C-4 -172 0 -160 0 -138"/><path class="air-line" d="M-118 -158H-98C-84 -158 -79 -164 -79 -182C-70 -188 -40 -184 -22 -178C-4 -172 0 -160 0 -138"/><path class="air-line" d="M-9 -148L0 -136L9 -148"/></g></g></g>
+          </svg>
+            <div class="swap" aria-live="polite">
+              <p data-about="cam" class="is-on"><b>One, in the V</b>Low down between the two sides, right above the crank. It works the valves on both sides.</p>
+              <p data-about="valve"><b>In the block</b>Upside down beside the cylinders, on the inside of the V. They open upwards.</p>
+              <p data-about="link"><b>One lifter</b>The cam sits right under the valve, so it needs nothing else.</p>
+              <p data-about="air"><b>Up, over and down</b>Two sharp turns slow the air, so the engine runs out of breath at high revs.</p>
+              <p data-about="room"><b>Wide and flat</b>It has to stretch out over the valves, so the mix can't be squeezed very hard.</p>
+              <p data-about="drive"><b>One, short</b>The cam is close to the crank. A short chain or a pair of gears is enough.</p>
+            </div>
+          </div>
+          <div class="mech">
+            <h3>Overhead valve</h3>
+            <p class="mech-note">OHV, or pushrod</p>
+            <svg class="train-view" data-engine="valvetrain" data-layout="ohv" viewBox="-248 -252 496 346" role="group" aria-label="Overhead valve V engine cut open and seen from the front, animated">
+            <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="alloy-shade" d="M0 -78A78 78 0 0 1 78 0V24L56 78Q53 86 44 86H-44Q-53 86 -56 78L-78 24V0A78 78 0 0 1 0 -78Z"/><circle class="bay-floor" r="66"/><path class="bay-floor" d="M-66 0H66V22L46 76H-46L-66 22Z"/></g>
+            <g data-tag="Engine oil" role="img" aria-label="Engine oil"><path class="copper" d="M-52 60H52L46 76H-46Z"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-74 -142H74L0 -62Z"/></g>
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft" data-move="crank"><path class="plastic" d="M-12 -34Q-12 -46 0 -46Q12 -46 12 -34L15 -6L46 20A52 52 0 0 1 -46 20L-15 -6Z"/></g>
+            <g transform="scale(-1 1) rotate(45)">
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-48 -174H48V-60H-48Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M-38 -175H38V-56H-38Z"/></g>
+              <g data-tag="Valve cover" role="img" aria-label="Valve cover"><path class="tail" d="M-74 -221V-266Q-74 -280 -60 -280H28Q42 -280 42 -266V-221Z"/><path class="bay-floor" d="M-66 -221V-264Q-66 -272 -58 -272H26Q34 -272 34 -264V-221Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M-74 -174V-222H48V-174Z"/></g>
+              <g data-tag="Exhaust port" role="img" aria-label="Exhaust port"><path class="v-port rear-port" d="M-4 -186Q-4 -202 14 -202H60"/></g>
+              <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="v-port" d="M-4 -186Q-4 -202 -22 -202H-88"/></g>
+              <path class="bay-floor" d="M-18 -223H10V-211H-18Z"/>
+              <g data-tag="Combustion chamber" role="img" aria-label="Combustion chamber" data-part="room"><path class="bay-floor" d="M-38 -173V-176L-26 -184H18L38 -176V-173Z"/><path class="room" data-move="left-room" d=""/></g>
+              <path class="gas burning" data-move="left-burn" d=""/>
+              <g class="side rear">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="left-exhaust-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-part="valve" data-move="left-exhaust-valve"><path class="hot-light" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g transform="translate(-79.2 -79.2) rotate(7.65)"><g data-tag="Lifter and pushrod" role="img" aria-label="Lifter and pushrod" data-part="link" data-move="left-exhaust-lifter"><path class="pushrod" d="M0 -30V-172"/><path class="lifter" d="M-9 -13H9V-36H-9Z"/></g></g>
+              <g transform="translate(-30 -256)"><g data-tag="Rocker" role="img" aria-label="Rocker" data-part="link"><g data-move="left-exhaust-rocker"><path class="rocker-arm" d="M-26 5Q-14 -6 0 -2Q14 -6 26 6"/></g><circle class="trim" r="4"/></g></g>
+              </g>
+              <g class="side">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="left-intake-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-part="valve" data-move="left-intake-valve"><path class="washer" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g transform="translate(-79.2 -79.2) rotate(7.65)"><g data-tag="Lifter and pushrod" role="img" aria-label="Lifter and pushrod" data-part="link" data-move="left-intake-lifter"><path class="pushrod" d="M0 -30V-172"/><path class="lifter" d="M-9 -13H9V-36H-9Z"/></g></g>
+              <g transform="translate(-30 -256)"><g data-tag="Rocker" role="img" aria-label="Rocker" data-part="link"><g data-move="left-intake-rocker"><path class="rocker-arm" d="M-26 5Q-14 -6 0 -2Q14 -6 26 6"/></g><circle class="trim" r="4"/></g></g>
+              </g>
+              <g class="gas" data-part="air" data-move="left-dots"></g>
+              <g data-tag="Spark plug" role="img" aria-label="Spark plug"><g transform="translate(33 -181) rotate(76)"><path class="alloy-shade" d="M-1.5 -1h3v6h-3z"/><path class="plastic" d="M-5 -16H5V0H-5Z"/><path class="plastic-light" d="M-8 -24H8V-15H-8Z"/><path class="lens" d="M-5 -46H5V-23H-5Z"/></g></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="left-piston"><path class="alloy" d="M-37 0H37V34Q37 38 33 38H22Q17 27 0 27Q-17 27 -22 38H-33Q-37 38 -37 34Z"/><path stroke="#34474f" stroke-width="2" d="M-37 6H37M-37 11H37M-37 16H37"/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="v-rod" data-move="left-rod" d=""/></g>
+            </g>
+            <g transform="rotate(45)">
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-48 -174H48V-60H-48Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M-38 -175H38V-56H-38Z"/></g>
+              <g data-tag="Valve cover" role="img" aria-label="Valve cover"><path class="tail" d="M-74 -221V-266Q-74 -280 -60 -280H28Q42 -280 42 -266V-221Z"/><path class="bay-floor" d="M-66 -221V-264Q-66 -272 -58 -272H26Q34 -272 34 -264V-221Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M-74 -174V-222H48V-174Z"/></g>
+              <g data-tag="Exhaust port" role="img" aria-label="Exhaust port"><path class="v-port rear-port" d="M-4 -186Q-4 -202 14 -202H60"/></g>
+              <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="v-port" d="M-4 -186Q-4 -202 -22 -202H-88"/></g>
+              <path class="bay-floor" d="M-18 -223H10V-211H-18Z"/>
+              <g data-tag="Combustion chamber" role="img" aria-label="Combustion chamber" data-part="room"><path class="bay-floor" d="M-38 -173V-176L-26 -184H18L38 -176V-173Z"/><path class="room" data-move="right-room" d=""/></g>
+              <path class="gas burning" data-move="right-burn" d=""/>
+              <g class="side rear">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="right-exhaust-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-part="valve" data-move="right-exhaust-valve"><path class="hot-light" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g transform="translate(-79.2 -79.2) rotate(7.65)"><g data-tag="Lifter and pushrod" role="img" aria-label="Lifter and pushrod" data-part="link" data-move="right-exhaust-lifter"><path class="pushrod" d="M0 -30V-172"/><path class="lifter" d="M-9 -13H9V-36H-9Z"/></g></g>
+              <g transform="translate(-30 -256)"><g data-tag="Rocker" role="img" aria-label="Rocker" data-part="link"><g data-move="right-exhaust-rocker"><path class="rocker-arm" d="M-26 5Q-14 -6 0 -2Q14 -6 26 6"/></g><circle class="trim" r="4"/></g></g>
+              </g>
+              <g class="side">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="right-intake-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-part="valve" data-move="right-intake-valve"><path class="washer" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g transform="translate(-79.2 -79.2) rotate(7.65)"><g data-tag="Lifter and pushrod" role="img" aria-label="Lifter and pushrod" data-part="link" data-move="right-intake-lifter"><path class="pushrod" d="M0 -30V-172"/><path class="lifter" d="M-9 -13H9V-36H-9Z"/></g></g>
+              <g transform="translate(-30 -256)"><g data-tag="Rocker" role="img" aria-label="Rocker" data-part="link"><g data-move="right-intake-rocker"><path class="rocker-arm" d="M-26 5Q-14 -6 0 -2Q14 -6 26 6"/></g><circle class="trim" r="4"/></g></g>
+              </g>
+              <g class="gas" data-part="air" data-move="right-dots"></g>
+              <g data-tag="Spark plug" role="img" aria-label="Spark plug"><g transform="translate(33 -181) rotate(76)"><path class="alloy-shade" d="M-1.5 -1h3v6h-3z"/><path class="plastic" d="M-5 -16H5V0H-5Z"/><path class="plastic-light" d="M-8 -24H8V-15H-8Z"/><path class="lens" d="M-5 -46H5V-23H-5Z"/></g></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="right-piston"><path class="alloy" d="M-37 0H37V34Q37 38 33 38H22Q17 27 0 27Q-17 27 -22 38H-33Q-37 38 -37 34Z"/><path stroke="#34474f" stroke-width="2" d="M-37 6H37M-37 11H37M-37 16H37"/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="v-rod" data-move="right-rod" d=""/></g>
+            </g>
+            <circle class="bay-floor" cx="0" cy="-112" r="24"/>
+            <g data-tag="Camshaft" role="img" aria-label="Camshaft" data-part="cam"><g class="side rear"><g transform="scale(-1 1) rotate(45) translate(-79.2 -79.2) rotate(7.65)"><g data-move="left-exhaust-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="rotate(45) translate(-79.2 -79.2) rotate(7.65)"><g data-move="right-exhaust-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g></g><g transform="scale(-1 1) rotate(45) translate(-79.2 -79.2) rotate(7.65)"><g data-move="left-intake-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="rotate(45) translate(-79.2 -79.2) rotate(7.65)"><g data-move="right-intake-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><circle class="trim" cx="0" cy="-112" r="5"/></g>
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><g data-move="pin"><circle class="alloy" cy="-34" r="10"/></g><circle class="alloy" r="12"/><circle class="trim-soft" r="4"/></g>
+            <g class="only" data-only="drive"><g data-tag="Timing chain" role="img" aria-label="Timing chain"><circle class="sprocket" r="14"/><circle class="sprocket" cy="-112" r="28"/><path class="chain" data-move="chain" d="M13.9 1.8L27.8 -108.5A28 28 0 1 0 -27.8 -108.5L-13.9 1.8A14 14 0 0 0 13.9 1.8Z"/></g></g>
+            <g class="only" data-only="air"><g transform="scale(-1 1) rotate(45)"><g data-tag="Path of air" role="img" aria-label="Path of air"><path class="air-edge" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-9 -148L0 -136L9 -148"/></g></g><g transform="rotate(45)"><g data-tag="Path of air" role="img" aria-label="Path of air"><path class="air-edge" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-9 -148L0 -136L9 -148"/></g></g></g>
+          </svg>
+            <div class="swap" aria-live="polite">
+              <p data-about="cam" class="is-on"><b>One, in the V</b>In the same low spot as in the flathead, and it still works both sides.</p>
+              <p data-about="valve"><b>In the heads</b>Above the pistons. They open downwards, into the cylinders.</p>
+              <p data-about="link"><b>Lifter, pushrod and rocker</b>The push has to travel from the V all the way up to the head. The rocker then turns it back down onto the valve.</p>
+              <p data-about="air"><b>Over and straight down</b>Only one bend, so more air gets in.</p>
+              <p data-about="room"><b>Small</b>It sits right above the piston, so the mix can be squeezed harder.</p>
+              <p data-about="drive"><b>One, short</b>Same as the flathead: the cam is still right above the crank.</p>
+            </div>
+          </div>
+          <div class="mech">
+            <h3>Overhead cam</h3>
+            <p class="mech-note">OHC</p>
+            <svg class="train-view" data-engine="valvetrain" data-layout="ohc" viewBox="-248 -252 496 346" role="group" aria-label="Overhead cam V engine cut open and seen from the front, animated">
+            <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="alloy-shade" d="M0 -78A78 78 0 0 1 78 0V24L56 78Q53 86 44 86H-44Q-53 86 -56 78L-78 24V0A78 78 0 0 1 0 -78Z"/><circle class="bay-floor" r="66"/><path class="bay-floor" d="M-66 0H66V22L46 76H-46L-66 22Z"/></g>
+            <g data-tag="Engine oil" role="img" aria-label="Engine oil"><path class="copper" d="M-52 60H52L46 76H-46Z"/></g>
+            
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft" data-move="crank"><path class="plastic" d="M-12 -34Q-12 -46 0 -46Q12 -46 12 -34L15 -6L46 20A52 52 0 0 1 -46 20L-15 -6Z"/></g>
+            <g transform="scale(-1 1) rotate(45)">
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-48 -174H48V-60H-48Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M-38 -175H38V-56H-38Z"/></g>
+              <g data-tag="Cam cover" role="img" aria-label="Cam cover"><path class="tail" d="M-48 -221V-280Q-48 -296 -32 -296H24Q40 -296 40 -280V-221Z"/><path class="bay-floor" d="M-40 -221V-278Q-40 -288 -30 -288H22Q32 -288 32 -278V-221Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M-48 -174V-222H48V-174Z"/></g>
+              <g data-tag="Exhaust port" role="img" aria-label="Exhaust port"><path class="v-port rear-port" d="M-4 -186Q-4 -202 14 -202H60"/></g>
+              <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="v-port" d="M-4 -186Q-4 -202 -22 -202H-88"/></g>
+              <path class="bay-floor" d="M-18 -223H10V-211H-18Z"/>
+              <g data-tag="Combustion chamber" role="img" aria-label="Combustion chamber" data-part="room"><path class="bay-floor" d="M-38 -173V-176L-26 -184H18L38 -176V-173Z"/><path class="room" data-move="left-room" d=""/></g>
+              <path class="gas burning" data-move="left-burn" d=""/>
+              <g class="side rear">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="left-exhaust-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-part="valve" data-move="left-exhaust-valve"><path class="hot-light" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Bucket" role="img" aria-label="Bucket" data-part="link" data-move="left-exhaust-lifter"><path class="lifter" d="M-18 -230V-246Q-18 -249 -15 -249H7Q10 -249 10 -246V-230H5V-243H-13V-230Z"/></g>
+              </g>
+              <g class="side">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="left-intake-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-part="valve" data-move="left-intake-valve"><path class="washer" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Bucket" role="img" aria-label="Bucket" data-part="link" data-move="left-intake-lifter"><path class="lifter" d="M-18 -230V-246Q-18 -249 -15 -249H7Q10 -249 10 -246V-230H5V-243H-13V-230Z"/></g>
+              </g>
+              <g class="gas" data-part="air" data-move="left-dots"></g>
+              <g data-tag="Spark plug" role="img" aria-label="Spark plug"><g transform="translate(33 -181) rotate(76)"><path class="alloy-shade" d="M-1.5 -1h3v6h-3z"/><path class="plastic" d="M-5 -16H5V0H-5Z"/><path class="plastic-light" d="M-8 -24H8V-15H-8Z"/><path class="lens" d="M-5 -46H5V-23H-5Z"/></g></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="left-piston"><path class="alloy" d="M-37 0H37V34Q37 38 33 38H22Q17 27 0 27Q-17 27 -22 38H-33Q-37 38 -37 34Z"/><path stroke="#34474f" stroke-width="2" d="M-37 6H37M-37 11H37M-37 16H37"/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="v-rod" data-move="left-rod" d=""/></g>
+            </g>
+            <g transform="rotate(45)">
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M-48 -174H48V-60H-48Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M-38 -175H38V-56H-38Z"/></g>
+              <g data-tag="Cam cover" role="img" aria-label="Cam cover"><path class="tail" d="M-48 -221V-280Q-48 -296 -32 -296H24Q40 -296 40 -280V-221Z"/><path class="bay-floor" d="M-40 -221V-278Q-40 -288 -30 -288H22Q32 -288 32 -278V-221Z"/></g>
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M-48 -174V-222H48V-174Z"/></g>
+              <g data-tag="Exhaust port" role="img" aria-label="Exhaust port"><path class="v-port rear-port" d="M-4 -186Q-4 -202 14 -202H60"/></g>
+              <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="v-port" d="M-4 -186Q-4 -202 -22 -202H-88"/></g>
+              <path class="bay-floor" d="M-18 -223H10V-211H-18Z"/>
+              <g data-tag="Combustion chamber" role="img" aria-label="Combustion chamber" data-part="room"><path class="bay-floor" d="M-38 -173V-176L-26 -184H18L38 -176V-173Z"/><path class="room" data-move="right-room" d=""/></g>
+              <path class="gas burning" data-move="right-burn" d=""/>
+              <g class="side rear">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="right-exhaust-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-part="valve" data-move="right-exhaust-valve"><path class="hot-light" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Bucket" role="img" aria-label="Bucket" data-part="link" data-move="right-exhaust-lifter"><path class="lifter" d="M-18 -230V-246Q-18 -249 -15 -249H7Q10 -249 10 -246V-230H5V-243H-13V-230Z"/></g>
+              </g>
+              <g class="side">
+                <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="right-intake-spring" stroke="#d3dcde" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M-10 0L10 -5L-10 -10L10 -15L-10 -20L10 -25"/></g>
+                <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-part="valve" data-move="right-intake-valve"><path class="washer" d="M-17 0H17L14 -4C7 -7 3 -11 3 -18V-62H-3V-18C-3 -11 -7 -7 -14 -4Z"/><rect class="alloy" x="-12" y="-58" width="24" height="5" rx="2"/></g>
+                <g data-tag="Bucket" role="img" aria-label="Bucket" data-part="link" data-move="right-intake-lifter"><path class="lifter" d="M-18 -230V-246Q-18 -249 -15 -249H7Q10 -249 10 -246V-230H5V-243H-13V-230Z"/></g>
+              </g>
+              <g class="gas" data-part="air" data-move="right-dots"></g>
+              <g data-tag="Spark plug" role="img" aria-label="Spark plug"><g transform="translate(33 -181) rotate(76)"><path class="alloy-shade" d="M-1.5 -1h3v6h-3z"/><path class="plastic" d="M-5 -16H5V0H-5Z"/><path class="plastic-light" d="M-8 -24H8V-15H-8Z"/><path class="lens" d="M-5 -46H5V-23H-5Z"/></g></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="right-piston"><path class="alloy" d="M-37 0H37V34Q37 38 33 38H22Q17 27 0 27Q-17 27 -22 38H-33Q-37 38 -37 34Z"/><path stroke="#34474f" stroke-width="2" d="M-37 6H37M-37 11H37M-37 16H37"/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="v-rod" data-move="right-rod" d=""/></g>
+            </g>
+            
+            <g data-tag="Camshaft" role="img" aria-label="Camshaft" data-part="cam"><g class="side rear"><g transform="scale(-1 1) rotate(45) translate(-4 -262)"><g data-move="left-exhaust-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="rotate(45) translate(-4 -262)"><g data-move="right-exhaust-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g></g><g transform="scale(-1 1) rotate(45) translate(-4 -262)"><g data-move="left-intake-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="rotate(45) translate(-4 -262)"><g data-move="right-intake-cam"><path class="lobe" d="M-11.258 6.5A13 13 0 1 1 11.258 6.5L3.464 20A4 4 0 0 1 -3.464 20Z"/></g></g><g transform="scale(-1 1) rotate(45) translate(-4 -262)"><circle class="trim" r="5"/></g><g transform="rotate(45) translate(-4 -262)"><circle class="trim" r="5"/></g></g>
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><g data-move="pin"><circle class="alloy" cy="-34" r="10"/></g><circle class="alloy" r="12"/><circle class="trim-soft" r="4"/></g>
+            <g class="only" data-only="drive"><g data-tag="Timing chain" role="img" aria-label="Timing chain"><g transform="scale(-1 1) rotate(45)"><circle class="sprocket" r="14"/><circle class="sprocket" cx="0" cy="-262" r="28"/><path class="chain" data-move="left-chain" d="M14 0.7L28 -260.5A28 28 0 1 0 -28 -260.5L-14 0.7A14 14 0 0 0 14 0.7Z"/></g><g transform="rotate(45)"><circle class="sprocket" r="14"/><circle class="sprocket" cx="0" cy="-262" r="28"/><path class="chain" data-move="right-chain" d="M14 0.7L28 -260.5A28 28 0 1 0 -28 -260.5L-14 0.7A14 14 0 0 0 14 0.7Z"/></g></g></g>
+            <g class="only" data-only="air"><g transform="scale(-1 1) rotate(45)"><g data-tag="Path of air" role="img" aria-label="Path of air"><path class="air-edge" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-9 -148L0 -136L9 -148"/></g></g><g transform="rotate(45)"><g data-tag="Path of air" role="img" aria-label="Path of air"><path class="air-edge" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-92 -202H-30C-20 -202 -24 -190 -25 -176C-24 -160 -6 -162 0 -138"/><path class="air-line" d="M-9 -148L0 -136L9 -148"/></g></g></g>
+          </svg>
+            <div class="swap" aria-live="polite">
+              <p data-about="cam" class="is-on"><b>Two, up in the heads</b>One on each side, right above the valves. The V in the middle is empty. Engines with double overhead cams have four.</p>
+              <p data-about="valve"><b>In the heads</b>The same place as in the OHV. With no pushrods in the way, four per cylinder fit easily.</p>
+              <p data-about="link"><b>One small bucket</b>The cam presses almost straight on the valve. Some engines use a short rocker instead.</p>
+              <p data-about="air"><b>Over and straight down</b>The same short way in. Four valves make the opening wider still.</p>
+              <p data-about="room"><b>Small</b>As compact as in the OHV. With four valves, the spark plug can sit right in the middle.</p>
+              <p data-about="drive"><b>Long, to both sides</b>A chain or belt has to reach all the way up to each head.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-from="45" data-to="195" data-cycle="720" data-stop="120">Intake valves open</button>
+          <button type="button" class="chip" data-from="285" data-to="435" data-cycle="720" data-stop="360">All valves shut</button>
+          <button type="button" class="chip" data-from="525" data-to="675" data-cycle="720" data-stop="600">Exhaust valves open</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.8"></label>
+        </div>
+        <p class="aside">All three are drawn to the same scale, at the same crank angle and seen from the front. You see the first cylinder on each side. The intake valve is blue. The exhaust valve sits right behind it, so it is drawn darker. The left piston runs a quarter turn ahead of the right one.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus three">
+          <section>
+            <h3>Flathead</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Very few moving parts, so it is cheap and simple.</li><li>Low and compact. The head is little more than a lid.</li><li>In a V engine, one camshaft works the valves on both sides.</li><li>A stuck valve can't hit the piston.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Breathes badly, so it makes little power at high revs.</li><li>Low compression, so it wastes fuel.</li><li>Hot exhaust leaves through the block and heats it up.</li></ul>
+          </section>
+          <section>
+            <h3>Overhead valve</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Breathes better than a flathead and squeezes the mix harder.</li><li>The head stays small, so the engine is low and compact.</li><li>In a V engine, one camshaft works the valves on both sides.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The lifters, pushrods and rockers are heavy to move back and forth, which limits the revs.</li><li>Usually only two valves per cylinder.</li><li>More parts between cam and valve to wear.</li></ul>
+          </section>
+          <section>
+            <h3>Overhead cam</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Very little to move between cam and valve, so it can rev high.</li><li>Room for four valves per cylinder, so it breathes best.</li><li>With two camshafts, intake and exhaust timing can be adjusted separately.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>A taller, heavier head.</li><li>A long chain or belt. Belts have to be replaced on schedule.</li><li>Costs more. A V engine needs at least two camshafts.</li></ul>
+          </section>
+        </div>
+
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Flathead, overhead valve and overhead cam compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Flathead</th><th scope="col">Overhead valve</th><th scope="col">Overhead cam</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Camshaft</th><td>In the block</td><td>In the block</td><td>In the head</td></tr>
+          <tr><th scope="row">Camshafts in a V engine</th><td>One</td><td>One</td><td>Two, or four with DOHC</td></tr>
+          <tr><th scope="row">Valves</th><td>In the block, beside the cylinder</td><td>In the head</td><td>In the head</td></tr>
+          <tr><th scope="row">Between cam and valve</th><td>Lifter</td><td>Lifter, pushrod, rocker</td><td>Bucket or short rocker</td></tr>
+          <tr><th scope="row">Cam drive</th><td>Short chain or gears</td><td>Short chain or gears</td><td>Long chain or belt</td></tr>
+          <tr><th scope="row">Typical compression</th><td>About 6 to 7 : 1</td><td>About 8 to 11 : 1</td><td>About 9 to 13 : 1</td></tr>
+          <tr><th scope="row">Typical top revs</th><td>About 4,000 rpm</td><td>About 6,000 rpm</td><td>7,000 rpm or more</td></tr>
+          <tr><th scope="row">Most common</th><td>Until the early 1950s</td><td>1950s to 1980s</td><td>1980s to today</td></tr>
+          <tr><th scope="row">Found in</th><td>Ford Model T, Ford flathead V8</td><td>Chevrolet small-block V8, original Mini</td><td>Nearly every new car</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">The names can confuse. An overhead cam engine has overhead valves too, but "OHV" is only used for engines with pushrods.</p>
+        <p class="note">The 3D engine on this site is an overhead cam engine too. Its cylinders stand in one row, so two camshafts are enough: one for the intake valves and one for the exhaust valves.</p>
+      </div>
+
+      <div class="stage cams" id="sohc-dohc">
+        <div class="intro">
+          <h2>One overhead camshaft or two: SOHC and DOHC</h2>
+          <p>Overhead cam engines come in two kinds. SOHC means single overhead cam: one camshaft works all the valves in a row of cylinders. DOHC means double overhead cam: one camshaft for the intake valves and one for the exhaust valves.</p>
+        </div>
+        <h3 class="left-name">SOHC</h3>
+        <h3 class="right-name">DOHC</h3>
+        <svg class="cutaway left-cut" data-engine="one-cam" viewBox="14 34 332 592" role="group" aria-label="Engine with one camshaft, cut open and seen from the front, animated">
+        <defs><clipPath id="sohc-chamber"><path data-move="chamber" d=""/></clipPath></defs>
+        <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M84 242 H276 V396 L300 430 V600 Q300 618 282 618 H78 Q60 618 60 600 V430 L84 396Z"/></g>
+        <g data-tag="Coolant" role="img" aria-label="Coolant"><path class="washer" d="M91 256 h15 v116 h-15z M254 256 h15 v116 h-15z"/></g>
+        <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M115 394 H245 L284 436 V596 Q284 602 278 602 H82 Q76 602 76 596 V436Z"/></g>
+        <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M115 240 H245 V396 H115Z"/></g>
+        <g data-tag="Engine oil" role="img" aria-label="Engine oil"><path class="copper" d="M76 584 H284 V596 Q284 602 278 602 H82 Q76 602 76 596Z"/></g>
+        <g data-tag="Intake pipe" role="img" aria-label="Intake pipe"><path class="plastic" d="M20 186 H72 V230 H20Z"/></g>
+        <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="hot" d="M288 186 H340 V230 H288Z"/></g>
+        <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M70 242 V130 H290 V242Z"/></g>
+        <g data-tag="Valve cover" role="img" aria-label="Valve cover"><path class="tail" d="M70 134 V86 Q70 64 92 64 H268 Q290 64 290 86 V134Z"/></g>
+        <path class="bay-floor" d="M80 134 V88 Q80 74 94 74 H266 Q280 74 280 88 V134Z"/>
+        <rect class="bay-floor" x="-26" y="-112" width="52" height="60" transform="translate(147 232) rotate(-17.1)"/><rect class="bay-floor" x="-26" y="-112" width="52" height="60" transform="translate(213 232) rotate(17.1)"/>
+        <path class="bay-floor" d="M142 130H218V162Q218 172 208 172H152Q142 172 142 162Z"/>
+        <path class="bay-floor" d="M115 243 L180 222 L245 243Z"/>
+        <path stroke="#14222a" stroke-width="27" fill="none" d="M147 233 C140 212 122 208 92 208 H20 M213 233 C220 212 238 208 268 208 H340"/>
+        <g class="gas" clip-path="url(#sohc-chamber)">
+          <rect data-move="heat" x="110" y="215" width="140" height="190" fill="#f07a1a" opacity="0"/>
+          <circle data-move="flame" cx="180" cy="226" fill="#ffcb52"/>
+        </g>
+        <g class="gas" data-move="dots"></g>
+        <g transform="translate(147 232) rotate(-17.1)">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="intake-spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-17 0 L17 -5 L-17 -11 L17 -16 L-17 -22 L17 -27 L-17 -32"/></g>
+          <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="intake-valve"><path class="washer" d="M-21 0 H21 L18 -5 C8 -8 4 -14 3.5 -22 V-103 H-3.5 V-22 C-4 -14 -8 -8 -18 -5Z"/><rect class="alloy" x="-19" y="-92" width="38" height="6" rx="2"/></g>
+        </g>
+        <g transform="translate(213 232) rotate(17.1)">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="exhaust-spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-17 0 L17 -5 L-17 -11 L17 -16 L-17 -22 L17 -27 L-17 -32"/></g>
+          <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-move="exhaust-valve"><path class="hot-light" d="M-21 0 H21 L18 -5 C8 -8 4 -14 3.5 -22 V-103 H-3.5 V-22 C-4 -14 -8 -8 -18 -5Z"/><rect class="alloy" x="-19" y="-92" width="38" height="6" rx="2"/></g>
+        </g>
+        <g class="behind" data-tag="Spark plug" role="img" aria-label="Spark plug"><path class="trim" d="M170 40 H190 V112 H170Z"/><path class="lens" d="M173 112 H187 V178 H173Z"/><path class="plastic-light" d="M168 176 H192 V194 H168Z"/><path class="plastic" d="M173 194 H187 V223 H173Z"/><path class="alloy-shade" d="M178.5 223 h3 v5 h-3z"/></g>
+        <g transform="translate(180 132.8)"><g data-tag="Exhaust cam lobe" role="img" aria-label="Exhaust cam lobe" class="behind" data-move="exhaust-cam"><path class="plastic-light" d="M-17.3 10 A20 20 0 1 1 17.3 10 L4.3 32.5 A5 5 0 0 1 -4.3 32.5Z"/></g><g data-tag="Intake cam lobe" role="img" aria-label="Intake cam lobe" data-move="intake-cam"><path class="plastic-light" d="M-17.3 10 A20 20 0 1 1 17.3 10 L4.3 32.5 A5 5 0 0 1 -4.3 32.5Z"/></g><g data-tag="Camshaft" role="img" aria-label="Camshaft"><circle class="trim" r="8"/></g></g>
+        <g transform="translate(218.2 120.8) scale(-1 1)"><g data-tag="Rocker arm" role="img" aria-label="Rocker arm"><g data-move="exhaust-rocker"><path class="arm-line" d="M28 -10.8Q14 -30 0 0L-26.8 8.2"/><circle class="alloy" cx="28" cy="-10.8" r="5"/></g><circle class="trim" r="4.5"/></g></g>
+        <g transform="translate(141.8 120.8)"><g data-tag="Rocker arm" role="img" aria-label="Rocker arm"><g data-move="intake-rocker"><path class="arm-line" d="M28 -10.8Q14 -30 0 0L-26.8 8.2"/><circle class="alloy" cx="28" cy="-10.8" r="5"/></g><circle class="trim" r="4.5"/></g></g>
+        <path class="gas" data-move="spark" fill="#fffbe0" d="M180 216 L183 225 L193 223 L185 230 L191 239 L181 234 L176 243 L175 233 L165 234 L173 227 L168 219 L177 224Z" opacity="0"/>
+        <path class="gas line" data-move="spray" stroke="#ffcb52" stroke-width="4" stroke-dasharray="4 5" d="M88 200 L112 206 M88 200 L104 214" opacity="0"/>
+        <g data-tag="Fuel injector" role="img" aria-label="Fuel injector"><g transform="translate(88 200) rotate(-42)"><path class="trim-soft" d="M-7 -58 H7 V-14 L3 -8 V0 H-3 V-8 L-7 -14Z"/><path class="paint" d="M-7 -48 H7 V-38 H-7Z"/></g></g>
+        <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston"><path class="alloy" d="M117 0 H243 V46 Q243 52 237 52 H214 Q208 32 180 32 Q152 32 146 52 H123 Q117 52 117 46Z"/><path stroke="#34474f" stroke-width="3" d="M117 9H243M117 16H243M117 23H243"/></g>
+        <g data-tag="Crankshaft" role="img" aria-label="Crankshaft" data-move="crank"><path class="plastic" d="M-22 -58 Q-22 -72 0 -72 Q22 -72 22 -58 L30 -8 L70 22 A74 74 0 0 1 -70 22 L-30 -8Z"/><circle class="alloy" r="19"/><circle class="trim-soft" r="7"/></g>
+        <g data-tag="Connecting rod" role="img" aria-label="Connecting rod" data-move="rod"><path class="plastic-light" d="M-14 0 A14 14 0 0 1 14 0 L9 20 L13 146 A25 25 0 1 1 -13 146 L-9 20Z"/><circle class="alloy" r="8"/><circle class="alloy" cy="170" r="15"/></g>
+      </svg>
+        <svg class="cutaway right-cut" data-engine="petrol" viewBox="14 34 332 592" role="group" aria-label="Engine with two camshafts, cut open and seen from the front, animated">
+        <defs><clipPath id="dohc-chamber"><path data-move="chamber" d=""/></clipPath></defs>
+        <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M84 242 H276 V396 L300 430 V600 Q300 618 282 618 H78 Q60 618 60 600 V430 L84 396Z"/></g>
+        <g data-tag="Coolant" role="img" aria-label="Coolant"><path class="washer" d="M91 256 h15 v116 h-15z M254 256 h15 v116 h-15z"/></g>
+        <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M115 394 H245 L284 436 V596 Q284 602 278 602 H82 Q76 602 76 596 V436Z"/></g>
+        <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M115 240 H245 V396 H115Z"/></g>
+        <g data-tag="Engine oil" role="img" aria-label="Engine oil"><path class="copper" d="M76 584 H284 V596 Q284 602 278 602 H82 Q76 602 76 596Z"/></g>
+        <g data-tag="Intake pipe" role="img" aria-label="Intake pipe"><path class="plastic" d="M20 186 H72 V230 H20Z"/></g>
+        <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="hot" d="M288 186 H340 V230 H288Z"/></g>
+        <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M70 242 V130 H290 V242Z"/></g>
+        <g data-tag="Valve cover" role="img" aria-label="Valve cover"><path class="tail" d="M70 134 V86 Q70 64 92 64 H268 Q290 64 290 86 V134Z"/></g>
+        <path class="bay-floor" d="M80 134 V88 Q80 74 94 74 H266 Q280 74 280 88 V134Z"/>
+        <rect class="bay-floor" x="-26" y="-112" width="52" height="60" transform="translate(147 232) rotate(-17.1)"/><rect class="bay-floor" x="-26" y="-112" width="52" height="60" transform="translate(213 232) rotate(17.1)"/>
+        <path class="bay-floor" d="M115 243 L180 222 L245 243Z"/>
+        <path stroke="#14222a" stroke-width="27" fill="none" d="M147 233 C140 212 122 208 92 208 H20 M213 233 C220 212 238 208 268 208 H340"/>
+        <g class="gas" clip-path="url(#dohc-chamber)">
+          <rect data-move="heat" x="110" y="215" width="140" height="190" fill="#f07a1a" opacity="0"/>
+          <circle data-move="flame" cx="180" cy="226" fill="#ffcb52"/>
+        </g>
+        <g class="gas" data-move="dots"></g>
+        <g transform="translate(147 232) rotate(-17.1)">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="intake-spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-17 0 L17 -5 L-17 -11 L17 -16 L-17 -22 L17 -27 L-17 -32"/></g>
+          <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="intake-valve"><path class="washer" d="M-21 0 H21 L18 -5 C8 -8 4 -14 3.5 -22 V-88 H-3.5 V-22 C-4 -14 -8 -8 -18 -5Z"/><rect class="alloy" x="-24" y="-100" width="48" height="13" rx="3"/></g>
+          <g transform="translate(0 -120)"><g data-tag="Intake camshaft" role="img" aria-label="Intake camshaft" data-move="intake-cam"><path class="plastic-light" d="M-17.3 10 A20 20 0 1 1 17.3 10 L4.3 32.5 A5 5 0 0 1 -4.3 32.5Z"/><circle class="trim" r="7"/></g></g>
+        </g>
+        <g transform="translate(213 232) rotate(17.1)">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="exhaust-spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-17 0 L17 -5 L-17 -11 L17 -16 L-17 -22 L17 -27 L-17 -32"/></g>
+          <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-move="exhaust-valve"><path class="hot-light" d="M-21 0 H21 L18 -5 C8 -8 4 -14 3.5 -22 V-88 H-3.5 V-22 C-4 -14 -8 -8 -18 -5Z"/><rect class="alloy" x="-24" y="-100" width="48" height="13" rx="3"/></g>
+          <g transform="translate(0 -120)"><g data-tag="Exhaust camshaft" role="img" aria-label="Exhaust camshaft" data-move="exhaust-cam"><path class="plastic-light" d="M-17.3 10 A20 20 0 1 1 17.3 10 L4.3 32.5 A5 5 0 0 1 -4.3 32.5Z"/><circle class="trim" r="7"/></g></g>
+        </g>
+        <g data-tag="Spark plug" role="img" aria-label="Spark plug"><path class="trim" d="M170 40 H190 V112 H170Z"/><path class="lens" d="M173 112 H187 V178 H173Z"/><path class="plastic-light" d="M168 176 H192 V194 H168Z"/><path class="plastic" d="M173 194 H187 V223 H173Z"/><path class="alloy-shade" d="M178.500 223 h3 v5 h-3z"/></g><path class="gas" data-move="spark" fill="#fffbe0" d="M180 216 L183 225 L193 223 L185 230 L191 239 L181 234 L176 243 L175 233 L165 234 L173 227 L168 219 L177 224Z" opacity="0"/>
+        <path class="gas line" data-move="spray" stroke="#ffcb52" stroke-width="4" stroke-dasharray="4 5" d="M88 200 L112 206 M88 200 L104 214" opacity="0"/>
+        <g data-tag="Fuel injector" role="img" aria-label="Fuel injector"><g transform="translate(88 200) rotate(-42)"><path class="trim-soft" d="M-7 -58 H7 V-14 L3 -8 V0 H-3 V-8 L-7 -14Z"/><path class="paint" d="M-7 -48 H7 V-38 H-7Z"/></g></g>
+        <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston"><path class="alloy" d="M117 0 H243 V46 Q243 52 237 52 H214 Q208 32 180 32 Q152 32 146 52 H123 Q117 52 117 46Z"/><path stroke="#34474f" stroke-width="3" d="M117 9H243M117 16H243M117 23H243"/></g>
+        <g data-tag="Crankshaft" role="img" aria-label="Crankshaft" data-move="crank"><path class="plastic" d="M-22 -58 Q-22 -72 0 -72 Q22 -72 22 -58 L30 -8 L70 22 A74 74 0 0 1 -70 22 L-30 -8Z"/><circle class="alloy" r="19"/><circle class="trim-soft" r="7"/></g>
+        <g data-tag="Connecting rod" role="img" aria-label="Connecting rod" data-move="rod"><path class="plastic-light" d="M-14 0 A14 14 0 0 1 14 0 L9 20 L13 146 A25 25 0 1 1 -13 146 L-9 20Z"/><circle class="alloy" r="8"/><circle class="alloy" cy="170" r="15"/></g>
+      </svg>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-from="0" data-to="240" data-cycle="720" data-stop="120">Intake open</button>
+          <button type="button" class="chip" data-from="240" data-to="480" data-cycle="720" data-stop="345">All valves shut</button>
+          <button type="button" class="chip" data-from="480" data-to="720" data-cycle="720" data-stop="600">Exhaust open</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.8"></label>
+        </div>
+        <p class="side-note left-steps">The camshaft sits in the middle, and two rocker arms pass its push out to the valves. Most of these engines have two valves for each cylinder: one intake and one exhaust.</p>
+        <p class="side-note right-steps">Each camshaft sits right above its own valves, so nothing is needed in between and the middle stays free. That makes it easy to fit four valves: two intake and two exhaust.</p>
+        <p class="aside">Seen from the front, the second valve of each pair hides behind the first. To see what the extra valves do for the engine, open <a href="valves.html">4 valves vs 2 valves</a>.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>SOHC</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Fewer parts, so it is lighter, cheaper and simpler to look after.</li><li>A smaller head that is easier to fit under the hood.</li><li>A shorter, simpler chain or belt.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Intake and exhaust share a camshaft, so their timing can't easily be changed separately.</li><li>The rocker arms are extra weight to move back and forth, which limits the revs.</li><li>Four valves per cylinder need a complicated set of rocker arms.</li></ul>
+          </section>
+          <section>
+            <h3>DOHC</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Intake and exhaust timing can be changed separately.</li><li>The cams press almost straight on the valves. With so little to move, the engine can rev higher.</li><li>Four valves per cylinder fit easily, with the spark plug in the middle.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Twice the camshafts, and more parts to pay for and look after.</li><li>A wider, heavier head.</li><li>A longer chain or belt with more sprockets.</li></ul>
+          </section>
+        </div>
+
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="SOHC and DOHC compared">
+        <table>
+          <thead><tr><td></td><th scope="col">SOHC</th><th scope="col">DOHC</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Camshafts in an inline engine</th><td>One</td><td>Two</td></tr>
+          <tr><th scope="row">Camshafts in a V engine</th><td>Two</td><td>Four</td></tr>
+          <tr><th scope="row">Usual valves per cylinder</th><td>Two, sometimes three or four</td><td>Four</td></tr>
+          <tr><th scope="row">Between cam and valve</th><td>Usually rocker arms</td><td>Buckets or short finger arms</td></tr>
+          <tr><th scope="row">Intake and exhaust timing</th><td>Moves together</td><td>Can move separately</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">The 3D <a href="engine.html">engine</a> on this site is a DOHC with 16 valves.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="vtec" aria-labelledby="vtec-title">
+      <div class="stage vtec why-vtec" data-vtec="why">
+        <div class="intro">
+          <h2 id="vtec-title">Why Honda made VTEC</h2>
+          <p>The shape of a cam lobe decides how far a valve opens and for how long. A small, mild lobe suits low revs. A big, wild lobe suits high revs, when there is very little time to breathe. A plain camshaft has to settle for one shape. VTEC gives the engine both and swaps between them while you drive.</p>
+          <p class="try">Try the mild cam, then the wild cam, and move the revs. Then switch to VTEC.</p>
+        </div>
+        <div class="controls">
+          <div class="chips" role="group" aria-label="Camshaft">
+            <button type="button" class="chip key mild" data-mode="mild" aria-pressed="true">Mild cam</button>
+            <button type="button" class="chip key wild" data-mode="wild" aria-pressed="false">Wild cam</button>
+            <button type="button" class="chip key both-lobes" data-mode="vtec" aria-pressed="false">VTEC</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-revs min="800" max="8000" step="100" value="7000"> <output data-out="revs">7,000 rpm</output></label>
+        </div>
+        <div class="vtec-body">
+          <svg class="cutaway" data-engine="vtec-cylinder" viewBox="14 34 332 592" role="group" aria-label="Cross section of an engine with two camshafts, animated">
+        <defs><clipPath id="vtec-chamber"><path data-move="chamber" d=""/></clipPath></defs>
+        <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M84 242 H276 V396 L300 430 V600 Q300 618 282 618 H78 Q60 618 60 600 V430 L84 396Z"/></g>
+        <g data-tag="Coolant" role="img" aria-label="Coolant"><path class="washer" d="M91 256 h15 v116 h-15z M254 256 h15 v116 h-15z"/></g>
+        <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M115 394 H245 L284 436 V596 Q284 602 278 602 H82 Q76 602 76 596 V436Z"/></g>
+        <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M115 240 H245 V396 H115Z"/></g>
+        <g data-tag="Engine oil" role="img" aria-label="Engine oil"><path class="copper" d="M76 584 H284 V596 Q284 602 278 602 H82 Q76 602 76 596Z"/></g>
+        <g data-tag="Intake pipe" role="img" aria-label="Intake pipe"><path class="plastic" d="M20 186 H72 V230 H20Z"/></g>
+        <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="hot" d="M288 186 H340 V230 H288Z"/></g>
+        <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M70 242 V130 H290 V242Z"/></g>
+        <g data-tag="Valve cover" role="img" aria-label="Valve cover"><path class="tail" d="M70 134 V86 Q70 64 92 64 H268 Q290 64 290 86 V134Z"/></g>
+        <path class="bay-floor" d="M80 134 V88 Q80 74 94 74 H266 Q280 74 280 88 V134Z"/>
+        <rect class="bay-floor" x="-26" y="-112" width="52" height="60" transform="translate(147 232) rotate(-17.1)"/><rect class="bay-floor" x="-26" y="-112" width="52" height="60" transform="translate(213 232) rotate(17.1)"/><rect class="bay-floor" x="-4" y="-112" width="56" height="26" transform="translate(147 232) rotate(-17.1)"/><rect class="bay-floor" x="-4" y="-112" width="56" height="26" transform="translate(213 232) rotate(17.1) scale(-1 1)"/>
+        <path class="bay-floor" d="M115 243 L180 222 L245 243Z"/>
+        <path stroke="#14222a" stroke-width="27" fill="none" d="M147 233 C140 212 122 208 92 208 H20 M213 233 C220 212 238 208 268 208 H340"/>
+        <g class="gas" clip-path="url(#vtec-chamber)">
+          <rect data-move="heat" x="110" y="215" width="140" height="190" fill="#f07a1a" opacity="0"/>
+          <circle data-move="flame" cx="180" cy="226" fill="#ffcb52"/>
+        </g>
+        <g class="gas" data-move="dots"></g>
+        <g transform="translate(147 232) rotate(-17.1)">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="intake-spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-15 0 L15 -5 L-15 -11 L15 -16 L-15 -22 L15 -27 L-15 -32"/></g>
+          <g data-tag="Middle arm" role="img" aria-label="Middle arm" transform="translate(46 -100)"><path class="mid-arm" data-move="intake-mid" d="M-46 -6H-6A8.5 8.5 0 1 1 -4 7.5L-14 5H-46A5.5 5.5 0 0 1 -46 -6Z"/></g>
+          <g transform="translate(10 -124)"><g data-tag="Wild cam lobe" role="img" aria-label="Wild cam lobe" data-move="intake-wild"><path class="wild-lobe" d=""/></g></g>
+          <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="intake-valve"><path class="washer" d="M-21 0 H21 L18 -5 C8 -8 4 -14 3.5 -22 V-96 H-3.5 V-22 C-4 -14 -8 -8 -18 -5Z"/><rect class="alloy" x="-19" y="-90" width="38" height="6" rx="2"/></g>
+          <g transform="translate(10 -124)"><g data-tag="Mild cam lobe" role="img" aria-label="Mild cam lobe" data-move="intake-mild"><path class="mild-lobe" d=""/></g><g data-tag="Intake camshaft" role="img" aria-label="Intake camshaft"><circle class="trim" r="8"/></g></g>
+          <g transform="translate(46 -100)"><g data-tag="Rocker arm" role="img" aria-label="Rocker arm" data-move="intake-arm"><path class="alloy" d="M-48 -6H-6A8.5 8.5 0 1 1 -4 7.5L-14 4H-48A5 5 0 0 1 -48 -6Z"/></g><circle class="trim" r="4.5"/></g>
+        </g>
+        <g transform="translate(213 232) rotate(17.1) scale(-1 1)">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="exhaust-spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-15 0 L15 -5 L-15 -11 L15 -16 L-15 -22 L15 -27 L-15 -32"/></g>
+          <g data-tag="Middle arm" role="img" aria-label="Middle arm" transform="translate(46 -100)"><path class="mid-arm" data-move="exhaust-mid" d="M-46 -6H-6A8.5 8.5 0 1 1 -4 7.5L-14 5H-46A5.5 5.5 0 0 1 -46 -6Z"/></g>
+          <g transform="translate(10 -124)"><g data-tag="Wild cam lobe" role="img" aria-label="Wild cam lobe" data-move="exhaust-wild"><path class="wild-lobe" d=""/></g></g>
+          <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve" data-move="exhaust-valve"><path class="hot-light" d="M-21 0 H21 L18 -5 C8 -8 4 -14 3.5 -22 V-96 H-3.5 V-22 C-4 -14 -8 -8 -18 -5Z"/><rect class="alloy" x="-19" y="-90" width="38" height="6" rx="2"/></g>
+          <g transform="translate(10 -124)"><g data-tag="Mild cam lobe" role="img" aria-label="Mild cam lobe" data-move="exhaust-mild"><path class="mild-lobe" d=""/></g><g data-tag="Exhaust camshaft" role="img" aria-label="Exhaust camshaft"><circle class="trim" r="8"/></g></g>
+          <g transform="translate(46 -100)"><g data-tag="Rocker arm" role="img" aria-label="Rocker arm" data-move="exhaust-arm"><path class="alloy" d="M-48 -6H-6A8.5 8.5 0 1 1 -4 7.5L-14 4H-48A5 5 0 0 1 -48 -6Z"/></g><circle class="trim" r="4.5"/></g>
+        </g>
+        <g data-tag="Spark plug" role="img" aria-label="Spark plug"><path class="trim" d="M170 40 H190 V112 H170Z"/><path class="lens" d="M173 112 H187 V178 H173Z"/><path class="plastic-light" d="M168 176 H192 V194 H168Z"/><path class="plastic" d="M173 194 H187 V223 H173Z"/><path class="alloy-shade" d="M178.5 223 h3 v5 h-3z"/></g><path class="gas" data-move="spark" fill="#fffbe0" d="M180 216 L183 225 L193 223 L185 230 L191 239 L181 234 L176 243 L175 233 L165 234 L173 227 L168 219 L177 224Z" opacity="0"/>
+        <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston"><path class="alloy" d="M117 0 H243 V46 Q243 52 237 52 H214 Q208 32 180 32 Q152 32 146 52 H123 Q117 52 117 46Z"/><path stroke="#34474f" stroke-width="3" d="M117 9H243M117 16H243M117 23H243"/></g>
+        <g data-tag="Crankshaft" role="img" aria-label="Crankshaft" data-move="crank"><path class="plastic" d="M-22 -58 Q-22 -72 0 -72 Q22 -72 22 -58 L30 -8 L70 22 A74 74 0 0 1 -70 22 L-30 -8Z"/><circle class="alloy" r="19"/><circle class="trim-soft" r="7"/></g>
+        <g data-tag="Connecting rod" role="img" aria-label="Connecting rod" data-move="rod"><path class="plastic-light" d="M-14 0 A14 14 0 0 1 14 0 L9 20 L13 146 A25 25 0 1 1 -13 146 L-9 20Z"/><circle class="alloy" r="8"/><circle class="alloy" cy="170" r="15"/></g>
+      </svg>
+          <div class="vtec-side">
+            <div class="verdict" aria-live="polite"><b data-out="title"></b><p data-out="text"></p></div>
+            <h3>How far the valves open</h3>
+            <svg class="graph lift-graph" data-engine="lift-graph" data-scrub="510" data-scrub-from="-255" viewBox="0 0 600 190" role="group" aria-label="How far each valve is open as the crank turns">
+              <path class="grid" data-move="grid" d=""/>
+              <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><path class="hump out" data-move="out" d=""/></g>
+              <g data-tag="Intake valve" role="img" aria-label="Intake valve"><path class="hump in" data-move="in" d=""/></g>
+              <path class="reach" data-move="reach" d=""/>
+              <g data-tag="Both open" role="img" aria-label="Both open"><path class="both" data-move="both" d=""/></g>
+              <path class="zero" data-move="zero" d=""/>
+              <text data-tick="-180">Piston down</text><text data-tick="0">Piston up</text><text data-tick="180">Piston down</text>
+              <path class="now" data-move="now" d=""/>
+            </svg>
+            <h3>How hard the engine pulls at full throttle</h3>
+            <svg class="graph pull-graph" data-engine="pull-graph" viewBox="0 0 600 190" role="group" aria-label="How hard the engine pulls at each engine speed with a mild cam, a wild cam and VTEC">
+              <path class="grid" data-move="grid" d=""/><path class="zero" data-move="zero" d=""/>
+              <g data-tag="VTEC" role="img" aria-label="VTEC" data-line="vtec"><path class="hit" d=""/><path class="pull vtec-line" d=""/></g>
+              <g data-tag="Mild cam" role="img" aria-label="Mild cam" data-line="mild"><path class="hit" d=""/><path class="pull mild" d=""/></g>
+              <g data-tag="Wild cam" role="img" aria-label="Wild cam" data-line="wild"><path class="hit" d=""/><path class="pull wild" d=""/></g>
+              <text data-rpm="1000">1,000</text><text data-rpm="2000">2,000</text><text data-rpm="3000">3,000</text><text data-rpm="4000">4,000</text><text data-rpm="5000">5,000</text><text data-rpm="6000">6,000</text><text data-rpm="7000">7,000</text><text data-rpm="8000">8,000</text>
+              <path class="now" data-move="now" d=""/><circle data-move="dot" r="7"/>
+            </svg>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-from="690" data-to="750" data-cycle="720" data-stop="0">Exhaust shuts, intake opens</button>
+          <button type="button" class="chip" data-from="60" data-to="164" data-cycle="720" data-stop="112">Intake wide open</button>
+          <button type="button" class="chip" data-from="180" data-to="255" data-cycle="720" data-stop="212">Intake shuts</button>
+        </div>
+        <p class="aside">Blue dots are air and yellow dots are fuel. Red dots are what goes wrong: air that is lost or shut out, or burned gas that slips back in. The dashed lines in the upper graph are the lobe that isn't in use. Everything is slowed down a lot, and the pull graph is simplified.</p>
+      </div>
+
+      <div class="notes" id="long-duration">
+        <h2>Why a wild cam helps at high revs and hurts at low revs</h2>
+        <p class="note">A wild lobe holds the intake valve open for a long time, which is called long duration. The valve shuts well after the piston has passed the bottom of its stroke (bottom dead centre, or BDC) and has started back up to compress the mixture. Whether that helps or hurts depends on how fast the air is moving.</p>
+        <div class="versus reasons">
+          <section>
+            <h3>High revs: it helps</h3>
+            <p>The air rushes in with a lot of momentum, so it keeps flowing into the cylinder even as the piston starts to rise.</p>
+            <p>There is also very little time to fill the cylinder on each cycle, so the extra open time is useful.</p>
+          </section>
+          <section>
+            <h3>Low revs: it hurts</h3>
+            <p>Part of the fresh air and fuel is pushed back out into the intake manifold, the pipes that feed the cylinders.</p>
+            <p>The cylinder traps less air, so the engine makes less torque, which is its turning force.</p>
+          </section>
+        </div>
+
+        <h2>Four problems at low revs</h2>
+        <div class="versus reasons">
+          <section>
+            <h3>Fresh air is pushed back</h3>
+            <p>Slow air has little momentum, so the rising piston pushes some of it back out through the open valve. This is called reversion.</p>
+            <p>It lowers volumetric efficiency, which is how full the cylinder gets compared with its size. Torque drops with it.</p>
+          </section>
+          <section>
+            <h3>Less real compression</h3>
+            <p>The mixture is only squeezed once the intake valve has shut. If it shuts late, less of the piston's stroke is left to do the squeezing. Engineers call this lower effective compression.</p>
+            <p>Pressure and temperature in the cylinder are lower, so the mixture burns more weakly.</p>
+          </section>
+          <section>
+            <h3>A rough idle</h3>
+            <p>Long duration often means the intake valve also opens early, while the exhaust valve is still open. This is called overlap. At low revs with the throttle nearly shut, the vacuum in the intake manifold pulls exhaust gas back into the cylinder and the intake.</p>
+            <p>The exhaust gas dilutes the fresh mixture. It burns unevenly, sometimes misfires, and more unburnt fuel leaves through the exhaust.</p>
+          </section>
+          <section>
+            <h3>Poorer mixing</h3>
+            <p>Lobes with long duration usually open the valve further too. The wider gap slows the air coming in, so there is less swirl (spinning around the cylinder) and tumble (rolling end over end).</p>
+            <p>The fuel mixes less well with the air and burns more slowly.</p>
+          </section>
+        </div>
+        <p class="note">To see the first problem, choose the wild cam above and set the revs to 2,000. For the rough idle, go down to 800.</p>
+      </div>
+
+      <div class="stage vtec how-vtec" data-vtec="how">
+        <div class="intro">
+          <h2>How it works</h2>
+          <p>Each pair of valves has three lobes side by side: a mild one at each end and a wild one in the middle. Each lobe pushes its own rocker arm. Only the outer arms touch the valves. Pins hidden inside the arms can lock all three together, and oil pushes them across.</p>
+          <p class="try">Raise the revs past 5,000 and watch the yellow pins. Then lift your foot or cool the engine down.</p>
+        </div>
+        <div class="controls">
+          <label class="revs">Engine speed <input type="range" data-revs min="800" max="8000" step="100" value="3000"> <output data-out="revs">3,000 rpm</output></label>
+          <div class="chips" role="group" aria-label="What the computer checks">
+            <button type="button" class="chip need" data-need="foot" aria-pressed="true">Foot down</button>
+            <button type="button" class="chip need" data-need="warm" aria-pressed="true">Engine warm</button>
+          </div>
+        </div>
+        <div class="vtec-body">
+          <svg class="arms-view" data-engine="vtec-arms" viewBox="14 18 646 404" role="group" aria-label="Three cam lobes, three rocker arms and two valves, cut open to show the locking pins, with their oil valve and the engine computer, animated">
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M36 330H344V384H36Z"/></g>
+            <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy-shade" d="M36 256H344V336H298V330Q298 290 274 290Q250 290 250 330V336H130V330Q130 290 106 290Q82 290 82 330V336H36Z"/></g>
+            <g data-tag="Intake port" role="img" aria-label="Intake port"><path class="bay-floor" d="M82 336V318Q82 288 106 288Q130 288 130 318V336ZM250 336V318Q250 288 274 288Q298 288 298 318V336Z"/></g>
+            <g data-tag="Oil supply" role="img" aria-label="Oil supply"><path class="pipe is-fed" d="M510 318V376"/><path class="flow" data-move="supply-flow" d="M510 376V318"/></g>
+            <g data-tag="Oil drain" role="img" aria-label="Oil drain"><path class="pipe" d="M430 318V356"/></g>
+            <g data-tag="Oil pump" role="img" aria-label="Oil pump"><circle class="plastic" cx="510" cy="392" r="24"/><g data-move="pump" transform="translate(510 392)"><path class="alloy" d="M-5 -17H5V-5H17V5H5V17H-5V5H-17V-5H-5Z"/></g></g>
+            <g data-tag="Rocker shaft" role="img" aria-label="Rocker shaft"><path class="plastic-light" d="M52 211H352V233H52Z"/></g>
+            <g data-tag="Oil line" role="img" aria-label="Oil line"><path class="pipe" data-move="line" d="M64 222H470V262"/><path class="flow" data-move="flow" d="M470 262V222H64"/></g>
+            <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="spring-left" stroke="#d3dcde" stroke-width="3.5" d=""/><path class="line" data-move="spring-right" stroke="#d3dcde" stroke-width="3.5" d=""/></g>
+            <g data-tag="Middle arm spring" role="img" aria-label="Middle arm spring"><path class="line" data-move="spring-mid" stroke="#8fa3aa" stroke-width="3.5" d=""/></g>
+            <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="valve-left"><path class="washer" d="M80 336H132L128 330C115 326 111 320 110 310V182H102V310C101 320 97 326 84 330Z"/><rect class="alloy" x="85" y="184" width="42" height="7" rx="2"/></g>
+            <g data-tag="Intake valve" role="img" aria-label="Intake valve" data-move="valve-right"><path class="washer" d="M248 336H300L296 330C283 326 279 320 278 310V182H270V310C269 320 265 326 252 330Z"/><rect class="alloy" x="253" y="184" width="42" height="7" rx="2"/></g>
+            <g data-tag="Camshaft" role="img" aria-label="Camshaft"><path class="plastic-light" d="M20 68H360V100H20Z"/><path class="plastic" d="M20 58H50V110H20ZM330 58H360V110H330Z"/></g>
+            <g data-tag="Mild lobe" role="img" aria-label="Mild lobe"><rect class="mild-lobe" data-move="lobe-left" x="62" width="66" rx="5"/><rect class="nose" data-move="nose-left" x="62" width="66" height="18"/></g>
+            <g data-tag="Wild lobe" role="img" aria-label="Wild lobe"><rect class="wild-lobe" data-move="lobe-mid" x="146" width="88" rx="5"/><rect class="nose" data-move="nose-mid" x="146" width="88" height="18"/></g>
+            <g data-tag="Mild lobe" role="img" aria-label="Mild lobe"><rect class="mild-lobe" data-move="lobe-right" x="252" width="66" rx="5"/><rect class="nose" data-move="nose-right" x="252" width="66" height="18"/></g>
+            <g data-tag="Outer arm" role="img" aria-label="Outer arm"><rect class="alloy" data-move="leg" x="54" width="26"/><path class="alloy" d="M50 212H84V236H50Z"/><g data-move="arm-left"><path class="alloy" d="M60 120H130Q134 120 134 124V178Q134 182 130 182H60Q54 182 54 176V126Q54 120 60 120Z"/><path class="bay-floor" d="M62 140H134V166H62Z"/></g></g>
+            <g data-tag="Middle arm" role="img" aria-label="Middle arm" data-move="arm-mid"><path class="mid-arm" d="M142 120H238Q242 120 242 124V178Q242 182 238 182H142Q138 182 138 178V124Q138 120 142 120Z"/><path class="bay-floor" d="M138 140H242V166H138Z"/></g>
+            <g data-tag="Outer arm" role="img" aria-label="Outer arm" data-move="arm-right"><path class="alloy" d="M250 120H320Q326 120 326 126V176Q326 182 320 182H250Q246 182 246 178V124Q246 120 250 120Z"/><path class="bay-floor" d="M246 140H318V166H246Z"/></g>
+            <g data-tag="Oil passage" role="img" aria-label="Oil passage"><rect data-move="channel" x="63" width="9"/></g>
+            <g data-move="pins-left"><g data-tag="Oil" role="img" aria-label="Oil"><rect data-move="chamber" x="62" y="141" height="24"/></g><g data-tag="Locking pin" role="img" aria-label="Locking pin" data-move="pin-a"><rect class="pin" x="78" y="141" width="58" height="24" rx="3"/></g></g>
+            <g data-move="pins-mid"><g data-tag="Locking pin" role="img" aria-label="Locking pin" data-move="pin-b"><rect class="pin" x="136" y="141" width="108" height="24" rx="3"/></g></g>
+            <g data-move="pins-right"><g data-tag="Return spring" role="img" aria-label="Return spring"><path class="line" data-move="pin-spring" stroke="#d3dcde" stroke-width="2.5" d=""/></g><g data-tag="Stopper" role="img" aria-label="Stopper" data-move="pin-c"><rect class="alloy-shade" x="244" y="141" width="18" height="24" rx="3"/></g></g>
+            <g data-tag="Oil valve" role="img" aria-label="Oil valve"><path class="alloy-shade" d="M396 262H604V318H396Z"/><path class="old-oil" d="M402 274H600V306H402Z"/><path class="new-oil" d="M504 306h12v12h-12z"/><path class="old-oil" d="M424 306h12v12h-12z"/><path data-move="port" d="M464 262h12v12h-12z"/></g>
+            <g data-tag="Return spring" role="img" aria-label="Return spring"><path class="line" data-move="valve-spring" stroke="#d3dcde" stroke-width="3" d=""/></g>
+            <g data-tag="Sliding valve" role="img" aria-label="Sliding valve" data-move="spool"><path data-move="groove" d="M424 274H482V306H424Z"/><path class="alloy" d="M404 274H424V306H404ZM482 274H524V306H482ZM424 286H482V294H424ZM524 287H574V293H524Z"/></g>
+            <g data-tag="Wire" role="img" aria-label="Wire"><path class="wire" data-move="wire" d="M590 85H626V256"/></g>
+            <g data-tag="Magnet coil" role="img" aria-label="Magnet coil"><path class="plastic" d="M600 256H652V324H600Z"/><path class="coil" data-move="coil" d="M608 266H644V276H608ZM608 304H644V314H608Z"/></g>
+            <g data-tag="Engine computer" role="img" aria-label="Engine computer"><path class="trim-soft" d="M462 54H590V118H462Z"/><path class="alloy-shade" d="M474 46h8v8h-8zM492 46h8v8h-8zM510 46h8v8h-8zM528 46h8v8h-8zM546 46h8v8h-8zM564 46h8v8h-8z"/><path class="chip-core" data-move="core" d="M504 66H548V106H504Z"/></g>
+          </svg>
+          <div class="vtec-side">
+            <div class="verdict" aria-live="polite"><b data-out="title"></b><p data-out="text"></p></div>
+            <ol class="loop">
+              <li data-step="1"><b>The computer decides</b>It checks the revs, the pedal and the engine's temperature.</li>
+              <li data-step="2"><b>The oil valve opens</b>Oil under pressure runs through the rocker shaft into the first arm.</li>
+              <li data-step="3"><b>The pins slide across</b>They can only do it while no lobe is pushing, because then the holes line up.</li>
+              <li data-step="4"><b>All three arms move as one</b>The wild lobe is the tallest, so it now opens both valves. The mild lobes no longer reach their arms.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-from="696" data-to="968" data-cycle="720" data-stop="112">Lobes pushing</button>
+          <button type="button" class="chip" data-from="248" data-to="696" data-cycle="720" data-stop="400">Arms lined up</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="1"></label>
+        </div>
+        <p class="aside">This is the intake side, seen from the side of the camshaft, with the arms cut open. The switch really takes a fraction of a second. In Honda's first VTEC engine it came at about 4,800 to 5,200 rpm, and the car also had to be moving. When the revs drop, the oil drains and a spring pushes the pins back.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Advantages</h3>
+            <ul class="pros"><li>Good pull at low revs and lots of power at high revs, from the same engine.</li><li>A lot of power from a small engine without a turbo. The first one made 160 PS from 1.6 litres.</li><li>A smooth idle and modest fuel use in normal driving, because the mild lobes do the work.</li><li>It changes how far the valves open as well as how long. Turning the camshaft a little, as many other systems do, only changes when they open.</li></ul>
+          </section>
+          <section>
+            <h3>Disadvantages</h3>
+            <ul class="cons"><li>Only two settings, so revs in between get a compromise.</li><li>The extra power is only there at high revs, so you have to work the engine hard to feel it.</li><li>Three lobes and three arms for each pair of valves means more parts, more weight and more cost.</li><li>Needs clean oil at the right level. Without enough oil pressure the pins can't lock.</li></ul>
+          </section>
+        </div>
+
+        <h2>Types of variable valve timing</h2>
+        <p class="note">VTEC is only one way to do it. The first car you could buy with variable valve timing was the 1980 Alfa Romeo Spider, and today nearly every car maker has its own system. They fall into six types, and many engines combine two of them.</p>
+        <p class="note">In each graph, taller means the valve opens further and wider means it stays open for longer. The filled shape is one setting and the dashed lines are others.</p>
+        <div class="kinds">
+          <section>
+            <svg viewBox="0 0 320 120" role="group" aria-label="How the valve opens: shifting the camshaft"><rect class="field" width="320" height="120" rx="9"/><g data-tag="One setting" role="img" aria-label="One setting"><path class="hump in" d="M72 106L76.4 99.7L80.8 93.5L85.2 87.3L89.6 81.3L94 75.4L98.4 69.7L102.8 64.2L107.2 59L111.6 54L116 49.4L120.4 45.2L124.8 41.3L129.2 37.8L133.6 34.7L138 32.1L142.4 29.9L146.8 28.2L151.2 27L155.6 26.2L160 26L164.4 26.2L168.8 27L173.2 28.2L177.6 29.9L182 32.1L186.4 34.7L190.8 37.8L195.2 41.3L199.6 45.2L204 49.4L208.4 54L212.8 59L217.2 64.2L221.6 69.7L226 75.4L230.4 81.3L234.8 87.3L239.2 93.5L243.6 99.7L248 106Z"/></g><g data-tag="Other settings" role="img" aria-label="Other settings"><path class="hit" d="M30 106L34.4 99.7L38.8 93.5L43.2 87.3L47.6 81.3L52 75.4L56.4 69.7L60.8 64.2L65.2 59L69.6 54L74 49.4L78.4 45.2L82.8 41.3L87.2 37.8L91.6 34.7L96 32.1L100.4 29.9L104.8 28.2L109.2 27L113.6 26.2L118 26L122.4 26.2L126.8 27L131.2 28.2L135.6 29.9L140 32.1L144.4 34.7L148.8 37.8L153.2 41.3L157.6 45.2L162 49.4L166.4 54L170.8 59L175.2 64.2L179.6 69.7L184 75.4L188.4 81.3L192.8 87.3L197.2 93.5L201.6 99.7L206 106"/><path class="other" d="M30 106L34.4 99.7L38.8 93.5L43.2 87.3L47.6 81.3L52 75.4L56.4 69.7L60.8 64.2L65.2 59L69.6 54L74 49.4L78.4 45.2L82.8 41.3L87.2 37.8L91.6 34.7L96 32.1L100.4 29.9L104.8 28.2L109.2 27L113.6 26.2L118 26L122.4 26.2L126.8 27L131.2 28.2L135.6 29.9L140 32.1L144.4 34.7L148.8 37.8L153.2 41.3L157.6 45.2L162 49.4L166.4 54L170.8 59L175.2 64.2L179.6 69.7L184 75.4L188.4 81.3L192.8 87.3L197.2 93.5L201.6 99.7L206 106"/><path class="hit" d="M114 106L118.4 99.7L122.8 93.5L127.2 87.3L131.6 81.3L136 75.4L140.4 69.7L144.8 64.2L149.2 59L153.6 54L158 49.4L162.4 45.2L166.8 41.3L171.2 37.8L175.6 34.7L180 32.1L184.4 29.9L188.8 28.2L193.2 27L197.6 26.2L202 26L206.4 26.2L210.8 27L215.2 28.2L219.6 29.9L224 32.1L228.4 34.7L232.8 37.8L237.2 41.3L241.6 45.2L246 49.4L250.4 54L254.8 59L259.2 64.2L263.6 69.7L268 75.4L272.4 81.3L276.8 87.3L281.2 93.5L285.6 99.7L290 106"/><path class="other" d="M114 106L118.4 99.7L122.8 93.5L127.2 87.3L131.6 81.3L136 75.4L140.4 69.7L144.8 64.2L149.2 59L153.6 54L158 49.4L162.4 45.2L166.8 41.3L171.2 37.8L175.6 34.7L180 32.1L184.4 29.9L188.8 28.2L193.2 27L197.6 26.2L202 26L206.4 26.2L210.8 27L215.2 28.2L219.6 29.9L224 32.1L228.4 34.7L232.8 37.8L237.2 41.3L241.6 45.2L246 49.4L250.4 54L254.8 59L259.2 64.2L263.6 69.7L268 75.4L272.4 81.3L276.8 87.3L281.2 93.5L285.6 99.7L290 106"/></g><path class="base" d="M16 106H304"/></svg>
+            <h3>Shifting the camshaft</h3>
+            <p>The camshaft turns a little inside its sprocket, so the valves open earlier or later. How far and how long they open stays the same. This is by far the most common type, and it can stop at any point in between.</p>
+          </section>
+          <section>
+            <svg viewBox="0 0 320 120" role="group" aria-label="How the valve opens: swapping the lobe"><rect class="field" width="320" height="120" rx="9"/><g data-tag="One setting" role="img" aria-label="One setting"><path class="hump in" d="M82 106L85.9 102.4L89.8 98.8L93.7 95.3L97.6 91.8L101.5 88.4L105.4 85.1L109.3 82L113.2 79L117.1 76.1L121 73.5L124.9 71L128.8 68.8L132.7 66.8L136.6 65L140.5 63.5L144.4 62.3L148.3 61.3L152.2 60.6L156.1 60.1L160 60L163.9 60.1L167.8 60.6L171.7 61.3L175.6 62.3L179.5 63.5L183.4 65L187.3 66.8L191.2 68.8L195.1 71L199 73.5L202.9 76.1L206.8 79L210.7 82L214.6 85.1L218.5 88.4L222.4 91.8L226.3 95.3L230.2 98.8L234.1 102.4L238 106Z"/></g><g data-tag="Other setting" role="img" aria-label="Other setting"><path class="hit" d="M48 106L53.6 99.3L59.2 92.5L64.8 85.9L70.4 79.4L76 73.1L81.6 67L87.2 61.1L92.8 55.5L98.4 50.1L104 45.2L109.6 40.6L115.2 36.4L120.8 32.7L126.4 29.4L132 26.5L137.6 24.2L143.2 22.4L148.8 21.1L154.4 20.3L160 20L165.6 20.3L171.2 21.1L176.8 22.4L182.4 24.2L188 26.5L193.6 29.4L199.2 32.7L204.8 36.4L210.4 40.6L216 45.2L221.6 50.1L227.2 55.5L232.8 61.1L238.4 67L244 73.1L249.6 79.4L255.2 85.9L260.8 92.5L266.4 99.3L272 106"/><path class="other" d="M48 106L53.6 99.3L59.2 92.5L64.8 85.9L70.4 79.4L76 73.1L81.6 67L87.2 61.1L92.8 55.5L98.4 50.1L104 45.2L109.6 40.6L115.2 36.4L120.8 32.7L126.4 29.4L132 26.5L137.6 24.2L143.2 22.4L148.8 21.1L154.4 20.3L160 20L165.6 20.3L171.2 21.1L176.8 22.4L182.4 24.2L188 26.5L193.6 29.4L199.2 32.7L204.8 36.4L210.4 40.6L216 45.2L221.6 50.1L227.2 55.5L232.8 61.1L238.4 67L244 73.1L249.6 79.4L255.2 85.9L260.8 92.5L266.4 99.3L272 106"/></g><path class="base" d="M16 106H304"/></svg>
+            <h3>Swapping the lobe</h3>
+            <p>The engine has two or three sets of lobes and picks one. VTEC does it with pins in the rocker arms. Audi slides the lobes themselves along the camshaft. It is a clear step from one to the other, with nothing in between.</p>
+          </section>
+          <section>
+            <svg viewBox="0 0 320 120" role="group" aria-label="How the valve opens: changing how far they open"><rect class="field" width="320" height="120" rx="9"/><g data-tag="One setting" role="img" aria-label="One setting"><path class="hump in" d="M78 106L82.1 101.9L86.2 97.9L90.3 93.9L94.4 89.9L98.5 86.1L102.6 82.4L106.7 78.8L110.8 75.4L114.9 72.2L119 69.2L123.1 66.5L127.2 63.9L131.3 61.7L135.4 59.7L139.5 58L143.6 56.5L147.7 55.4L151.8 54.6L155.9 54.2L160 54L164.1 54.2L168.2 54.6L172.3 55.4L176.4 56.5L180.5 58L184.6 59.7L188.7 61.7L192.8 63.9L196.9 66.5L201 69.2L205.1 72.2L209.2 75.4L213.3 78.8L217.4 82.4L221.5 86.1L225.6 89.9L229.7 93.9L233.8 97.9L237.9 101.9L242 106Z"/></g><g data-tag="Other settings" role="img" aria-label="Other settings"><path class="hit" d="M102 106L104.9 104.3L107.8 102.6L110.7 100.9L113.6 99.2L116.5 97.6L119.4 96L122.3 94.5L125.2 93.1L128.1 91.7L131 90.4L133.9 89.3L136.8 88.2L139.7 87.2L142.6 86.4L145.5 85.7L148.4 85.1L151.3 84.6L154.2 84.3L157.1 84.1L160 84L162.9 84.1L165.8 84.3L168.7 84.6L171.6 85.1L174.5 85.7L177.4 86.4L180.3 87.2L183.2 88.2L186.1 89.3L189 90.4L191.9 91.7L194.8 93.1L197.7 94.5L200.6 96L203.5 97.6L206.4 99.2L209.3 100.9L212.2 102.6L215.1 104.3L218 106"/><path class="other" d="M102 106L104.9 104.3L107.8 102.6L110.7 100.9L113.6 99.2L116.5 97.6L119.4 96L122.3 94.5L125.2 93.1L128.1 91.7L131 90.4L133.9 89.3L136.8 88.2L139.7 87.2L142.6 86.4L145.5 85.7L148.4 85.1L151.3 84.6L154.2 84.3L157.1 84.1L160 84L162.9 84.1L165.8 84.3L168.7 84.6L171.6 85.1L174.5 85.7L177.4 86.4L180.3 87.2L183.2 88.2L186.1 89.3L189 90.4L191.9 91.7L194.8 93.1L197.7 94.5L200.6 96L203.5 97.6L206.4 99.2L209.3 100.9L212.2 102.6L215.1 104.3L218 106"/><path class="hit" d="M90 106L93.5 103.1L97 100.2L100.5 97.4L104 94.6L107.5 91.8L111 89.2L114.5 86.7L118 84.3L121.5 82L125 79.8L128.5 77.9L132 76.1L135.5 74.5L139 73L142.5 71.8L146 70.8L149.5 70L153 69.5L156.5 69.1L160 69L163.5 69.1L167 69.5L170.5 70L174 70.8L177.5 71.8L181 73L184.5 74.5L188 76.1L191.5 77.9L195 79.8L198.5 82L202 84.3L205.5 86.7L209 89.2L212.5 91.8L216 94.6L219.5 97.4L223 100.2L226.5 103.1L230 106"/><path class="other" d="M90 106L93.5 103.1L97 100.2L100.5 97.4L104 94.6L107.5 91.8L111 89.2L114.5 86.7L118 84.3L121.5 82L125 79.8L128.5 77.9L132 76.1L135.5 74.5L139 73L142.5 71.8L146 70.8L149.5 70L153 69.5L156.5 69.1L160 69L163.5 69.1L167 69.5L170.5 70L174 70.8L177.5 71.8L181 73L184.5 74.5L188 76.1L191.5 77.9L195 79.8L198.5 82L202 84.3L205.5 86.7L209 89.2L212.5 91.8L216 94.6L219.5 97.4L223 100.2L226.5 103.1L230 106"/><path class="hit" d="M66 106L70.7 100.7L75.4 95.4L80.1 90.1L84.8 85L89.5 80L94.2 75.1L98.9 70.5L103.6 66L108.3 61.8L113 57.9L117.7 54.3L122.4 51L127.1 48L131.8 45.4L136.5 43.2L141.2 41.3L145.9 39.9L150.6 38.8L155.3 38.2L160 38L164.7 38.2L169.4 38.8L174.1 39.9L178.8 41.3L183.5 43.2L188.2 45.4L192.9 48L197.6 51L202.3 54.3L207 57.9L211.7 61.8L216.4 66L221.1 70.5L225.8 75.1L230.5 80L235.2 85L239.9 90.1L244.6 95.4L249.3 100.7L254 106"/><path class="other" d="M66 106L70.7 100.7L75.4 95.4L80.1 90.1L84.8 85L89.5 80L94.2 75.1L98.9 70.5L103.6 66L108.3 61.8L113 57.9L117.7 54.3L122.4 51L127.1 48L131.8 45.4L136.5 43.2L141.2 41.3L145.9 39.9L150.6 38.8L155.3 38.2L160 38L164.7 38.2L169.4 38.8L174.1 39.9L178.8 41.3L183.5 43.2L188.2 45.4L192.9 48L197.6 51L202.3 54.3L207 57.9L211.7 61.8L216.4 66L221.1 70.5L225.8 75.1L230.5 80L235.2 85L239.9 90.1L244.6 95.4L249.3 100.7L254 106"/><path class="hit" d="M54 106L59.3 99.4L64.6 92.9L69.9 86.4L75.2 80L80.5 73.9L85.8 67.9L91.1 62.1L96.4 56.6L101.7 51.4L107 46.6L112.3 42.1L117.6 38L122.9 34.4L128.2 31.2L133.5 28.4L138.8 26.1L144.1 24.3L149.4 23L154.7 22.3L160 22L165.3 22.3L170.6 23L175.9 24.3L181.2 26.1L186.5 28.4L191.8 31.2L197.1 34.4L202.4 38L207.7 42.1L213 46.6L218.3 51.4L223.6 56.6L228.9 62.1L234.2 67.9L239.5 73.9L244.8 80L250.1 86.4L255.4 92.9L260.7 99.4L266 106"/><path class="other" d="M54 106L59.3 99.4L64.6 92.9L69.9 86.4L75.2 80L80.5 73.9L85.8 67.9L91.1 62.1L96.4 56.6L101.7 51.4L107 46.6L112.3 42.1L117.6 38L122.9 34.4L128.2 31.2L133.5 28.4L138.8 26.1L144.1 24.3L149.4 23L154.7 22.3L160 22L165.3 22.3L170.6 23L175.9 24.3L181.2 26.1L186.5 28.4L191.8 31.2L197.1 34.4L202.4 38L207.7 42.1L213 46.6L218.3 51.4L223.6 56.6L228.9 62.1L234.2 67.9L239.5 73.9L244.8 80L250.1 86.4L255.4 92.9L260.7 99.4L266 106"/></g><path class="base" d="M16 106H304"/></svg>
+            <h3>Changing how far they open</h3>
+            <p>A small motor moves an extra lever between cam and valve, so the valve can open a tiny bit, all the way or anything in between. The intake valves can then control the air almost by themselves, which wastes less effort than a throttle.</p>
+          </section>
+          <section>
+            <svg viewBox="0 0 320 120" role="group" aria-label="How the valve opens: changing how long they open"><rect class="field" width="320" height="120" rx="9"/><g data-tag="One setting" role="img" aria-label="One setting"><path class="hump in" d="M78 106L82.1 99.7L86.2 93.5L90.3 87.3L94.4 81.3L98.5 75.4L102.6 69.7L106.7 64.2L110.8 59L114.9 54L119 49.4L123.1 45.2L127.2 41.3L131.3 37.8L135.4 34.7L139.5 32.1L143.6 29.9L147.7 28.2L151.8 27L155.9 26.2L160 26L164.1 26.2L168.2 27L172.3 28.2L176.4 29.9L180.5 32.1L184.6 34.7L188.7 37.8L192.8 41.3L196.9 45.2L201 49.4L205.1 54L209.2 59L213.3 64.2L217.4 69.7L221.5 75.4L225.6 81.3L229.7 87.3L233.8 93.5L237.9 99.7L242 106Z"/></g><g data-tag="Other settings" role="img" aria-label="Other settings"><path class="hit" d="M88 106L91 99.7L94 93.5L97 87.3L100 81.3L103 75.4L106 69.7L109 64.2L112 59L115 54L118 49.4L121 45.2L124 41.3L127 37.8L130 34.7L133 32.1L136 29.9L139 28.2L142 27L145 26.2L148 26L151 26.2L154 27L157 28.2L160 29.9L163 32.1L166 34.7L169 37.8L172 41.3L175 45.2L178 49.4L181 54L184 59L187 64.2L190 69.7L193 75.4L196 81.3L199 87.3L202 93.5L205 99.7L208 106"/><path class="other" d="M88 106L91 99.7L94 93.5L97 87.3L100 81.3L103 75.4L106 69.7L109 64.2L112 59L115 54L118 49.4L121 45.2L124 41.3L127 37.8L130 34.7L133 32.1L136 29.9L139 28.2L142 27L145 26.2L148 26L151 26.2L154 27L157 28.2L160 29.9L163 32.1L166 34.7L169 37.8L172 41.3L175 45.2L178 49.4L181 54L184 59L187 64.2L190 69.7L193 75.4L196 81.3L199 87.3L202 93.5L205 99.7L208 106"/><path class="hit" d="M64 106L69.4 99.7L74.8 93.5L80.2 87.3L85.6 81.3L91 75.4L96.4 69.7L101.8 64.2L107.2 59L112.6 54L118 49.4L123.4 45.2L128.8 41.3L134.2 37.8L139.6 34.7L145 32.1L150.4 29.9L155.8 28.2L161.2 27L166.6 26.2L172 26L177.4 26.2L182.8 27L188.2 28.2L193.6 29.9L199 32.1L204.4 34.7L209.8 37.8L215.2 41.3L220.6 45.2L226 49.4L231.4 54L236.8 59L242.2 64.2L247.6 69.7L253 75.4L258.4 81.3L263.8 87.3L269.2 93.5L274.6 99.7L280 106"/><path class="other" d="M64 106L69.4 99.7L74.8 93.5L80.2 87.3L85.6 81.3L91 75.4L96.4 69.7L101.8 64.2L107.2 59L112.6 54L118 49.4L123.4 45.2L128.8 41.3L134.2 37.8L139.6 34.7L145 32.1L150.4 29.9L155.8 28.2L161.2 27L166.6 26.2L172 26L177.4 26.2L182.8 27L188.2 28.2L193.6 29.9L199 32.1L204.4 34.7L209.8 37.8L215.2 41.3L220.6 45.2L226 49.4L231.4 54L236.8 59L242.2 64.2L247.6 69.7L253 75.4L258.4 81.3L263.8 87.3L269.2 93.5L274.6 99.7L280 106"/></g><path class="base" d="M16 106H304"/></svg>
+            <h3>Changing how long they open</h3>
+            <p>The lobe speeds up and slows down a little during each turn. The valve always opens equally far, but stays open for a shorter or longer time. This is the newest type to reach ordinary cars.</p>
+          </section>
+          <section>
+            <svg viewBox="0 0 320 120" role="group" aria-label="How the valve opens: oil between cam and valve"><rect class="field" width="320" height="120" rx="9"/><g data-tag="One setting" role="img" aria-label="One setting"><path class="hump in" d="M65 106L66.9 103.4L68.8 100.8L70.6 98.2L72.5 95.6L74.4 93L76.3 90.5L78.1 87.9L80 85.4L81.9 82.9L83.8 80.4L85.6 77.9L87.5 75.5L89.4 73.1L91.3 70.7L93.1 68.3L95 66L96.9 63.7L98.8 61.5L100.6 59.3L102.5 57.2L104.4 55.1L106.3 53L108.1 51.1L110 49.1L111.9 47.2L113.8 45.4L115.6 43.6L117.5 41.9L119.4 40.2L121.3 38.7L123.1 37.1L125 35.7L126.9 34.3L128.8 33L130.6 31.7L132.5 30.5L134.4 29.4L136.3 28.4L138.1 27.4L140 26.6Q160 38 182 106Z"/></g><g data-tag="Other setting" role="img" aria-label="Other setting"><path class="hit" d="M65 106L69.8 99.4L74.5 92.9L79.3 86.4L84 80L88.8 73.9L93.5 67.9L98.3 62.1L103 56.6L107.8 51.4L112.5 46.6L117.3 42.1L122 38L126.8 34.4L131.5 31.2L136.3 28.4L141 26.1L145.8 24.3L150.5 23L155.3 22.3L160 22L164.8 22.3L169.5 23L174.3 24.3L179 26.1L183.8 28.4L188.5 31.2L193.3 34.4L198 38L202.8 42.1L207.5 46.6L212.3 51.4L217 56.6L221.8 62.1L226.5 67.9L231.3 73.9L236 80L240.8 86.4L245.5 92.9L250.3 99.4L255 106"/><path class="other" d="M65 106L69.8 99.4L74.5 92.9L79.3 86.4L84 80L88.8 73.9L93.5 67.9L98.3 62.1L103 56.6L107.8 51.4L112.5 46.6L117.3 42.1L122 38L126.8 34.4L131.5 31.2L136.3 28.4L141 26.1L145.8 24.3L150.5 23L155.3 22.3L160 22L164.8 22.3L169.5 23L174.3 24.3L179 26.1L183.8 28.4L188.5 31.2L193.3 34.4L198 38L202.8 42.1L207.5 46.6L212.3 51.4L217 56.6L221.8 62.1L226.5 67.9L231.3 73.9L236 80L240.8 86.4L245.5 92.9L250.3 99.4L255 106"/></g><path class="base" d="M16 106H304"/></svg>
+            <h3>Oil between cam and valve</h3>
+            <p>The cam pushes on oil, and the oil pushes the valve. An electric valve can let the oil out at any moment, and a spring then shuts the intake valve early. It can choose again on every single stroke.</p>
+          </section>
+          <section>
+            <svg viewBox="0 0 320 120" role="group" aria-label="How the valve opens: no camshaft at all"><rect class="field" width="320" height="120" rx="9"/><g data-tag="One setting" role="img" aria-label="One setting"><path class="hump in" d="M84 106L96 34H202L214 106Z"/></g><g data-tag="Other settings" role="img" aria-label="Other settings"><path class="hit" d="M60 106L72 66H138L150 106"/><path class="other" d="M60 106L72 66H138L150 106"/><path class="hit" d="M110 106L122 20H256L268 106"/><path class="other" d="M110 106L122 20H256L268 106"/></g><path class="base" d="M16 106H304"/></svg>
+            <h3>No camshaft at all</h3>
+            <p>Every valve has its own actuator, run by the computer. It can open as early, as far and as long as you like, and snap open and shut. It is very costly and complex, and still extremely rare.</p>
+          </section>
+        </div>
+
+        <h2>What each company calls it</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Variable valve timing systems by company">
+        <table>
+          <thead><tr><th scope="col">Company</th><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Early example</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Toyota</th><td>VVT-i</td><td>Shifts the camshaft</td><td>Toyota Crown, 1995</td></tr>
+          <tr><th scope="row">Toyota</th><td>VVTL-i</td><td>Shifts the camshaft and swaps the lobe</td><td>Toyota Celica, 2000</td></tr>
+          <tr><th scope="row">BMW</th><td>VANOS</td><td>Shifts the camshaft</td><td>BMW 5 Series, 1992</td></tr>
+          <tr><th scope="row">BMW</th><td>Valvetronic</td><td>Changes how far the valves open</td><td>BMW 316ti, 2001</td></tr>
+          <tr><th scope="row">Honda</th><td>VTEC</td><td>Swaps the lobe</td><td>Honda Integra, 1989</td></tr>
+          <tr><th scope="row">Honda</th><td>i-VTEC</td><td>Shifts the camshaft and swaps the lobe</td><td>Honda Integra Type R, 2001</td></tr>
+          <tr><th scope="row">Porsche</th><td>VarioCam Plus</td><td>Shifts the camshaft and swaps the lobe</td><td>Porsche 911 Turbo, 2000</td></tr>
+          <tr><th scope="row">Audi</th><td>Valvelift</td><td>Swaps the lobe by sliding it</td><td>Audi A5 3.2, 2007</td></tr>
+          <tr><th scope="row">Mitsubishi</th><td>MIVEC</td><td>Swapped the lobe at first. Many later ones shift the camshaft</td><td>Mitsubishi Mirage, 1992</td></tr>
+          <tr><th scope="row">Nissan</th><td>VVEL</td><td>Changes how far the valves open</td><td>Infiniti G37, 2007</td></tr>
+          <tr><th scope="row">Ford</th><td>Ti-VCT</td><td>Shifts both camshafts, each on its own</td><td>Ford Focus, 2004</td></tr>
+          <tr><th scope="row">Hyundai</th><td>CVVD</td><td>Changes how long the valves open</td><td>Hyundai Sonata Turbo, 2019</td></tr>
+          <tr><th scope="row">Fiat</th><td>MultiAir</td><td>Oil between cam and valve</td><td>Alfa Romeo MiTo, 2009</td></tr>
+          <tr><th scope="row">Koenigsegg</th><td>Freevalve</td><td>No camshaft</td><td>Shown for the Gemera in 2020, which was then launched with a V8 instead</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">VTEC stands for Variable Valve Timing and Lift Electronic Control. The 3D <a href="engine.html">engine</a> on this site uses the first type, with a shifting camshaft on both sides.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/engine-animation.js"></script>
+</body>
+</html>

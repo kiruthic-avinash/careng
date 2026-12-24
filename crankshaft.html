@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crankshaft | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Crankshaft</h1>
+    <a class="back" href="engine.html">Back to the engine</a>
+  </header>
+
+  <main>
+    <section class="chapter" id="crankshaft" aria-labelledby="crankshaft-title">
+      <div class="stage crank-intro">
+        <div class="intro">
+          <h2 id="crankshaft-title">What a crankshaft is</h2>
+          <p>The crankshaft is the long, stepped shaft at the bottom of the engine. The pistons push on it through the connecting rods, and it turns their up-and-down movement into rotation. That rotation is what drives the car.</p>
+        </div>
+        <div class="crank-views">
+          <svg data-engine="one-crank" viewBox="0 0 260 400" role="group" aria-label="One piston turning a crankshaft, seen from the front, animated">
+            <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M66 62V44Q66 34 76 34H184Q194 34 194 44V62Z"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M66 61H194V196L238 240V340Q238 392 186 392H74Q22 392 22 340V240L66 196Z"/></g>
+            <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M80 200L36 244V338Q36 380 78 380H182Q224 380 224 338V244L180 200Z"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M80 61H180V204H80Z"/></g>
+            <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas" d=""/></g>
+            <g data-move="crank">
+              <g data-tag="Counterweight" role="img" aria-label="Counterweight"><path class="plastic" d="M-20 -8L-62 44A76 76 0 0 0 62 44L20 -8Z"/></g>
+              <g data-tag="Crank web" role="img" aria-label="Crank web"><path class="plastic-light" d="M-25 4L-19 -48A19 19 0 0 1 19 -48L25 4A25 25 0 0 1 -25 4Z"/></g>
+              <g data-tag="Main journal" role="img" aria-label="Main journal"><circle class="alloy" r="15"/></g>
+            </g>
+            <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="one-rod" data-move="rod" d=""/></g>
+            <g data-tag="Crank pin" role="img" aria-label="Crank pin"><circle class="alloy" data-move="pin" r="11"/></g>
+            <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston"><path class="alloy" d="M82 -26H178V24Q178 30 172 30H88Q82 30 82 24Z"/><path stroke="#34474f" stroke-width="3" d="M82 -17H178M82 -8H178M82 1H178"/><circle class="plastic-light" cx="130" cy="12" r="8"/></g>
+          </svg>
+          <div class="crank-3d">
+            <canvas data-engine="crank-3d" tabindex="0" role="img" aria-label="The crankshaft from the 3D engine, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D crankshaft can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.8"></label>
+          <p>One cylinder from the front, and the whole crankshaft turning with it. Drag the crankshaft to look around it.</p>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h2>What it does</h2>
+        <div class="crank-jobs">
+          <p><b>Turns pushes into rotation.</b> Each crank pin sits off to one side of the shaft's centre, like the pedal on a bicycle. Pushing on it turns the shaft.</p>
+          <p><b>Keeps the pistons moving.</b> A piston only pushes on one stroke out of four. The spinning crankshaft and flywheel carry it through the other three.</p>
+          <p><b>Drives everything else.</b> Its front end turns the camshafts, the oil pump and the drive belt. Its back end holds the flywheel, which passes the power to the gearbox.</p>
+          <p><b>Decides when each cylinder fires.</b> A cylinder can only fire when its piston is at the top. The angles between the crank pins set when that happens.</p>
+        </div>
+        <p class="note">It is one solid piece of steel or iron. The round main journals spin in the engine block, and the rods grip the crank pins, all on a thin film of oil that arrives through small holes. The heavy counterweights balance the pins and rods on the other side.</p>
+      </div>
+
+      <div class="stage crank-types" id="flat-plane-and-cross-plane">
+        <div class="intro">
+          <h2>Flat-plane and cross-plane</h2>
+          <p>These two inline-4 engines are the same apart from the angles between their crank pins. That alone changes the firing order, the rhythm and the way the engine shakes. Look at each crank from the end: one makes a straight line, the other a cross.</p>
+        </div>
+        <h3 class="left-name">Flat-plane<span>Crank pins 180° apart, in one flat plane</span></h3>
+        <ol class="steps left-steps">
+          <li><button type="button" data-from="0" data-to="180" data-cycle="720" data-stop="35"><strong>0°: cylinder 1 fires</strong><span>The first push. Pistons 1 and 4 are at the top together, but only 1 fires.</span></button></li>
+          <li><button type="button" data-from="180" data-to="360" data-cycle="720" data-stop="215"><strong>180°: cylinder 3 fires</strong><span>180° later, just as the first push ends.</span></button></li>
+          <li><button type="button" data-from="360" data-to="540" data-cycle="720" data-stop="395"><strong>360°: cylinder 4 fires</strong><span>Another 180°. One full turn is done.</span></button></li>
+          <li><button type="button" data-from="540" data-to="720" data-cycle="720" data-stop="575"><strong>540°: cylinder 2 fires</strong><span>Another 180°. Then cylinder 1 fires again, 180° later.</span></button></li>
+        </ol>
+        <div class="left-cut crank-pair">
+          <svg class="crank-engine" data-engine="crank-type" data-fires="0,540,180,360" data-x="67,133,199,265" viewBox="0 0 332 292" role="group" aria-label="Inline-4 engine with a flat-plane crankshaft seen from the side, animated">
+            <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M20 42V28Q20 20 28 20H304Q312 20 312 28V42Z"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M20 41H312V276Q312 284 304 284H28Q20 284 20 276Z"/></g>
+            <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M27 160H305V277H27Z"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M38 41h58V162h-58zM104 41h58V162h-58zM170 41h58V162h-58zM236 41h58V162h-58z"/></g>
+            <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-0" d=""/></g><g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-1" d=""/></g><g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-2" d=""/></g><g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-3" d=""/></g>
+            <g data-tag="Crank web" role="img" aria-label="Crank web"><path data-move="lobes" class="plastic-light" d=""/></g>
+            <g data-tag="Counterweight" role="img" aria-label="Counterweight"><path data-move="weights" class="plastic" d=""/></g>
+            <g data-tag="Main journal" role="img" aria-label="Main journal"><path data-move="mains" class="alloy-shade" d=""/></g>
+            <g data-tag="Crank pin 1" role="img" aria-label="Crank pin 1" data-pin="0"><path class="crank-pin" data-move="pin-0" d=""/></g><g data-tag="Crank pin 2" role="img" aria-label="Crank pin 2" data-pin="1"><path class="crank-pin" data-move="pin-1" d=""/></g><g data-tag="Crank pin 3" role="img" aria-label="Crank pin 3" data-pin="2"><path class="crank-pin" data-move="pin-2" d=""/></g><g data-tag="Crank pin 4" role="img" aria-label="Crank pin 4" data-pin="3"><path class="crank-pin" data-move="pin-3" d=""/></g>
+            <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-0" d=""/></g><g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-1" d=""/></g><g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-2" d=""/></g><g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-3" d=""/></g>
+            <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-0"><path class="alloy" d="M39 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M39 -13h56M39 -7h56"/></g><g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-1"><path class="alloy" d="M105 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M105 -13h56M105 -7h56"/></g><g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-2"><path class="alloy" d="M171 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M171 -13h56M171 -7h56"/></g><g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-3"><path class="alloy" d="M237 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M237 -13h56M237 -7h56"/></g>
+            <text class="cylinder-number" x="67" y="37">1</text><text class="cylinder-number" x="133" y="37">2</text><text class="cylinder-number" x="199" y="37">3</text><text class="cylinder-number" x="265" y="37">4</text>
+          </svg>
+          <svg class="crank-front" data-engine="crank-front" data-fires="0,540,180,360" viewBox="0 0 200 200" role="group" aria-label="Flat-plane crankshaft seen from the front, turning">
+            <circle class="bay-floor" cx="100" cy="100" r="98"/>
+            <g data-tag="Top position" role="img" aria-label="Top position"><path class="top-mark" d="M91 4H109L100 17Z"/></g>
+            <g data-move="turn">
+              <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><path class="plastic" d="M-17 0L-15 -50A15 15 0 0 1 15 -50L17 0ZM17 0L15 50A15 15 0 0 1 -15 50L-17 0Z"/><circle class="plastic" r="21"/></g>
+              <g data-tag="Main journal" role="img" aria-label="Main journal"><circle class="alloy" r="11"/></g>
+              <g data-tag="Crank pins 1, 4" role="img" aria-label="Crank pins 1, 4" data-pins="1,4"><circle class="crank-pin" cx="0" cy="-50" r="10"/></g><g data-tag="Crank pins 2, 3" role="img" aria-label="Crank pins 2, 3" data-pins="2,3"><circle class="crank-pin" cx="0" cy="50" r="10"/></g>
+            </g>
+            <text class="pin-number" data-offset="0">1 4</text><text class="pin-number" data-offset="180">2 3</text>
+          </svg>
+        </div>
+        <div class="graph-intro">
+          <h3>When each cylinder pushes</h3>
+          <p>Each bar is one power stroke, over two turns of the crank. Drag along a chart to turn both engines.</p>
+        </div>
+        <div class="left-graph">
+          <svg class="graph firing" data-engine="firing" data-fires="0,540,180,360" data-scrub="720" viewBox="0 0 600 220" role="group" aria-label="Flat-plane: power stroke of each cylinder over two turns of the crank">
+            <path class="grid" data-move="grid" d=""/>
+            <g data-tag="Cylinder 1 pushing" role="img" aria-label="Cylinder 1 pushing" data-bar="1"><path d=""/><text></text></g><g data-tag="Cylinder 2 pushing" role="img" aria-label="Cylinder 2 pushing" data-bar="2"><path d=""/><text></text></g><g data-tag="Cylinder 3 pushing" role="img" aria-label="Cylinder 3 pushing" data-bar="3"><path d=""/><text></text></g><g data-tag="Cylinder 4 pushing" role="img" aria-label="Cylinder 4 pushing" data-bar="4"><path d=""/><text></text></g>
+            <text class="tick" data-tick="0" text-anchor="start">0°</text><text class="tick" data-tick="180" text-anchor="middle">180°</text><text class="tick" data-tick="360" text-anchor="middle">360°</text><text class="tick" data-tick="540" text-anchor="middle">540°</text><text class="tick" data-tick="720" text-anchor="end">720°</text>
+            <path class="now" data-move="now" d=""/>
+          </svg>
+          <p>One push starts as the last one ends, every 180°.</p>
+        </div>
+        <h3 class="right-name">Cross-plane<span>Crank pins 90° apart, in a cross</span></h3>
+        <ol class="steps right-steps">
+          <li><button type="button" data-from="0" data-to="180" data-cycle="720" data-stop="35"><strong>0°: cylinder 1 fires</strong><span>The first push. No other piston is at the top.</span></button></li>
+          <li><button type="button" data-from="270" data-to="450" data-cycle="720" data-stop="305"><strong>270°: cylinder 3 fires</strong><span>270° later. For the last 90° of that, nothing was pushing.</span></button></li>
+          <li><button type="button" data-from="450" data-to="630" data-cycle="720" data-stop="485"><strong>450°: cylinder 2 fires</strong><span>180° later, just as cylinder 3 finishes.</span></button></li>
+          <li><button type="button" data-from="540" data-to="720" data-cycle="720" data-stop="575"><strong>540°: cylinder 4 fires</strong><span>Only 90° later, while cylinder 2 is still pushing. Then cylinder 1 fires, 180° later.</span></button></li>
+        </ol>
+        <div class="right-cut crank-pair">
+          <svg class="crank-engine" data-engine="crank-type" data-fires="0,450,270,540" data-x="67,133,199,265" viewBox="0 0 332 292" role="group" aria-label="Inline-4 engine with a cross-plane crankshaft seen from the side, animated">
+            <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M20 42V28Q20 20 28 20H304Q312 20 312 28V42Z"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M20 41H312V276Q312 284 304 284H28Q20 284 20 276Z"/></g>
+            <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M27 160H305V277H27Z"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M38 41h58V162h-58zM104 41h58V162h-58zM170 41h58V162h-58zM236 41h58V162h-58z"/></g>
+            <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-0" d=""/></g><g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-1" d=""/></g><g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-2" d=""/></g><g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-3" d=""/></g>
+            <g data-tag="Crank web" role="img" aria-label="Crank web"><path data-move="lobes" class="plastic-light" d=""/></g>
+            <g data-tag="Counterweight" role="img" aria-label="Counterweight"><path data-move="weights" class="plastic" d=""/></g>
+            <g data-tag="Main journal" role="img" aria-label="Main journal"><path data-move="mains" class="alloy-shade" d=""/></g>
+            <g data-tag="Crank pin 1" role="img" aria-label="Crank pin 1" data-pin="0"><path class="crank-pin" data-move="pin-0" d=""/></g><g data-tag="Crank pin 2" role="img" aria-label="Crank pin 2" data-pin="1"><path class="crank-pin" data-move="pin-1" d=""/></g><g data-tag="Crank pin 3" role="img" aria-label="Crank pin 3" data-pin="2"><path class="crank-pin" data-move="pin-2" d=""/></g><g data-tag="Crank pin 4" role="img" aria-label="Crank pin 4" data-pin="3"><path class="crank-pin" data-move="pin-3" d=""/></g>
+            <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-0" d=""/></g><g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-1" d=""/></g><g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-2" d=""/></g><g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-3" d=""/></g>
+            <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-0"><path class="alloy" d="M39 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M39 -13h56M39 -7h56"/></g><g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-1"><path class="alloy" d="M105 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M105 -13h56M105 -7h56"/></g><g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-2"><path class="alloy" d="M171 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M171 -13h56M171 -7h56"/></g><g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-3"><path class="alloy" d="M237 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M237 -13h56M237 -7h56"/></g>
+            <text class="cylinder-number" x="67" y="37">1</text><text class="cylinder-number" x="133" y="37">2</text><text class="cylinder-number" x="199" y="37">3</text><text class="cylinder-number" x="265" y="37">4</text>
+          </svg>
+          <svg class="crank-front" data-engine="crank-front" data-fires="0,450,270,540" viewBox="0 0 200 200" role="group" aria-label="Cross-plane crankshaft seen from the front, turning">
+            <circle class="bay-floor" cx="100" cy="100" r="98"/>
+            <g data-tag="Top position" role="img" aria-label="Top position"><path class="top-mark" d="M91 4H109L100 17Z"/></g>
+            <g data-move="turn">
+              <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><path class="plastic" d="M-17 0L-15 -50A15 15 0 0 1 15 -50L17 0ZM0 -17L50 -15A15 15 0 0 1 50 15L0 17ZM17 0L15 50A15 15 0 0 1 -15 50L-17 0ZM0 17L-50 15A15 15 0 0 1 -50 -15L0 -17Z"/><circle class="plastic" r="21"/></g>
+              <g data-tag="Main journal" role="img" aria-label="Main journal"><circle class="alloy" r="11"/></g>
+              <g data-tag="Crank pin 1" role="img" aria-label="Crank pin 1" data-pins="1"><circle class="crank-pin" cx="0" cy="-50" r="10"/></g><g data-tag="Crank pin 3" role="img" aria-label="Crank pin 3" data-pins="3"><circle class="crank-pin" cx="50" cy="0" r="10"/></g><g data-tag="Crank pin 4" role="img" aria-label="Crank pin 4" data-pins="4"><circle class="crank-pin" cx="0" cy="50" r="10"/></g><g data-tag="Crank pin 2" role="img" aria-label="Crank pin 2" data-pins="2"><circle class="crank-pin" cx="-50" cy="0" r="10"/></g>
+            </g>
+            <text class="pin-number" data-offset="0">1</text><text class="pin-number" data-offset="90">3</text><text class="pin-number" data-offset="180">4</text><text class="pin-number" data-offset="270">2</text>
+          </svg>
+        </div>
+        <div class="right-graph">
+          <svg class="graph firing" data-engine="firing" data-fires="0,450,270,540" data-scrub="720" viewBox="0 0 600 220" role="group" aria-label="Cross-plane: power stroke of each cylinder over two turns of the crank">
+            <path class="grid" data-move="grid" d=""/>
+            <g data-tag="Cylinder 1 pushing" role="img" aria-label="Cylinder 1 pushing" data-bar="1"><path d=""/><text></text></g><g data-tag="Cylinder 2 pushing" role="img" aria-label="Cylinder 2 pushing" data-bar="2"><path d=""/><text></text></g><g data-tag="Cylinder 3 pushing" role="img" aria-label="Cylinder 3 pushing" data-bar="3"><path d=""/><text></text></g><g data-tag="Cylinder 4 pushing" role="img" aria-label="Cylinder 4 pushing" data-bar="4"><path d=""/><text></text></g>
+            <text class="tick" data-tick="0" text-anchor="start">0°</text><text class="tick" data-tick="180" text-anchor="middle">180°</text><text class="tick" data-tick="360" text-anchor="middle">360°</text><text class="tick" data-tick="540" text-anchor="middle">540°</text><text class="tick" data-tick="720" text-anchor="end">720°</text>
+            <path class="now" data-move="now" d=""/>
+          </svg>
+          <p>A 90° gap after cylinder 1, then 2 and 4 overlap for 90°.</p>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.6"></label>
+          <p class="crank-now">Crank angle <b data-crank="angle"></b> <span data-crank="turn"></span></p>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Flat-plane</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Fires evenly, once every 180°, so the pull is steady.</li><li>No rocking, so it needs no shaft to calm it.</li><li>Simple, light and cheap to make.</li><li>Evenly spaced exhaust pulses are easy to tune for power at high revs.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>All four pistons shake the engine twice per turn. This is the secondary force, and it grows with engine size.</li><li>Above about 2 litres it usually needs two balance shafts.</li><li>All four pistons stop at the same moment, so the crank speeds up and slows down within every turn.</li></ul>
+          </section>
+          <section>
+            <h3>Cross-plane</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>The secondary forces cancel, so the twice-per-turn shake is gone.</li><li>Two pistons are at full speed whenever the other two stop, so the crank turns more steadily.</li><li>That gives the rider a clearer feel for grip when opening the throttle.</li><li>A deep, uneven growl, much like a V4.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The engine rocks end to end once per turn, so it needs a balance shaft.</li><li>Fires unevenly, which makes it feel lumpy at low revs.</li><li>The crank and balance shaft add weight and take some power to turn.</li><li>Harder and more expensive to make, and its exhaust is harder to tune.</li></ul>
+          </section>
+        </div>
+
+        <h2>Side by side</h2>
+        <table>
+          <thead><tr><td></td><th scope="col">Flat-plane</th><th scope="col">Cross-plane</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Crank pins</th><td>1 and 4 up, 2 and 3 down</td><td>One every 90°</td></tr>
+          <tr><th scope="row">Seen from the end</th><td>A straight line</td><td>A cross</td></tr>
+          <tr><th scope="row">Firing order</th><td>1–3–4–2</td><td>1–3–2–4</td></tr>
+          <tr><th scope="row">Gaps between pushes</th><td>180°, 180°, 180°, 180°</td><td>270°, 180°, 90°, 180°</td></tr>
+          <tr><th scope="row">Primary forces</th><td>Cancel</td><td>Cancel</td></tr>
+          <tr><th scope="row">Secondary forces</th><td>Add up and shake the engine</td><td>Cancel</td></tr>
+          <tr><th scope="row">Rocking</th><td>None</td><td>Once per turn</td></tr>
+          <tr><th scope="row">Balance shafts</th><td>Two, in larger engines</td><td>One</td></tr>
+          <tr><th scope="row">Sound</th><td>Smooth, rising to a scream</td><td>Deep and uneven</td></tr>
+          <tr><th scope="row">Found in</th><td>Nearly every inline-4 car and motorbike</td><td>Yamaha YZF-R1 (from 2009) and MT-10</td></tr>
+          </tbody>
+        </table>
+        <p class="note"><a href="extra-engineering.html#primary-and-secondary-forces">Primary and secondary forces</a> explains where the shaking and rocking come from.</p>
+        <p class="note">In V8 engines it is the other way round: cross-plane is the usual choice, as in the Ford Mustang GT, and flat-plane is the rare one, as in the Ferrari 458. A V8 has two pistons on each pin, so its firing and balance work out differently.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/solid.js"></script>
+  <script src="js/engine-model.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/crank-view.js"></script>
+  <script src="js/engine-animation.js"></script>
+</body>
+</html>
