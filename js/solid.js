@@ -272,7 +272,7 @@ const Solid = (() => {
     };
     const tidy = (poly) => poly.filter((p, i) => Math.hypot(p[0] - poly.at(i - 1)[0], p[1] - poly.at(i - 1)[1]) > 1e-6);
     const range = (poly, k) => { const v = poly.map((p) => p[k]); return [Math.floor(Math.min(...v) / cell), Math.ceil(Math.max(...v) / cell)]; };
-    const tris = [], [from, to] = range(outline, 0);
+    const tris = [], flat = new Map(), [from, to] = range(outline, 0);
     for (let i = from; i < to; i++) {
       const strip = tidy(clip(clip(outline, 0, i * cell, 1), 0, (i + 1) * cell, -1));
       if (strip.length < 3) continue;
@@ -280,10 +280,33 @@ const Solid = (() => {
       for (let j = low; j < high; j++) {
         const piece = tidy(clip(clip(strip, 1, j * cell, 1), 1, (j + 1) * cell, -1));
         if (piece.length < 3 || Math.abs(area(piece)) < 1e-6) continue;
-        for (const t of triangulate(piece)) tris.push(t.map(([u, v]) => onto(u, v)));
+        for (const t of triangulate(piece)) tris.push(t.map(([u, v]) => { const p = onto(u, v); flat.set(p.map((q) => q.toFixed(3)).join(), [u, v]); return p; }));
       }
     }
-    return finish(tris);
+    // Shade by the surface itself, so that the light runs on evenly from one panel to the next
+    const shape = finish(tris), { fill } = shape;
+    for (let i = 0; i < fill.length; i += 6) {
+      const at = flat.get([fill[i], fill[i + 1], fill[i + 2]].map((q) => q.toFixed(3)).join());
+      if (!at) continue;
+      const [u, v] = at, across = (a, b) => a.map((q, k) => b[k] - q);
+      const a = across(onto(u - 0.3, v), onto(u + 0.3, v)), b = across(onto(u, v - 0.3), onto(u, v + 0.3));
+      const n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const way = Math.sign(n[0] * fill[i + 3] + n[1] * fill[i + 4] + n[2] * fill[i + 5]) / Math.hypot(...n);
+      n.forEach((q, k) => { fill[i + 3 + k] = q * way; });
+    }
+    // The surface is smooth, so only its outline gets a line
+    const uv = (i) => flat.get(shape.lines.slice(i, i + 3).map((q) => q.toFixed(3)).join());
+    const onOutline = (p) => outline.some((a, i) => {
+      const b = outline[(i + 1) % outline.length], w = [b[0] - a[0], b[1] - a[1]], long = w[0] ** 2 + w[1] ** 2;
+      const t = long ? Math.max(0, Math.min(1, ((p[0] - a[0]) * w[0] + (p[1] - a[1]) * w[1]) / long)) : 0;
+      return Math.hypot(a[0] + w[0] * t - p[0], a[1] + w[1] * t - p[1]) < 0.004;
+    });
+    const lines = [];
+    for (let i = 0; i < shape.lines.length; i += 6) {
+      const a = uv(i), b = uv(i + 3);
+      if (!a || !b || onOutline([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])) lines.push(...shape.lines.slice(i, i + 6));
+    }
+    return { fill, lines };
   };
 
   /* ---------- Moving and joining finished shapes ---------- */

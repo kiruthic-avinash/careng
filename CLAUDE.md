@@ -33,7 +33,10 @@ The page title, back button, group buttons and Front / Side / Rear switch are na
 - Everything else shows its definition in the side panel. The engine has `page: "engine.html"`, so its panel has "Explore further".
 - Front / Side / Rear turns the camera. It does not load a page.
 - x is across the car (its left is +), y up from the road, z along it (front is +), in centimetres. Body panels are outlines laid on one shared surface with `onSide` and `onTop`, so neighbouring panels always line up.
-- `hinge` makes a piece swing with the hood, doors or trunk. `clear: true` is for glass.
+- **Panel gaps.** Two panels that meet share one smooth line (`A_SEAM`, `HOOD_SEAM` and so on, made with `seam`). Each panel stops `GAP` short of it with `shift`, gets a folded edge with `lip` or `lipTop`, and a dark seal sits behind the gap (`onSeam`, `onSeamTop`). Do the same for any new panel. Never leave an open gap or trace the two sides by hand.
+- **Layout.** The engine sits lengthwise (belt end to the front) and the car is rear-wheel drive: transmission, two-piece drive shaft, differential, then an axle shaft to each rear wheel. The front wheels only steer.
+- Front and rear posts are made with `ribbon` from the glass edge and the roof edge, so they keep one width and do not twist.
+- `hinge` makes a piece swing with the hood, doors or trunk. Give it to everything fixed to that panel, such as the spoiler, number plate and rear camera on the trunk lid. `clear: true` is for glass.
 - The number of parts is written in the hint text in `index.html`. Update it when adding one.
 
 ## Links
