@@ -3,124 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Side view | Careng</title>
+  <title>Four-door sedan | Careng</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
 </head>
 <body>
-  <main class="wall" style="--ratio: 0.3333; --sink: 0.15">
-    <h1 class="title">Four-door sedan, side view</h1>
+  <header class="head">
+    <h1>Four-door sedan</h1>
+    <div class="switch" data-stage="-1" role="group" aria-label="Car view">
+      <button type="button" data-view="front" aria-pressed="false">Front</button>
+      <button type="button" data-view="side" aria-pressed="false">Side</button>
+      <button type="button" data-view="rear" aria-pressed="false">Rear</button>
+    </div>
+  </header>
 
-    <!-- Scale: 1 unit = 4.7 mm. Ground is y=400. The car faces left. -->
-    <svg class="car" viewBox="58 60 1080 360" role="img" aria-label="Side view of a yellow four-door sedan, facing left">
-      <defs>
-        <path id="body-shape" d="M112 350 C103 340 100 322 101 300 C102 278 108 262 122 250 C160 226 270 208 392 202 C440 168 500 126 548 110 C610 92 720 90 790 104 C850 118 905 150 950 180 C1000 180 1050 181 1082 184 C1090 186 1093 192 1094 200 C1098 230 1101 270 1098 310 C1097 335 1090 350 1078 356 L959.8 362 A84 84 0 1 0 806.2 362 L363.8 362 A84 84 0 1 0 210.2 362 L130 358 Q118 357 112 350Z"/>
-        <clipPath id="body-clip"><use href="#body-shape"/></clipPath>
-        <path id="glass-shape" d="M430 200 C470 170 514 140 556 125 C614 108 710 106 768 117 C808 126 846 152 872 188 Q874 191 869 191Z"/>
-        <clipPath id="glass-clip"><use href="#glass-shape"/></clipPath>
-        <path id="spoke" d="M-8 -10 L-5.5 -47 H5.5 L8 -10Z"/>
-        <g id="wheel">
-          <circle class="trim" r="72"/>
-          <circle class="trim-soft" r="52"/>
-          <circle class="alloy-shade" r="35"/>
-          <path class="tail" d="M20 -31 A37 37 0 0 1 36 8 L24 6 A25 25 0 0 0 13 -21Z"/>
-          <g class="alloy">
-            <use href="#spoke"/>
-            <use href="#spoke" transform="rotate(72)"/>
-            <use href="#spoke" transform="rotate(144)"/>
-            <use href="#spoke" transform="rotate(216)"/>
-            <use href="#spoke" transform="rotate(288)"/>
-            <circle r="14"/>
-          </g>
-          <circle r="49" fill="none" stroke="#d3dcde" stroke-width="6"/>
-          <circle class="trim-soft" r="5"/>
-        </g>
-      </defs>
-
-      <ellipse class="shadow" cx="592" cy="399" rx="520" ry="13"/>
-      <path id="underbody" class="trim" d="M180 236 H1000 V362 L960 372 H215 L180 362Z"/>
-      <path id="exhaust" class="alloy-shade" d="M1024 350 H1078 V363 H1024Z"/>
-      <path id="antenna" class="trim" d="M744 104 C760 98 770 92 778 85 Q783 83 784 88 L788 110Z"/>
-
-      <g id="body">
-        <use href="#body-shape" class="paint"/>
-        <g clip-path="url(#body-clip)">
-          <path class="paint-shade" d="M90 300 C300 276 800 282 1110 246 V380 H90Z"/>
-          <path class="paint-light" d="M112 262 C170 230 290 214 410 207 C600 199 900 192 1100 191 V200 C900 201 620 209 420 218 C300 224 190 240 112 272Z"/>
-          <path class="trim" d="M90 316 C130 316 160 318 172 324 C176 334 170 342 160 344 L90 344Z"/>
-          <path class="trim" d="M960 340 C1010 334 1060 332 1110 330 V370 H950Z"/>
-        </g>
-      </g>
-
-      <path id="sill" class="trim" d="M361 351 H809 V364 H361Z"/>
-      <path id="windshield" class="glass" d="M396 201 C444 168 503 127 548 111 L560 113 C512 130 458 168 413 201Z"/>
-      <path id="rear-glass" class="glass" d="M806 109 C858 124 906 152 946 180 L924 181 C890 152 852 128 806 109Z"/>
-
-      <g id="side-windows">
-        <use href="#glass-shape" class="glass"/>
-        <g clip-path="url(#glass-clip)">
-          <path class="cabin" d="M596 205 L606 164 Q608 157 616 157 L622 157 L624 147 Q625 138 634 138 H646 Q655 138 653 147 L650 160 L648 205Z"/>
-          <path class="cabin" d="M776 205 L772 164 Q774 157 782 157 L786 157 L788 149 Q789 141 798 141 H808 Q816 141 816 149 L828 205Z"/>
-          <path class="shine" d="M520 100 H556 L486 210 H450Z M738 100 H764 L694 210 H668Z"/>
-          <path id="b-pillar" class="trim" d="M640 95 H657 L661 205 H642Z"/>
-          <path class="trim" d="M816 95 H824 L838 205 H829Z"/>
-        </g>
-      </g>
-
-      <g id="front-door">
-        <path class="seam" d="M423 206 C410 238 404 290 413 350"/>
-        <path class="seam" d="M651 197 L653 350"/>
-        <rect class="trim" x="584" y="226" width="48" height="9" rx="4.5"/>
-      </g>
-      <g id="rear-door">
-        <path class="seam" d="M846 195 C850 228 838 246 816 266 C796 286 787 314 787 350"/>
-        <rect class="trim" x="772" y="221" width="48" height="9" rx="4.5"/>
-      </g>
-
-      <path id="front-bumper" class="seam" d="M164 268 C182 274 196 284 206 298"/>
-      <path id="trunk" class="seam" d="M940 184 C954 194 980 198 1022 198"/>
-      <path id="rear-bumper" class="seam" d="M1020 228 C998 250 982 272 965 298"/>
-      <rect id="fuel-door" class="seam" x="930" y="216" width="34" height="32" rx="6"/>
-
-      <a id="hood" class="part-link" href="engine-bay.html?from=side" data-tag="Open hood" aria-label="Open the hood to see the engine bay">
-        <path class="hit" d="M106 252 C150 212 270 194 400 188 L426 206 L412 246 H214 L122 262Z"/>
-        <path class="trim" d="M122 250 C160 226 270 208 392 202 L408 209 C340 213 280 220 216 236 C180 238 150 244 122 250Z"/>
-        <g class="panel panel-side">
-          <path class="paint" d="M122 250 C160 226 270 208 392 202 L408 209 C340 213 280 220 216 236 C180 238 150 244 122 250Z"/>
-          <path class="seam" d="M216 236 C280 220 340 213 408 209"/>
-        </g>
-      </a>
-
-      <g id="headlight">
-        <path class="trim" d="M121 251 C150 238 185 230 214 228 C208 248 184 264 152 268 L106 273 C109 262 113 256 121 251Z"/>
-        <path class="lens" d="M127 255 C150 245 174 239 197 236 C188 249 170 257 148 260 L117 264 C119 260 122 257 127 255Z"/>
-        <path class="amber" d="M184 239 L205 235 C200 244 192 250 182 254Z"/>
-      </g>
-      <g id="taillight">
-        <path class="tail" d="M1094 200 C1070 200 1045 201 1024 204 C1012 206 1010 216 1018 223 L1097 234 C1096 222 1095 211 1094 200Z"/>
-        <path class="tail-light" d="M1095 210 L1040 211 C1034 212 1034 216 1040 217 L1096 222Z"/>
-      </g>
-
-      <g id="mirror">
-        <path class="trim" d="M448 198 L472 198 L476 210 H452Z"/>
-        <path class="paint" d="M438 180 C440 172 450 169 466 170 L484 172 Q490 173 489 180 L486 194 Q485 200 478 200 H448 C438 199 436 190 438 180Z"/>
-        <path class="paint-shade" d="M437 188 L488 188 L486 194 Q485 200 478 200 H448 C441 199 437 195 437 188Z"/>
-      </g>
-
-      <use id="front-wheel" href="#wheel" x="287" y="328"/>
-      <use id="rear-wheel" href="#wheel" x="883" y="328"/>
-    </svg>
+  <main>
+    <div class="explorer" data-model="car">
+      <div class="explorer-groups" role="group" aria-label="Parts to show">
+        <button type="button" class="chip" data-group="all" aria-pressed="true">Whole car</button>
+        <button type="button" class="chip" data-group="body" aria-pressed="false">Body</button>
+        <button type="button" class="chip" data-group="doors" aria-pressed="false">Doors and windows</button>
+        <button type="button" class="chip" data-group="bay" aria-pressed="false">Engine bay</button>
+        <button type="button" class="chip" data-group="wheels" aria-pressed="false">Wheels and brakes</button>
+        <button type="button" class="chip" data-group="chassis" aria-pressed="false">Suspension and steering</button>
+        <button type="button" class="chip" data-group="drive" aria-pressed="false">Drive, fuel, exhaust</button>
+        <button type="button" class="chip" data-group="cabin" aria-pressed="false">Cabin</button>
+        <button type="button" class="chip" data-group="lights" aria-pressed="false">Lights and electrics</button>
+      </div>
+      <div class="explorer-view">
+        <canvas tabindex="0" role="application" aria-label="3D model of a four-door sedan. Arrow keys turn it, plus and minus zoom. Use the Next part button to go through the parts."></canvas>
+        <p class="loading">Building the car…</p>
+        <p class="sorry">This browser can't show 3D. You can still go through the parts with the Next part button.</p>
+        <div class="zoom">
+          <button type="button" class="chip zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="chip zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="chip reset">Reset view</button>
+        </div>
+      </div>
+      <div class="explorer-tools">
+        <button type="button" class="play take-apart">Take apart</button>
+        <input type="range" class="apart" min="0" max="100" value="0" aria-label="How far apart the parts are">
+        <div class="openers" role="group" aria-label="Open">
+          <button type="button" class="chip" data-open="hood" aria-pressed="false">Hood</button>
+          <button type="button" class="chip" data-open="doors" aria-pressed="false">Doors</button>
+          <button type="button" class="chip" data-open="trunk" aria-pressed="false">Trunk</button>
+        </div>
+      </div>
+      <div class="explorer-panel">
+        <h2>Car in 3D</h2>
+        <div class="hints">
+          <p data-intro="all">A petrol sedan with 141 kinds of parts, drawn at true scale. Click any part to see what it does, or click the hood to look at the engine.</p>
+          <p data-intro="bay" hidden>The hood is open. Click any part to see what it does. The engine has a page of its own: click it, then choose Explore further.</p>
+          <ul>
+            <li><strong>Drag</strong> to turn the car</li>
+            <li><strong>Scroll</strong> or pinch to zoom</li>
+            <li><strong>Shift and drag</strong>, or two fingers, to move it</li>
+            <li><strong>Pick a group</strong> above to see only those parts</li>
+            <li><strong>Take apart</strong> to see what is inside</li>
+          </ul>
+          <button type="button" class="chip begin">Start with the first part</button>
+        </div>
+        <div class="about" hidden>
+          <div aria-live="polite">
+            <h3></h3>
+            <p class="part-group"></p>
+            <h4>What it does</h4>
+            <p class="what"></p>
+            <h4>When it goes wrong</h4>
+            <p class="fails"></p>
+          </div>
+          <a class="part-page" hidden>Explore further</a>
+          <div class="about-tools">
+            <button type="button" class="chip previous">Previous part</button>
+            <button type="button" class="chip next">Next part</button>
+            <button type="button" class="chip alone" aria-pressed="false">Show on its own</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
-
-  <div class="floor">
-    <nav class="switch" data-stage="1" aria-label="Car view">
-      <a href="front.html">Front</a>
-      <a href="index.html" class="is-on" aria-current="page">Side</a>
-      <a href="rear.html">Rear</a>
-    </nav>
-  </div>
-  <script src="js/view-switch.js"></script>
   <script src="js/cursor-tag.js"></script>
-  <script src="js/part-link.js"></script>
+  <script src="js/solid.js"></script>
+  <script src="js/engine-parts.js"></script>
+  <script src="js/car-parts.js"></script>
+  <script src="js/engine-model.js"></script>
+  <script src="js/car-model.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/model-viewer.js"></script>
 </body>
 </html>

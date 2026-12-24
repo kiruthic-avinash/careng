@@ -491,6 +491,11 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .apart { flex: 1; min-width: 0; max-width: 34rem; height: 1.75rem; accent-color: var(--ink); cursor: pointer; }
 .apart:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
+.openers { display: flex; gap: 0.4rem; margin-left: auto; }
+.openers .chip { background: #b9dcdf; color: var(--ink); }
+.openers .chip:hover { background: var(--pale); color: var(--ink); }
+.openers .chip[aria-pressed="true"] { background: var(--ink); color: var(--paint-light); }
+
 .explorer-panel { grid-area: panel; overflow-y: auto; padding: 1.5rem 1.75rem; background: var(--floor); color: var(--pale); line-height: 1.5; }
 .explorer-panel h2 { margin: 0 0 0.6rem; font-size: 1.6rem; line-height: 1.15; }
 .explorer-panel p { margin: 0; text-wrap: pretty; }
@@ -512,6 +517,7 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
   .explorer { grid-template: "groups" auto "view" 54svh "tools" auto "panel" auto / minmax(0, 1fr); height: auto; }
   .explorer-groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .explorer-panel { overflow: visible; }
+  .explorer-tools { flex-wrap: wrap; }
 }
 
 .note a { color: inherit; font-weight: 600; }

@@ -43,13 +43,4 @@
     }, { rootMargin: "-40% 0px -59%" });
     links.forEach((a) => reading.observe(document.getElementById(a.hash.slice(1))));
   });
-
-  if (new URLSearchParams(location.search).get("from") === "front") {
-    // Keep the view the hood was opened from, whichever page comes next
-    document.querySelectorAll('a[href*=".html"]').forEach((a) => {
-      const url = new URL(a.href);
-      url.searchParams.set("from", "front");
-      a.href = url;
-    });
-  }
 })();

@@ -22,17 +22,27 @@ The script also covers touch (tap a part that is not a link) and keyboard focus.
 
 One exception: when a drawing shows lines and angles for a formula, mark them with the formula's own single-letter symbols (θ, φ, r, d, s, F, M, with subscripts such as F₁) and cylinder numbers, coloured to match the formula. Their full names still go in the hover tag. See chapters 3 and 4 of `extra-engineering.html`.
 
-The page title, back button and Front / Side / Rear switch are navigation, not labels, and keep their text. So do markings that exist on the real part, such as the number plate or "12 V" on the battery.
+The page title, back button, group buttons and Front / Side / Rear switch are navigation, not labels, and keep their text. So do markings that exist on the real part, such as the number plate or "12 V" on the battery.
 
-## Clickable parts
+## 3D car (home page)
 
-- Use a real link inside the SVG: `<a class="part-link" id="..." href="..." data-tag="..." aria-label="...">`, and load `js/part-link.js`.
-- `part-link.js` adds `.is-open` on click and waits briefly so an opening movement can play. See the hood in `index.html` and `front.html`.
-- Every component page has a "Back to ..." link in its header.
+`index.html` is the car as a 3D model. It uses the same viewer, layout and side panel as the 3D engine, chosen with `data-model="car"` on `.explorer`.
+
+- Names and definitions are in `js/car-parts.js`, shapes in `js/car-model.js`. The engine on the car is built from `js/engine-model.js`, and its outer parts copy their text from `js/engine-parts.js`, so there is one source for both.
+- **The engine bay is not a page.** It is the car with its hood open: `index.html#engine-bay`. Clicking the hood ("Open hood" / "Close hood"), the Hood button or the Engine bay group opens it. This is the only part that does something straight from a click.
+- Everything else shows its definition in the side panel. The engine has `page: "engine.html"`, so its panel has "Explore further".
+- Front / Side / Rear turns the camera. It does not load a page.
+- x is across the car (its left is +), y up from the road, z along it (front is +), in centimetres. Body panels are outlines laid on one shared surface with `onSide` and `onTop`, so neighbouring panels always line up.
+- `hinge` makes a piece swing with the hood, doors or trunk. `clear: true` is for glass.
+- The number of parts is written in the hint text in `index.html`. Update it when adding one.
+
+## Links
+
+- Every page except the home page has a "Back to ..." link in its header. The engine page goes back to `index.html#engine-bay`.
 
 ## Chapters
 
-A component page can hold several chapters. The engine has two pages: `engine.html` opens from the engine bay and holds only the 3D engine, so it has no chapter bar. Its "Dive deeper" button leads to `extra-engineering.html`, which holds the chapters. Both share `css/engine.css`. `camshaft.html` has its own two chapters. `valves.html` opens from the intake and exhaust valves, and `injectors.html` from the fuel injectors. Each holds one chapter, so they have no chapter bar. To add one: add a `<section class="chapter" id="...">` and a matching `<a href="#...">` in the `.chapters` bar at the top. `js/chapters.js` shows one chapter at a time. The engine chapters share `js/engine-animation.js`, which animates every `.cutaway` drawing by its `data-engine` type and gives each `.stage` its own play, speed and stroke buttons. Chapters that compare two things follow the same layout: animation, advantages and disadvantages, then a table. `engine-layouts` is one long page of `.layout` sections instead, with its own `.jump` links; `js/chapters.js` can open a link to any section inside a chapter.
+A component page can hold several chapters. The engine has two pages: `engine.html` opens from the engine on the 3D car and holds only the 3D engine, so it has no chapter bar. Its "Dive deeper" button leads to `extra-engineering.html`, which holds the chapters. Both share `css/engine.css`. `camshaft.html` has its own two chapters. `valves.html` opens from the intake and exhaust valves, and `injectors.html` from the fuel injectors. Each holds one chapter, so they have no chapter bar. To add one: add a `<section class="chapter" id="...">` and a matching `<a href="#...">` in the `.chapters` bar at the top. `js/chapters.js` shows one chapter at a time. The engine chapters share `js/engine-animation.js`, which animates every `.cutaway` drawing by its `data-engine` type and gives each `.stage` its own play, speed and stroke buttons. Chapters that compare two things follow the same layout: animation, advantages and disadvantages, then a table. `engine-layouts` is one long page of `.layout` sections instead, with its own `.jump` links; `js/chapters.js` can open a link to any section inside a chapter.
 
 ## 3D engine
 
@@ -47,6 +57,6 @@ A component page can hold several chapters. The engine has two pages: `engine.ht
 
 ## Drawing style
 
-- Flat 2D vector art: solid fills, no gradients, no photos. One four-door sedan, consistent across pages.
+- Flat vector art: solid fills, no gradients, no photos. The car and the engine are 3D in the same flat colours. One four-door sedan, consistent across pages.
 - Use the palette variables and fill classes in `css/style.css`. Page-specific colours go in that page's own CSS file.
 - Give every part its own `<g>` with a clear `id`, large and distinct enough to click later.

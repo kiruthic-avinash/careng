@@ -1,4 +1,4 @@
-// Small kit for building 3D shapes from outlines. Used by js/engine-model.js.
+// Small kit for building 3D shapes from outlines. Used by js/engine-model.js and js/car-model.js.
 // A shape is { fill, lines }: triangles as x y z nx ny nz per corner, and edge lines as x y z.
 // Lengths are in centimetres: x across the engine, y up, z along it (front is +).
 const Solid = (() => {
@@ -109,8 +109,10 @@ const Solid = (() => {
   /* ---------- Loose triangles to finished shape: smooth curves, lines on sharp edges ---------- */
   const finish = (tris) => {
     const ids = new Map(), corner = [], face = [], around = [], edges = new Map();
-    // Corners within a hundredth of a millimetre count as one. Holds up to 65 cm from the middle.
-    const grid = (v) => Math.round(v * 1000) + 65536;
+    // Corners within a hundredth of a millimetre count as one, up to 65 cm from the middle.
+    // Larger shapes, such as car panels, use a coarser grid that holds up to 3 metres.
+    const fine = tris.every((t) => t.every((p) => p.every((v) => Math.abs(v) < 65))) ? 1000 : 200;
+    const grid = (v) => Math.round(v * fine) + 65536;
     const idOf = (p) => {
       const key = (grid(p[0]) * 131072 + grid(p[1])) * 131072 + grid(p[2]);
       if (!ids.has(key)) { ids.set(key, ids.size); around.push([]); }
@@ -251,6 +253,39 @@ const Solid = (() => {
     return finish(tris);
   };
 
+  // Skin over rows of points with the same number of points in each
+  const skin = (rows) => finish(rows.slice(1).flatMap((row, i) => row.slice(1).flatMap((p, j) => quad(rows[i][j], rows[i][j + 1], p, row[j]))));
+  // Lays a flat outline onto a curved surface. It is cut into cells first, so that it can bend.
+  const patch = (outline, cell, onto) => {
+    const clip = (poly, k, limit, sign) => {
+      const out = [];
+      poly.forEach((a, i) => {
+        const b = poly[(i + 1) % poly.length], da = (a[k] - limit) * sign, db = (b[k] - limit) * sign;
+        if (da >= 0) out.push(a);
+        if ((da > 0 && db < 0) || (da < 0 && db > 0)) {
+          const t = da / (da - db), p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          p[k] = limit;
+          out.push(p);
+        }
+      });
+      return out;
+    };
+    const tidy = (poly) => poly.filter((p, i) => Math.hypot(p[0] - poly.at(i - 1)[0], p[1] - poly.at(i - 1)[1]) > 1e-6);
+    const range = (poly, k) => { const v = poly.map((p) => p[k]); return [Math.floor(Math.min(...v) / cell), Math.ceil(Math.max(...v) / cell)]; };
+    const tris = [], [from, to] = range(outline, 0);
+    for (let i = from; i < to; i++) {
+      const strip = tidy(clip(clip(outline, 0, i * cell, 1), 0, (i + 1) * cell, -1));
+      if (strip.length < 3) continue;
+      const [low, high] = range(strip, 1);
+      for (let j = low; j < high; j++) {
+        const piece = tidy(clip(clip(strip, 1, j * cell, 1), 1, (j + 1) * cell, -1));
+        if (piece.length < 3 || Math.abs(area(piece)) < 1e-6) continue;
+        for (const t of triangulate(piece)) tris.push(t.map(([u, v]) => onto(u, v)));
+      }
+    }
+    return finish(tris);
+  };
+
   /* ---------- Moving and joining finished shapes ---------- */
   const change = (shape, point, turn) => {
     const fill = new Array(shape.fill.length), lines = new Array(shape.lines.length);
@@ -270,6 +305,18 @@ const Solid = (() => {
     const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), spin = (x, y, z) => [x * c - y * s, x * s + y * c, z];
     return change(shape, spin, spin);
   };
+  // Turns around x: positive tips the top forwards, towards +z
+  const tip = (shape, deg) => {
+    const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), spin = (x, y, z) => [x, y * c - z * s, y * s + z * c];
+    return change(shape, spin, spin);
+  };
+  // Turns around y: positive takes the front towards +x
+  const spin = (shape, deg) => {
+    const c = Math.cos(deg * RAD), s = Math.sin(deg * RAD), at = (x, y, z) => [x * c + z * s, y, z * c - x * s];
+    return change(shape, at, at);
+  };
+  // The same shape on the other side of the car
+  const mirror = (shape) => change(shape, (x, y, z) => [-x, y, z], (x, y, z) => [-x, y, z]);
   const join = (...shapes) => {
     const all = shapes.flat(Infinity), out = { fill: [], lines: [] };
     for (const s of all) for (const key of ["fill", "lines"]) for (const v of s[key]) out[key].push(v);
@@ -305,5 +352,5 @@ const Solid = (() => {
     return [p[0] + n[0] * by, p[1] + n[1] * by];
   });
 
-  return { arc, circle, rounded, rect, area, inset, teeth, hexagon, triangulate, extrude, band, frame, lathe, rod, pipe, box, tray, curve, tube, move, lean, join, wrap, beside };
+  return { arc, circle, rounded, rect, area, inset, teeth, hexagon, triangulate, extrude, band, frame, lathe, rod, pipe, box, tray, curve, tube, skin, patch, move, lean, tip, spin, mirror, join, wrap, beside };
 })();

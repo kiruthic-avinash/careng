@@ -40,50 +40,13 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- Scene: wall, car, floor ---------- */
-.wall {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: var(--wall);
-}
-
-.title {
-  margin: 0;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 3rem);
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-/* --ratio (height / width) and --sink (share of the drawing that sits
-   below the horizon) are set per view on the <main> element. */
-.car {
-  --h: min(58vh, 94vw * var(--ratio), 1600px * var(--ratio));
-  display: block;
-  flex: none;
-  height: var(--h);
-  width: calc(var(--h) / var(--ratio));
-  margin: auto auto calc(var(--h) * var(--sink) * -1);
-  position: relative;
-  transition: opacity 160ms ease-out;
-}
-
-.is-leaving .car { opacity: 0; }
-
-.floor {
-  display: flex;
-  justify-content: center;
-  padding: clamp(5.5rem, 15vh, 9rem) 1.25rem clamp(2rem, 6vh, 3.5rem);
-}
-
 /* ---------- Three-stage switch ---------- */
 .switch {
   --stage: 1;
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  width: min(100%, 25rem);
+  width: min(100%, 21rem);
   padding: 6px;
   border-radius: 14px;
   background: var(--ink);
@@ -91,6 +54,7 @@ body {
 
 .switch[data-stage="0"] { --stage: 0; }
 .switch[data-stage="2"] { --stage: 2; }
+.switch[data-stage="-1"]::before { opacity: 0; } /* seen from somewhere in between */
 
 .switch::before {
   content: "";
@@ -101,76 +65,47 @@ body {
   background: var(--paint);
   box-shadow: inset 0 -4px 0 var(--paint-shade);
   transform: translateX(calc(var(--stage) * 100%));
-  transition: transform var(--slide) cubic-bezier(0.3, 0.9, 0.3, 1);
+  transition: transform var(--slide) cubic-bezier(0.3, 0.9, 0.3, 1), opacity var(--slide);
 }
 
-.switch a {
+.switch button {
   position: relative;
-  padding: 0.85rem 0.5rem 1rem;
+  padding: 0.6rem 0.5rem 0.75rem;
+  border: 0;
   border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
   color: var(--pale);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  text-decoration: none;
   transition: color var(--slide);
   -webkit-tap-highlight-color: transparent;
 }
 
-.switch a:hover { color: var(--paint-light); }
-.switch a.is-on { color: var(--ink); }
-.switch a:focus-visible { outline: 3px solid var(--lens); outline-offset: 3px; }
+.switch button:hover { color: var(--paint-light); }
+.switch button.is-on { color: var(--ink); }
+.switch button:focus-visible { outline: 3px solid var(--lens); outline-offset: 3px; }
 
 /* ---------- Car drawing ---------- */
 .paint { fill: var(--paint); }
 .paint-light { fill: var(--paint-light); }
-.paint-shade { fill: var(--paint-shade); }
 .seam { fill: none; stroke: var(--seam); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .trim { fill: var(--trim); }
 .trim-soft { fill: var(--trim-soft); }
-.trim-line { fill: none; stroke: var(--trim-soft); stroke-width: 4; stroke-linecap: round; }
 .glass { fill: var(--glass); }
-.shine { fill: var(--glass-shine); }
 .cabin { fill: var(--cabin); }
-.cabin-line { fill: none; stroke: var(--cabin); stroke-width: 7; }
 .alloy { fill: var(--alloy); }
 .alloy-shade { fill: var(--alloy-shade); }
 .lens { fill: var(--lens); }
-.amber { fill: var(--amber); }
 .tail { fill: var(--tail); }
-.tail-light { fill: var(--tail-light); }
 .shadow { fill: var(--ink); }
-.plate-text { fill: var(--trim); font: 600 25px Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; letter-spacing: 3px; text-anchor: middle; }
 
 @media (prefers-reduced-motion: reduce) {
-  .car, .switch::before, .switch a { transition: none; }
+  .switch::before, .switch button { transition: none; }
 }
-
-/* Short screens, such as a phone held sideways */
-@media (max-height: 500px) {
-  .title { padding-block: 0.75rem; font-size: 1.25rem; }
-  .car { --h: min(50vh, 94vw * var(--ratio)); }
-  .floor { padding-block: 3rem 0.75rem; }
-}
-
-/* ---------- Clickable parts of the car ---------- */
-.car { overflow: visible; }
-.part-link { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-.part-link .hit { fill: transparent; }
-.part-link:focus-visible .panel { stroke: var(--lens); stroke-width: 5; }
-
-.panel { transition: transform 200ms ease-out, fill 200ms; }
-.panel-side { transform-origin: 400px 204px; }
-.panel-front { transform-origin: 0 200px; }
-.panel-front.seam { fill: var(--paint); }
-.part-link:hover .panel-side { transform: rotate(5deg); }
-.part-link:hover .panel-front { transform: scaleY(0.88); }
-
-/* On click the hood lifts fully, then the engine bay page loads */
-.part-link.is-open .panel { transition-duration: 420ms; }
-.part-link.is-open .panel-side { transform: rotate(38deg); }
-.part-link.is-open .panel-front { transform: scaleY(-2); fill: var(--paint-shade); }
 
 /* Small name tag that follows the cursor (js/cursor-tag.js) */
 .cursor-tag {
@@ -192,11 +127,7 @@ body {
 }
 .cursor-tag.is-on { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce) {
-  .panel { transition: none; }
-}
-
-/* ---------- Component page header ---------- */
+/* ---------- Page header ---------- */
 .head {
   position: relative;
   z-index: 1;
@@ -225,7 +156,9 @@ body {
 .back.extra:hover { background: var(--paint-light); }
 .head-links { display: flex; gap: 0.6rem; }
 @media (max-width: 600px) {
-  .head:has(.head-links) { flex-wrap: wrap; }
+  .head:has(.head-links), .head:has(.switch) { flex-wrap: wrap; }
+  .head .switch { width: 100%; }
+  .switch button { padding-block: 0.4rem 0.55rem; font-size: 1rem; }
   .head-links { width: 100%; }
   .head-links .back { flex: auto; padding-inline: 0.5rem; font-size: 0.95rem; text-align: center; }
 }

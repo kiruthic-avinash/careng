@@ -65,6 +65,7 @@ const crankView = (canvas) => {
       bind(gl, kind, buffer, filled, filled);
       gl.uniformMatrix4fv(kind.at.view, false, turned);
       gl.uniform3f(kind.at.shift, 0, 0, 0);
+      if (kind === solid) gl.uniform1f(kind.at.alpha, 1);
     };
     gl.enable(gl.POLYGON_OFFSET_FILL);
     draw(solid, buffers[0], true);

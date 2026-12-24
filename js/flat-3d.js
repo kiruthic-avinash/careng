@@ -1,4 +1,4 @@
-// Plain WebGL drawing shared by the 3D engine and the 3D crankshaft: flat colours, ink lines, camera.
+// Plain WebGL drawing shared by the 3D car, the 3D engine and the 3D crankshaft: flat colours, ink lines, camera.
 // Shapes come from js/solid.js: x across the engine, y up, z along it (front is +).
 const Flat3D = (() => {
   const LENS = Math.tan(13 * Math.PI / 180); // half the viewing angle
@@ -24,22 +24,26 @@ const Flat3D = (() => {
     return { program, at };
   };
 
+  // Every shape can be shifted, and turned by swing (in radians) around an axis through pivot: doors, hood, trunk
+  const PLACE = `
+      attribute vec3 point; uniform mat4 view; uniform vec3 shift, pivot, axis; uniform float swing;
+      vec3 swung(vec3 p) { return p * cos(swing) + cross(axis, p) * sin(swing) + axis * dot(axis, p) * (1.0 - cos(swing)); }
+      vec3 placed() { return pivot + swung(point - pivot) + shift; }`;
   const programs = (gl) => ({
     // Four flat tones instead of a smooth gradient, to match the drawings on the other pages
-    solid: compile(gl, `
-      attribute vec3 point, normal; uniform mat4 view; uniform vec3 shift; varying vec3 facing, spot;
-      void main() { spot = point + shift; facing = normal; gl_Position = view * vec4(spot, 1.0); }`, `
-      precision highp float; uniform vec3 color, eye, light; varying vec3 facing, spot;
+    solid: compile(gl, `${PLACE}
+      attribute vec3 normal; varying vec3 facing, spot;
+      void main() { spot = placed(); facing = swung(normal); gl_Position = view * vec4(spot, 1.0); }`, `
+      precision highp float; uniform vec3 color, eye, light; uniform float alpha; varying vec3 facing, spot;
       void main() {
         vec3 n = normalize(facing);
         if (dot(n, eye - spot) < 0.0) n = -n;
         float lit = dot(n, light);
         float tone = 0.62 + 0.16 * smoothstep(0.08, 0.1, lit) + 0.14 * smoothstep(0.42, 0.44, lit) + 0.12 * smoothstep(0.78, 0.8, lit);
-        gl_FragColor = vec4(min(color * tone, 1.0), 1.0);
+        gl_FragColor = vec4(min(color * tone, 1.0), alpha);
       }`),
-    plain: compile(gl, `
-      attribute vec3 point; uniform mat4 view; uniform vec3 shift;
-      void main() { gl_Position = view * vec4(point + shift, 1.0); }`, `
+    plain: compile(gl, `${PLACE}
+      void main() { gl_Position = view * vec4(placed(), 1.0); }`, `
       precision mediump float; uniform vec4 color;
       void main() { gl_FragColor = color; }`),
   });
@@ -75,11 +79,12 @@ const Flat3D = (() => {
     return { back: [sy * cp, sp, cy * cp], right: [cy, 0, -sy], up: [-sy * sp, cp, -cy * sp] };
   };
 
-  // Looks at target, with size centimetres from the middle of the view to its top
-  const look = (canvas, angles, target, size) => {
+  // Looks at target, with size centimetres from the middle of the view to its top.
+  // deep is how far in front of and behind the target things are still drawn.
+  const look = (canvas, angles, target, size, deep = 260) => {
     const { back, right, up } = axes(angles), distance = size / LENS;
     const eye = target.map((v, k) => v + back[k] * distance);
-    const near = Math.max(distance * 0.05, distance - 260), far = distance + 260, ratio = canvas.clientWidth / canvas.clientHeight;
+    const near = Math.max(distance * 0.05, distance - deep), far = distance + deep, ratio = canvas.clientWidth / canvas.clientHeight;
     const dot = (a) => a[0] * eye[0] + a[1] * eye[1] + a[2] * eye[2];
     const f = 1 / LENS, a = (far + near) / (near - far), b = 2 * far * near / (near - far);
     const matrix = new Float32Array(16);
