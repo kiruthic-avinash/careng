@@ -19,9 +19,8 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     switched: (r) => rise(r, 2050, 250) * (1 - 0.04 * span(r, 5500, 6500)),
     electric: (r) => rise(r, 1250, 110) * (1 - 0.1 * span(r, 5000, 6500)),
     ungated: (r) => rise(r, 2700, 330) * (1 + 1.6 * span(r, 2700, 6500)),
-    roots: (r) => 0.72 * rise(r, 900, 260) * (1 - 0.14 * span(r, 3500, 6500)),
-    screw: (r) => 0.8 * rise(r, 950, 240),
-    centrifugal: (r) => (r / 6500) ** 2,
+    rotors: () => 0.5,
+    centrifugal: (r) => 0.5 * (r / 6000) ** 2,
     parallel: (r) => rise(r, 2350, 300),
     sequential: (r) => rise(r, 1900, 250),
   };
@@ -390,56 +389,6 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     });
   };
 
-  /* ---------- Five kinds of turbine, seen from the end of the shaft ---------- */
-  const SCROLL = { x: 200, y: 150, wheel: 60, inner: 78, outer: 138, shrinks: 54, turn: 330 };
-  const polar = (r, deg) => [SCROLL.x + r * Math.cos(rad(deg)), SCROLL.y + r * Math.sin(rad(deg))];
-  const outerAt = (t) => SCROLL.outer - SCROLL.shrinks * t;
-  const wallAt = (t) => 108 - 29 * clamp(t * 2); // the wall between two scrolls. It meets the wheel half way round
-  const turbine = (svg) => {
-    const find = finder(svg), step = clock(), spin = spinners(svg), stage = stageOf(svg);
-    const dots = makeDots(find("dots"), 170), far = 700, vanes = [...svg.querySelectorAll("[data-vane]")];
-    dots.forEach((dot) => dot.el.setAttribute("r", 2.7));
-    let at = 0;
-    return seen(svg, (a) => {
-      const by = step(a), type = stage.dataset.type, rpm = rpmOf(svg), revs = rpm / 6500;
-      const split = type === "twin" || type === "switched", joined = type === "switched" ? span(rpm, 3200, 4200) : 0;
-      const share = BOOST[type](rpm);
-      at = (at + by * (0.5 + 2.8 * revs)) % far;
-      spin("wheel", -by * (0.8 + 10 * share));
-      const shut = 34 * (1 - joined); // the gate swings down onto the outer wall and closes the outer scroll
-      put(find("switch"), `rotate(${(-shut).toFixed(1)})`);
-      const drop = 52 * Math.sin(rad(shut));
-      vanes.forEach((el) => put(el, `rotate(${(-12 - 42 * span(rpm, 1200, 5200)).toFixed(1)})`));
-      const helps = type === "electric" && rpm < 2700;
-      find("motor").classList.toggle("is-live", helps);
-      dots.forEach((dot, i) => {
-        const start = i / dots.length * far, gone = (at + start) % far;
-        // Half the dots come in below the dividing wall. The gate turns those above its tip into the inner scroll
-        const below = split && i % 2 === 1, came = 112 + 22 * dot.v, second = below && (type !== "switched" || came > 106 + drop);
-        // All the gas squeezed through one scroll has to move faster
-        const s = type === "switched" && gone > 122 ? 122 + (gone - 122) * (1.9 - 0.9 * joined) : gone;
-        // Two scrolls: one feeds the first half of the wheel, the other the second half
-        const leave = !split ? 0.03 + 0.92 * dot.u : second ? 0.5 + 0.45 * dot.u : 0.04 + 0.42 * dot.u;
-        const low = (t) => split && second && t < 0.5 ? wallAt(t) + 4 : SCROLL.inner;
-        const high = (t) => split && !second && t < 0.5 ? wallAt(t) - 4 : outerAt(t);
-        const lane = (t) => low(t) + 4 + (high(t) - low(t) - 8) * dot.v;
-        const inPipe = below && !second ? came + (lane(0) - came) * span(s, 122, 174) : lane(0);
-        const round = 2 * Math.PI * 100 * SCROLL.turn / 360, leaves = SCROLL.x + leave * round;
-        // Pulses come from the two halves of the engine in turn
-        const wave = (start / 100) % 1, pulse = !split || (below ? wave >= 0.5 : wave < 0.5);
-        const color = below ? SECOND : EXHAUST;
-        let point, shows = 1;
-        if (s < SCROLL.x) point = [s, SCROLL.y + inPipe];
-        else if (s < leaves) { const t = (s - SCROLL.x) / round; point = polar(lane(t), 90 - SCROLL.turn * t); }
-        else {
-          const q = (s - leaves) / 120, r = lane(leave) + (12 - lane(leave)) * q;
-          point = polar(r, 90 - SCROLL.turn * leave - 110 * q);
-          shows = q < 1 ? 1 - span(q, 0.75, 1) : 0;
-        }
-        placeDot(dot, point, color, pulse ? shows * span(s, 0, 10) : 0);
-      });
-    });
-  };
 
   /* ---------- Exhaust manifold: one shared pipe, or one pipe for each scroll ---------- */
   // Angles are degrees since a cylinder's exhaust valve opened. It shuts at 275, but the next
@@ -539,123 +488,28 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     });
   };
 
-  /* ---------- Superchargers. Their shapes and air come from js/blowers.js ---------- */
+  /* ---------- Superchargers and turbos. Their shapes and air come from js/blowers.js and js/turbos.js ---------- */
   // Degrees the rotors have turned, one count for all drawings of a stage. 37800 is a whole number
   // of rounds for every pattern that repeats.
   const counts = new WeakMap();
+  const speedOf = ({ dataset: { turbo, rpm, spin } }) => (turbo ? 0.5 + 5 * BOOST[turbo](Number(rpm)) : (0.3 + 1.9 * rpm / 6500) * Number(spin ?? 1));
   const turnsOf = (el) => {
     const stage = stageOf(el), step = clock();
     if (!counts.has(stage)) {
       let last = null, turned = 0;
       counts.set(stage, (a) => {
-        if (a !== last) turned = (turned + step(a) * (0.3 + 1.9 * rpmOf(stage) / 6500) * Number(stage.dataset.spin ?? 1)) % 37800;
+        if (a !== last) turned = (turned + step(a) * speedOf(stage)) % 37800;
         last = a;
         return turned;
       });
     }
     return counts.get(stage);
   };
-  const machine = (canvas) => seen(canvas, Blowers.view3d(canvas, rpmOf, turnsOf(canvas)));
+  const machine = (canvas) => {
+    const turns = turnsOf(canvas), step = clock();
+    return seen(canvas, Blowers.view3d(canvas, rpmOf, (a) => ({ turned: turns(a), by: step(a) })));
+  };
   const outline = (points, scale) => "M" + points.map(([x, y]) => `${(x * scale).toFixed(2)} ${(-y * scale).toFixed(2)}`).join("L") + "Z";
-
-  // Both cut open and seen from the front. All sums use the 3D models' angles: 0 where the rotors meet, over the
-  // top and round the outside. Each entry gives the middle of a pocket, how far it has come and how it is squeezed.
-  // Journey: 0 to 1 takes air in, 1 to 2 sealed, 2 to 3 open to the engine.
-  const SLICE = 70; // the twin-screw is cut a third of the way back, so its pockets are 70 degrees ahead there
-  const JOURNEY = {
-    roots: (t) => { const m = (t + 330) % 360 + 30; return { m, share: span(m, 30, 134) + span(m, 134, 226) + span(m, 226, 330) }; },
-    screw: (t) => {
-      const m = (t + SLICE + 350) % 360 + 10, at = m - SLICE, { seals, opens } = Blowers.SCREW;
-      return { m, share: span(at, SLICE - 130, seals) + span(at, seals, opens) + span(at, opens, 360 - SLICE) };
-    },
-  };
-  const PRESSED = { cold: "#2f6f9f", hot: "#b85a38" };
-  const frontView = (svg) => {
-    const find = finder(svg), turns = turnsOf(svg), twin = svg.dataset.blower === "screw", { ROOTS, SCREW } = Blowers;
-    const scale = twin ? 11.5 : 10, apart = twin ? SCREW.apart : ROOTS.pitch, radius = [twin ? SCREW.leftBore : ROOTS.bore, twin ? SCREW.bore : ROOTS.bore];
-    const room = outline(Blowers.bores(twin ? { apart, bore: SCREW.bore, leftBore: SCREW.leftBore } : { apart, bore: ROOTS.bore }, ROOTS.slot, !twin, !twin, 15).points, scale);
-    svg.querySelectorAll('[data-move="room"]').forEach((el) => el.setAttribute("d", room));
-    find("left").querySelector("path").setAttribute("d", outline(twin ? Blowers.maleOutline : Blowers.rootsOutline, scale));
-    find("right").querySelector("path").setAttribute("d", outline(twin ? Blowers.femaleOutline : Blowers.rootsOutline, scale));
-    const sectors = [0, 1].map((side) => Array.from({ length: twin ? 7 : 3 }, () => find(`pockets-${side}`).appendChild(document.createElementNS(SVG, "path"))));
-    // side: 0 left, 1 right
-    const point = (side, r, deg) => [(side ? 1 : -1) * (apart - r * Math.cos(rad(deg))) * scale, -r * Math.sin(rad(deg)) * scale];
-    const sector = (el, side, middle, half, hot, followed) => {
-      const from = Math.max(0, middle - half), to = Math.min(360, middle + half);
-      el.style.display = to > from ? "" : "none";
-      if (to <= from) return;
-      const arc = Array.from({ length: 21 }, (_, i) => point(side, radius[side], from + (to - from) * i / 20));
-      el.setAttribute("d", "M" + [[(side ? 1 : -1) * apart * scale, 0], ...arc].map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z");
-      el.setAttribute("fill", blend(PRESSED.cold, PRESSED.hot, hot));
-      el.setAttribute("opacity", followed ? 1 : 0.3);
-    };
-    const PER = twin ? 16 : 20, dots = makeDots(find("dots"), twin ? 12 * PER : 10 * PER), hash = (i, k) => ((i + 0.5) * k) % 1;
-    dots.forEach((dot) => dot.el.setAttribute("r", 2.7));
-    const warm = (hot) => blend(COLOR.air, "#ff9a5c", hot);
-    const squeezed = (at) => (Blowers.squeeze(at) - 1) / (Blowers.squeeze(SCREW.opens) - 1);
-    const own = (m) => 360 - (360 - m) * 2 / 3; // the female rotor turns slower
-    return seen(svg, (a) => {
-      const t = turns(a), { m } = JOURNEY[twin ? "screw" : "roots"](t);
-      if (!twin) {
-        put(find("left"), `translate(${-apart * scale} 0) rotate(${-(t + 30)})`);
-        put(find("right"), `translate(${apart * scale} 0) rotate(${t - 30})`);
-        [0, 1].forEach((side) => sectors[side].forEach((el, k) => {
-          const middle = (t + 120 * k + 60 * side) % 360;
-          sector(el, side, middle, 60, span(middle, 226, 250), !side && Math.abs(middle - m % 360) < 1);
-        }));
-        dots.forEach((dot, i) => {
-          const n = Math.floor(i / 10), bit = Blowers.rootsAir(t, { side: i % 2 ? 1 : -1, pocket: Math.floor(i / 2) % 5, off: (hash(n, 0.7549) - 0.5) * 50, r: 4.75 + 1.15 * hash(n, 0.5698), s: 0, lane: hash(i, 0.4142) * 2 - 1, back: n >= PER - 6 }, 0);
-          if (!bit) return placeDot(dot, [0, 0], COLOR.air, 0);
-          placeDot(dot, [bit.p[0] * scale, -bit.p[1] * scale], bit.back ? "#ffffff" : warm(bit.hot), bit.show ?? 1);
-        });
-        return;
-      }
-      put(find("left"), `translate(${-apart * scale} 0) rotate(${-(t + 45 + SLICE)})`);
-      put(find("right"), `translate(${apart * scale} 0) rotate(${(t + SLICE) * 2 / 3 - 90})`);
-      const places = [
-        Array.from({ length: 5 }, (_, k) => (t + SLICE + 20 + 90 * k) % 450 - 20),
-        Array.from({ length: 7 }, (_, k) => (t + SLICE - 45 + 200 + 90 * k) % 630 - 200),
-      ];
-      sectors.forEach((list, side) => list.forEach((el, k) => {
-        const middle = places[side][k];
-        if (middle === undefined) return sector(el, side, 400, 0);
-        sector(el, side, side ? own(middle) : middle, side ? 30 : 45, squeezed(middle - SLICE), Math.abs(middle - (side ? m - 45 : m)) < 1);
-      }));
-      // Air comes in from behind and leaves towards you, so the dots grow on their way
-      dots.forEach((dot, i) => {
-        const side = i % 12 < 5 ? 0 : 1, middle = places[side][side ? i % 12 - 5 : i % 12], n = Math.floor(i / 12), at = middle - SLICE;
-        const deg = side ? own(middle) : middle, start = side ? own(-180) : 0, dense = 0.55 * Blowers.squeeze(at), gone = span(at, SCREW.opens + 25, 360 - SLICE);
-        const off = (hash(n, 0.7549) * 2 - 1) * (side ? 14 : 18) * (1 - 0.7 * gone), r = 4.5 + (side ? 1.2 : 1.6) * hash(n, 0.5698);
-        dot.el.setAttribute("r", 2 + 0.7 * span(deg, start + 15, start + 80) + 1.3 * gone);
-        placeDot(dot, point(side, r, deg + off), warm(squeezed(at)), hash(n, 0.618) < dense ? span(deg, start + 15, start + 60) * (1 - span(at, 255, 288)) : 0);
-      });
-    });
-  };
-
-  // How big the followed pocket is and the pressure in it, on its way through
-  const pocketGraph = (svg) => {
-    const find = finder(svg), turns = turnsOf(svg), { seals, opens } = Blowers.SCREW, lanes = { size: [112, 34], press: [252, 172] };
-    const at = (share) => seals + (share - 1) * (opens - seals), ease = (t) => t * t * (3 - 2 * t);
-    const filled = (share) => ease(clamp(share)), left = Blowers.screwSize(opens);
-    const LINES = {
-      size: { roots: (u) => filled(u) * (1 - filled(u - 2)), screw: (u) => u < 1 ? filled(u) : u < 2 ? Blowers.screwSize(at(u)) : left * (1 - (u - 2)) },
-      press: { roots: (u) => ease(span(u, 2, 2.23)), screw: (u) => u < 1 ? 0 : (Blowers.squeeze(at(Math.min(2, u))) - 1) / (Blowers.squeeze(opens) - 1) },
-    };
-    return seen(svg, (a) => {
-      const t = turns(a), wide = svg.clientWidth || 700, x = (u) => 8 + u / 3 * (wide - 16), y = (lane, v) => lanes[lane][0] + (lanes[lane][1] - lanes[lane][0]) * v;
-      svg.setAttribute("viewBox", `0 0 ${wide} 290`);
-      find("grid").setAttribute("d", Object.values(lanes).flat().map((h) => `M8 ${h}H${wide - 8}`).join(""));
-      find("split").setAttribute("d", [1, 2].map((u) => `M${x(u)} 26V258`).join(""));
-      for (const lane in LINES) for (const name in LINES[lane]) {
-        const { share } = JOURNEY[name](t), of = LINES[lane][name];
-        find(`${lane}-${name}`).setAttribute("d", "M" + Array.from({ length: 151 }, (_, i) => `${x(i / 50).toFixed(1)} ${y(lane, of(i / 50)).toFixed(1)}`).join("L"));
-        find(`${lane}-${name}-dot`).setAttribute("cx", x(share));
-        find(`${lane}-${name}-dot`).setAttribute("cy", y(lane, of(share)));
-      }
-      svg.querySelectorAll("[data-share]").forEach((el) => { el.setAttribute("x", x(Number(el.dataset.share))); });
-      svg.querySelectorAll(".tick").forEach((el) => el.setAttribute("x", wide - 10));
-    });
-  };
 
   // Air that leaves a Roots supercharger during one turn, with straight and with twisted lobes
   const outletGraph = (svg) => {
@@ -677,12 +531,12 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
 
   /* ---------- Foot down at 1,500 rpm ---------- */
   // Angles are time, 90 a second. While the driver cruises, a bypass valve lets the air go round, so there is no boost.
-  const FLOOR = { down: 100, up: 640, from: 1500, to: 6500, there: 560 };
+  const FLOOR = { down: 100, up: 640, from: 1500, to: 6000, there: 560 };
   const floored = (() => {
     const now = { fixed: 0, centrifugal: 0 }, list = [];
     for (let i = 0; i <= 720; i++) {
       const on = i >= FLOOR.down && i < FLOOR.up, rpm = FLOOR.from + (FLOOR.to - FLOOR.from) * span(i, FLOOR.down + 8, FLOOR.there) * (1 - span(i, FLOOR.up, 718));
-      now.fixed += ((on ? BOOST.screw(rpm) : 0) - now.fixed) / 9;
+      now.fixed += ((on ? BOOST.rotors(rpm) : 0) - now.fixed) / 9;
       now.centrifugal += ((on ? BOOST.centrifugal(rpm) : 0) - now.centrifugal) / 9;
       list.push({ rpm, ...now });
     }
@@ -698,7 +552,7 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     }
     let turned = 0;
     return (a) => {
-      const by = step(a), now = flooredAt(a), revs = now.rpm / 6500, boost = now[name];
+      const by = step(a), now = flooredAt(a), revs = now.rpm / 6500, boost = now[name], full = clamp(boost / 0.5);
       out("boost-" + name, `${boost.toFixed(2)} bar`);
       if (!svg.getClientRects().length) return;
       turned = (turned + by * (0.4 + 3.4 * revs)) % 360;
@@ -708,16 +562,16 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
         put(find("left"), `translate(${-pitch * 5.6} 0) rotate(${-(turned + 30)})`);
         put(find("right"), `translate(${pitch * 5.6} 0) rotate(${turned - 30})`);
       }
-      const dense = 0.3 + 0.68 * clamp(boost), warm = blend(COLOR.air, "#ff9a5c", 0.8 * clamp(boost));
+      const dense = 0.3 + 0.68 * full, warm = blend(COLOR.air, "#ff9a5c", 0.8 * full);
       flow("in", by * (0.3 + 1.6 * revs), 0.5, COLOR.air);
       flow("out", by * (0.3 + 1.6 * revs), dense, warm);
       flow("store", by * (0.15 + 0.6 * revs), dense, warm);
-      find("store").setAttribute("fill", blend("#14222a", "#8a4a35", 0.85 * clamp(boost)));
+      find("store").setAttribute("fill", blend("#14222a", "#8a4a35", 0.85 * full));
     };
   };
   const floorGraph = (svg) => {
     const find = finder(svg), stage = stageOf(svg), out = outputs(stage), lanes = { rpm: [96, 26], boost: [250, 140] };
-    const lines = { rpm: ["rpm", (p) => p.rpm / 6500], fixed: ["boost", (p) => p.fixed], centrifugal: ["boost", (p) => p.centrifugal] };
+    const lines = { rpm: ["rpm", (p) => p.rpm / FLOOR.to], fixed: ["boost", (p) => p.fixed / 0.5], centrifugal: ["boost", (p) => p.centrifugal / 0.5] };
     const y = (lane, share) => lanes[lane][0] + (lanes[lane][1] - lanes[lane][0]) * share;
     return (a) => {
       const now = flooredAt(a);
@@ -740,18 +594,25 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     };
   };
 
-  // Litres of outside air for each turn of a 2-litre engine. It swallows 1 litre without boost.
-  const perTurn = (list) => {
-    const stage = stageOf(list), out = outputs(stage), bars = [...list.querySelectorAll("[data-litres]")], MOST = 2.1;
-    const draw = () => bars.forEach((bar) => {
-      const { litres: name } = bar.dataset, litres = name === "engine" ? 1 : 1 + BOOST[name](rpmOf(list));
-      bar.style.setProperty("--full", `${(litres / MOST * 100).toFixed(1)}%`);
-      bar.style.setProperty("--one", `${(100 / MOST).toFixed(1)}%`);
-      out("litres-" + name, `${litres.toFixed(2)} L`);
-    });
+  // The sums behind the boost: litres a minute for the rotors, the square of the speed for the wheel
+  const airSums = (box) => {
+    const stage = stageOf(box), out = outputs(stage), bars = [...box.querySelectorAll("[data-bar-of]")], PER_TURN = 1.5, FULL = 6000;
+    const down = (bar) => `${(Math.floor(bar * 100 + 0.001) / 100).toFixed(2)} bar`;
+    const draw = () => {
+      const rpm = rpmOf(box), speed = rpm / FULL, litres = { needs: rpm, gets: rpm * PER_TURN }, shares = { speed, pressure: speed ** 2 };
+      const full = { needs: speed / PER_TURN, gets: speed, ...shares };
+      bars.forEach((bar) => bar.style.setProperty("--full", `${(full[bar.dataset.barOf] * 100).toFixed(1)}%`));
+      for (const name in litres) {
+        out(name, `${litres[name].toLocaleString("en")} L/min`);
+        out(name + "-sum", litres[name].toLocaleString("en"));
+      }
+      for (const name in shares) [name, name + "-sum"].forEach((n) => out(n, `${Math.round(shares[name] * 100)}%`));
+      out("boost-rotors", down(BOOST.rotors(rpm)));
+      out("boost-wheel", down(BOOST.centrifugal(rpm)));
+    };
     stage.addEventListener("redraw", draw);
     draw();
-    return () => {};
+    return () => {}; // only changes with the slider
   };
 
   /* ---------- Boost against engine speed ---------- */
@@ -844,9 +705,9 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     kinds: {
       "boost-map": boostMap, "press-graph": pressGraph, "dump-valve": dumpValve, cooler,
       "rev-meter": revMeter, parcel, "anti-lag": antiLag, "lag-graph": lagGraph,
-      turbine, manifold, wastegate, "boost-graph": boostGraph,
-      machine, "front-view": frontView, "pocket-graph": pocketGraph, "outlet-graph": outletGraph,
-      charge, "floor-graph": floorGraph, "per-turn": perTurn,
+      manifold, wastegate, "boost-graph": boostGraph,
+      machine, "outlet-graph": outletGraph,
+      charge, "floor-graph": floorGraph, "air-sums": airSums,
     },
     panels: { settings },
   };

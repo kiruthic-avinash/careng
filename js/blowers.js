@@ -1,5 +1,5 @@
-// The superchargers on forced-induction.html: their shapes, the way the air moves through them, and the
-// 3D view (js/boost-drawings.js draws the flat front views from the same shapes and sums).
+// The superchargers on forced-induction.html: their shapes, the way the air moves through them, and the 3D view.
+// js/turbos.js adds the turbos, and js/boost-drawings.js uses the Roots shape and flow for its flat drawings.
 // Lengths are centimetres: x across, y up, z along the shafts (front is +). Every angle of a pocket of air
 // is counted from the place where the two rotors meet, over the top, round the outside and back.
 const Blowers = (() => {
@@ -288,10 +288,16 @@ const Blowers = (() => {
       if (far > 0.5) discard;
       gl_FragColor = vec4(far > 0.37 ? color * 0.45 : color, 1.0);
     }`];
-  // turnOf gives the degrees the rotors have turned, so every drawing of a stage keeps in step.
-  const view3d = (canvas, rpmOf, turnOf) => {
+  // A model holds parts, see-through shells, and dots of air. Optional for a part: at (its place), axis, turn (degrees
+  // for a shaft angle and engine speed), tint (its colour at an engine speed), alpha. drive(a) gives the degrees the
+  // rotors have turned, so every drawing of a stage keeps in step, and by, the time passed since the last picture.
+  const swung = ([x, y, z], [u, v, w], a) => {
+    const c = Math.cos(a), s = Math.sin(a), d = (u * x + v * y + w * z) * (1 - c);
+    return [x * c + (v * z - w * y) * s + u * d, y * c + (w * x - u * z) * s + v * d, z * c + (u * y - v * x) * s + w * d];
+  };
+  const view3d = (canvas, rpmOf, drive) => {
     const model = MODELS[canvas.dataset.model](), camera = { ...model.look }, stage = canvas.closest(".stage");
-    const looks = [...stage.querySelectorAll("[data-look]")], pieces = [...model.parts, model.shell], air = new Float32Array(model.count * 6);
+    const shells = model.shells ?? [model.shell], looks = [...stage.querySelectorAll("[data-look]")], pieces = [...model.parts, ...shells], air = new Float32Array(model.count * 6);
     let gl = null, solid, plain, dots, airBuffer, turned = 0, view = null, middle, moving = 0;
 
     const setUp = () => {
@@ -299,20 +305,23 @@ const Blowers = (() => {
       if (!gl) return;
       ({ solid, plain } = programs(gl));
       dots = compile(gl, ...DOTS);
+      const made = new Map(); // parts of the same shape share it
       pieces.forEach((piece) => {
-        piece.buffers = ["fill", "lines"].map((key) => {
+        if (!made.has(piece.shape)) made.set(piece.shape, ["fill", "lines"].map((key) => {
           const buffer = gl.createBuffer();
           gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(piece.shape[key]), gl.STATIC_DRAW);
           return buffer;
-        });
+        }));
+        piece.buffers = made.get(piece.shape);
       });
       airBuffer = gl.createBuffer();
       gl.enable(gl.DEPTH_TEST);
       gl.polygonOffset(1, 1);
       gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     };
-    const swingOf = (piece) => (piece.turn ? piece.turn(turned) * RAD : 0);
+    const swingOf = (piece) => (piece.turn ? piece.turn(turned, rpmOf(canvas)) * RAD : 0);
+    const placeOf = ({ at: [x, y, z = 0] = [0, 0] }) => [x, y, z], AXIS = [0, 0, 1];
 
     const paint = () => {
       if (!gl || !canvas.clientWidth || !canvas.clientHeight) return;
@@ -323,8 +332,8 @@ const Blowers = (() => {
       const ready = (kind, piece, which) => {
         bind(gl, kind, piece.buffers[which], !which, !which);
         gl.uniformMatrix4fv(kind.at.view, false, view.matrix);
-        gl.uniform3f(kind.at.shift, ...(piece.at ?? [0, 0]), 0);
-        gl.uniform3f(kind.at.axis, 0, 0, 1);
+        gl.uniform3f(kind.at.shift, ...placeOf(piece));
+        gl.uniform3f(kind.at.axis, ...(piece.axis ?? AXIS));
         gl.uniform1f(kind.at.swing, swingOf(piece));
       };
       const fill = (piece, color, alpha) => {
@@ -338,9 +347,10 @@ const Blowers = (() => {
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.enable(gl.CULL_FACE);
       gl.cullFace(gl.FRONT);
-      fill(model.shell, INSIDE, 1);
+      shells.forEach((shell) => fill(shell, shell.inside ? rgb(shell.inside) : INSIDE, 1));
       gl.disable(gl.CULL_FACE);
-      model.parts.forEach((piece) => fill(piece, rgb(piece.color), 1));
+      const colorOf = (piece) => rgb(piece.tint?.(rpmOf(canvas)) ?? piece.color);
+      model.parts.forEach((piece) => { if (!piece.alpha) fill(piece, colorOf(piece), 1); });
       gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.enable(gl.BLEND);
       model.parts.forEach((piece) => {
@@ -355,7 +365,7 @@ const Blowers = (() => {
         if (model.squared && scatter(i, 0.4451) > 0.5 + 0.5 * boost) continue;
         const bit = model.air(i, turned);
         if (!bit) continue;
-        const tone = bit.back ? WHITE : [0, 1, 2].map((k) => mix(COLD[k], HOT[k], bit.hot * boost));
+        const tone = bit.color ?? (bit.back ? WHITE : [0, 1, 2].map((k) => mix(COLD[k], HOT[k], bit.hot * boost)));
         air.set(bit.p, n * 6);
         air.set(tone, n * 6 + 3);
         n++;
@@ -369,13 +379,16 @@ const Blowers = (() => {
       gl.drawArrays(gl.POINTS, 0, n);
 
       gl.depthMask(false);
+      model.parts.forEach((piece) => { if (piece.alpha) fill(piece, colorOf(piece), piece.alpha); });
       gl.enable(gl.CULL_FACE);
       gl.cullFace(gl.BACK);
-      fill(model.shell, GLASS, 0.13);
+      shells.forEach((shell) => fill(shell, shell.glass ? rgb(shell.glass) : GLASS, 0.13));
       gl.disable(gl.CULL_FACE);
-      ready(plain, model.shell, 1);
-      gl.uniform4f(plain.at.color, 0.72, 0.85, 0.89, 0.5);
-      gl.drawArrays(gl.LINES, 0, model.shell.shape.lines.length / 3);
+      shells.forEach((shell) => {
+        ready(plain, shell, 1);
+        gl.uniform4f(plain.at.color, 0.72, 0.85, 0.89, 0.5);
+        gl.drawArrays(gl.LINES, 0, shell.shape.lines.length / 3);
+      });
       gl.depthMask(true);
       gl.disable(gl.BLEND);
     };
@@ -386,13 +399,11 @@ const Blowers = (() => {
       const dx = (px - box.left - box.width / 2) * view.perPixel, dy = (box.top + box.height / 2 - py) * view.perPixel;
       const to = middle.map((v, k) => v + right[k] * dx + up[k] * dy), d = to.map((v, k) => v - view.eye[k]);
       const distance = (piece) => {
-        const [x, y] = piece.at ?? [0, 0], [c, s] = [Math.cos(swingOf(piece)), Math.sin(swingOf(piece))];
-        const back = ([a, b, z]) => [a * c + b * s, b * c - a * s, z];
-        return hit(piece.shape.fill, back([view.eye[0] - x, view.eye[1] - y, view.eye[2]]), back(d));
+        const place = placeOf(piece), back = (p) => swung(p, piece.axis ?? AXIS, -swingOf(piece));
+        return hit(piece.shape.fill, back(view.eye.map((v, k) => v - place[k])), back(d));
       };
-      let best = null, nearest = Infinity;
-      for (const piece of model.parts) { const far = distance(piece); if (far < nearest) { nearest = far; best = piece.name; } }
-      return best ?? (distance(model.shell) < Infinity ? model.shell.name : null);
+      const nearest = (list) => list.reduce((best, piece) => { const far = distance(piece); return far < best.far ? { far, name: piece.name } : best; }, { far: Infinity, name: null }).name;
+      return nearest(model.parts) ?? nearest(shells);
     };
     orbit(canvas, camera, paint, nameAt);
 
@@ -426,10 +437,14 @@ const Blowers = (() => {
         setUp();
         if (!gl) canvas.parentElement.classList.add("no-3d");
       }
-      turned = wrap(turnOf(a), model.turns);
+      const now = drive(a);
+      turned = wrap(now.turned, model.turns);
+      model.advance?.(now.by, turned, rpmOf(canvas));
       paint();
     };
   };
 
-  return { ROOTS, SCREW, rootsOutline, maleOutline, femaleOutline, bores, rootsAir, screwSize, squeeze, FLOWS, view3d };
+  return { ROOTS, rootsOutline, bores, FLOWS, view3d,
+    // For js/turbos.js: a turbo's compressor is the same wheel and channel as a centrifugal supercharger
+    MODELS, SNAIL, SKINS, channel, cover, windAir, wheelShape, snailShape, polar, range, scatter, mix, ease, span, wrap };
 })();

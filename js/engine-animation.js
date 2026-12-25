@@ -1947,7 +1947,7 @@
       cycle: Number(button.dataset.cycle),
       stop: Number(button.dataset.stop),
     }));
-    const playButton = stage.querySelector(".play");
+    const playButton = stage.querySelector(".play"); // missing where nothing moves by itself
     const speed = stage.querySelector(".speed");
     const angleSlider = stage.querySelector(".angle"); // only where the crank can be turned by hand
     const graphs = stage.querySelectorAll("[data-scrub]");
@@ -1984,10 +1984,10 @@
       }
       playing = on;
       stage.classList.toggle("is-playing", on);
-      playButton.textContent = on ? "Pause" : "Play";
+      if (playButton) playButton.textContent = on ? "Pause" : "Play";
     };
 
-    playButton.addEventListener("click", () => play(!playing));
+    playButton?.addEventListener("click", () => play(!playing));
     const turnTo = (deg) => {
       play(false);
       angle = deg;

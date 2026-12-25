@@ -364,59 +364,134 @@
     </section>
 
     <section class="chapter" id="turbochargers" aria-labelledby="turbochargers-title" hidden>
-      <div class="stage boost" data-type="fixed" data-rpm="2000" data-pace="1">
+      <div class="boost-intro boost setups-intro">
+        <h2 id="turbochargers-title">Types of turbocharger</h2>
+        <p>Every turbo has the same three parts. The types differ mainly in how they feed the exhaust to the turbine. The aim is always the same: quick boost at low revs without choking the engine at high revs.</p>
+        <div class="why">
+          <div>
+            <h3>The hot side</h3>
+            <p>Exhaust blows on the turbine wheel and spins it. In the models this side is brown, and the exhaust is orange.</p>
+          </div>
+          <div>
+            <h3>The cold side</h3>
+            <p>The compressor wheel sucks in fresh air and squeezes it into the engine. This side is grey, and the air is blue.</p>
+          </div>
+          <div>
+            <h3>The middle</h3>
+            <p>One shaft joins the two wheels, so they always spin together. It runs in bearings inside its own housing.</p>
+          </div>
+        </div>
+        <p class="aside">You can drag the models to look at them from any side. Real turbos spin far faster. Each type also needs a limit on its boost, usually a <a href="#wastegates">wastegate</a>. It is left out here and has its own section below.</p>
+      </div>
+
+      <div class="stage boost machine" id="fixed-geometry" data-rpm="2500" data-pace="1" data-turbo="fixed">
         <div class="intro">
-          <h2 id="turbochargers-title">Types of turbocharger</h2>
-          <p>In every turbo, exhaust spins a turbine wheel. It shares a shaft with a compressor wheel that squeezes the fresh air. The types differ mainly in how they feed the exhaust to the turbine. The aim is always the same: quick boost at low revs without choking the engine at high revs.</p>
+          <h3>Fixed geometry</h3>
+          <p>The standard turbo. Its shape never changes, so the exhaust takes the same path at every engine speed.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="fixed" tabindex="0" role="img" aria-label="A fixed geometry turbocharger, with see-through housings, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the gas</h4>
+            <ol class="plain-steps">
+              <li><b>Exhaust comes in</b> at the bottom and runs into a channel shaped like a snail shell.</li>
+              <li><b>The channel gets narrower</b> as it goes round. So the gas keeps its speed and reaches the wheel evenly from all sides.</li>
+              <li><b>It blows inwards onto the blades</b>, spins the turbine wheel and leaves through the middle.</li>
+              <li><b>The shaft turns the compressor wheel</b> at the other end. That wheel pulls in fresh air, shown in blue, and throws it outwards into its own channel.</li>
+            </ol>
+          </div>
         </div>
         <div class="controls" data-kind="settings">
-          <div class="chips row" role="group" aria-label="Type">
-            <button type="button" class="chip" data-choose="type:fixed" aria-pressed="false">Fixed geometry</button>
-            <button type="button" class="chip" data-choose="type:twin" aria-pressed="false">Twin-scroll</button>
-            <button type="button" class="chip" data-choose="type:vgt" aria-pressed="false">Variable geometry</button>
-            <button type="button" class="chip" data-choose="type:switched" aria-pressed="false">Variable twin-scroll</button>
-            <button type="button" class="chip" data-choose="type:electric" aria-pressed="false">Electrically assisted</button>
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.72 0.24" aria-pressed="true">Exhaust side</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">Into the turbine</button>
+            <button type="button" class="chip" data-look="1.5708 0" aria-pressed="false">From the side</button>
+            <button type="button" class="chip" data-look="2.45 0.24" aria-pressed="false">Air side</button>
           </div>
           <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
           <button type="button" class="play">Pause</button>
         </div>
-        <div class="type-body">
-          <svg class="turbine-view" data-engine="turbine" viewBox="0 8 350 300" role="group" aria-label="Turbine housing seen from the end of the shaft, animated">
-            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><path class="hot" d="M0 298L200 298L219.2 295.5L237.7 290.6L255.2 283.3L271.5 273.9L286.4 262.5L299.4 249.4L310.6 234.9L319.7 219.1L326.5 202.4L331.1 185.1L333.3 167.6L333.3 150L330.9 132.8L326.4 116.1L319.7 100.4L311.2 85.8L300.9 72.6L289 61L275.9 51.1L261.7 43.1L246.8 37.1L231.3 33.1L215.6 31.3L200 31.5L184.7 33.7L170 37.9L156 43.9L143.2 51.6L131.6 60.8L121.4 71.4L112.8 83.1L105.8 95.6L100.7 108.9L97.3 122.5L95.9 136.3L96.2 150L98.3 163.4L102.1 176.2L107.5 188.3L114.3 199.5L122.5 209.5L131.8 218.2L142 225.5L153 231.4L158 218H0Z"/></g>
-            <path class="bay-floor" d="M0 288L200 288L217.9 285.6L235.1 280.9L251.4 274.1L266.5 265.3L280.3 254.6L292.4 242.4L302.7 228.8L311 214.1L317.3 198.6L321.4 182.5L323.4 166.3L323.3 150L321 134.1L316.7 118.7L310.5 104.2L302.5 90.8L292.9 78.7L282 68L269.8 59L256.7 51.7L242.9 46.3L228.7 42.8L214.3 41.2L200 41.5L186 43.6L172.5 47.5L159.9 53.1L148.2 60.2L137.7 68.8L128.5 78.5L120.7 89.2L114.5 100.6L109.9 112.7L107 125.1L105.8 137.6L106.2 150L108.2 162.1L111.7 173.6L116.7 184.5L123 194.5L130.4 203.4L138.9 211.1L148.1 217.6L158 222.7L158 228H0Z"/><circle class="bay-floor" cx="200" cy="150" r="80"/>
-            <g class="gas" data-move="dots"></g>
-            <g data-tag="Dividing wall" role="img" aria-label="Dividing wall" data-when="type:twin"><path class="divider" d="M0 258L200 258L207 257.1L213.9 255.8L220.7 254L227.3 251.8L233.7 249.1L239.8 246.1L245.7 242.7L251.4 239L256.7 234.9L261.7 230.5L266.4 225.7L270.8 220.8L274.8 215.6L278.4 210.1L281.6 204.5L284.4 198.7L286.8 192.8L288.8 186.8L290.4 180.7L291.6 174.5L292.3 168.4L292.7 162.2L292.6 156.1L292.2 150L291.3 144L290.1 138.1L288.5 132.4L286.5 126.8L284.2 121.4L281.5 116.2L278.5 111.3L275.3 106.5L271.7 102.1L267.9 97.9L263.9 94L259.6 90.4L255.1 87.1L250.5 84.2L245.7 81.6L240.8 79.3L235.8 77.4L230.7 75.8L225.6 74.6L220.4 73.7"/></g>
-            <g data-tag="Dividing wall" role="img" aria-label="Dividing wall" data-when="type:switched"><path class="divider" d="M0 258H122M174 258L200 258L207 257.1L213.9 255.8L220.7 254L227.3 251.8L233.7 249.1L239.8 246.1L245.7 242.7L251.4 239L256.7 234.9L261.7 230.5L266.4 225.7L270.8 220.8L274.8 215.6L278.4 210.1L281.6 204.5L284.4 198.7L286.8 192.8L288.8 186.8L290.4 180.7L291.6 174.5L292.3 168.4L292.7 162.2L292.6 156.1L292.2 150L291.3 144L290.1 138.1L288.5 132.4L286.5 126.8L284.2 121.4L281.5 116.2L278.5 111.3L275.3 106.5L271.7 102.1L267.9 97.9L263.9 94L259.6 90.4L255.1 87.1L250.5 84.2L245.7 81.6L240.8 79.3L235.8 77.4L230.7 75.8L225.6 74.6L220.4 73.7"/></g>
-            <g data-tag="Scroll gate" role="img" aria-label="Scroll gate" data-when="type:switched"><g transform="translate(174 258)"><g data-move="switch"><path class="paint" d="M0 -3.5H-52V3.5H0Z"/><circle class="alloy" r="5"/></g></g></g>
-            <g data-tag="Vanes" role="img" aria-label="Vanes" data-when="type:vgt"><g transform="translate(271.3 160) rotate(-82)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(256.7 194.3) rotate(-52)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(227 216.8) rotate(-22)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(190 221.3) rotate(8)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(155.7 206.7) rotate(38)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(133.2 177) rotate(68)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(128.7 140) rotate(98)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(143.3 105.7) rotate(128)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(173 83.2) rotate(158)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(210 78.7) rotate(188)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(244.3 93.3) rotate(218)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(266.8 123) rotate(248)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g></g>
-            <g transform="translate(200 150)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="wheel"><circle class="wheel-plate" r="60"/><path class="blades warm" stroke-width="6" d="M15,0Q36.9,2.6 46.5,36.3M10.6,10.6Q24.3,27.9 7.2,58.6M0,15Q-2.6,36.9 -36.3,46.5M-10.6,10.6Q-27.9,24.3 -58.6,7.2M-15,0Q-36.9,-2.6 -46.5,-36.3M-10.6,-10.6Q-24.3,-27.9 -7.2,-58.6M0,-15Q2.6,-36.9 36.3,-46.5M10.6,-10.6Q27.9,-24.3 58.6,-7.2"/><circle class="warm-fill" r="16.8"/></g></g></g>
-            <g data-tag="Electric motor" role="img" aria-label="Electric motor" data-when="type:electric"><g transform="translate(200 150)" class="motor" data-move="motor"><circle class="bay-floor" r="27"/><path class="windings" d="M20.7 3.3A21 21 0 0 1 13.2 16.3M7.5 19.6A21 21 0 0 1 -7.5 19.6M-13.2 16.3A21 21 0 0 1 -20.7 3.3M-20.7 -3.3A21 21 0 0 1 -13.2 -16.3M-7.5 -19.6A21 21 0 0 1 7.5 -19.6M13.2 -16.3A21 21 0 0 1 20.7 -3.3"/><circle class="alloy" r="11"/></g></g>
-          </svg>
+        <div class="why">
           <div>
-            <div class="swap" aria-live="polite">
-              <div data-about="type:fixed"><h3>Fixed geometry</h3><p>The standard turbo. Its shape never changes, so the exhaust takes the same path at every engine speed.</p><ul class="marks good"><li>Simple, tough and cheap.</li></ul><ul class="marks bad"><li>The size is a compromise. A small one spools quickly but chokes the engine at high revs, and a big one is slow to wake up.</li></ul><p class="found">Found in: Volkswagen Golf GTI</p></div>
-              <div data-about="type:twin"><h3>Twin-scroll</h3><p>The turbine housing is divided. Exhaust pulses from different cylinders stay separate, so they don't disturb each other and hit the wheel harder. The <a href="#exhaust-pulses">two manifolds</a> further down show why.</p><ul class="marks good"><li>Spools faster than a fixed turbo of the same size.</li></ul><ul class="marks bad"><li>Needs a matching exhaust manifold.</li><li>The dividing wall gets in the way a little at high revs.</li></ul><p class="found">Found in: BMW 335i (2010)</p></div>
-              <div data-about="type:vgt"><h3>Variable geometry</h3><p>Also called VGT or VNT. Movable vanes around the wheel change the angle and speed of the exhaust. Nearly closed at low revs, they make a fast jet. Open at high revs, they let everything through.</p><ul class="marks good"><li>Good boost over a wide range of revs.</li><li>Often needs no wastegate.</li></ul><ul class="marks bad"><li>More parts, and soot can make the vanes stick.</li><li>Petrol exhaust is hotter, so the vanes need costly metal. That's why it is very common on diesels and rarer on petrol engines.</li></ul><p class="found">Found in: Most modern diesels, Porsche 911 Turbo (2006)</p></div>
-              <div data-about="type:switched"><h3>Variable twin-scroll</h3><p>A twin-scroll with a gate in front of one scroll. At low revs the gate is shut, so the exhaust from both passages has to squeeze through the other scroll. That speeds the gas up and gets the wheel spinning early. Once the turbo has spooled up, the gate opens and the gas flows through both.</p><ul class="marks good"><li>Quick spool and better flow at high revs.</li></ul><ul class="marks bad"><li>One more moving part in very hot gas.</li><li>Less common, so parts are harder to find.</li></ul><p class="found">Found in: Rare in road cars</p></div>
-              <div data-about="type:electric"><h3>Electrically assisted</h3><p>Also called an e-turbo. A motor on the turbo's shaft spins it up before there is enough exhaust.</p><ul class="marks good"><li>Nearly no lag.</li><li>Some can also make electricity from spare exhaust.</li></ul><ul class="marks bad"><li>Costly and complex.</li><li>Usually needs a supply of 48 V or more.</li></ul><p class="found">Found in: Mercedes-AMG SL 43 (2022), Porsche 911 GTS (2024)</p></div>
-            </div>
-            <h3 class="graph-name">Boost against engine speed</h3>
-            <p class="probe-line">At <output data-out="rpm"></output>: <b class="c-r"><output data-out="chosen"></output></b>. The grey lines are the other types.</p>
-            <svg class="graph revs-graph" data-engine="boost-graph" data-lines="fixed twin vgt switched electric" data-top="1.15" data-by="type" role="img" aria-label="Graph: how much boost each type of turbo makes at each engine speed">
-              <path class="grid" data-move="grid" d=""/>
-              <g><path class="curve turbo" data-move="fixed" d=""/><path class="curve turbo" data-move="twin" d=""/><path class="curve turbo" data-move="vgt" d=""/><path class="curve turbo" data-move="switched" d=""/><path class="curve turbo" data-move="electric" d=""/></g>
-              <path class="now" data-move="now" d=""/>
-              <circle class="turbo" data-move="fixed-dot" r="6"/><circle class="turbo" data-move="twin-dot" r="6"/><circle class="turbo" data-move="vgt-dot" r="6"/><circle class="turbo" data-move="switched-dot" r="6"/><circle class="turbo" data-move="electric-dot" r="6"/>
-              <text data-bar="0">0</text><text data-bar="0.5">0.5</text><text data-bar="1">1 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text>
-            </svg>
+            <h4>Why there is lag</h4>
+            <p>At low revs the engine makes little exhaust, so the wheel turns too slowly to build boost. When you press the pedal, the wheel first has to speed up. That wait is called turbo lag.</p>
+          </div>
+          <div>
+            <h4>Why the size matters</h4>
+            <p>A small housing makes the gas fast, so the wheel spins up early. But at high revs it can't let enough gas through. A big one flows well at high revs, but wakes up late.</p>
+          </div>
+          <div>
+            <h4>Why it needs oil</h4>
+            <p>A small turbo can spin more than 200,000 times a minute. In most turbos the shaft floats on a thin film of oil in its bearings, which also carries heat away.</p>
           </div>
         </div>
-        <div class="pulses" id="exhaust-pulses" data-when="type:twin">
-          <h3>Why the exhaust manifold is divided too</h3>
-          <p>The manifold is the set of pipes from the cylinders to the turbo. This engine fires in the order <span class="whole">1-3-4-2</span>. Each time an exhaust valve opens, the gas shoots out in a strong pulse. At that moment the cylinder before it is still pushing out its last exhaust, with its own valve still open.</p>
-          <div class="duo">
-            <div>
-              <h4>One shared pipe</h4>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Simple, tough and cheap.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>The size is a compromise. A small one spools quickly but chokes the engine at high revs, and a big one is slow to wake up.</li></ul></div>
+        </div>
+        <p class="found">Found in: Volkswagen Golf GTI</p>
+      </div>
+
+      <div class="stage boost machine" id="twin-scroll" data-rpm="2500" data-pace="1" data-turbo="twin">
+        <div class="intro">
+          <h3>Twin-scroll</h3>
+          <p>A wall splits the turbine housing into two channels, side by side. Each one is fed by half of the cylinders. The fresh air side is the same as in a fixed turbo.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="twin" tabindex="0" role="img" aria-label="A twin-scroll turbocharger, with see-through housings, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the gas</h4>
+            <ol class="plain-steps">
+              <li><b>The inlet has two openings.</b> One half of the cylinders feeds the orange gas, the other half feeds the pink gas.</li>
+              <li><b>The pulses take turns.</b> While one channel gets a strong push of gas, the other is quiet.</li>
+              <li><b>Both channels run all the way round</b> the wheel, with the wall between them. Each blows on its own half of the blade's width.</li>
+              <li><b>The gas only mixes in the wheel</b>, where it can no longer disturb the cylinders.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.72 0.24" aria-pressed="true">Exhaust side</button>
+            <button type="button" class="chip" data-look="1.35 0.05" aria-pressed="false">Into the inlet</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">Into the turbine</button>
+            <button type="button" class="chip" data-look="2.45 0.24" aria-pressed="false">Air side</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Why the pulses stay apart</h4>
+            <p>In a shared pipe, a new pulse runs into the gas of the cylinder before it. The <a href="#exhaust-pulses">two manifolds</a> below show what happens then.</p>
+          </div>
+          <div>
+            <h4>Why it spools sooner</h4>
+            <p>Each pulse arrives at full strength in a narrow channel. Strong, separate pushes spin the wheel up better than one weak, steady flow.</p>
+          </div>
+          <div>
+            <h4>Why it gives up a little at the top</h4>
+            <p>The wall takes up space and the gas rubs along it. At high revs, when there is a lot of gas, that slows the flow slightly.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Spools faster than a fixed turbo of the same size.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Needs a matching exhaust manifold.</li><li>The dividing wall gets in the way a little at high revs.</li></ul></div>
+        </div>
+        <p class="found">Found in: BMW 335i (2010)</p>
+      </div>
+
+      <div class="stage boost machine pulses" id="exhaust-pulses" data-pace="1">
+        <h3>Why the exhaust manifold is divided too</h3>
+        <p>A twin-scroll turbo only works well if its exhaust arrives in two separate pipes. The manifold is the set of pipes from the cylinders to the turbo. This engine fires in the order <span class="whole">1-3-4-2</span>. Each time an exhaust valve opens, the gas shoots out in a strong pulse. At that moment the cylinder before it is still pushing out its last exhaust, with its own valve still open.</p>
+        <div class="duo">
+          <div>
+            <h4>One shared pipe</h4>
               <svg class="map-view" data-engine="manifold" viewBox="0 28 440 232" role="group" aria-label="Shared exhaust manifold with a normal turbine, seen from above, animated">
                 <g data-tag="Shared pipe" role="img" aria-label="Shared pipe"><path class="duct hot-duct" stroke-width="27" d="M380 100V210H60M182 100V210M248 100V210M314 100V210"/><path class="duct" stroke-width="18" d="M380 100V210H60M182 100V210M248 100V210M314 100V210"/></g>
                 <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M148 36H414V112H148Z"/></g>
@@ -434,10 +509,10 @@
                 <g transform="translate(54 210)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="wheel"><circle class="wheel-plate" r="33"/><path class="blades warm" stroke-width="3.3" d="M8.3,0Q20.1,1.4 25.2,19.7M5.8,5.8Q13.2,15.2 3.9,31.8M0,8.3Q-1.4,20.1 -19.7,25.2M-5.8,5.8Q-15.2,13.2 -31.8,3.9M-8.3,0Q-20.1,-1.4 -25.2,-19.7M-5.8,-5.8Q-13.2,-15.2 -3.9,-31.8M0,-8.3Q1.4,-20.1 19.7,-25.2M5.8,-5.8Q15.2,-13.2 31.8,-3.9"/><circle class="warm-fill" r="9.2"/></g></g></g>
                 <g data-tag="Collision" role="img" aria-label="Collision"><path class="flash" data-move="burst" opacity="0" d="M17 0L7.4 3.1L12 12L3.1 7.4L0 17L-3.1 7.4L-12 12L-7.4 3.1L-17 0L-7.4 -3.1L-12 -12L-3.1 -7.4L0 -17L3.1 -7.4L12 -12L7.4 -3.1Z"/></g>
               </svg>
-              <p class="reading"><span>The new pulse collides with the weak flow from the cylinder before. It pushes gas back into that cylinder, shown in white. This backflow leaves less room for fresh air, and the pulse reaches the wheel weaker.</span></p>
-            </div>
-            <div>
-              <h4>Divided for a twin-scroll</h4>
+            <p class="reading"><span>The new pulse collides with the weak flow from the cylinder before. It pushes gas back into that cylinder, shown in white. This backflow leaves less room for fresh air, and the pulse reaches the wheel weaker.</span></p>
+          </div>
+          <div>
+            <h4>Divided for a twin-scroll</h4>
               <svg class="map-view" data-engine="manifold" data-divided viewBox="0 28 440 232" role="group" aria-label="Divided exhaust manifold with a twin-scroll turbine, seen from above, animated">
                 <g data-tag="Inner pipe" role="img" aria-label="Inner pipe"><path class="duct hot-duct" stroke-width="27" d="M314 100V184H60M248 100V184"/><path class="duct" stroke-width="18" d="M314 100V184H60M248 100V184"/></g>
                 <g data-tag="Outer pipe" role="img" aria-label="Outer pipe"><path class="duct hot-duct" stroke-width="27" d="M380 100V236H60M182 100V236"/><path class="duct" stroke-width="18" d="M380 100V236H60M182 100V236"/></g>
@@ -455,11 +530,191 @@
                 <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(380 107)"><g data-move="valve-3"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
                 <g transform="translate(54 210)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="wheel"><circle class="wheel-plate" r="33"/><path class="blades warm" stroke-width="3.3" d="M8.3,0Q20.1,1.4 25.2,19.7M5.8,5.8Q13.2,15.2 3.9,31.8M0,8.3Q-1.4,20.1 -19.7,25.2M-5.8,5.8Q-15.2,13.2 -31.8,3.9M-8.3,0Q-20.1,-1.4 -25.2,-19.7M-5.8,-5.8Q-13.2,-15.2 -3.9,-31.8M0,-8.3Q1.4,-20.1 19.7,-25.2M5.8,-5.8Q15.2,-13.2 31.8,-3.9"/><circle class="warm-fill" r="9.2"/></g></g></g>
               </svg>
-              <p class="reading"><span>Cylinders 1 and 4 share one pipe, and 2 and 3 share the other. Two cylinders on the same pipe now fire half a cycle apart, so their pulses never meet. Nothing flows back, and each pulse hits the wheel at full strength.</span></p>
-            </div>
+            <p class="reading"><span>Cylinders 1 and 4 share one pipe, and 2 and 3 share the other. Two cylinders on the same pipe now fire half a cycle apart, so their pulses never meet. Nothing flows back, and each pulse hits the wheel at full strength.</span></p>
           </div>
         </div>
-        <p class="aside">Every type here also needs a limit on its boost, usually a <a href="#wastegates">wastegate</a>. It is left out of these drawings and has its own section below. The curves show typical shapes for turbos of similar size, not measurements. Here each scroll of a divided housing feeds its own half of the wheel. In many turbos the two scrolls sit side by side instead. The electric motor really sits on the shaft behind the wheel.</p>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+        </div>
+      </div>
+
+      <div class="stage boost machine" id="variable-geometry" data-rpm="1500" data-pace="1" data-turbo="vgt">
+        <div class="intro">
+          <h3>Variable geometry</h3>
+          <p>Also called VGT or VNT. A ring of movable vanes sits around the turbine wheel. They change the angle and the speed of the exhaust. Move the slider and watch them turn.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="vgt" tabindex="0" role="img" aria-label="A variable geometry turbocharger, with see-through housings, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the gas</h4>
+            <ol class="plain-steps">
+              <li><b>Exhaust fills the channel</b> around the ring of vanes, shown in yellow.</li>
+              <li><b>It has to squeeze between two vanes</b> to reach the wheel.</li>
+              <li><b>At low revs the vanes are nearly closed.</b> The gaps are narrow, so the gas shoots through fast and hits the wheel almost along its rim. That spins it hard.</li>
+              <li><b>At high revs the vanes open.</b> The gaps are wide and let all the gas through.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.72 0.24" aria-pressed="true">Exhaust side</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">Into the turbine</button>
+            <button type="button" class="chip" data-look="0.4 -0.9" aria-pressed="false">From below</button>
+            <button type="button" class="chip" data-look="2.45 0.24" aria-pressed="false">Air side</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Like a thumb over a hose</h4>
+            <p>Cover part of the end of a garden hose and the water shoots out faster. The vanes do the same to the exhaust. The turbo acts like a small one at low revs and a big one at high revs.</p>
+          </div>
+          <div>
+            <h4>What moves the vanes</h4>
+            <p>They are all linked to one ring. An electric motor or a vacuum unit turns the ring, and all the vanes move together.</p>
+          </div>
+          <div>
+            <h4>Why diesels use it most</h4>
+            <p>Diesel exhaust is cooler. Petrol exhaust is so hot that the vanes need costly metal.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Good boost over a wide range of revs.</li><li>Often needs no wastegate.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>More parts, and soot can make the vanes stick.</li><li>Costly on petrol engines.</li></ul></div>
+        </div>
+        <p class="found">Found in: Most modern diesels, Porsche 911 Turbo (2006)</p>
+      </div>
+
+      <div class="stage boost machine" id="variable-twin-scroll" data-rpm="2000" data-pace="1" data-turbo="switched">
+        <div class="intro">
+          <h3>Variable twin-scroll</h3>
+          <p>A twin-scroll with a gate in front of one of its channels. Move the slider and watch the yellow gate.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="switched" tabindex="0" role="img" aria-label="A variable twin-scroll turbocharger, with see-through housings, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the gas</h4>
+            <ol class="plain-steps">
+              <li><b>The wall splits the gas from the start</b>, before the gate as well as after it.</li>
+              <li><b>At low revs the gate is shut.</b> It swings across the back channel and leads the pink gas through a gap in the wall, into the front channel.</li>
+              <li><b>All the gas now squeezes through one channel.</b> It has to move faster, so the wheel spins up early.</li>
+              <li><b>Once the turbo has spooled up, the gate opens.</b> It swings back into line with the wall and closes the gap. The gas flows through both channels again.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.72 0.24" aria-pressed="true">Exhaust side</button>
+            <button type="button" class="chip" data-look="0.4 -0.9" aria-pressed="false">The gate from below</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">Into the turbine</button>
+            <button type="button" class="chip" data-look="2.45 0.24" aria-pressed="false">Air side</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Why shut it at low revs</h4>
+            <p>There is little gas, and two channels are too much room for it. In one channel the same gas moves much faster.</p>
+          </div>
+          <div>
+            <h4>Why open it at high revs</h4>
+            <p>Now there is plenty of gas, and one channel would choke the engine. In this model the gate opens between 3,200 and 4,200 rpm.</p>
+          </div>
+          <div>
+            <h4>Compared with vanes</h4>
+            <p>One gate does a job similar to a whole ring of vanes. It has fewer moving parts, but it can't adjust the flow as finely.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Quick spool and better flow at high revs.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>One more moving part in very hot gas.</li><li>Less common, so parts are harder to find.</li></ul></div>
+        </div>
+        <p class="found">Found in: Rare in road cars</p>
+      </div>
+
+      <div class="stage boost machine" id="electric-turbo" data-rpm="1500" data-pace="1" data-turbo="electric">
+        <div class="intro">
+          <h3>Electrically assisted</h3>
+          <p>Also called an e-turbo. It has an electric motor on the shaft, between the two wheels. The motor spins the turbo up before there is enough exhaust.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="electric" tabindex="0" role="img" aria-label="A electrically assisted turbocharger, with see-through housings, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the gas</h4>
+            <ol class="plain-steps">
+              <li><b>At low revs only a little exhaust arrives.</b> On its own it would turn the wheel slowly.</li>
+              <li><b>The coils switch on</b>, shown in bright yellow. They pull the magnet on the shaft round, and both wheels speed up with it.</li>
+              <li><b>The compressor sends boost to the engine</b> almost at once.</li>
+              <li><b>At higher revs there is enough exhaust.</b> The coils switch off and the turbine does all the work.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="1.05 0.24" aria-pressed="true">From an angle</button>
+            <button type="button" class="chip" data-look="1.5708 0" aria-pressed="false">From the side</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">Into the turbine</button>
+            <button type="button" class="chip" data-look="2.45 0.24" aria-pressed="false">Air side</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Why it hardly lags</h4>
+            <p>A motor pushes hard from a standstill. It doesn't have to wait for the engine to make more exhaust.</p>
+          </div>
+          <div>
+            <h4>It can work backwards</h4>
+            <p>When there is more exhaust than needed, some <span class='whole'>e-turbos</span> use the motor as a generator. It slows the shaft a little and charges the battery.</p>
+          </div>
+          <div>
+            <h4>Why it needs a strong supply</h4>
+            <p>Spinning the shaft up in a moment takes a lot of power. A normal 12 V system can't give that, so most use 48 V or more.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Nearly no lag.</li><li>Some can also make electricity from spare exhaust.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Costly and complex.</li><li>Usually needs a supply of 48 V or more.</li></ul></div>
+        </div>
+        <p class="found">Found in: Mercedes-AMG SL 43 (2022), Porsche 911 GTS (2024)</p>
+      </div>
+
+      <div class="stage boost machine" id="turbo-boost" data-type="fixed" data-rpm="2000" data-pace="1">
+        <div class="intro">
+          <h2>Boost at every engine speed</h2>
+          <p>The sooner a line climbs, the less lag you feel. Choose a type to compare it with the others, and move the slider or drag on the graph.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips row" role="group" aria-label="Type">
+            <button type="button" class="chip" data-choose="type:fixed" aria-pressed="false">Fixed geometry</button>
+            <button type="button" class="chip" data-choose="type:twin" aria-pressed="false">Twin-scroll</button>
+            <button type="button" class="chip" data-choose="type:vgt" aria-pressed="false">Variable geometry</button>
+            <button type="button" class="chip" data-choose="type:switched" aria-pressed="false">Variable twin-scroll</button>
+            <button type="button" class="chip" data-choose="type:electric" aria-pressed="false">Electrically assisted</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+        </div>
+        <p class="probe-line">At <output data-out="rpm"></output>: <b class="c-r"><output data-out="chosen"></output></b>. The grey lines are the other types.</p>
+        <svg class="graph revs-graph" data-engine="boost-graph" data-lines="fixed twin vgt switched electric" data-top="1.15" data-by="type" role="img" aria-label="Graph: how much boost each type of turbo makes at each engine speed">
+          <path class="grid" data-move="grid" d=""/>
+          <g><path class="curve turbo" data-move="fixed" d=""/><path class="curve turbo" data-move="twin" d=""/><path class="curve turbo" data-move="vgt" d=""/><path class="curve turbo" data-move="switched" d=""/><path class="curve turbo" data-move="electric" d=""/></g>
+          <path class="now" data-move="now" d=""/>
+          <circle class="turbo" data-move="fixed-dot" r="6"/><circle class="turbo" data-move="twin-dot" r="6"/><circle class="turbo" data-move="vgt-dot" r="6"/><circle class="turbo" data-move="switched-dot" r="6"/><circle class="turbo" data-move="electric-dot" r="6"/>
+          <text data-bar="0">0</text><text data-bar="0.5">0.5</text><text data-bar="1">1 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text>
+        </svg>
+        <p class="aside">The curves show typical shapes for turbos of similar size, not measurements.</p>
       </div>
 
       <div class="notes">
@@ -469,9 +724,9 @@
           <thead><tr><td></td><th scope="col">Low revs</th><th scope="col">High revs</th><th scope="col">Extra moving parts in the exhaust</th><th scope="col">Cost</th></tr></thead>
           <tbody>
           <tr><th scope="row">Fixed geometry</th><td>Slow, unless it is small</td><td>Good, if it is big</td><td>None</td><td>Low</td></tr>
-          <tr><th scope="row">Twin-scroll</th><td>Quicker</td><td>A little weaker</td><td>None</td><td>Medium</td></tr>
-          <tr><th scope="row">Variable geometry</th><td>Quick</td><td>Good</td><td>A ring of vanes</td><td>High</td></tr>
-          <tr><th scope="row">Variable twin-scroll</th><td>Quicker</td><td>Good</td><td>A scroll gate</td><td>High</td></tr>
+          <tr><th scope="row">Twin-scroll</th><td>Quicker than fixed</td><td>A little weaker</td><td>None</td><td>Medium</td></tr>
+          <tr><th scope="row">Variable geometry</th><td>Quicker still</td><td>Good</td><td>A ring of vanes</td><td>High</td></tr>
+          <tr><th scope="row">Variable twin-scroll</th><td>Quicker than fixed</td><td>Good</td><td>A scroll gate</td><td>High</td></tr>
           <tr><th scope="row">Electrically assisted</th><td>Almost instant</td><td>Good</td><td>None</td><td>Very high</td></tr>
           </tbody>
         </table>
@@ -1125,7 +1380,7 @@
             <ul class="cons"><li>Extreme heat and small explosions wear out the turbo, the manifold and the exhaust valves quickly.</li><li>Burns petrol without moving the car.</li><li>Very loud, and the engine slows the car down less.</li><li>Made for racing. Road cars don't come with it switched on.</li></ul>
           </section>
         </div>
-        <p class="note">Road cars use gentler ways. Some hold the throttle open for a moment after the driver lifts off, without burning anything in the manifold. An <a href="#turbochargers">electrically assisted turbo</a> spins the wheel with a motor instead.</p>
+        <p class="note">Road cars use gentler ways. Some hold the throttle open for a moment after the driver lifts off, without burning anything in the manifold. An <a href="#electric-turbo">electrically assisted turbo</a> spins the wheel with a motor instead.</p>
       </div>
     </section>
 
@@ -1246,74 +1501,6 @@
         <p class="found">Found in: Ford GT (2005), Dodge Hellcat (2015)</p>
       </div>
 
-      <div class="stage boost machine" id="from-the-front" data-rpm="2500" data-pace="0.7">
-        <div class="intro">
-          <h2>Roots and twin-screw from the front</h2>
-          <p>From the side the two are easy to mix up. Cut both open and look from the front, and the difference is clear. One pocket of air is brighter in each, so you can follow it round.</p>
-        </div>
-        <div class="controls">
-          <button type="button" class="play">Pause</button>
-        </div>
-        <div class="duo">
-          <div>
-            <h3><i class="line-key roots"></i>Roots</h3>
-            <svg class="front-view" data-engine="front-view" data-blower="roots" viewBox="-140 -125 280 250" role="group" aria-label="Roots supercharger cut open, seen from the front, animated">
-              <clipPath id="room-roots"><path data-move="room" d=""/></clipPath><clipPath id="left-roots"><path d="M-150 -150H0V150H-150Z"/></clipPath><clipPath id="right-roots"><path d="M0 -150H150V150H0Z"/></clipPath>
-              <g data-tag="Housing" role="img" aria-label="Housing"><path class="bore-wall" data-move="room" d=""/></g>
-              <path class="bay-floor" data-move="room" d=""/>
-              <g clip-path="url(#room-roots)">
-                <path class="cold-side" d="M-150 -150H150V0H-150Z"/><path class="warm-side" d="M-150 0H150V150H-150Z"/>
-                <g clip-path="url(#left-roots)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-0"></g></g><g clip-path="url(#right-roots)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-1"></g></g>
-              </g>
-              <g class="gas" data-move="dots"></g>
-              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="left"><path class="alloy" d=""/><circle class="trim" r="9"/></g>
-              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="right"><path class="alloy" d=""/><circle class="trim" r="9"/></g>
-            </svg>
-            <p>Two equal rotors with three lobes each. The pocket keeps its size and stays blue all the way round. Then it opens at the bottom, and squeezed air from the intake rushes back in (white dots). Only now does the pressure jump.</p>
-          </div>
-          <div>
-            <h3><i class="line-key screw"></i>Twin-screw</h3>
-            <svg class="front-view" data-engine="front-view" data-blower="screw" viewBox="-140 -125 280 250" role="group" aria-label="Twin-screw supercharger cut open, seen from the front, animated">
-              <clipPath id="room-screw"><path data-move="room" d=""/></clipPath><clipPath id="left-screw"><path d="M-150 -150H-11.5V150H-150Z"/></clipPath><clipPath id="right-screw"><path d="M-11.5 -150H150V150H-11.5Z"/></clipPath>
-              <g data-tag="Housing" role="img" aria-label="Housing"><path class="bore-wall" data-move="room" d=""/></g>
-              <path class="bay-floor" data-move="room" d=""/>
-              <g clip-path="url(#room-screw)">
-                <path class="cold-side" d="M-150 -150H150V0H-150Z"/><path class="warm-side" d="M-150 0H150V150H-150Z"/>
-                <g clip-path="url(#left-screw)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-0"></g></g><g clip-path="url(#right-screw)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-1"></g></g>
-              </g>
-              <g class="gas" data-move="dots"></g>
-              <g data-tag="Male rotor" role="img" aria-label="Male rotor" data-move="left"><path class="alloy" d=""/><circle class="trim" r="9"/></g>
-              <g data-tag="Female rotor" role="img" aria-label="Female rotor" data-move="right"><path class="alloy-shade" d=""/><circle class="trim" r="9"/></g>
-            </svg>
-            <p>Four thick lobes roll into six round grooves. The housing is closed at the bottom here, so the air can't get out yet. The pocket is squeezed and turns orange. Then the air leaves towards you, through the front end.</p>
-          </div>
-        </div>
-        <h3 class="graph-name">What happens to the brighter pocket</h3>
-        <svg class="graph journey" data-engine="pocket-graph" role="img" aria-label="Graph: the Roots pocket keeps its size and its pressure jumps when it opens. The twin-screw pocket shrinks while it is sealed, and its pressure climbs before it opens">
-          <path class="grid" data-move="grid" d=""/><path class="now" data-move="split" d=""/>
-          <path class="curve roots" data-move="size-roots" d=""/><path class="curve screw" data-move="size-screw" d=""/><path class="curve roots" data-move="press-roots" d=""/><path class="curve screw" data-move="press-screw" d=""/>
-          <circle class="roots" data-move="size-roots-dot" r="6"/><circle class="screw" data-move="size-screw-dot" r="6"/><circle class="roots" data-move="press-roots-dot" r="6"/><circle class="screw" data-move="press-screw-dot" r="6"/>
-          <text class="lane" x="10" y="20">Size of the pocket</text><text class="lane" x="10" y="158">Pressure in it</text>
-          <text class="tick" y="246">outside air</text><text class="tick" y="166">boost</text>
-          <text class="phase" data-share="0.5" y="282">Takes air in</text><text class="phase" data-share="1.5" y="282">Sealed</text><text class="phase" data-share="2.5" y="282">Open</text>
-        </svg>
-        <div class="why">
-          <div>
-            <h3>Equal, or a pair that fits</h3>
-            <p>Roots rotors are twins, and both do the same job. Screw rotors are a pair. One has lobes that stick out, the other has grooves that go in.</p>
-          </div>
-          <div>
-            <h3>Carry, or squeeze</h3>
-            <p>The Roots type only carries. All the squeezing happens behind it, in the intake. The twin-screw does it inside, while the pocket is still shut.</p>
-          </div>
-          <div>
-            <h3>One jolt, or a smooth hand-over</h3>
-            <p>When a Roots pocket opens, the pressures don't match, so air slams back in. That makes heat and noise. A twin-screw pocket opens when the pressures are about equal.</p>
-          </div>
-        </div>
-        <p class="aside">The Roots type is cut at the end where its pockets open first. The twin-screw is cut about a third of the way back from its front end. The curves show typical shapes, not measurements.</p>
-      </div>
-
       <div class="stage boost machine" id="twisted-rotors" data-rpm="2000" data-pace="0.8">
         <div class="intro">
           <h2>Why the rotors are twisted</h2>
@@ -1422,10 +1609,63 @@
         <p class="found">Found in: Koenigsegg CCX, many tuning kits</p>
       </div>
 
-      <div class="stage boost machine" id="instant-boost" data-pace="1">
+      <div class="stage boost machine" id="instant-boost" data-rpm="2000" data-pace="1">
         <div class="intro">
           <h2>Instant boost, or boost that builds up</h2>
-          <p>A driver cruises at 1,500 rpm and then floors it. Roots and twin-screw superchargers give nearly full boost at once. A centrifugal one has to wait until the engine has picked up speed.</p>
+          <p>Roots and twin-screw superchargers push hard from low revs. A centrifugal one has little to give until the revs are high. The reason is how much air each turn brings.</p>
+          <p>Take a 2.0-litre engine. It takes in about 1 litre of air with every turn of the crank. Whatever a supercharger delivers on top of that becomes boost. Move the slider to compare the two kinds.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="Engine speed">
+            <button type="button" class="chip" data-choose="rpm:2000" aria-pressed="false">2,000 rpm</button>
+            <button type="button" class="chip" data-choose="rpm:3000" aria-pressed="false">3,000 rpm</button>
+            <button type="button" class="chip" data-choose="rpm:6000" aria-pressed="false">6,000 rpm</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6000" step="50" value="2000"> <output data-out="rpm"></output></label>
+        </div>
+        <div class="duo air-sums" data-engine="air-sums">
+          <div>
+            <h3><i class="line-key roots"></i>Roots and twin-screw</h3>
+            <h4>A fixed amount of air per turn</h4>
+            <dl class="turn-bars">
+              <div><dt>The engine can take</dt><dd><span class="bar revs-line" data-bar-of="needs"></span><b><output data-out="needs"></output></b></dd></div>
+              <div><dt>The supercharger delivers</dt><dd><span class="bar roots" data-bar-of="gets"></span><b><output data-out="gets"></output></b></dd></div>
+            </dl>
+            <p class="sum"><output data-out="gets-sum"></output> ÷ <output data-out="needs-sum"></output> = <strong>1.5 times the air</strong></p>
+            <p class="reading">Boost <b><output data-out="boost-rotors"></output></b></p>
+            <p>The rotors carry air in pockets, so every turn brings the same amount. This supercharger is geared to deliver 1.5 litres per turn of the crank.</p>
+            <p>From 2,000 to 6,000 rpm the amount of air triples. But the engine can take three times as much too, so it still gets 1.5 times its normal air. That gives roughly 0.5 bar (7 psi) of boost at any speed.</p>
+          </div>
+          <div>
+            <h3><i class="line-key centrifugal"></i>Centrifugal</h3>
+            <h4>No fixed amount per turn</h4>
+            <dl class="turn-bars">
+              <div><dt>Its speed, compared with 6,000 rpm</dt><dd><span class="bar revs-line" data-bar-of="speed"></span><b><output data-out="speed"></output></b></dd></div>
+              <div><dt>Its boost, compared with 6,000 rpm</dt><dd><span class="bar centrifugal" data-bar-of="pressure"></span><b><output data-out="pressure"></output></b></dd></div>
+            </dl>
+            <p class="sum"><output data-out="speed-sum"></output> × <output data-out="speed-sum"></output> = <strong><output data-out="pressure-sum"></output> of the boost</strong></p>
+            <p class="reading">Boost <b><output data-out="boost-wheel"></output></b></p>
+            <p>The wheel doesn't trap air in pockets. It flings the air outwards and turns that speed into pressure. The pressure rises with roughly the square of the speed. If it makes 0.5 bar at 6,000 rpm, it makes only about 0.12 bar at 3,000 rpm.</p>
+            <p>At low revs air can also slip back past the wheel, because nothing seals it in.</p>
+          </div>
+        </div>
+        <div class="why two">
+          <div>
+            <h3>The pulley sets the ratio</h3>
+            <p>A smaller pulley on the supercharger turns the rotors more often for each turn of the crank. So they deliver more than 1.5 litres, and the boost goes up at every engine speed.</p>
+          </div>
+          <div>
+            <h3>Why not spin the wheel faster too?</h3>
+            <p>A smaller pulley would also help a centrifugal one at low revs. But at high revs the wheel would spin too fast and make too much boost for the engine. So it is sized for the top.</p>
+          </div>
+        </div>
+        <p class="aside">The numbers are a rounded example. Real rotors leak a little at very low revs. A Roots type also loses some boost at high revs, because the air can't get in and out of its pockets fast enough.</p>
+      </div>
+
+      <div class="stage boost machine joined" id="foot-down" data-pace="1">
+        <div class="intro">
+          <h3>Why the boost feels instant</h3>
+          <p>A driver cruises at 1,500 rpm and then floors it. The belt already turns both superchargers at the right speed for the engine, before the pedal moves. So neither has to spin up first, and only the amount of boost differs.</p>
         </div>
         <div class="duo">
           <div>
@@ -1471,7 +1711,7 @@
           <path class="now" data-move="now" d=""/>
           <circle class="revs-line" data-move="rpm-dot" r="6"/><circle class="roots" data-move="fixed-dot" r="6"/><circle class="centrifugal" data-move="centrifugal-dot" r="6"/>
           <text class="lane" x="10" y="20">Engine speed</text><text class="lane" x="10" y="130">Boost</text>
-          <text class="tick" y="136">1 bar</text><text class="tick" y="268">seconds after pressing</text>
+          <text class="tick" y="136">0.5 bar</text><text class="tick" y="268">seconds after pressing</text>
           <text class="second" data-second="0" y="268">0</text><text class="second" data-second="1" y="268">1</text><text class="second" data-second="2" y="268">2</text><text class="second wide-only" data-second="3" y="268">3</text><text class="second wide-only" data-second="4" y="268">4</text>
         </svg>
         <div class="controls">
@@ -1479,75 +1719,20 @@
           <p class="probe-line">Engine speed <b><output data-out="revs-now"></output></b></p>
         </div>
         <ol class="steps across" style="--steps: 3">
-          <li><button type="button" data-from="0" data-to="100" data-cycle="720" data-stop="60"><strong>1. Cruising</strong><span>The engine needs little air. A bypass valve is open, so the air just goes round in a circle. Neither one makes boost.</span></button></li>
-          <li><button type="button" data-from="100" data-to="200" data-cycle="720" data-stop="150"><strong>2. Foot down</strong><span>The bypass valve shuts. The rotors fill the intake almost at once. The wheel turns too slowly to do much.</span></button></li>
-          <li><button type="button" data-from="200" data-to="640" data-cycle="720" data-stop="520"><strong>3. The revs climb</strong><span>The rotors keep the boost level. The wheel's boost starts to grow, slowly at first and then faster and faster.</span></button></li>
+          <li><button type="button" data-from="0" data-to="100" data-cycle="720" data-stop="60"><strong>1. Cruising</strong><span>At light throttle a bypass valve is usually open. The extra air goes round in a circle, so there is no boost yet.</span></button></li>
+          <li><button type="button" data-from="100" data-to="200" data-cycle="720" data-stop="150"><strong>2. Foot down</strong><span>The bypass valve shuts. The rotors fill the intake within a few turns, so the boost is there almost at once. The wheel reacts just as fast, but has little to give.</span></button></li>
+          <li><button type="button" data-from="200" data-to="640" data-cycle="720" data-stop="520"><strong>3. The revs climb</strong><span>The rotors hold 0.5 bar. The wheel's boost grows faster and faster, and catches up at 6,000 rpm.</span></button></li>
         </ol>
         <div class="why two">
           <div>
-            <h3>Why the rotors are instant</h3>
-            <p>They are already turning with the engine, and each turn pushes in a full load of air, however slow it is. That is more than the engine can take in, so the small space of the intake fills up within a few turns.</p>
-          </div>
-          <div>
-            <h3>Why the wheel lags</h3>
-            <p>Its pressure comes from speed alone. At 1,500 rpm it only stirs the air. There is no way to hurry it, because the belt ties it to the engine. The car has to speed up first.</p>
-          </div>
-          <div>
             <h3>This is not turbo lag</h3>
-            <p>A turbo lags because its wheel has to spin up, even when the engine is already at high revs. A centrifugal supercharger is always at the right speed for the revs. At high revs it answers at once too.</p>
+            <p>A turbo has to wait for exhaust to spin it up, even when the engine is already at high revs. A centrifugal supercharger never waits. At high revs it gives strong boost at once too.</p>
           </div>
           <div>
             <h3>How it feels</h3>
             <p>Rotors pull hard from low revs, a bit like a bigger engine. That suits heavy cars and towing. A centrifugal one feels like a normal engine at first and gets stronger towards the top. That is easier on the tyres.</p>
           </div>
         </div>
-      </div>
-
-      <div class="stage boost machine" id="boost-and-revs" data-rpm="1500" data-pace="1">
-        <div class="intro">
-          <h2>Boost at every engine speed</h2>
-          <p>An engine is an air pump too. A 2-litre four-stroke engine takes in 1 litre of air with each turn. If the supercharger sends in more than that, the extra becomes boost. So what counts is how much it sends in for each turn of the engine.</p>
-        </div>
-        <div class="controls" data-kind="settings">
-          <div class="chips" role="group" aria-label="Engine speed">
-            <button type="button" class="chip" data-choose="rpm:1500" aria-pressed="false">Low revs</button>
-            <button type="button" class="chip" data-choose="rpm:3500" aria-pressed="false">Middle</button>
-            <button type="button" class="chip" data-choose="rpm:6500" aria-pressed="false">High revs</button>
-          </div>
-          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="1500"> <output data-out="rpm"></output></label>
-          <button type="button" class="play">Pause</button>
-        </div>
-        <h3 class="graph-name">Air for each turn of the engine</h3>
-        <dl class="turn-bars" data-engine="per-turn">
-          <div><dt><i class="line-key revs-line"></i>The engine takes in</dt><dd><span class="bar revs-line" data-litres="engine"></span><b><output data-out="litres-engine"></output></b></dd></div>
-          <div><dt><i class="line-key roots"></i>Roots sends in</dt><dd><span class="bar roots" data-litres="roots"></span><b><output data-out="litres-roots"></output></b></dd></div>
-          <div><dt><i class="line-key screw"></i>Twin-screw sends in</dt><dd><span class="bar screw" data-litres="screw"></span><b><output data-out="litres-screw"></output></b></dd></div>
-          <div><dt><i class="line-key centrifugal"></i>Centrifugal sends in</dt><dd><span class="bar centrifugal" data-litres="centrifugal"></span><b><output data-out="litres-centrifugal"></output></b></dd></div>
-        </dl>
-        <h3 class="graph-name">Boost against engine speed</h3>
-        <p class="probe-line">Roots <b><output data-out="roots"></output></b>, twin-screw <b><output data-out="screw"></output></b>, centrifugal <b><output data-out="centrifugal"></output></b></p>
-        <svg class="graph revs-graph" data-engine="boost-graph" data-lines="roots screw centrifugal" data-top="1.15" role="img" aria-label="Graph: Roots and twin-screw superchargers give nearly full boost from low revs, a centrifugal one builds up with engine speed">
-          <path class="grid" data-move="grid" d=""/>
-          <g><path class="curve roots" data-move="roots" d=""/><path class="curve screw" data-move="screw" d=""/><path class="curve centrifugal" data-move="centrifugal" d=""/></g>
-          <path class="now" data-move="now" d=""/>
-          <circle class="roots" data-move="roots-dot" r="6"/><circle class="screw" data-move="screw-dot" r="6"/><circle class="centrifugal" data-move="centrifugal-dot" r="6"/>
-          <text data-bar="0">0</text><text data-bar="0.5">0.5</text><text data-bar="1">1 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text><text data-beside="roots 1800 -24">Roots</text><text data-beside="screw 1800 12">Twin-screw</text><text data-beside="centrifugal 4100 -22">Centrifugal</text>
-        </svg>
-        <div class="why">
-          <div>
-            <h3>Rotors: the balance stays the same</h3>
-            <p>The pulleys fix how often the rotors turn for each turn of the engine. At four times the revs the engine takes in four times the air, and the rotors deliver four times the air. So the boost is about the same at any speed.</p>
-          </div>
-          <div>
-            <h3>Wheel: speed counts twice</h3>
-            <p>The pressure grows with the square of the speed. At half the revs you get only a quarter of the boost. At a quarter of the revs it is just a sixteenth.</p>
-          </div>
-          <div>
-            <h3>Why not turn the wheel faster?</h3>
-            <p>A smaller pulley would give more boost at low revs. But then the wheel would spin too fast at high revs, and the boost would be too much for the engine. So it is sized for the top.</p>
-          </div>
-        </div>
-        <p class="aside">The curves show typical shapes, not measurements. The Roots curve sags at high revs because the air can't get in and out of its pockets fast enough. The bars leave out that a real engine never fills up completely.</p>
       </div>
 
       <div class="notes">
@@ -1560,7 +1745,7 @@
           <tr><th scope="row">Rotors</th><td>Two equal ones</td><td>One with lobes, one with grooves</td><td>One wheel with blades</td></tr>
           <tr><th scope="row">Squeezes the air</th><td>Behind it, in the intake</td><td>Inside, between the screws</td><td>In the widening channel</td></tr>
           <tr><th scope="row">Boost at low revs</th><td>Strong, at once</td><td>Strong, at once</td><td>Weak</td></tr>
-          <tr><th scope="row">Boost at high revs</th><td>Drops a little</td><td>Stays level</td><td>Strongest</td></tr>
+          <tr><th scope="row">Boost at high revs</th><td>Drops a little</td><td>Stays level</td><td>At its strongest</td></tr>
           <tr><th scope="row">Energy wasted</th><td>Most</td><td>Less</td><td>Least</td></tr>
           <tr><th scope="row">Sits</th><td>On top of the engine</td><td>On top of the engine</td><td>At the side, near the belt</td></tr>
           <tr><th scope="row">Found in</th><td>Mini Cooper S (2002), Cadillac CTS-V (2009)</td><td>Ford GT (2005), Dodge Hellcat (2015)</td><td>Koenigsegg CCX, many tuning kits</td></tr>
@@ -1576,6 +1761,7 @@
   <script src="js/solid.js"></script>
   <script src="js/flat-3d.js"></script>
   <script src="js/blowers.js"></script>
+  <script src="js/turbos.js"></script>
   <script src="js/boost-drawings.js"></script>
   <script src="js/engine-animation.js"></script>
 </body>

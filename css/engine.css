@@ -707,8 +707,8 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .cams h3 { text-align: center; }
 .cams .cutaway { box-sizing: border-box; padding-inline: 0.75rem; }
 .cams .side-note { max-width: 36rem; margin: 0; justify-self: center; line-height: 1.45; text-wrap: pretty; }
-:is(.cams, .boost) .aside a { color: var(--paint-light); font-weight: 600; }
-:is(.cams, .boost) .aside a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+:is(.cams .aside, .boost .aside, .machine .why) a { color: var(--paint-light); font-weight: 600; }
+:is(.cams .aside, .boost .aside, .machine .why) a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 .cams .aside { grid-column: 1 / -1; max-width: 90ch; margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.45; }
 .arm-line { fill: none; stroke: #b4c2c6; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
 .cams .behind { filter: brightness(0.62); }
@@ -880,21 +880,19 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .boost .aside { max-width: 90ch; margin-top: 1.25rem; font-size: 0.95rem; }
 .boost .why { margin-top: 1.5rem; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 4vw, 3.5rem); margin-top: 1.25rem; }
-:is(.map-view, .turbine-view, .gate-view, .front-view, .charge-view) { display: block; width: 100%; margin-top: 0.75rem; }
+:is(.map-view, .gate-view, .charge-view) { display: block; width: 100%; margin-top: 0.75rem; }
 .reading { margin: 0.75rem 0 0; line-height: 1.45; text-wrap: pretty; font-variant-numeric: tabular-nums; }
 .reading b { display: block; color: var(--paint-light); font-size: 1.3rem; }
 .type-body { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; }
 .type-body.wide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-.type-body .swap p { margin: 0.4rem 0 0; line-height: 1.5; text-wrap: pretty; }
-.type-body .swap a { color: var(--paint-light); font-weight: 600; }
-.type-body .swap a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 .type-body .found { font-weight: 600; }
 .marks { margin: 0.5rem 0 0; padding: 0; list-style: none; }
 .marks li { position: relative; padding-left: 1.4rem; line-height: 1.5; }
 .marks li::before { position: absolute; left: 0; font-weight: 700; }
 .marks.good li::before { content: "+"; color: #7fd1a8; }
 .marks.bad li::before { content: "\2212"; color: #ff8577; }
-.pulses { margin-top: 2.5rem; scroll-margin-top: 4.25rem; }
+#turbo-boost .probe-line { margin-top: 1.25rem; }
+.pulses > h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
 .pulses > p { max-width: 80ch; margin: 0.75rem 0 0; line-height: 1.5; text-wrap: pretty; }
 .pulses h4 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
 /* Turbo setups, one below the other */
@@ -952,26 +950,24 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .machine .duo > div > p:not(.reading) { margin: 0.75rem 0 0; line-height: 1.5; text-wrap: pretty; }
 .machine .found { margin: 1.25rem 0 0; font-weight: 600; }
 .boost.machine .graph-name { margin-top: 2.25rem; }
-.front-view { max-height: 25rem; }
+.boost.joined { padding-top: 0.5rem; border-top: 0; }
+.machine .intro p + p { margin-top: 0.75rem; }
+.air-sums h4 { margin-top: 0.4rem; }
+.air-sums .sum { font-variant-numeric: tabular-nums; }
 .bore-wall { fill: var(--alloy-shade); stroke: var(--alloy-shade); stroke-width: 16; stroke-linejoin: round; }
-.cold-side { fill: #2f6f9f; opacity: 0.3; }
-.warm-side { fill: #b85a38; opacity: 0.3; }
 .graph.journey { cursor: default; margin-top: 0.5rem; }
 .journey .lane { font-weight: 600; }
-.journey .tick { text-anchor: end; }
 .journey .phase { text-anchor: middle; }
 .journey .first { text-anchor: start; }
 .journey .final { text-anchor: end; }
 .press-graph.floor-graph { height: 276px; }
 .turn-bars { display: grid; gap: 0.6rem; margin: 0.9rem 0 0; }
-.turn-bars > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: center; gap: 0.25rem 1rem; }
+.turn-bars > div { display: grid; gap: 0.25rem; }
 .turn-bars dt { font-weight: 600; }
-.turn-bars dd { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; align-items: center; gap: 0.75rem; margin: 0; }
+.turn-bars dd { display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; align-items: center; gap: 0.75rem; margin: 0; }
 .turn-bars b { text-align: right; font-variant-numeric: tabular-nums; }
-/* The line marks what the engine takes in without boost */
 .turn-bars .bar { position: relative; height: 1.4rem; }
 .turn-bars .bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--full); border-radius: 0 4px 4px 0; background: currentColor; }
-.turn-bars .bar::after { content: ""; position: absolute; top: -0.3rem; bottom: -0.3rem; left: var(--one); width: 2px; background: var(--ink); box-shadow: 1px 0 0 var(--pale); }
 .fire { fill: var(--amber); }
 .fire-core { fill: var(--paint-light); }
 .graph-name { margin-top: 1.5rem; }
@@ -1005,9 +1001,6 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .rotor-lines { fill: none; stroke: var(--plastic); stroke-width: 4; }
 .fins { fill: none; stroke: var(--plastic); stroke-width: 2; }
 .water-room { fill: #2f6f9f; }
-.divider { fill: none; stroke: var(--hot-light); stroke-width: 6; stroke-linejoin: round; }
-.windings { fill: none; stroke: var(--copper); stroke-width: 8; }
-.motor.is-live .windings { stroke: var(--paint-light); }
 
 /* One colour for each line, the same in its graph, dot and heading */
 .graph .curve:is(.revs-line, .straight) { stroke: var(--pale); }
@@ -1037,7 +1030,6 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 
 @media (max-width: 900px) {
   .type-body, .type-body.wide { grid-template-columns: minmax(0, 1fr); }
-  .turbine-view { max-height: 24rem; }
   .steps.across, .setup .steps.across { grid-template-columns: 1fr 1fr; }
   .boost .why, #superchargers :is(.boost-intro, .machine) .why.two { grid-template-columns: minmax(0, 1fr); }
   .boost.setup .why.four { grid-template-columns: 1fr 1fr; }
@@ -1046,7 +1038,6 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 @media (max-width: 760px) {
   .duo { grid-template-columns: minmax(0, 1fr); }
   .machine-3d canvas, .duo .machine-3d canvas { height: 17rem; }
-  .turn-bars > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
   .steps.across, :is(.setup, .machine) .steps.across, .boost.setup .why.four, .verdict { grid-template-columns: minmax(0, 1fr); }
