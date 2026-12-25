@@ -443,6 +443,71 @@
         </table>
         </div>
         <p class="note">The 3D <a href="engine.html">engine</a> on this site is a DOHC with 16 valves.</p>
+
+        <h2 class="later">Why moving back and forth matters more than spinning</h2>
+        <div class="reasons">
+          <p><b>The camshaft spins.</b> It turns at a steady speed, half the crank speed, so once it's spinning it takes little force to keep it going. The extra cam mainly adds some friction and rotating inertia. That slightly slows how quickly the engine gains revs, but doesn't set its maximum rpm.</p>
+          <p><b>A valve stops and starts.</b> It has to accelerate open, stop, reverse and close on every cycle. The force needed is F = m × a, and the acceleration rises with the square of rpm. Going from 6,000 to 9,000 rpm needs 2.25 times the force for the same parts and cam profile.</p>
+          <p><b>The spring has to keep up.</b> The valve spring supplies the force that keeps the valve following the cam. When it can't, you get valve float: the valve loses contact with the cam profile, closes late or bounces, and may even hit the piston. That is a key rev limit.</p>
+        </div>
+      </div>
+
+      <div class="stage cams rollers" id="rollers">
+        <div class="intro">
+          <h2>How rollers reduce friction</h2>
+          <p>A cam lobe can press on a plain pad or on a small roller. A pad can't turn, so the lobe scrapes across it with only a thin film of oil in between. A roller turns along with the lobe, so the two surfaces hardly rub.</p>
+        </div>
+        <h3 class="left-name">Sliding pad</h3>
+        <h3 class="right-name">Roller</h3>
+        <svg class="cutaway left-cut" data-engine="cam-contact" data-contact="slide" viewBox="34 22 192 214" role="group" aria-label="Cam lobe pressing on a plain pad, animated">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="spring" stroke="#d3dcde" stroke-width="4" vector-effect="non-scaling-stroke" d="M-20 0L20 8L-20 16L20 24L-20 32L20 40L-20 48"/></g>
+          <g data-move="follower">
+            <g data-tag="Valve stem" role="img" aria-label="Valve stem"><path class="washer" d="M-5 40H5V170H-5Z"/></g>
+            <g data-tag="Sliding pad" role="img" aria-label="Sliding pad"><path class="alloy-shade" d="M-30 0H30V13H15V46H25V52H-25V46H-15V13H-30Z"/></g>
+          </g>
+          <g data-tag="Guide" role="img" aria-label="Guide"><path class="plastic" d="M88 214H124V250H88ZM136 214H172V250H136Z"/></g>
+          <g transform="translate(130 78)"><g data-tag="Cam lobe" role="img" aria-label="Cam lobe" data-move="cam"><path class="plastic-light" data-move="lobe" d=""/><circle class="trim" r="10"/></g></g>
+          <path class="scrape" data-move="scrape" d=""/>
+          <g class="geometry"><g data-tag="Friction" role="img" aria-label="Friction"><path class="vector-edge" data-move="F-edge" d=""/><path class="vector v1" data-move="F" d=""/></g><text class="sym" data-move="F-text" fill="#ffcb52">F</text></g>
+        </svg>
+        <svg class="cutaway right-cut" data-engine="cam-contact" data-contact="roll" viewBox="34 22 192 214" role="group" aria-label="Cam lobe pressing on a roller, animated">
+          <g data-tag="Valve spring" role="img" aria-label="Valve spring"><path class="line" data-move="spring" stroke="#d3dcde" stroke-width="4" vector-effect="non-scaling-stroke" d="M-20 0L20 8L-20 16L20 24L-20 32L20 40L-20 48"/></g>
+          <g data-move="follower">
+            <g data-tag="Valve stem" role="img" aria-label="Valve stem"><path class="washer" d="M-5 40H5V170H-5Z"/></g>
+            <g data-tag="Follower" role="img" aria-label="Follower"><path class="alloy-shade" d="M-15 14Q-15 6 -7 6H7Q15 6 15 14V46H25V52H-25V46H-15Z"/></g>
+            <g transform="translate(0 20)">
+              <g data-tag="Roller" role="img" aria-label="Roller" data-move="roller"><circle class="alloy" r="20"/><g class="trim"><circle cx="16.60" cy="0.00" r="1.5"/><circle cx="8.30" cy="14.38" r="1.5"/><circle cx="-8.30" cy="14.38" r="1.5"/><circle cx="-16.60" cy="0.00" r="1.5"/><circle cx="-8.30" cy="-14.38" r="1.5"/><circle cx="8.30" cy="-14.38" r="1.5"/></g></g>
+              <g data-tag="Needle bearing" role="img" aria-label="Needle bearing" data-move="needles"><circle class="bay-floor" r="13"/><g class="lens"><circle cx="9.70" cy="0.00" r="2.7"/><circle cx="7.85" cy="5.70" r="2.7"/><circle cx="3.00" cy="9.23" r="2.7"/><circle cx="-3.00" cy="9.23" r="2.7"/><circle cx="-7.85" cy="5.70" r="2.7"/><circle cx="-9.70" cy="0.00" r="2.7"/><circle cx="-7.85" cy="-5.70" r="2.7"/><circle cx="-3.00" cy="-9.23" r="2.7"/><circle cx="3.00" cy="-9.23" r="2.7"/><circle cx="7.85" cy="-5.70" r="2.7"/></g></g>
+              <g data-tag="Pin" role="img" aria-label="Pin"><circle class="plastic" r="6.6"/></g>
+            </g>
+          </g>
+          <g data-tag="Guide" role="img" aria-label="Guide"><path class="plastic" d="M88 214H124V250H88ZM136 214H172V250H136Z"/></g>
+          <g transform="translate(130 78)"><g data-tag="Cam lobe" role="img" aria-label="Cam lobe" data-move="cam"><path class="plastic-light" data-move="lobe" d=""/><circle class="trim" r="10"/></g></g>
+          <path class="scrape" data-move="scrape" d=""/>
+          <g class="geometry"><g data-tag="Friction" role="img" aria-label="Friction"><path class="vector-edge" data-move="F-edge" d=""/><path class="vector v1" data-move="F" d=""/></g><text class="sym" data-move="F-text" fill="#ffcb52">F</text></g>
+        </svg>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-from="50" data-to="135" data-cycle="360" data-stop="95">Opening</button>
+          <button type="button" class="chip" data-from="135" data-to="220" data-cycle="360" data-stop="170">Closing</button>
+          <button type="button" class="chip" data-from="220" data-to="410" data-cycle="360" data-stop="300">Valve shut</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.8"></label>
+        </div>
+        <div class="side-note left-steps">
+          <p class="amount c-r"><span data-rub="slide"></span></p>
+          <p class="mech-note" data-sum="slide"></p>
+          <p>The lobe drags its edge across the pad. About a tenth of the force between them turns into friction.</p>
+        </div>
+        <div class="side-note right-steps">
+          <p class="amount c-r"><span data-rub="roll"></span></p>
+          <p class="mech-note" data-sum="roll"></p>
+          <p>The roller turns on needle bearings, thin steel rods that roll around its pin. Almost nothing slides.</p>
+        </div>
+        <div class="why">
+          <p><b>The formula.</b> Friction is <span class="c-r">F</span> = μ × N. N is how hard the parts press together, and μ is how much they resist sliding. An oiled pad has a μ of about 0.1 and a roller about 0.005. For the same push, that is 20 times less.</p>
+          <p><b>What it's good for.</b> The engine wastes less of its power, so it uses less fuel. The lobes also wear more slowly. It helps most at low revs, when the oil film is thinnest.</p>
+          <p><b>The catch.</b> A roller, its bearing and its pin add weight that moves back and forth with the valve. That's why some engines built for very high revs keep a light sliding follower.</p>
+        </div>
       </div>
     </section>
 

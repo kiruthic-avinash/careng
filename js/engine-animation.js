@@ -1345,6 +1345,62 @@
     };
   };
 
+  /* ---------- Camshaft page: a cam lobe on a pad and on a roller ---------- */
+  // Everything is worked out from the lobe's outline, one entry per degree. y runs down, towards the follower.
+  const CONTACT = {
+    x: 130, y: 78, base: 32, lift: 18, half: 85, roller: 20, top: 135, // top: the angle at full lift
+    slide: { mu: 0.1, places: 0 }, roll: { mu: 0.005, places: 1 },
+  };
+  const camContact = (svg) => {
+    const find = finder(svg), kind = svg.dataset.contact, { x, y, base, lift: most, half, roller, top } = CONTACT, { mu, places } = CONTACT[kind];
+    const stage = svg.closest(".stage"), k = 180 / half;
+    const edge = Array.from({ length: 1440 }, (_, i) => {
+      const deg = i / 4 - 180, on = Math.abs(deg) < half, c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+      const h = base + (on ? most / 2 * (1 + Math.cos(rad(k * deg))) : 0), slope = on ? -most / 2 * k * Math.sin(rad(k * deg)) : 0;
+      return [h * s + slope * c, h * c - slope * s];
+    });
+    find("lobe").setAttribute("d", "M" + edge.filter((_, i) => i % 6 === 0).map((p) => p.map((v) => v.toFixed(2)).join(" ")).join("L") + "Z");
+    const touch = Array.from({ length: 360 }, (_, deg) => {
+      const c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+      let best = { down: -Infinity };
+      for (const [u, v] of edge) {
+        const px = u * c - v * s, py = u * s + v * c;
+        const down = kind === "slide" ? py : Math.abs(px) < roller ? py + Math.sqrt(roller ** 2 - px ** 2) - roller : -Infinity;
+        if (down > best.down) best = { down, px, py };
+      }
+      return best;
+    });
+    // The roller turns just as far as the lobe's edge passes it by
+    const turned = [0];
+    touch.forEach(({ down, px, py }, i) => {
+      const move = (touch[(i + 1) % 360].down - touch.at(i - 1).down) / 2 / rad(1), qx = px, qy = py - down - roller;
+      turned.push(turned[i] + (py * qy + (px - move) * qx) / roller ** 2);
+    });
+    // A whole number of marks per turn, so the picture doesn't jump when it starts again
+    const whole = (share, step) => { const all = turned[360] * share; return Math.round(all / step) * step / turned[360]; };
+    const spin = whole(1, 60), roll = whole(0.66, 36);
+    return (a) => {
+      const deg = (a - top + 720) % 360, i = Math.floor(deg), part = deg - i, one = touch[i], two = touch[(i + 1) % 360];
+      const between = (name) => one[name] + (two[name] - one[name]) * part;
+      const down = between("down"), at = [x + between("px"), y + between("py")];
+      put(find("cam"), `rotate(${deg})`);
+      put(find("follower"), `translate(${x} ${y + down})`);
+      put(find("spring"), `translate(${x} ${y + down + 52}) scale(1 ${(214 - y - down - 52) / 48})`);
+      if (kind === "roll") {
+        const t = turned[i] + (turned[i + 1] - turned[i]) * part;
+        put(find("roller"), `rotate(${t * spin})`);
+        put(find("needles"), `rotate(${t * roll})`);
+      }
+      const swing = Math.min(deg, 360 - deg), push = swing < half ? 425 + 75 * Math.cos(rad(k * swing)) : 0, F = mu * push; // newtons, the same on both. A shut valve hardly presses on its cam
+      const length = F ? Math.max(5.5, F * 1.1) : 0;
+      freeArrow(find, "F", at, -length, 0, Math.min(14, length * 0.6));
+      label(find("F-text"), kind === "slide" ? at[0] - length - 14 : x - roller - 16, at[1], F > 0);
+      find("scrape").setAttribute("d", F && kind === "slide" ? `M${Math.max(x - 29, at[0] - 9)} ${at[1]}H${Math.min(x + 29, at[0] + 9)}` : "");
+      stage.querySelector(`[data-rub="${kind}"]`).textContent = (F ? F.toFixed(places) : 0) + " N";
+      stage.querySelector(`[data-sum="${kind}"]`).textContent = F ? `Friction: ${mu} × ${Math.round(push)} N` : "Friction: valve shut";
+    };
+  };
+
   /* ---------- Valves page: 4 valves vs 2 valves ---------- */
   // Millimetres, for a cylinder 86 mm wide. n is how many valves of that kind there are.
   const HEADS = {
@@ -1679,6 +1735,150 @@
     };
   };
 
+  /* ---------- Fuel injector page: the venturi ---------- */
+  // Speeds in m/s, pressures in Pa, widths in mm. The drawing uses 3.5 units per mm across the pipe.
+  const VENTURI = {
+    pipe: 40, scale: 3.5, middle: 110, length: 640, nozzle: 250, tip: 147, level: 262,
+    narrows: [120, 225], widens: [275, 530],
+    air: 1.2, petrol: 730, lift: 57, lost: 0.15, cruise: 20, perfect: 14.7,
+  };
+  const ease = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t));
+  const venturiAt = (el) => {
+    const { pipe, length, narrows, widens, air, lift, lost, cruise, perfect } = VENTURI;
+    const stage = el.closest(".stage"), litres = Number(stage.dataset.air), throat = Number(stage.dataset.width);
+    const area = (mm) => Math.PI * mm ** 2 / 400; // cm²
+    const push = (v) => air * v ** 2 / 2;
+    const speedIn = (mm, flow = litres) => flow * 10 / area(mm);
+    const v1 = speedIn(pipe), v2 = speedIn(throat), drop = push(v2);
+    const width = (x) => pipe - (pipe - throat) * (ease(span(x, ...narrows)) - ease(span(x, ...widens)));
+    const speed = (x) => speedIn(width(x));
+    const dropAt = (x) => push(speed(x)) + lost * (drop - push(v1)) * ease(span(x, ...widens));
+    // How rich the mix is, 1 when cruising. The petrol flow follows the square root of what is left after lifting it.
+    const flows = Math.sqrt(Math.max(0, drop - lift)), rich = flows / Math.sqrt(push(speedIn(throat, cruise)) - lift) * cruise / litres;
+    return { litres, throat, v1, v2, drop, width, speed, dropAt, rich, ratio: rich ? perfect / rich : 0, area: area(throat), length };
+  };
+
+  const venturi = (svg) => {
+    const find = finder(svg), { scale, middle, length, nozzle, tip, level, lift, pipe } = VENTURI;
+    const air = makeDots(find("air"), 150), fuel = makeDots(find("fuel"), 90), rise = makeDots(find("rise"), 12);
+    [...air, ...fuel, ...rise].forEach((dot) => dot.el.setAttribute("r", 2.6));
+    let before = null, along1 = 0, along2 = 0; // how far the air and the petrol have come. Kept, so a new setting doesn't make them jump
+    return (a) => {
+      const now = venturiAt(svg), half = (x) => now.width(x) / 2 * scale;
+      const xs = Array.from({ length: length / 10 + 1 }, (_, i) => i * 10);
+      const side = (s) => `M0 ${middle + s * 71}` + xs.map((x) => `L${x} ${(middle + s * half(x)).toFixed(2)}`).join("") + `L${length} ${middle + s * 71}Z`;
+      find("wall").setAttribute("d", side(-1) + side(1));
+      find("throat").setAttribute("ry", half(nozzle));
+
+      // Share of the air ahead of each point, and back again
+      const passed = [0];
+      for (let x = 1; x <= length; x++) passed.push(passed[x - 1] + (now.width(x) / pipe) ** 2);
+      const total = passed[length];
+      const pointAt = (share) => {
+        let lo = 0, hi = length;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (passed[m] <= share * total) lo = m; else hi = m; }
+        return lo + (share * total - passed[lo]) / (passed[hi] - passed[lo]);
+      };
+      const step = before === null ? 0 : (a - before + 720) % 720, strong = (now.litres / 80) ** 0.6;
+      before = a;
+      along1 = (along1 + step * 4.2 * strong / total) % 1;
+      along2 = (along2 + step * 0.012 * strong) % 1;
+      const fade = (x) => span(x, 0, 12) * (1 - span(x, length - 14, length - 2));
+      air.forEach((dot, i) => {
+        const x = pointAt((along1 + i / air.length) % 1);
+        placeDot(dot, [x, middle + (dot.v * 2 - 1) * (half(x) - 5)], COLOR.air, fade(x));
+      });
+      fuel.forEach((dot, i) => {
+        const x = pointAt((along1 + i / fuel.length) % 1), spread = ease(span(x, nozzle, nozzle + 170));
+        const y = mix([0, tip - 4 - 6 * dot.v], [0, middle + (dot.v * 2 - 1) * (half(x) - 5)], spread)[1];
+        placeDot(dot, [x, y], COLOR.fuel, x > nozzle && (i * 0.618) % 1 < 0.7 * now.rich ? fade(x) : 0);
+      });
+
+      const top = level - (level - tip) * clamp(now.drop / lift);
+      find("column").setAttribute("d", `M322 320H256V${top}H244V332H322Z`);
+      rise.forEach((dot, i) => {
+        const p = (along2 + i / rise.length) % 1;
+        placeDot(dot, along([[322, 326], [250, 326], [250, 238], [250, tip]], p), COLOR.fuel, now.rich ? 1 : 0);
+      });
+
+      const long = 62 * (now.litres / 80) ** 0.4, fast = long * now.v2 / now.v1; // v₁ and v₂ keep their true proportion
+      freeArrow(find, "v1", [60, middle], long, 0, Math.min(14, long * 0.6));
+      label(find("v1-text"), 60 + long + 20, middle, true);
+      freeArrow(find, "v2", [250, middle - 28], fast, 0, Math.min(14, fast * 0.6));
+      label(find("v2-text"), 250 + fast + 20, middle - 28, true);
+      freeArrow(find, "p0", [430, 216], 0, 42, 13);
+      label(find("p0-text"), 458, 234, true);
+      const left = 36 - 20 * Math.sqrt(clamp(now.drop / 19000));
+      freeArrow(find, "p2", [250, tip - 6 - left], 0, left, Math.min(12, left * 0.6));
+      label(find("p2-text"), 226, tip - 18, true);
+    };
+  };
+
+  // The same pipe from left to right, so the curves line up with the drawing above
+  const venturiGraph = (svg) => {
+    const find = finder(svg), stage = svg.closest(".stage"), height = 252, { length, nozzle } = VENTURI;
+    const lanes = { speed: [108, 28], drop: [152, 232] }; // where 0 and the end of each scale sit
+    const out = (name, text) => stage.querySelectorAll(`[data-out="${name}"]`).forEach((el) => { if (el.textContent !== text) el.textContent = text; });
+    const round = (n) => { const ten = 10 ** Math.floor(Math.log10(n)); return [1, 1.5, 2, 3, 4, 5, 6, 8, 10].find((k) => k * ten >= n) * ten; };
+    let at = nozzle;
+    const draw = () => {
+      const now = venturiAt(svg), wide = svg.clientWidth || 640, x = (p) => p / length * wide;
+      const most = { speed: round(now.v2 * 1.02), drop: round(now.drop * 1.02) };
+      const y = (lane, n) => lanes[lane][0] + (lanes[lane][1] - lanes[lane][0]) * n / most[lane];
+      const curve = (lane, of) => "M" + Array.from({ length: 129 }, (_, i) => `${x(i * 5).toFixed(1)} ${y(lane, of(i * 5)).toFixed(1)}`).join("L");
+      svg.setAttribute("viewBox", `0 0 ${wide} ${height}`);
+      find("grid").setAttribute("d", Object.values(lanes).flat().map((h) => `M0 ${h}H${wide}`).join(""));
+      find("speed").setAttribute("d", curve("speed", now.speed));
+      find("drop").setAttribute("d", curve("drop", now.dropAt));
+      svg.querySelectorAll(".tick").forEach((t) => t.setAttribute("x", wide - 8));
+      find("speed-top").textContent = `${most.speed} m/s`;
+      find("drop-low").textContent = `−${most.drop.toLocaleString("en")} Pa`;
+      find("now").setAttribute("d", `M${x(at)} 24V236`);
+      for (const [lane, value] of [["speed", now.speed(at)], ["drop", now.dropAt(at)]]) {
+        find(lane + "-dot").setAttribute("cx", x(at));
+        find(lane + "-dot").setAttribute("cy", y(lane, value));
+      }
+      out("here-speed", metres(now.speed(at)));
+      out("here-drop", `${pascals(now.dropAt(at))} below the outside air`);
+    };
+    const move = (e) => {
+      const box = svg.getBoundingClientRect();
+      at = Math.max(6, Math.min(length - 6, (e.clientX - box.left) / box.width * length));
+      draw();
+    };
+    svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointermove", move);
+    new ResizeObserver(draw).observe(svg);
+    stage.addEventListener("redraw", draw);
+    draw();
+    return () => {}; // the curves don't change as the air moves
+  };
+  const metres = (v) => `${v < 100 ? v.toFixed(1) : Math.round(v)} m/s`;
+  const pascals = (p) => `${Math.round(p < 1000 ? p : p / 100) * (p < 1000 ? 1 : 100)}`.replace(/\B(?=(\d{3})+$)/g, ",") + " Pa";
+
+  const venturiPanel = (panel) => {
+    const stage = panel.closest(".stage"), chips = [...stage.querySelectorAll("[data-air-flow]")], sliders = [...stage.querySelectorAll("[data-set]")];
+    const out = (name, text) => stage.querySelectorAll(`[data-out="${name}"]`).forEach((el) => { el.textContent = text; });
+    const show = () => {
+      const now = venturiAt(stage), { lift, air } = VENTURI, grams = now.litres * air;
+      sliders.forEach((s) => { s.value = stage.dataset[s.dataset.set]; });
+      chips.forEach((c) => c.setAttribute("aria-pressed", Number(c.dataset.airFlow) === now.litres));
+      out("air", `${now.litres} litres/s`);
+      out("width", `${now.throat} mm`);
+      out("v1", metres(now.v1));
+      out("v2", metres(now.v2));
+      out("a2", `${now.area.toFixed(1)} cm²`);
+      out("drop", pascals(now.drop));
+      out("lift", now.rich ? `${pascals(now.drop)} is enough. Petrol flows.` : `${pascals(now.drop)} is too weak. No petrol comes out.`);
+      out("mix", now.rich ? `${grams.toFixed(1)} g air ÷ ${(grams / now.ratio).toFixed(2)} g petrol = ${now.ratio.toFixed(1)} to 1` : `${grams.toFixed(1)} g air, no petrol`);
+    };
+    const set = (name, value) => { stage.dataset[name] = value; show(); stage.dispatchEvent(new Event("redraw")); };
+    sliders.forEach((s) => s.addEventListener("input", () => set(s.dataset.set, s.value)));
+    chips.forEach((c) => c.addEventListener("click", () => set("air", c.dataset.airFlow)));
+    show();
+    return () => {};
+  };
+
   /* ---------- Engine layouts ---------- */
   // Engine layouts has many drawings on one long page, so only those on screen are moved
   const whenSeen = (svg, drawAt) => {
@@ -1715,6 +1915,10 @@
     });
   };
 
+  // Drawings of the forced induction page, only loaded there
+  const extra = typeof boostDrawings === "function"
+    ? boostDrawings({ rad, clamp, span, mix, along, finder, put, makeDots, placeDot, whenSeen, COLOR }) : { kinds: {}, panels: {} };
+
   /* ---------- Controls, one set per animation ---------- */
   document.querySelectorAll(".stage").forEach((stage) => {
     const chapter = stage.closest(".chapter");
@@ -1725,11 +1929,12 @@
       "force-path": forcePath, "turn-graph": turnGraph, rocking,
       balance, firing, "crank-front": crankFront,
       valvetrain, "vtec-cylinder": vtecCylinder, "lift-graph": liftGraph, "pull-graph": pullGraph, "vtec-arms": vtecArms,
-      "one-cam": oneCam, "valve-areas": valveAreas, "area-bar": areaBar, "area-graph": areaGraph, counterweight, "balance-shafts": balanceShafts,
-      injector, "pulse-graph": pulseGraph, "fuel-drops": fuelDrops, intake,
+      "one-cam": oneCam, "cam-contact": camContact, "valve-areas": valveAreas, "area-bar": areaBar, "area-graph": areaGraph, counterweight, "balance-shafts": balanceShafts,
+      injector, "pulse-graph": pulseGraph, "fuel-drops": fuelDrops, intake, venturi, "venturi-graph": venturiGraph,
       layout, "one-crank": oneCrank, "crank-3d": (canvas) => crankView(canvas), "crank-type": crankType,
+      ...extra.kinds,
     };
-    const panels = { sources: sourcesText, rocking: rockingPanel, balance: balancePanel, valves: valvesPanel, injector: injectorPanel, mix: mixPanel };
+    const panels = { sources: sourcesText, rocking: rockingPanel, balance: balancePanel, valves: valvesPanel, injector: injectorPanel, mix: mixPanel, venturi: venturiPanel, ...extra.panels };
     const engines = svgs.map((svg) => (kinds[svg.dataset.engine] ?? fourStroke)(svg));
     const panel = stage.querySelector(".formula, [data-kind]");
     if (panel) engines.push((panels[panel.dataset.kind] ?? formulaPanel)(panel, svgs));

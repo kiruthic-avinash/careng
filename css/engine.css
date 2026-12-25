@@ -336,7 +336,7 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 /* Counterweights and balance shafts */
 .stage.calm { display: block; padding-block: 2.5rem 1rem; padding-inline: max(clamp(1.25rem, 3vw, 2.5rem), (100% - 78rem) / 2); }
 .stage.calm:has(+ .notes) { padding-bottom: 3rem; }
-#counterweights-and-balance-shafts { scroll-margin-top: 3rem; } /* clear of the chapter bar */
+#counterweights-and-balance-shafts { scroll-margin-top: 3rem; }
 .calm h3 { padding: 0; }
 .calm .controls { justify-content: flex-start; margin-top: 1rem; }
 .calm .mechs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; }
@@ -702,16 +702,32 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 }
 
 /* One or two overhead camshafts */
-#sohc-dohc { scroll-margin-top: 3.25rem; }
+#sohc-dohc, #rollers { scroll-margin-top: 3.25rem; }
 .stage.cams { padding-inline: max(clamp(1.25rem, 3vw, 2.5rem), (100% - 78rem) / 2); }
 .cams h3 { text-align: center; }
 .cams .cutaway { box-sizing: border-box; padding-inline: 0.75rem; }
 .cams .side-note { max-width: 36rem; margin: 0; justify-self: center; line-height: 1.45; text-wrap: pretty; }
-.cams .aside a { color: var(--paint-light); font-weight: 600; }
-.cams .aside a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+:is(.cams, .boost) .aside a { color: var(--paint-light); font-weight: 600; }
+:is(.cams, .boost) .aside a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 .cams .aside { grid-column: 1 / -1; max-width: 90ch; margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.45; }
 .arm-line { fill: none; stroke: #b4c2c6; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
 .cams .behind { filter: brightness(0.62); }
+.rollers { padding-bottom: 3rem; }
+.rollers .cutaway { max-height: 19rem; padding: 0; }
+.rollers .side-note { width: 100%; }
+.rollers .side-note p { margin: 0; }
+.rollers .side-note .mech-note { margin-bottom: 0.6rem; font-size: 0.95rem; }
+.rollers .why { grid-column: 1 / -1; margin-top: 1.25rem; }
+.rollers .geometry .vector { stroke-width: 6; }
+.rollers .geometry .vector-edge { stroke-width: 11; }
+.rollers .sym { font-size: 23px; }
+.rollers [data-contact="roll"] .vector { stroke-width: 2.5; }
+.rollers [data-contact="roll"] .vector-edge { stroke-width: 5.5; }
+.scrape { fill: none; stroke: #f07a1a; stroke-width: 5; stroke-linecap: round; pointer-events: none; }
+@media (min-width: 1050px) {
+  .rollers .cutaway { width: auto; height: 24rem; max-height: none; aspect-ratio: 192 / 214; }
+  .rollers h3 { padding: 0; text-align: left; }
+}
 
 /* ---------- Valves page ---------- */
 .stage.areas { display: block; padding-inline: max(clamp(1.25rem, 3vw, 2.5rem), (100% - 78rem) / 2); padding-bottom: 3rem; }
@@ -759,10 +775,10 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 }
 
 /* ---------- Fuel injector page ---------- */
-.stage:is(.squirt, .mixing) { display: block; padding-inline: max(clamp(1.25rem, 3vw, 2.5rem), (100% - 78rem) / 2); padding-bottom: 3rem; }
-:is(.squirt, .mixing) h3 { padding: 0; font-size: 1.15rem; }
-:is(.squirt, .mixing) .controls { justify-content: flex-start; gap: 0.75rem 1.5rem; margin-top: 1rem; }
-:is(.squirt, .mixing) .aside { max-width: 90ch; margin-top: 1.25rem; font-size: 0.95rem; }
+.stage:is(.squirt, .mixing, .throat) { display: block; padding-inline: max(clamp(1.25rem, 3vw, 2.5rem), (100% - 78rem) / 2); padding-bottom: 3rem; }
+:is(.squirt, .mixing, .throat) h3 { padding: 0; font-size: 1.15rem; }
+:is(.squirt, .mixing, .throat) .controls { justify-content: flex-start; gap: 0.75rem 1.5rem; margin-top: 1rem; }
+:is(.squirt, .mixing, .throat) .aside { max-width: 90ch; margin-top: 1.25rem; font-size: 0.95rem; }
 .squirt-body { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); margin-top: 1.25rem; }
 .injector-view { display: block; width: 100%; max-height: 44rem; }
 .injector-view .fuel-in, .intake-view .fuel-in { fill: var(--paint); }
@@ -800,6 +816,39 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .mixing .swap p { margin: 0; line-height: 1.5; text-wrap: pretty; }
 .mixing .swap b { display: block; color: var(--paint-light); font-size: 1.15rem; }
 
+.mixing .swap a { color: inherit; font-weight: 600; }
+.mixing .swap a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+
+.throat-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; }
+.throat .revs { flex-wrap: nowrap; max-width: 100%; }
+.throat .revs input { flex: 0 1 11rem; min-width: 0; margin: 0; }
+.throat .revs output { min-width: 5.2rem; white-space: nowrap; }
+.venturi-view { display: block; width: 100%; margin-bottom: 1.25rem; }
+.venturi-view .fuel-in { fill: var(--paint); }
+.venturi-view .slice { fill: none; stroke: var(--pale); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.venturi-view .vector { stroke-width: 6; }
+.venturi-view .vector-edge { stroke-width: 11; }
+.venturi-view .sym { font-size: 26px; stroke-width: 9px; }
+.s-a { fill: var(--pale); }
+.s-v { color: #9fd4f5; fill: #9fd4f5; }
+.s-p { color: #ff8577; fill: #ff8577; }
+.throat .graph { height: 252px; margin: 0.5rem 0 0; }
+.throat .graph .lane { font-weight: 600; }
+.throat .graph .tick { text-anchor: end; }
+.throat .graph .curve { stroke-width: 3; }
+.probe { margin: 0.25rem 0 0; font-variant-numeric: tabular-nums; }
+.laws { display: grid; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+.laws p { margin: 0.3rem 0 0; line-height: 1.45; text-wrap: pretty; }
+.laws .law { font-size: 1.25rem; font-weight: 600; }
+.laws .law-now { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1000px) {
+  .throat-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .probe { min-height: 3.6em; line-height: 1.2; }
+  .throat .revs input { flex-basis: 8.5rem; }
+}
 @media (max-width: 760px) {
   .squirt-body, .mixing .pair { grid-template-columns: minmax(0, 1fr); }
   .injector-view { max-height: 30rem; }
@@ -809,4 +858,164 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 }
 @media (prefers-reduced-motion: reduce) {
   .intake-view .flap, .mix-zone, .mix-needle { transition: none; }
+}
+
+/* ---------- Forced induction page ---------- */
+.boost-intro { background: var(--floor); color: var(--pale); }
+:is(.stage, .boost-intro).boost { display: block; padding-top: 1.5rem; padding-inline: max(clamp(1.25rem, 3vw, 2.5rem), (100% - 78rem) / 2); padding-bottom: 3rem; scroll-margin-top: 3.25rem; }
+.boost-intro.boost { padding-block: 2.5rem 3.5rem; }
+.boost-intro h2 { margin-bottom: 1rem; }
+.boost-intro.boost .why { gap: 2rem clamp(2rem, 4vw, 3.5rem); margin-top: 2.5rem; }
+.boost-intro h3 { margin: 0 0 0.75rem; font-size: 1.2rem; line-height: 1.2; }
+.boost .whole { white-space: nowrap; }
+.boost-intro.boost .aside { margin-top: 2.5rem; }
+.boost + .boost { border-top: 6px solid var(--ink); }
+.boost h3 { padding: 0; }
+.boost .controls { justify-content: flex-start; gap: 0.75rem 1.5rem; margin-top: 1rem; }
+.boost .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.boost .chips.row { flex: 1 0 100%; }
+.boost .revs { max-width: 100%; }
+.boost .revs input { flex: 0 1 12rem; min-width: 0; margin: 0; }
+.boost .revs output { min-width: 5.4rem; white-space: nowrap; }
+.boost .aside { max-width: 90ch; margin-top: 1.25rem; font-size: 0.95rem; }
+.boost .why { margin-top: 1.5rem; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 4vw, 3.5rem); margin-top: 1.25rem; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 2.5rem); margin: 1.25rem 0 2rem; }
+.trio p { margin: 0.4rem 0 0; line-height: 1.5; text-wrap: pretty; }
+:is(.map-view, .turbine-view, .gate-view, .blower-view) { display: block; width: 100%; margin-top: 0.75rem; }
+.blower-view { max-height: 21rem; }
+.reading { margin: 0.75rem 0 0; line-height: 1.45; text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.reading b { display: block; color: var(--paint-light); font-size: 1.3rem; }
+.type-body { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; }
+.type-body.wide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.type-body .swap p { margin: 0.4rem 0 0; line-height: 1.5; text-wrap: pretty; }
+.type-body .swap a { color: var(--paint-light); font-weight: 600; }
+.type-body .swap a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+.type-body .found { font-weight: 600; }
+.marks { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.marks li { position: relative; padding-left: 1.4rem; line-height: 1.5; }
+.marks li::before { position: absolute; left: 0; font-weight: 700; }
+.marks.good li::before { content: "+"; color: #7fd1a8; }
+.marks.bad li::before { content: "\2212"; color: #ff8577; }
+.pulses { margin-top: 2.5rem; scroll-margin-top: 4.25rem; }
+.pulses > p { max-width: 80ch; margin: 0.75rem 0 0; line-height: 1.5; text-wrap: pretty; }
+.pulses h4 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
+/* Turbo setups, one below the other */
+.boost-intro.boost.setups-intro { padding-bottom: 2.5rem; }
+.boost-intro.boost.setups-intro .aside { margin-top: 1rem; }
+.setup .intro h3 { margin: 0 0 0.35rem; font-size: 1.5rem; line-height: 1.2; }
+.setup h4, #anti-lag h4 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
+.rig { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; }
+.rig .map-view { max-width: 52rem; margin: 0 auto; }
+.dash { display: grid; justify-items: center; gap: 0.9rem; }
+.rev-dial { display: block; width: 100%; max-width: 15rem; cursor: grab; touch-action: none; }
+.rev-dial:active { cursor: grabbing; }
+.rev-dial text { fill: var(--pale); font: 600 17px Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; text-anchor: middle; pointer-events: none; user-select: none; }
+.dial-ticks { fill: none; stroke: var(--pale); stroke-width: 2.5; }
+.dial-red, .dial-zone { fill: none; stroke: var(--tail-light); stroke-width: 9; }
+.dial-zone { stroke: var(--paint); }
+.dial-needle { fill: var(--lens); pointer-events: none; }
+.dash .revs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 0.6rem; font-weight: 600; }
+.dash .revs input { flex: 0 1 15rem; }
+.dash .revs output { min-width: 5.2rem; }
+.states { width: 100%; max-width: 17rem; margin: 0; line-height: 1.45; }
+.states div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1.5px solid #4a6b76; }
+.states dt { font-weight: 600; }
+.states dd { margin: 0; color: var(--paint-light); text-align: right; font-variant-numeric: tabular-nums; }
+.setup .steps.across { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); margin-top: 1.5rem; }
+.boost:is(.setup, #anti-lag) .why { gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 2rem; }
+.boost.setup .why.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:is(.setup, #anti-lag) .why p { margin-top: 0.5rem; }
+.compare { align-items: center; margin-top: 2.5rem; }
+.compare .map-view { margin: 0; }
+.compare p { max-width: 60ch; margin: 0.6rem 0 0; line-height: 1.5; text-wrap: pretty; }
+.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 2rem; }
+.setup .found { margin: 1.25rem 0 0; font-weight: 600; }
+.boost.setup .graph-name { margin-top: 2.25rem; }
+.parcels { display: grid; grid-template-columns: repeat(5, minmax(0, 9.5rem)); justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+.parcels figure { margin: 0; text-align: center; }
+.parcels svg { display: block; width: 100%; max-width: 8.5rem; margin: 0 auto 0.5rem; }
+.parcels figcaption { line-height: 1.35; }
+.parcels b { display: block; color: var(--paint-light); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.fire { fill: var(--amber); }
+.fire-core { fill: var(--paint-light); }
+.graph-name { margin-top: 1.5rem; }
+.boost .graph-name, .boost .type-body h3 { font-size: 1.2rem; }
+.probe-line { margin: 0.25rem 0 0; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.plain-steps { display: grid; gap: 0.6rem; margin: 1rem 0 0; padding-left: 1.3rem; line-height: 1.5; }
+.steps.across { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1rem; }
+.chain { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3rem; margin-top: 1.5rem; text-align: center; }
+.chain p { margin: 0; }
+.chain b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.chain .is-hot { color: #ff8577; }
+.chain .is-cold { color: #9fd4f5; }
+.lead { margin: 0.75rem 0 0; }
+.line-key { display: inline-block; width: 1.5rem; height: 0.3rem; margin-right: 0.6rem; border-radius: 0.15rem; background: currentColor; vertical-align: middle; }
+
+.duct { fill: none; stroke: var(--bay); stroke-linejoin: round; }
+.cold-duct { stroke: var(--alloy-shade); }
+.hot-duct { stroke: var(--hot); }
+.hose { fill: none; stroke: #7f949c; stroke-width: 6; stroke-linejoin: round; }
+.wheel-plate { fill: var(--trim-soft); }
+.blades { fill: none; stroke-linecap: round; }
+.blades.cold { stroke: var(--alloy); }
+.blades.warm { stroke: var(--hot-light); }
+.cold-fill { fill: var(--alloy); }
+.warm-fill { fill: var(--hot-light); }
+.flash { fill: var(--amber); }
+.rod-bar { fill: none; stroke: var(--plastic-light); stroke-width: 15; stroke-linecap: round; }
+.belt { fill: none; stroke: var(--trim); stroke-width: 15; }
+.belt-marks { fill: none; stroke: var(--plastic-light); stroke-width: 11; stroke-dasharray: 3 13; }
+.rotor-bar { fill: var(--alloy); }
+.rotor-lines { fill: none; stroke: var(--plastic); stroke-width: 4; }
+.fins { fill: none; stroke: var(--plastic); stroke-width: 2; }
+.water-room { fill: #2f6f9f; }
+.divider { fill: none; stroke: var(--hot-light); stroke-width: 6; stroke-linejoin: round; }
+.windings { fill: none; stroke: var(--copper); stroke-width: 8; }
+.motor.is-live .windings { stroke: var(--paint-light); }
+.groove { fill: var(--trim-soft); }
+
+/* One colour for each line, the same in its graph, dot and heading */
+.graph .revs-line { stroke: var(--pale); }
+.graph .curve:is(.blower, .roots) { stroke: #7cc4f2; }
+.graph .curve.screw { stroke: #f58fb0; }
+.graph .curve:is(.turbo, .centrifugal) { stroke: var(--paint-light); }
+.graph .curve.danger { stroke: #ff8577; }
+.graph .curve.is-faint { stroke: #6f8d97; stroke-width: 2; }
+.graph circle.revs-line { fill: var(--pale); stroke: var(--floor); }
+.graph circle:is(.blower, .roots) { fill: #7cc4f2; }
+.graph circle.screw { fill: #f58fb0; }
+.graph circle:is(.turbo, .centrifugal) { fill: var(--paint-light); }
+.graph circle.danger { fill: #ff8577; }
+.line-key:is(.blower, .roots) { color: #7cc4f2; }
+.line-key.screw { color: #f58fb0; }
+.line-key:is(.turbo, .centrifugal) { color: var(--paint-light); }
+.press-graph { height: 262px; margin-top: 1.25rem; }
+.press-graph .pedal { fill: var(--pale); fill-opacity: 0.09; }
+.press-graph .lane { font-weight: 600; }
+.press-graph .tick { text-anchor: end; }
+.press-graph .second { text-anchor: middle; }
+.press-graph .second:first-of-type { text-anchor: start; }
+.revs-graph { height: 250px; margin-top: 0.5rem; }
+.revs-graph [data-rev], .press-graph [data-move] { text-anchor: middle; }
+.revs-graph .before { text-anchor: end; }
+
+@media (max-width: 900px) {
+  .type-body, .type-body.wide { grid-template-columns: minmax(0, 1fr); }
+  .turbine-view { max-height: 24rem; }
+  .steps.across, .setup .steps.across { grid-template-columns: 1fr 1fr; }
+  .boost .why { grid-template-columns: minmax(0, 1fr); }
+  .boost.setup .why.four { grid-template-columns: 1fr 1fr; }
+  .rig { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .duo, .trio { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .steps.across, .setup .steps.across, .boost.setup .why.four, .verdict { grid-template-columns: minmax(0, 1fr); }
+  .boost .revs input { flex-basis: 8rem; }
+  .dash .revs input { flex-basis: 15rem; }
+  .parcels { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .parcels figure { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; text-align: left; }
+  .parcels svg { margin: 0; }
 }

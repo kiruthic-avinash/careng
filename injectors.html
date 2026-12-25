@@ -149,7 +149,7 @@
             <div class="mix-bar" role="img" aria-label="Mix gauge, from too little fuel to too much"><span class="mix-zone"></span><span class="mix-needle" data-needle="carb"></span></div>
             <p class="mix-ends"><span>Too little fuel</span><span>Too much fuel</span></p>
             <div class="swap" aria-live="polite">
-              <p data-about="cruise" class="is-on"><b>Suction does the measuring</b>Air speeds up in the narrow part, the venturi, and its pressure drops. That sucks petrol up from the bowl through a small jet. At a steady speed this works well.</p>
+              <p data-about="cruise" class="is-on"><b>Suction does the measuring</b>Air speeds up in the narrow part, the <a href="#venturi">venturi</a>, and its pressure drops. That sucks petrol up from the bowl through a small jet. At a steady speed this works well.</p>
               <p data-about="idle"><b>Not enough suction</b>The throttle is almost shut, so the slow air can't lift petrol out of the main jet. A separate small passage feeds the engine behind the throttle instead.</p>
               <p data-about="sudden"><b>The fuel lags behind</b>Air rushes in at once, but petrol is heavier and takes a moment to follow. A small pump squirts in extra to fill the gap.</p>
               <p data-about="cold"><b>A flap blocks the air</b>The choke shuts off most of the air, so the engine sucks in more petrol instead. It is a rough guess, and usually too much.</p>
@@ -231,6 +231,116 @@
         </table>
         </div>
         <p class="note">Exhaust rules ended the carburetor in cars. A catalyst only works well when the mix is almost exactly right, and a plain carburetor can't hold it there. By the early 1990s nearly all new cars had injectors.</p>
+
+        <h2 class="later">Why a cold start needs more fuel</h2>
+        <div class="reasons">
+          <p><b>Only vapour burns.</b> Liquid petrol has to turn into vapour and mix with air before a spark can light it. In a warm engine, the hot metal does that almost at once. In a cold one, only the lightest part of the petrol evaporates and the rest stays liquid.</p>
+          <p><b>A lot of it sticks to the walls.</b> Drops land on the cold intake port and cylinder walls and stay there as a wet film. That petrol was measured out, but it is missing from the mix when the spark comes.</p>
+          <p><b>So the engine gets extra.</b> The aim is still a mix of vapour and air that burns. If only part of the petrol evaporates, more has to go in to get enough vapour. The colder it is, the more it takes. Cold air is also denser, so each breath holds more air and needs a little more petrol to match.</p>
+          <p><b>It can't stay that way.</b> The petrol that doesn't burn is wasted. Some leaves through the exhaust as pollution, and some washes the oil off the cylinder walls. That's why the extra is cut back as the engine warms up. An injection computer does this by itself. With a carburetor, the choke has to open again.</p>
+        </div>
+      </div>
+
+      <div class="stage throat" id="venturi" data-pace="1" data-air="20" data-width="28">
+        <div class="intro">
+          <h2>How the venturi works</h2>
+          <p>The venturi is a smooth narrow part in the carburetor's air channel. It has no moving parts, yet it lifts the petrol, measures it and mixes it in. Change the air flow or the width of the throat, its narrowest point, and watch what happens.</p>
+        </div>
+        <div class="controls" data-kind="venturi">
+          <div class="chips" role="group" aria-label="Driving">
+            <button type="button" class="chip" data-air-flow="4">Idle</button>
+            <button type="button" class="chip" data-air-flow="20">Cruising</button>
+            <button type="button" class="chip" data-air-flow="80">Full throttle</button>
+          </div>
+          <label class="revs">Air flow <input type="range" data-set="air" min="2" max="80" step="1" value="20"> <output data-out="air"></output></label>
+          <label class="revs">Throat width <input type="range" data-set="width" min="24" max="36" step="1" value="28"> <output data-out="width"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="throat-body">
+          <div>
+            <svg class="venturi-view" data-engine="venturi" viewBox="0 0 640 362" role="group" aria-label="Venturi of a carburetor, cut open, animated">
+              <g data-tag="Carburetor body" role="img" aria-label="Carburetor body"><path class="plastic" d="M0 4H640V200H566V358H228V200H0Z"/></g>
+              <g data-tag="Air channel" role="img" aria-label="Air channel"><path class="bay-floor" d="M0 40H640V180H0Z"/></g>
+              <g data-tag="Venturi" role="img" aria-label="Venturi"><path class="plastic-light" data-move="wall" d=""/></g>
+              <g data-tag="Float bowl" role="img" aria-label="Float bowl"><path class="bay-floor" d="M320 212H546V342H320Z"/></g>
+              <g data-tag="Air vent" role="img" aria-label="Air vent"><path class="bay-floor" d="M544 220H640V236H544Z"/><path class="alloy-shade" d="M566 212H640V220H566ZM566 236H640V244H566Z"/></g>
+              <g data-tag="Petrol" role="img" aria-label="Petrol"><path class="fuel-in" d="M320 262H546V342H320Z"/></g>
+              <g data-tag="Fuel nozzle" role="img" aria-label="Fuel nozzle"><path class="alloy" d="M239 147H261V315H322V337H239Z"/><path class="bay-floor" d="M244 147H256V320H322V332H244Z"/><path class="fuel-in" data-move="column" d=""/></g>
+              <g data-tag="Main jet" role="img" aria-label="Main jet"><path class="copper" d="M308 315H322V323H308ZM308 329H322V337H308Z"/></g>
+              <g class="gas"><g data-move="air"></g><g data-move="fuel"></g><g data-move="rise"></g></g>
+              <g class="geometry">
+                <g data-tag="Pipe area" role="img" aria-label="Pipe area"><ellipse class="slice" cx="60" cy="110" rx="13" ry="70"/></g>
+                <g data-tag="Throat area" role="img" aria-label="Throat area"><ellipse class="slice" data-move="throat" cx="250" cy="110" rx="9" ry="49"/></g>
+                <g data-tag="Air speed" role="img" aria-label="Air speed"><path class="vector-edge" data-move="v1-edge" d=""/><path class="vector v2" data-move="v1" d=""/><path class="vector-edge" data-move="v2-edge" d=""/><path class="vector v2" data-move="v2" d=""/></g>
+                <g data-tag="Air pressure" role="img" aria-label="Air pressure"><path class="vector-edge" data-move="p0-edge" d=""/><path class="vector v3" data-move="p0" d=""/><path class="vector-edge" data-move="p2-edge" d=""/><path class="vector v3" data-move="p2" d=""/></g>
+                <text class="sym s-a" x="60" y="30">A₁</text><text class="sym s-a" x="250" y="30">A₂</text>
+                <text class="sym s-v" data-move="v1-text">v₁</text><text class="sym s-v" data-move="v2-text">v₂</text>
+                <text class="sym s-p" data-move="p0-text">p₀</text><text class="sym s-p" data-move="p2-text">p₂</text>
+              </g>
+            </svg>
+            <h3>Along the pipe</h3>
+            <p class="probe">At the line: <span class="s-v"><output data-out="here-speed"></output></span>, <span class="s-p"><output data-out="here-drop"></output></span>. Point at the graph to move the line.</p>
+            <svg class="graph" data-engine="venturi-graph" role="img" aria-label="Graph along the pipe: the air is fastest in the throat, and its pressure is lowest there">
+              <path class="grid" data-move="grid" d=""/>
+              <path class="curve v2" data-move="speed" d=""/>
+              <path class="curve v3" data-move="drop" d=""/>
+              <text class="lane" x="8" y="18">Air speed</text><text class="tick" data-move="speed-top" y="18"></text><text class="tick" y="102" data-move="speed-zero">0</text>
+              <text class="lane" x="8" y="142">Air pressure</text><text class="tick" y="142" data-move="drop-zero">Outside air</text><text class="tick" data-move="drop-low" y="226"></text>
+              <path class="now" data-move="now" d=""/>
+              <circle class="d2" data-move="speed-dot" r="6"/><circle class="d3" data-move="drop-dot" r="6"/>
+            </svg>
+          </div>
+          <ol class="laws">
+            <li><h3>1. The same air has to get through</h3>
+              <p>Air can't pile up in the pipe. Whatever goes in each second must also pass the throat, so where the pipe is narrower, the air moves faster.</p>
+              <p class="law">A₁ × <span class="s-v">v₁</span> = A₂ × <span class="s-v">v₂</span></p>
+              <p class="law-now">12.6 cm² × <span class="s-v"><output data-out="v1"></output></span> = <output data-out="a2"></output> × <span class="s-v"><output data-out="v2"></output></span></p></li>
+            <li><h3>2. Faster air has less pressure</h3>
+              <p>Speeding air up takes energy, and the air pays for it with its own pressure. Twice the speed means four times the drop. This is Bernoulli's principle.</p>
+              <p class="law"><span class="s-p">p₀ − p₂</span> = ½ × ρ × <span class="s-v">v₂</span>²</p>
+              <p class="law-now">½ × 1.2 kg/m³ × (<span class="s-v"><output data-out="v2"></output></span>)² = <span class="s-p"><output data-out="drop"></output></span></p></li>
+            <li><h3>3. The outside air pushes the petrol up</h3>
+              <p>The bowl is open to the outside air, which presses on the petrol at full pressure <span class="s-p">p₀</span>. In the throat there is only <span class="s-p">p₂</span>. So the petrol isn't really sucked up, it is pushed. It takes about 57 Pa to lift it to the tip of the nozzle. At idle the air is too slow for that, so a separate passage feeds the engine.</p>
+              <p class="law-now"><output data-out="lift"></output></p></li>
+            <li><h3>4. More air brings more petrol</h3>
+              <p>The petrol flow depends on the square root of the pressure drop, and so does the air flow. They rise together, so the mix stays close to the ideal 14.7 parts air to 1 part petrol. That is how a carburetor measures without a computer.</p>
+              <p class="law-now"><output data-out="mix"></output></p></li>
+          </ol>
+        </div>
+        <p class="aside">The pipe is drawn 40 mm wide. The petrol is drawn further below the nozzle than the real 8 mm, and the air is slowed down a lot. Speeds and pressures are averages worked out with the formulas above, assuming that the air doesn't get thinner and that 15% of the extra drop in the throat is lost. For each throat, the main jet is sized for a perfect mix when cruising.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Why the pressure drops</h2>
+        <div class="reasons">
+          <p><b>It seems the wrong way round.</b> You might expect air to be squashed in a narrow gap. But air only speeds up when something pushes it from behind harder than from the front. So if the air gets faster on its way into the throat, the pressure ahead must be lower than the pressure behind.</p>
+          <p><b>Most of it comes back.</b> Behind the throat the pipe widens and the air slows down again. Its speed turns back into pressure. That's why the way in can be short but the way out is long and gentle. If it widened too quickly, the air would come off the walls and swirl, and that pressure would be lost.</p>
+          <p><b>It also makes the mist.</b> The air in the throat is much faster than the petrol coming out of the nozzle. It tears the petrol into small drops, which turn to vapour more easily.</p>
+        </div>
+        <h2 class="later">How wide should the throat be?</h2>
+        <div class="versus">
+          <section>
+            <h3>Narrow throat</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Fast air and strong suction, even at low revs.</li><li>Finer drops, and a quicker answer to the throttle.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Holds the air back at high revs, which costs power.</li></ul>
+          </section>
+          <section>
+            <h3>Wide throat</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Lets plenty of air through at high revs, for more power.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Weak suction at low revs, so the engine can stumble.</li><li>Larger drops, which don't burn as well.</li></ul>
+          </section>
+        </div>
+        <h2>Ways around the compromise</h2>
+        <div class="sums">
+          <div><p class="sum">Two throats</p><p>A small one does the everyday work. A second one opens only when the driver asks for a lot of power.</p></div>
+          <div><p class="sum">A venturi inside a venturi</p><p>A small ring sits in the middle of the big throat. The air speeds up twice, so the suction is stronger without a narrower pipe.</p></div>
+          <div><p class="sum">A throat that changes size</p><p>A sliding piston makes the throat wider as more air flows, so the air speed stays nearly the same. SU carburetors work this way.</p></div>
+          <div><p class="sum">Air mixed in early</p><p>With a plain jet, the mix gets a little richer as the air flow grows. Small holes let some air into the petrol before the nozzle, which evens this out.</p></div>
+        </div>
       </div>
     </section>
   </main>

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forced induction | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Forced induction</h1>
+    <a class="back" href="engine.html">Back to the engine</a>
+  </header>
+
+  <main>
+    <nav class="chapters" aria-label="Chapters">
+      <a href="#forced-induction"><span>1</span>Forced induction</a>
+      <a href="#turbochargers"><span>2</span>Turbochargers</a>
+      <a href="#superchargers"><span>3</span>Superchargers</a>
+    </nav>
+
+    <section class="chapter" id="forced-induction" aria-labelledby="forced-induction-title">
+      <div class="boost boost-intro">
+        <div class="intro">
+          <h2 id="forced-induction-title">What forced induction does</h2>
+          <p>A normal engine sucks in its own air, and the air around us only pushes so hard. Forced induction uses a pump, called a compressor, to push extra air in. The extra pressure is called boost. More air can burn more fuel, so the same engine pushes harder on every power stroke.</p>
+        </div>
+        <div class="why">
+          <div>
+            <h3>How much it adds</h3>
+            <p>Air in the cylinder = pressure × volume ÷ <span class="whole">(R × temperature)</span>. The volume stays the same, so more pressure means more air. With 1 bar of boost the pressure doubles, and about 85% more air fits in. The power goes up by nearly as much.</p>
+          </div>
+          <div>
+            <h3>What it's good for</h3>
+            <p>A small engine can pull like a big one when you need it, and still be light and use little fuel when you don't.</p>
+          </div>
+          <div>
+            <h3>The limit</h3>
+            <p>Squeezed air gets hot, and too much heat and pressure make petrol explode too early. This is called knock. Boosted petrol engines squeeze less inside the cylinder and need strong parts.</p>
+          </div>
+        </div>
+        <p class="aside">R is a fixed number for air. The 85% assumes outside air at 20 °C and an intercooler. It is less than double because the squeezed air is still a bit warmer than outside.</p>
+      </div>
+
+      <div class="stage boost" id="supercharger-vs-turbocharger" data-press data-pace="1">
+        <div class="intro">
+          <h2>Supercharger vs turbocharger</h2>
+          <p>Both push air into the engine. The difference is what drives them. A supercharger is turned by the engine itself, through a belt. A turbocharger is turned by the exhaust gas on its way out. Watch what each does when the driver floors the accelerator.</p>
+        </div>
+        <div class="duo">
+          <div>
+            <h3><i class="line-key blower"></i>Supercharger</h3>
+            <svg class="map-view" data-engine="boost-map" data-plan="blower" viewBox="0 0 440 330" role="group" aria-label="Engine with a supercharger, seen from above, animated">
+              <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="25" d="M182 190V240M248 190V240M314 190V240M380 190V240M182 190V240H440"/><path class="duct" stroke-width="16" d="M182 190V240M248 190V240M314 190V240M380 190V240M182 190V240H440"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="25" d="M182 84V136M248 84V136M314 84V136M380 84V136M182 136V84H380V136M281 50V84"/><path class="duct" stroke-width="16" d="M182 84V136M248 84V136M314 84V136M380 84V136M182 136V84H380V136M281 50V84"/></g>
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="25" d="M440 40H350"/><path class="duct" stroke-width="16" d="M440 40H350"/></g>
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M148 122H414V204H148Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="182" cy="163" r="22"/><circle class="bay-floor" cx="182" cy="163" r="19"/><circle class="flash" data-fires="0" cx="182" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="248" cy="163" r="22"/><circle class="bay-floor" cx="248" cy="163" r="19"/><circle class="flash" data-fires="540" cx="248" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="314" cy="163" r="22"/><circle class="bay-floor" cx="314" cy="163" r="19"/><circle class="flash" data-fires="180" cx="314" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="380" cy="163" r="22"/><circle class="bay-floor" cx="380" cy="163" r="19"/><circle class="flash" data-fires="360" cx="380" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Supercharger" role="img" aria-label="Supercharger"><path class="alloy-shade" d="M204 8H358V72H204Z"/><path class="bay-floor" d="M212 14H350V66H212Z"/></g>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Rotors" role="img" aria-label="Rotors"><path class="rotor-bar" d="M216 17H346V37H216ZM216 43H346V63H216Z"/><clipPath id="blower-rotors"><path d="M216 17H346V37H216ZM216 43H346V63H216Z"/></clipPath><g clip-path="url(#blower-rotors)"><path class="rotor-lines" data-move="stripes" d="M194 39L204 15M194 41L204 65M208 39L218 15M208 41L218 65M222 39L232 15M222 41L232 65M236 39L246 15M236 41L246 65M250 39L260 15M250 41L260 65M264 39L274 15M264 41L274 65M278 39L288 15M278 41L288 65M292 39L302 15M292 41L302 65M306 39L316 15M306 41L316 65M320 39L330 15M320 41L330 65M334 39L344 15M334 41L344 65M348 39L358 15M348 41L358 65"/></g></g>
+              <g data-tag="Drive shaft" role="img" aria-label="Drive shaft"><path class="alloy" d="M134 36H216V44H134Z"/><path class="alloy" d="M134 159H150V167H134Z"/></g>
+              <g data-tag="Pulley" role="img" aria-label="Pulley"><path class="plastic-light" d="M112 24H136V56H112ZM112 142H136V184H112Z"/></g>
+              <g data-tag="Drive belt" role="img" aria-label="Drive belt"><path class="belt" d="M124 26V182"/><path class="belt-marks" data-move="belt" d="M124 26V182"/></g>
+              <path data-flow="in" data-count="9" fill="none" d="M440 40H346"/>
+              <path data-flow="charge" data-count="7" fill="none" d="M281 60V84H182V146"/>
+              <path data-flow="charge" data-count="7" fill="none" d="M281 60V84H248V146"/>
+              <path data-flow="charge" data-count="7" fill="none" d="M281 60V84H314V146"/>
+              <path data-flow="charge" data-count="7" fill="none" d="M281 60V84H380V146"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M182 180V240H440"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M248 180V240H440"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M314 180V240H440"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M380 180V240H440"/>
+            </svg>
+            <p class="reading"><b><output data-out="blower"></output></b><span>of boost, straight away</span></p>
+          </div>
+          <div>
+            <h3><i class="line-key turbo"></i>Turbocharger</h3>
+            <svg class="map-view" data-engine="boost-map" data-plan="single" viewBox="0 0 440 330" role="group" aria-label="Engine with a turbocharger, seen from above, animated">
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="25" d="M0 150H58"/><path class="duct" stroke-width="16" d="M0 150H58"/></g>
+              <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="25" d="M58 240V330"/><path class="duct" stroke-width="16" d="M58 240V330"/></g>
+              <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="25" d="M182 190V240M248 190V240M314 190V240M380 190V240M380 190V240H58"/><path class="duct" stroke-width="16" d="M182 190V240M248 190V240M314 190V240M380 190V240M380 190V240H58"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="25" d="M182 84V136M248 84V136M314 84V136M380 84V136M58 150V84H380V136"/><path class="duct" stroke-width="16" d="M182 84V136M248 84V136M314 84V136M380 84V136M58 150V84H380V136"/></g>
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M148 122H414V204H148Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="182" cy="163" r="22"/><circle class="bay-floor" cx="182" cy="163" r="19"/><circle class="flash" data-fires="0" cx="182" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="248" cy="163" r="22"/><circle class="bay-floor" cx="248" cy="163" r="19"/><circle class="flash" data-fires="540" cx="248" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="314" cy="163" r="22"/><circle class="bay-floor" cx="314" cy="163" r="19"/><circle class="flash" data-fires="180" cx="314" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="380" cy="163" r="22"/><circle class="bay-floor" cx="380" cy="163" r="19"/><circle class="flash" data-fires="360" cx="380" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="58" cy="150" r="36"/><circle class="bay-floor" cx="58" cy="150" r="29"/></g>
+              <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="58" cy="240" r="36"/><circle class="bay-floor" cx="58" cy="240" r="29"/></g>
+              <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M54 184H62V206H54Z"/></g>
+              <g class="gas" data-move="dots"></g>
+              <g transform="translate(58 150)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades cold" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="cold-fill" r="7.6"/></g></g></g>
+              <g transform="translate(58 240)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades warm" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="warm-fill" r="7.6"/></g></g></g>
+              <path data-flow="in" data-count="6" fill="none" d="M0 150H58"/>
+              <path data-flow="tail" data-count="10" fill="none" d="M58 240V330"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H182V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H248V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H314V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H380V146"/>
+              <path data-flow="exhaust" data-count="11" fill="none" d="M182 180V240H58"/>
+              <path data-flow="exhaust" data-count="11" fill="none" d="M248 180V240H58"/>
+              <path data-flow="exhaust" data-count="11" fill="none" d="M314 180V240H58"/>
+              <path data-flow="exhaust" data-count="11" fill="none" d="M380 180V240H58"/>
+            </svg>
+            <p class="reading"><b><output data-out="turbo"></output></b><span>of boost, once it has spun up</span></p>
+          </div>
+        </div>
+        <svg class="graph press-graph" data-engine="press-graph" data-scrub="720" role="img" aria-label="Graph over 8 seconds: the supercharger's boost jumps up as soon as the throttle opens, the turbo's boost builds up more slowly but ends higher">
+          <path class="pedal" data-move="pedal" d=""/>
+          <path class="grid" data-move="grid" d=""/>
+          <path class="curve revs-line" data-move="rpm" d=""/>
+          <path class="curve blower" data-move="blower" d=""/>
+          <path class="curve turbo" data-move="turbo" d=""/>
+          <text class="lane" x="12" y="18">Engine speed</text><text class="tick" y="18">6,500 rpm</text>
+          <text class="lane" x="12" y="132">Boost</text><text class="tick" y="132">1 bar</text>
+          <text data-move="blower-text" y="187">Supercharger</text><text data-move="turbo-text" y="135">Turbocharger</text>
+          <path class="now" data-move="now" d=""/>
+          <circle class="revs-line" data-move="rpm-dot" r="6"/><circle class="blower" data-move="blower-dot" r="6"/><circle class="turbo" data-move="turbo-dot" r="6"/>
+          <text class="second" data-second="0.12" y="256">0 s</text><text class="second" data-second="2" y="256">2 s</text><text class="second" data-second="4" y="256">4 s</text><text class="second" data-second="6" y="256">6 s</text>
+        </svg>
+        <div class="controls"><button type="button" class="play">Pause</button></div>
+        <ol class="steps across">
+          <li><button type="button" data-from="0" data-to="108" data-cycle="720" data-stop="60"><strong>1. Cruising</strong><span>The throttle is nearly shut. There is little air, little exhaust and no boost.</span></button></li>
+          <li><button type="button" data-from="108" data-to="270" data-cycle="720" data-stop="150"><strong>2. Floored</strong><span>The supercharger pushes at once. The turbo has to wait for exhaust to spin it up. This wait is called turbo lag.</span></button></li>
+          <li><button type="button" data-from="270" data-to="540" data-cycle="720" data-stop="430"><strong>3. Full boost</strong><span>The turbo has caught up and gives more. It runs on exhaust energy that would mostly be wasted.</span></button></li>
+          <li><button type="button" data-from="540" data-to="720" data-cycle="720" data-stop="590"><strong>4. Lift off</strong><span>The throttle shuts, and the boost has to go somewhere. That is the job of the valves further down.</span></button></li>
+        </ol>
+        <p class="aside">The pale area is the time the accelerator is pressed. The curves are a typical example, not a measured car. The wheels are turned to face you, and all speeds are slowed down.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Supercharger</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Boost straight away, with no lag.</li><li>Easy to fit and to predict, as boost follows engine speed.</li><li>Adds little heat under the hood and leaves the exhaust alone.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Takes power from the engine to turn it, so it uses more fuel.</li><li>Usually less peak power than a turbo for the same fuel.</li><li>Whines, which some people like and others don't.</li></ul>
+          </section>
+          <section>
+            <h3>Turbocharger</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Uses energy from the exhaust that would mostly be wasted, so it uses less fuel for the same power.</li><li>High boost is possible, so small engines can be very strong.</li><li>Makes the exhaust quieter.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Turbo lag: it needs a moment to spin up.</li><li>Gets extremely hot and depends on clean, cool oil.</li><li>Exhaust has to push past it, which holds the engine back a little.</li></ul>
+          </section>
+        </div>
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Supercharger and turbocharger compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Supercharger</th><th scope="col">Turbocharger</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Driven by</th><td>A belt from the crankshaft</td><td>Exhaust gas</td></tr>
+          <tr><th scope="row">Response</th><td>Instant</td><td>A short delay</td></tr>
+          <tr><th scope="row">Where it is strongest</th><td>From low revs, in most types</td><td>From the middle of the rev range up</td></tr>
+          <tr><th scope="row">Fuel use</th><td>Higher</td><td>Lower</td></tr>
+          <tr><th scope="row">Heat</th><td>Moderate</td><td>Very high</td></tr>
+          <tr><th scope="row">Typical top speed</th><td>About 15,000 to 20,000 rpm for screw types</td><td>Over 150,000 rpm</td></tr>
+          <tr><th scope="row">Found in</th><td>Some V8s and sports cars</td><td>Most new petrol cars and nearly all diesels</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">Some engines use both. The supercharger helps at low revs until the turbo has spun up. More on each in the chapters on <a href="#turbochargers">turbochargers</a> and <a href="#superchargers">superchargers</a>.</p>
+      </div>
+
+      <div class="stage boost" id="blow-off-and-bypass-valves" data-pace="0.8">
+        <div class="intro">
+          <h2>Blow-off valves and bypass valves</h2>
+          <p>When the driver lifts off, the throttle shuts, but the turbo keeps spinning and pushing. The air has nowhere to go, so its pressure jumps and it can slam back into the compressor. This is called surge, and it slows and wears the turbo. A valve in the pipe opens to let the air out. The two kinds differ in where they send it.</p>
+        </div>
+        <div class="duo">
+          <div>
+            <h3>Blow-off valve</h3>
+            <svg class="map-view" data-engine="dump-valve" data-valve="out" viewBox="0 26 440 274" role="group" aria-label="Blow-off valve between a turbo and the engine, animated">
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="35" d="M70 300V150"/><path class="duct" stroke-width="26" d="M70 300V150"/></g>
+              <g data-tag="Valve outlet" role="img" aria-label="Valve outlet"><path class="duct cold-duct" stroke-width="27" d="M210 94H292"/><path class="duct" stroke-width="18" d="M210 94H292"/></g>
+              <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="35" d="M70 150V70H336"/><path class="duct" stroke-width="26" d="M70 150V70H336"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="35" d="M330 70H440"/><path class="duct" stroke-width="26" d="M330 70H440"/></g>
+              <g data-tag="Vacuum hose" role="img" aria-label="Vacuum hose"><path class="hose" d="M392 84V180H210V146"/></g>
+              <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="70" cy="150" r="44"/><circle class="bay-floor" cx="70" cy="150" r="37"/></g>
+              <g data-tag="Valve housing" role="img" aria-label="Valve housing"><path class="alloy" d="M182 82H238V152H182Z"/><path class="bay-floor" d="M190 82H230V144H190Z"/></g>
+              <path class="bay-floor" d="M226 85H242V103H226Z"/>
+              <path class="bay-floor" d="M198 70H222V86H198Z"/>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Spring" role="img" aria-label="Spring"><g transform="translate(210 142)"><path class="line" data-move="spring" stroke="#d3dcde" stroke-width="3" vector-effect="non-scaling-stroke" d="M-12 0L12 -6L-12 -12L12 -18L-12 -24L12 -30L-12 -34"/></g></g>
+              <g data-tag="Blow-off valve" role="img" aria-label="Blow-off valve" data-move="disc"><path class="paint" d="M193 84H227V91H217V108H203V91H193Z"/></g>
+              <g transform="translate(70 150)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="34"/><path class="blades cold" stroke-width="3.4" d="M8.5,0Q20.7,1.4 26,20.3M6,6Q13.6,15.7 4,32.8M0,8.5Q-1.4,20.7 -20.3,26M-6,6Q-15.7,13.6 -32.8,4M-8.5,0Q-20.7,-1.4 -26,-20.3M-6,-6Q-13.6,-15.7 -4,-32.8M0,-8.5Q1.4,-20.7 20.3,-26M6,-6Q15.7,-13.6 32.8,-4"/><circle class="cold-fill" r="9.5"/></g></g></g>
+              <g transform="translate(330 70)"><g data-tag="Throttle" role="img" aria-label="Throttle"><g data-move="throttle"><path class="alloy" d="M-13 -3H13V3H-13Z"/></g><circle class="alloy" r="5"/></g></g>
+              <path data-flow="in" data-count="14" data-spread="9" fill="none" d="M70 300V150"/>
+              <path data-flow="pipe" data-count="30" data-spread="9" data-through fill="none" d="M70 150V70H210"/>
+              <path data-flow="rest" data-count="22" data-spread="9" data-through fill="none" d="M210 70H330"/>
+              <path data-flow="engine" data-count="20" data-spread="9" data-through fill="none" d="M330 70H440"/>
+              <path data-flow="vent" data-count="18" fill="none" d="M210 72V94H330"/>
+            </svg>
+            <p class="reading"><span>Lets the air out into the open. That's the loud "pssh".</span></p>
+          </div>
+          <div>
+            <h3>Bypass valve</h3>
+            <svg class="map-view" data-engine="dump-valve" data-valve="back" viewBox="0 26 440 274" role="group" aria-label="Bypass valve between a turbo and the engine, animated">
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="35" d="M70 300V150"/><path class="duct" stroke-width="26" d="M70 300V150"/></g>
+              <g data-tag="Return pipe" role="img" aria-label="Return pipe"><path class="duct cold-duct" stroke-width="27" d="M210 94H150V232H70"/><path class="duct" stroke-width="18" d="M210 94H150V232H70"/></g>
+              <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="35" d="M70 150V70H336"/><path class="duct" stroke-width="26" d="M70 150V70H336"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="35" d="M330 70H440"/><path class="duct" stroke-width="26" d="M330 70H440"/></g>
+              <g data-tag="Vacuum hose" role="img" aria-label="Vacuum hose"><path class="hose" d="M392 84V180H210V146"/></g>
+              <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="70" cy="150" r="44"/><circle class="bay-floor" cx="70" cy="150" r="37"/></g>
+              <g data-tag="Valve housing" role="img" aria-label="Valve housing"><path class="alloy" d="M182 82H238V152H182Z"/><path class="bay-floor" d="M190 82H230V144H190Z"/></g>
+              <path class="bay-floor" d="M178 85H194V103H178Z"/>
+              <path class="bay-floor" d="M198 70H222V86H198Z"/>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Spring" role="img" aria-label="Spring"><g transform="translate(210 142)"><path class="line" data-move="spring" stroke="#d3dcde" stroke-width="3" vector-effect="non-scaling-stroke" d="M-12 0L12 -6L-12 -12L12 -18L-12 -24L12 -30L-12 -34"/></g></g>
+              <g data-tag="Bypass valve" role="img" aria-label="Bypass valve" data-move="disc"><path class="paint" d="M193 84H227V91H217V108H203V91H193Z"/></g>
+              <g transform="translate(70 150)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="34"/><path class="blades cold" stroke-width="3.4" d="M8.5,0Q20.7,1.4 26,20.3M6,6Q13.6,15.7 4,32.8M0,8.5Q-1.4,20.7 -20.3,26M-6,6Q-15.7,13.6 -32.8,4M-8.5,0Q-20.7,-1.4 -26,-20.3M-6,-6Q-13.6,-15.7 -4,-32.8M0,-8.5Q1.4,-20.7 20.3,-26M6,-6Q15.7,-13.6 32.8,-4"/><circle class="cold-fill" r="9.5"/></g></g></g>
+              <g transform="translate(330 70)"><g data-tag="Throttle" role="img" aria-label="Throttle"><g data-move="throttle"><path class="alloy" d="M-13 -3H13V3H-13Z"/></g><circle class="alloy" r="5"/></g></g>
+              <path data-flow="in" data-count="14" data-spread="9" fill="none" d="M70 300V150"/>
+              <path data-flow="pipe" data-count="30" data-spread="9" data-through fill="none" d="M70 150V70H210"/>
+              <path data-flow="rest" data-count="22" data-spread="9" data-through fill="none" d="M210 70H330"/>
+              <path data-flow="engine" data-count="20" data-spread="9" data-through fill="none" d="M330 70H440"/>
+              <path data-flow="vent" data-count="26" fill="none" d="M210 72V94H150V232H70"/>
+            </svg>
+            <p class="reading"><span>Sends the air back to the front of the compressor.</span></p>
+          </div>
+        </div>
+        <div class="controls"><button type="button" class="play">Pause</button></div>
+        <ol class="steps across">
+          <li><button type="button" data-from="0" data-to="200" data-cycle="720" data-stop="100"><strong>1. Throttle open</strong><span>Boost fills the pipe and the intake. The pressure is the same on both sides of the valve, so its spring keeps it shut.</span></button></li>
+          <li><button type="button" data-from="200" data-to="232" data-cycle="720" data-stop="216"><strong>2. Throttle shuts</strong><span>The engine now sucks a vacuum behind the throttle. The hose passes it to the spring side of the valve.</span></button></li>
+          <li><button type="button" data-from="232" data-to="500" data-cycle="720" data-stop="262"><strong>3. Valve opens</strong><span>Vacuum on one side and boost on the other push the spring back. The trapped air escapes and the wheel keeps turning.</span></button></li>
+          <li><button type="button" data-from="500" data-to="720" data-cycle="720" data-stop="600"><strong>4. Back on it</strong><span>The vacuum is gone, so the spring shuts the valve. The turbo is still fast, and the boost builds up again quickly.</span></button></li>
+        </ol>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Blow-off valve</h3>
+            <p class="lead">Vents to the outside air.</p>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Simple and small, with no return pipe.</li><li>Gets rid of the air quickly, even at high boost.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>On many cars the lost air was already measured. The computer still adds petrol for it, so the mix is too rich for a moment.</li><li>Loud, and not legal on the road everywhere.</li></ul>
+          </section>
+          <section>
+            <h3>Bypass valve</h3>
+            <p class="lead">Also called a recirculating or diverter valve.</p>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>No measured air is lost, so the mix stays right.</li><li>Quiet. Most factory turbo cars have one.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Needs a pipe back to the intake.</li><li>The returned air is already warm.</li></ul>
+          </section>
+        </div>
+        <p class="note">Superchargers often have a bypass valve too, but for another reason. It opens while cruising, when no boost is needed. The air then simply goes round, and the belt has much less work to do.</p>
+      </div>
+
+      <div class="stage boost" id="intercoolers" data-boost="1" data-pace="1">
+        <div class="intro">
+          <h2>Air-to-air vs air-to-water intercoolers</h2>
+          <p>Squeezing air heats it up, just like a bicycle pump gets warm. Hot air is thin, so less of it fits in, and it makes the engine knock. An intercooler sits between the compressor and the engine and takes that heat out again. What differs is where the heat goes.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <label class="revs">Boost <input type="range" data-set="boost" min="0.3" max="1.5" step="0.1" value="1"> <output data-out="boost"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="chain">
+          <p><span>After the compressor</span><b class="is-hot"><output data-out="hot"></output></b></p>
+          <p><span>After the intercooler</span><b class="is-cold"><output data-out="cold"></output></b></p>
+          <p><span>In the same space</span><b><output data-out="denser"></output></b></p>
+        </div>
+        <div class="duo">
+          <div>
+            <h3>Air-to-air</h3>
+            <svg class="map-view" data-engine="cooler" data-cooler="air" viewBox="0 0 440 320" role="group" aria-label="Air-to-air intercooler, cut open, animated">
+              <g data-tag="Hot air pipe" role="img" aria-label="Hot air pipe"><path class="duct hot-duct" stroke-width="37" d="M0 150H110"/><path class="duct" stroke-width="28" d="M0 150H110"/></g>
+              <g data-tag="Cool air pipe" role="img" aria-label="Cool air pipe"><path class="duct cold-duct" stroke-width="37" d="M330 150H440"/><path class="duct" stroke-width="28" d="M330 150H440"/></g>
+              <g data-tag="End tank" role="img" aria-label="End tank"><path class="alloy" d="M96 62H136V238H96ZM304 62H344V238H304Z"/><path class="bay-floor" d="M104 70H136V230H104ZM304 70H336V230H304Z"/></g>
+              <g data-tag="Cooling fins" role="img" aria-label="Cooling fins"><path class="alloy-shade" d="M132 62H308V238H132Z"/><path class="fins" d="M137 62V238M146 62V238M155 62V238M164 62V238M173 62V238M182 62V238M191 62V238M200 62V238M209 62V238M218 62V238M227 62V238M236 62V238M245 62V238M254 62V238M263 62V238M272 62V238M281 62V238M290 62V238M299 62V238"/></g>
+              <path class="bay-floor" d="M94 136H106V164H94ZM334 136H346V164H334Z"/>
+              <g data-tag="Air tubes" role="img" aria-label="Air tubes"><path class="duct" stroke-width="15" stroke-linecap="butt" d="M130 84H310M130 128H310M130 172H310M130 216H310"/></g>
+              <g class="gas" data-move="dots"></g>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0" fill="none" d="M0 144H118V84H322V144H440"/>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0.2" fill="none" d="M0 148H118V128H322V148H440"/>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0.5" fill="none" d="M0 152H118V172H322V152H440"/>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0.7" fill="none" d="M0 156H118V216H322V156H440"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0" fill="none" d="M150 318V4"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.4" fill="none" d="M176 318V4"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.7" fill="none" d="M202 318V4"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.1" fill="none" d="M228 318V4"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.5" fill="none" d="M254 318V4"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.9" fill="none" d="M280 318V4"/>
+            </svg>
+            <p class="reading"><span>Outside air blows between the tubes and carries the heat away.</span></p>
+          </div>
+          <div>
+            <h3>Air-to-water</h3>
+            <svg class="map-view" data-engine="cooler" data-cooler="water" viewBox="0 0 440 320" role="group" aria-label="Air-to-water intercooler, cut open, animated">
+              <g data-tag="Hot air pipe" role="img" aria-label="Hot air pipe"><path class="duct hot-duct" stroke-width="37" d="M0 78H150"/><path class="duct" stroke-width="28" d="M0 78H150"/></g>
+              <g data-tag="Cool air pipe" role="img" aria-label="Cool air pipe"><path class="duct cold-duct" stroke-width="37" d="M290 78H440"/><path class="duct" stroke-width="28" d="M290 78H440"/></g>
+              <g data-tag="Coolant pipe" role="img" aria-label="Coolant pipe"><path class="duct cold-duct" stroke-width="24" d="M170 120V152H76V262H132M270 120V152H364V262H308"/><path class="duct" stroke-width="15" d="M170 120V152H76V262H132M270 120V152H364V262H308"/></g>
+              <g data-tag="End tank" role="img" aria-label="End tank"><path class="alloy" d="M136 22H164V134H136ZM276 22H304V134H276Z"/><path class="bay-floor" d="M143 29H164V127H143ZM276 29H297V127H276Z"/></g>
+              <g data-tag="Water jacket" role="img" aria-label="Water jacket"><path class="water-room" d="M160 22H280V134H160Z"/></g>
+              <path class="bay-floor" d="M134 64H146V92H134ZM294 64H306V92H294Z"/>
+              <g data-tag="Air tubes" role="img" aria-label="Air tubes"><path class="duct" stroke-width="15" stroke-linecap="butt" d="M160 42H280M160 78H280M160 114H280"/></g>
+              <g data-tag="Front radiator" role="img" aria-label="Front radiator"><path class="alloy-shade" d="M124 228H316V296H124Z"/><path class="fins" d="M129 228V296M138 228V296M147 228V296M156 228V296M165 228V296M174 228V296M183 228V296M192 228V296M201 228V296M210 228V296M219 228V296M228 228V296M237 228V296M246 228V296M255 228V296M264 228V296M273 228V296M282 228V296M291 228V296M300 228V296M309 228V296"/><path class="duct" stroke-width="17" stroke-linecap="butt" d="M124 262H316"/></g>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Coolant pump" role="img" aria-label="Coolant pump"><circle class="alloy" cx="76" cy="206" r="21"/><circle class="bay-floor" cx="76" cy="206" r="16"/><g transform="translate(76 206)"><g data-spin="pump"><path class="blades cold" stroke-width="4" d="M4,0Q9,0.6 11,8.6M1.2,3.8Q2.2,8.7 -4.8,13.2M-3.2,2.4Q-7.6,4.8 -14,-0.5M-3.2,-2.4Q-6.9,-5.8 -3.9,-13.5M1.2,-3.8Q3.4,-8.3 11.6,-7.8"/><circle class="cold-fill" r="5"/></g></g></g>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0" fill="none" d="M0 72H152V42H288V72H440"/>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0.2" fill="none" d="M0 78H152V78H288V78H440"/>
+              <path data-flow="charge" data-count="24" data-spread="4" data-start="0.5" fill="none" d="M0 84H152V114H288V84H440"/>
+              <path data-flow="water" data-count="52" data-loop data-spread="3" fill="none" d="M170 130V60H270V152H364V262H76V152H170V130"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0" fill="none" d="M146 318V208"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.4" fill="none" d="M172 318V208"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.7" fill="none" d="M198 318V208"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.1" fill="none" d="M222 318V208"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.5" fill="none" d="M246 318V208"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.9" fill="none" d="M270 318V208"/>
+              <path data-flow="outside" data-count="9" data-spread="5" data-start="0.2" fill="none" d="M296 318V208"/>
+            </svg>
+            <p class="reading"><span>Coolant takes the heat first. A pump sends it to a small radiator at the front, where outside air cools it.</span></p>
+          </div>
+        </div>
+        <p class="aside">Red dots are hot and blue dots are cool. The temperatures assume outside air at 20 °C, a compressor that is 70% efficient and an intercooler that takes out three quarters of the heat. Both kinds can reach that.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Air-to-air</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Simple, light and cheap, with nothing that can leak coolant or stop pumping.</li><li>Cools well at speed, for as long as you like.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The core is the part that gives off the heat, so it has to sit in a cool place with high airflow, usually behind the front bumper. The boost pipes must run all the way there and back, which makes them longer.</li><li>Longer pipes and a big core hold more air, which has to fill up before the boost arrives.</li><li>Warms up in slow traffic, when little air blows through it.</li></ul>
+          </section>
+          <section>
+            <h3>Air-to-water</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>A small core fits right next to the engine, so the pipes are short and the response is quick.</li><li>Water soaks up a lot of heat, so short bursts stay cool even at low speed.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Heavier, dearer and more complex, with a pump, coolant and a second radiator.</li><li>The heat has to move twice, from the air to the coolant and then from the coolant to the outside air. Each step adds thermal resistance, which slows the heat down.</li><li>Under a sustained load the coolant warms up too, so an air-to-air intercooler matches its performance.</li><li>Once the coolant itself is hot, it takes longer to cool down again.</li></ul>
+          </section>
+        </div>
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Air-to-air and air-to-water intercoolers compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Air-to-air</th><th scope="col">Air-to-water</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Heat goes to</th><td>The outside air, directly</td><td>Coolant, then the outside air</td></tr>
+          <tr><th scope="row">Size of the core</th><td>Large</td><td>Small</td></tr>
+          <tr><th scope="row">Pipes for the air</th><td>Long</td><td>Short</td></tr>
+          <tr><th scope="row">Moving parts</th><td>None</td><td>A pump</td></tr>
+          <tr><th scope="row">Best at</th><td>Steady high speed</td><td>Short bursts and tight engine bays</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">The 3D <a href="index.html#engine-bay">car</a> on this site has a turbo and an air-to-air intercooler.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="turbochargers" aria-labelledby="turbochargers-title" hidden>
+      <div class="stage boost" data-type="fixed" data-rpm="2000" data-pace="1">
+        <div class="intro">
+          <h2 id="turbochargers-title">Types of turbocharger</h2>
+          <p>In every turbo, exhaust spins a turbine wheel. It shares a shaft with a compressor wheel that squeezes the fresh air. The types differ mainly in how they feed the exhaust to the turbine. The aim is always the same: quick boost at low revs without choking the engine at high revs.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips row" role="group" aria-label="Type">
+            <button type="button" class="chip" data-choose="type:fixed" aria-pressed="false">Fixed geometry</button>
+            <button type="button" class="chip" data-choose="type:twin" aria-pressed="false">Twin-scroll</button>
+            <button type="button" class="chip" data-choose="type:vgt" aria-pressed="false">Variable geometry</button>
+            <button type="button" class="chip" data-choose="type:switched" aria-pressed="false">Variable twin-scroll</button>
+            <button type="button" class="chip" data-choose="type:electric" aria-pressed="false">Electrically assisted</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="type-body">
+          <svg class="turbine-view" data-engine="turbine" viewBox="0 8 350 300" role="group" aria-label="Turbine housing seen from the end of the shaft, animated">
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><path class="hot" d="M0 298L200 298L219.2 295.5L237.7 290.6L255.2 283.3L271.5 273.9L286.4 262.5L299.4 249.4L310.6 234.9L319.7 219.1L326.5 202.4L331.1 185.1L333.3 167.6L333.3 150L330.9 132.8L326.4 116.1L319.7 100.4L311.2 85.8L300.9 72.6L289 61L275.9 51.1L261.7 43.1L246.8 37.1L231.3 33.1L215.6 31.3L200 31.5L184.7 33.7L170 37.9L156 43.9L143.2 51.6L131.6 60.8L121.4 71.4L112.8 83.1L105.8 95.6L100.7 108.9L97.3 122.5L95.9 136.3L96.2 150L98.3 163.4L102.1 176.2L107.5 188.3L114.3 199.5L122.5 209.5L131.8 218.2L142 225.5L153 231.4L158 218H0Z"/></g>
+            <path class="bay-floor" d="M0 288L200 288L217.9 285.6L235.1 280.9L251.4 274.1L266.5 265.3L280.3 254.6L292.4 242.4L302.7 228.8L311 214.1L317.3 198.6L321.4 182.5L323.4 166.3L323.3 150L321 134.1L316.7 118.7L310.5 104.2L302.5 90.8L292.9 78.7L282 68L269.8 59L256.7 51.7L242.9 46.3L228.7 42.8L214.3 41.2L200 41.5L186 43.6L172.5 47.5L159.9 53.1L148.2 60.2L137.7 68.8L128.5 78.5L120.7 89.2L114.5 100.6L109.9 112.7L107 125.1L105.8 137.6L106.2 150L108.2 162.1L111.7 173.6L116.7 184.5L123 194.5L130.4 203.4L138.9 211.1L148.1 217.6L158 222.7L158 228H0Z"/><circle class="bay-floor" cx="200" cy="150" r="80"/>
+            <g class="gas" data-move="dots"></g>
+            <g data-tag="Dividing wall" role="img" aria-label="Dividing wall" data-when="type:twin"><path class="divider" d="M0 258L200 258L207 257.1L213.9 255.8L220.7 254L227.3 251.8L233.7 249.1L239.8 246.1L245.7 242.7L251.4 239L256.7 234.9L261.7 230.5L266.4 225.7L270.8 220.8L274.8 215.6L278.4 210.1L281.6 204.5L284.4 198.7L286.8 192.8L288.8 186.8L290.4 180.7L291.6 174.5L292.3 168.4L292.7 162.2L292.6 156.1L292.2 150L291.3 144L290.1 138.1L288.5 132.4L286.5 126.8L284.2 121.4L281.5 116.2L278.5 111.3L275.3 106.5L271.7 102.1L267.9 97.9L263.9 94L259.6 90.4L255.1 87.1L250.5 84.2L245.7 81.6L240.8 79.3L235.8 77.4L230.7 75.8L225.6 74.6L220.4 73.7"/></g>
+            <g data-tag="Dividing wall" role="img" aria-label="Dividing wall" data-when="type:switched"><path class="divider" d="M0 258H122M174 258L200 258L207 257.1L213.9 255.8L220.7 254L227.3 251.8L233.7 249.1L239.8 246.1L245.7 242.7L251.4 239L256.7 234.9L261.7 230.5L266.4 225.7L270.8 220.8L274.8 215.6L278.4 210.1L281.6 204.5L284.4 198.7L286.8 192.8L288.8 186.8L290.4 180.7L291.6 174.5L292.3 168.4L292.7 162.2L292.6 156.1L292.2 150L291.3 144L290.1 138.1L288.5 132.4L286.5 126.8L284.2 121.4L281.5 116.2L278.5 111.3L275.3 106.5L271.7 102.1L267.9 97.9L263.9 94L259.6 90.4L255.1 87.1L250.5 84.2L245.7 81.6L240.8 79.3L235.8 77.4L230.7 75.8L225.6 74.6L220.4 73.7"/></g>
+            <g data-tag="Scroll gate" role="img" aria-label="Scroll gate" data-when="type:switched"><g transform="translate(174 258)"><g data-move="switch"><path class="paint" d="M0 -3.5H-52V3.5H0Z"/><circle class="alloy" r="5"/></g></g></g>
+            <g data-tag="Vanes" role="img" aria-label="Vanes" data-when="type:vgt"><g transform="translate(271.3 160) rotate(-82)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(256.7 194.3) rotate(-52)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(227 216.8) rotate(-22)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(190 221.3) rotate(8)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(155.7 206.7) rotate(38)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(133.2 177) rotate(68)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(128.7 140) rotate(98)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(143.3 105.7) rotate(128)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(173 83.2) rotate(158)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(210 78.7) rotate(188)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(244.3 93.3) rotate(218)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g><g transform="translate(266.8 123) rotate(248)"><g data-vane><path class="paint" d="M-11 0Q0 -5 11 0Q0 3 -11 0Z"/></g></g></g>
+            <g transform="translate(200 150)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="wheel"><circle class="wheel-plate" r="60"/><path class="blades warm" stroke-width="6" d="M15,0Q36.9,2.6 46.5,36.3M10.6,10.6Q24.3,27.9 7.2,58.6M0,15Q-2.6,36.9 -36.3,46.5M-10.6,10.6Q-27.9,24.3 -58.6,7.2M-15,0Q-36.9,-2.6 -46.5,-36.3M-10.6,-10.6Q-24.3,-27.9 -7.2,-58.6M0,-15Q2.6,-36.9 36.3,-46.5M10.6,-10.6Q27.9,-24.3 58.6,-7.2"/><circle class="warm-fill" r="16.8"/></g></g></g>
+            <g data-tag="Electric motor" role="img" aria-label="Electric motor" data-when="type:electric"><g transform="translate(200 150)" class="motor" data-move="motor"><circle class="bay-floor" r="27"/><path class="windings" d="M20.7 3.3A21 21 0 0 1 13.2 16.3M7.5 19.6A21 21 0 0 1 -7.5 19.6M-13.2 16.3A21 21 0 0 1 -20.7 3.3M-20.7 -3.3A21 21 0 0 1 -13.2 -16.3M-7.5 -19.6A21 21 0 0 1 7.5 -19.6M13.2 -16.3A21 21 0 0 1 20.7 -3.3"/><circle class="alloy" r="11"/></g></g>
+          </svg>
+          <div>
+            <div class="swap" aria-live="polite">
+              <div data-about="type:fixed"><h3>Fixed geometry</h3><p>The standard turbo. Its shape never changes, so the exhaust takes the same path at every engine speed.</p><ul class="marks good"><li>Simple, tough and cheap.</li></ul><ul class="marks bad"><li>The size is a compromise. A small one spools quickly but chokes the engine at high revs, and a big one is slow to wake up.</li></ul><p class="found">Found in: Volkswagen Golf GTI</p></div>
+              <div data-about="type:twin"><h3>Twin-scroll</h3><p>The turbine housing is divided. Exhaust pulses from different cylinders stay separate, so they don't disturb each other and hit the wheel harder. The <a href="#exhaust-pulses">two manifolds</a> further down show why.</p><ul class="marks good"><li>Spools faster than a fixed turbo of the same size.</li></ul><ul class="marks bad"><li>Needs a matching exhaust manifold.</li><li>The dividing wall gets in the way a little at high revs.</li></ul><p class="found">Found in: BMW 335i (2010)</p></div>
+              <div data-about="type:vgt"><h3>Variable geometry</h3><p>Also called VGT or VNT. Movable vanes around the wheel change the angle and speed of the exhaust. Nearly closed at low revs, they make a fast jet. Open at high revs, they let everything through.</p><ul class="marks good"><li>Good boost over a wide range of revs.</li><li>Often needs no wastegate.</li></ul><ul class="marks bad"><li>More parts, and soot can make the vanes stick.</li><li>Petrol exhaust is hotter, so the vanes need costly metal. That's why it is very common on diesels and rarer on petrol engines.</li></ul><p class="found">Found in: Most modern diesels, Porsche 911 Turbo (2006)</p></div>
+              <div data-about="type:switched"><h3>Variable twin-scroll</h3><p>A twin-scroll with a gate in front of one scroll. At low revs the gate is shut, so the exhaust from both passages has to squeeze through the other scroll. That speeds the gas up and gets the wheel spinning early. Once the turbo has spooled up, the gate opens and the gas flows through both.</p><ul class="marks good"><li>Quick spool and better flow at high revs.</li></ul><ul class="marks bad"><li>One more moving part in very hot gas.</li><li>Less common, so parts are harder to find.</li></ul><p class="found">Found in: Rare in road cars</p></div>
+              <div data-about="type:electric"><h3>Electrically assisted</h3><p>Also called an e-turbo. A motor on the turbo's shaft spins it up before there is enough exhaust.</p><ul class="marks good"><li>Nearly no lag.</li><li>Some can also make electricity from spare exhaust.</li></ul><ul class="marks bad"><li>Costly and complex.</li><li>Usually needs a supply of 48 V or more.</li></ul><p class="found">Found in: Mercedes-AMG SL 43 (2022), Porsche 911 GTS (2024)</p></div>
+            </div>
+            <h3 class="graph-name">Boost against engine speed</h3>
+            <p class="probe-line">At <output data-out="rpm"></output>: <b class="c-r"><output data-out="chosen"></output></b>. The grey lines are the other types.</p>
+            <svg class="graph revs-graph" data-engine="boost-graph" data-lines="fixed twin vgt switched electric" data-top="1.15" data-by="type" role="img" aria-label="Graph: how much boost each type of turbo makes at each engine speed">
+              <path class="grid" data-move="grid" d=""/>
+              <g><path class="curve turbo" data-move="fixed" d=""/><path class="curve turbo" data-move="twin" d=""/><path class="curve turbo" data-move="vgt" d=""/><path class="curve turbo" data-move="switched" d=""/><path class="curve turbo" data-move="electric" d=""/></g>
+              <path class="now" data-move="now" d=""/>
+              <circle class="turbo" data-move="fixed-dot" r="6"/><circle class="turbo" data-move="twin-dot" r="6"/><circle class="turbo" data-move="vgt-dot" r="6"/><circle class="turbo" data-move="switched-dot" r="6"/><circle class="turbo" data-move="electric-dot" r="6"/>
+              <text data-bar="0">0</text><text data-bar="0.5">0.5</text><text data-bar="1">1 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text>
+            </svg>
+          </div>
+        </div>
+        <div class="pulses" id="exhaust-pulses" data-when="type:twin">
+          <h3>Why the exhaust manifold is divided too</h3>
+          <p>The manifold is the set of pipes from the cylinders to the turbo. This engine fires in the order <span class="whole">1-3-4-2</span>. Each time an exhaust valve opens, the gas shoots out in a strong pulse. At that moment the cylinder before it is still pushing out its last exhaust, with its own valve still open.</p>
+          <div class="duo">
+            <div>
+              <h4>One shared pipe</h4>
+              <svg class="map-view" data-engine="manifold" viewBox="0 28 440 232" role="group" aria-label="Shared exhaust manifold with a normal turbine, seen from above, animated">
+                <g data-tag="Shared pipe" role="img" aria-label="Shared pipe"><path class="duct hot-duct" stroke-width="27" d="M380 100V210H60M182 100V210M248 100V210M314 100V210"/><path class="duct" stroke-width="18" d="M380 100V210H60M182 100V210M248 100V210M314 100V210"/></g>
+                <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M148 36H414V112H148Z"/></g>
+                <g data-tag="Cylinder 1" role="img" aria-label="Cylinder 1"><circle class="alloy" cx="182" cy="74" r="27"/><circle class="bay-floor" cx="182" cy="74" r="24"/><circle data-move="glow-0" cx="182" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M173 94H191V114H173Z"/></g>
+                <g data-tag="Cylinder 2" role="img" aria-label="Cylinder 2"><circle class="alloy" cx="248" cy="74" r="27"/><circle class="bay-floor" cx="248" cy="74" r="24"/><circle data-move="glow-1" cx="248" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M239 94H257V114H239Z"/></g>
+                <g data-tag="Cylinder 3" role="img" aria-label="Cylinder 3"><circle class="alloy" cx="314" cy="74" r="27"/><circle class="bay-floor" cx="314" cy="74" r="24"/><circle data-move="glow-2" cx="314" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M305 94H323V114H305Z"/></g>
+                <g data-tag="Cylinder 4" role="img" aria-label="Cylinder 4"><circle class="alloy" cx="380" cy="74" r="27"/><circle class="bay-floor" cx="380" cy="74" r="24"/><circle data-move="glow-3" cx="380" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M371 94H389V114H371Z"/></g>
+                <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="54" cy="210" r="46"/><circle class="bay-floor" cx="54" cy="210" r="39"/></g>
+                <path class="bay-floor" d="M88 201H106V219H88Z"/>
+                <g class="gas" data-move="dots"></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(182 107)"><g data-move="valve-0"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(248 107)"><g data-move="valve-1"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(314 107)"><g data-move="valve-2"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(380 107)"><g data-move="valve-3"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g transform="translate(54 210)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="wheel"><circle class="wheel-plate" r="33"/><path class="blades warm" stroke-width="3.3" d="M8.3,0Q20.1,1.4 25.2,19.7M5.8,5.8Q13.2,15.2 3.9,31.8M0,8.3Q-1.4,20.1 -19.7,25.2M-5.8,5.8Q-15.2,13.2 -31.8,3.9M-8.3,0Q-20.1,-1.4 -25.2,-19.7M-5.8,-5.8Q-13.2,-15.2 -3.9,-31.8M0,-8.3Q1.4,-20.1 19.7,-25.2M5.8,-5.8Q15.2,-13.2 31.8,-3.9"/><circle class="warm-fill" r="9.2"/></g></g></g>
+                <g data-tag="Collision" role="img" aria-label="Collision"><path class="flash" data-move="burst" opacity="0" d="M17 0L7.4 3.1L12 12L3.1 7.4L0 17L-3.1 7.4L-12 12L-7.4 3.1L-17 0L-7.4 -3.1L-12 -12L-3.1 -7.4L0 -17L3.1 -7.4L12 -12L7.4 -3.1Z"/></g>
+              </svg>
+              <p class="reading"><span>The new pulse collides with the weak flow from the cylinder before. It pushes gas back into that cylinder, shown in white. This backflow leaves less room for fresh air, and the pulse reaches the wheel weaker.</span></p>
+            </div>
+            <div>
+              <h4>Divided for a twin-scroll</h4>
+              <svg class="map-view" data-engine="manifold" data-divided viewBox="0 28 440 232" role="group" aria-label="Divided exhaust manifold with a twin-scroll turbine, seen from above, animated">
+                <g data-tag="Inner pipe" role="img" aria-label="Inner pipe"><path class="duct hot-duct" stroke-width="27" d="M314 100V184H60M248 100V184"/><path class="duct" stroke-width="18" d="M314 100V184H60M248 100V184"/></g>
+                <g data-tag="Outer pipe" role="img" aria-label="Outer pipe"><path class="duct hot-duct" stroke-width="27" d="M380 100V236H60M182 100V236"/><path class="duct" stroke-width="18" d="M380 100V236H60M182 100V236"/></g>
+                <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M148 36H414V112H148Z"/></g>
+                <g data-tag="Cylinder 1" role="img" aria-label="Cylinder 1"><circle class="alloy" cx="182" cy="74" r="27"/><circle class="bay-floor" cx="182" cy="74" r="24"/><circle data-move="glow-0" cx="182" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M173 94H191V114H173Z"/></g>
+                <g data-tag="Cylinder 2" role="img" aria-label="Cylinder 2"><circle class="alloy" cx="248" cy="74" r="27"/><circle class="bay-floor" cx="248" cy="74" r="24"/><circle data-move="glow-1" cx="248" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M239 94H257V114H239Z"/></g>
+                <g data-tag="Cylinder 3" role="img" aria-label="Cylinder 3"><circle class="alloy" cx="314" cy="74" r="27"/><circle class="bay-floor" cx="314" cy="74" r="24"/><circle data-move="glow-2" cx="314" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M305 94H323V114H305Z"/></g>
+                <g data-tag="Cylinder 4" role="img" aria-label="Cylinder 4"><circle class="alloy" cx="380" cy="74" r="27"/><circle class="bay-floor" cx="380" cy="74" r="24"/><circle data-move="glow-3" cx="380" cy="74" r="24" fill="#f07a1a" opacity="0"/><path class="bay-floor" d="M371 94H389V114H371Z"/></g>
+                <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="54" cy="210" r="46"/><circle class="bay-floor" cx="54" cy="210" r="39"/></g>
+                <path class="bay-floor" d="M84 175H104V193H84ZM84 227H104V245H84Z"/>
+                <g class="gas" data-move="dots"></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(182 107)"><g data-move="valve-0"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(248 107)"><g data-move="valve-1"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(314 107)"><g data-move="valve-2"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(380 107)"><g data-move="valve-3"><path class="paint" d="M-9 -2.5H9V2.5H-9Z"/></g></g></g>
+                <g transform="translate(54 210)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="wheel"><circle class="wheel-plate" r="33"/><path class="blades warm" stroke-width="3.3" d="M8.3,0Q20.1,1.4 25.2,19.7M5.8,5.8Q13.2,15.2 3.9,31.8M0,8.3Q-1.4,20.1 -19.7,25.2M-5.8,5.8Q-15.2,13.2 -31.8,3.9M-8.3,0Q-20.1,-1.4 -25.2,-19.7M-5.8,-5.8Q-13.2,-15.2 -3.9,-31.8M0,-8.3Q1.4,-20.1 19.7,-25.2M5.8,-5.8Q15.2,-13.2 31.8,-3.9"/><circle class="warm-fill" r="9.2"/></g></g></g>
+              </svg>
+              <p class="reading"><span>Cylinders 1 and 4 share one pipe, and 2 and 3 share the other. Two cylinders on the same pipe now fire half a cycle apart, so their pulses never meet. Nothing flows back, and each pulse hits the wheel at full strength.</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="aside">Every type here also needs a limit on its boost, usually a <a href="#wastegates">wastegate</a>. It is left out of these drawings and has its own section below. The curves show typical shapes for turbos of similar size, not measurements. Here each scroll of a divided housing feeds its own half of the wheel. In many turbos the two scrolls sit side by side instead. The electric motor really sits on the shaft behind the wheel.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Five types of turbocharger compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Low revs</th><th scope="col">High revs</th><th scope="col">Extra moving parts in the exhaust</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Fixed geometry</th><td>Slow, unless it is small</td><td>Good, if it is big</td><td>None</td><td>Low</td></tr>
+          <tr><th scope="row">Twin-scroll</th><td>Quicker</td><td>A little weaker</td><td>None</td><td>Medium</td></tr>
+          <tr><th scope="row">Variable geometry</th><td>Quick</td><td>Good</td><td>A ring of vanes</td><td>High</td></tr>
+          <tr><th scope="row">Variable twin-scroll</th><td>Quicker</td><td>Good</td><td>A scroll gate</td><td>High</td></tr>
+          <tr><th scope="row">Electrically assisted</th><td>Almost instant</td><td>Good</td><td>None</td><td>Very high</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="boost boost-intro setups-intro" id="turbo-setups">
+        <div class="intro">
+          <h2>Turbocharger setups</h2>
+          <p>An engine can have more than one turbo. What matters is how they are connected. Here are the four common ways, one by one. Drag the needle of each rev counter to change the engine speed and see which wheels are working.</p>
+        </div>
+        <p class="aside">Orange dots are exhaust and blue dots are fresh air. The engines are seen from above, with the turbo wheels turned to face you. Intercoolers and wastegates are left out. The boost figures are typical shapes, not measurements.</p>
+      </div>
+
+      <div class="stage boost setup" id="single" data-setup="single" data-rpm="2000" data-pace="1">
+        <div class="intro">
+          <h3>Single turbo</h3>
+          <p>One turbo is fed by all cylinders. It is the simplest and lightest option, and the one most cars have.</p>
+        </div>
+        <div class="rig">
+          <svg class="map-view" data-engine="boost-map" data-plan="single" viewBox="0 62 440 268" role="group" aria-label="Single turbo, seen from above, animated">
+            <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="25" d="M0 150H58"/><path class="duct" stroke-width="16" d="M0 150H58"/></g>
+            <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="25" d="M58 240V330"/><path class="duct" stroke-width="16" d="M58 240V330"/></g>
+            <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="25" d="M182 190V240M248 190V240M314 190V240M380 190V240M380 190V240H58"/><path class="duct" stroke-width="16" d="M182 190V240M248 190V240M314 190V240M380 190V240M380 190V240H58"/></g>
+            <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="25" d="M182 84V136M248 84V136M314 84V136M380 84V136M58 150V84H380V136"/><path class="duct" stroke-width="16" d="M182 84V136M248 84V136M314 84V136M380 84V136M58 150V84H380V136"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M148 122H414V204H148Z"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="182" cy="163" r="22"/><circle class="bay-floor" cx="182" cy="163" r="19"/><circle class="flash" data-fires="0" cx="182" cy="163" r="19" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="248" cy="163" r="22"/><circle class="bay-floor" cx="248" cy="163" r="19"/><circle class="flash" data-fires="540" cx="248" cy="163" r="19" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="314" cy="163" r="22"/><circle class="bay-floor" cx="314" cy="163" r="19"/><circle class="flash" data-fires="180" cx="314" cy="163" r="19" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="380" cy="163" r="22"/><circle class="bay-floor" cx="380" cy="163" r="19"/><circle class="flash" data-fires="360" cx="380" cy="163" r="19" opacity="0"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="58" cy="150" r="36"/><circle class="bay-floor" cx="58" cy="150" r="29"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="58" cy="240" r="36"/><circle class="bay-floor" cx="58" cy="240" r="29"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M54 184H62V206H54Z"/></g>
+            <g class="gas" data-move="dots"></g>
+            <g transform="translate(58 150)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades cold" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="cold-fill" r="7.6"/></g></g></g>
+            <g transform="translate(58 240)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades warm" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="warm-fill" r="7.6"/></g></g></g>
+            <path data-flow="in" data-count="6" fill="none" d="M0 150H58"/>
+            <path data-flow="tail" data-count="10" fill="none" d="M58 240V330"/>
+            <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H182V146"/>
+            <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H248V146"/>
+            <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H314V146"/>
+            <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H380V146"/>
+            <path data-flow="exhaust" data-count="11" fill="none" d="M182 180V240H58"/>
+            <path data-flow="exhaust" data-count="11" fill="none" d="M248 180V240H58"/>
+            <path data-flow="exhaust" data-count="11" fill="none" d="M314 180V240H58"/>
+            <path data-flow="exhaust" data-count="11" fill="none" d="M380 180V240H58"/>
+          </svg>
+          <div class="dash" data-kind="settings">
+            <svg class="rev-dial" data-engine="rev-meter" viewBox="0 0 240 206" role="group" aria-label="Rev counter. Use the slider below it to set the engine speed">
+              <g data-tag="Drag to rev" role="img" aria-label="Drag to rev">
+                <circle class="alloy-shade" cx="120" cy="112" r="94"/><circle class="bay-floor" cx="120" cy="112" r="87"/>
+                <path class="dial-red" d="M192.1 146.7A80 80 0 0 1 176.6 168.6"/>
+                <path class="dial-ticks" d="M60.6 171.4L69.8 162.2M44.3 148.4L50.6 145.4M36.5 121.4L49.4 119.9M38.1 93.3L44.9 94.9M48.9 67.3L59.9 74.2M67.6 46.3L72 51.8M92.3 32.7L96.6 45M120 28L120 35M147.7 32.7L143.4 45M172.4 46.3L168 51.8M191.1 67.3L180.1 74.2M201.9 93.3L195.1 94.9M203.5 121.4L190.6 119.9M195.7 148.4L189.4 145.4M179.4 171.4L170.2 162.2"/>
+                <text x="80.4" y="157.6">0</text><text x="64.4" y="124.3">1</text><text x="72.6" y="88.2">2</text><text x="101.5" y="65.1">3</text><text x="138.5" y="65.1">4</text><text x="167.4" y="88.2">5</text><text x="175.6" y="124.3">6</text><text x="159.6" y="157.6">7</text>
+              </g>
+              <g data-move="needle"><path class="dial-needle" d="M-3 12L0 -76L3 12Z"/></g><circle class="alloy" cx="120" cy="112" r="9"/>
+            </svg>
+            <label class="revs"><span>Engine speed</span> <output data-out="rpm"></output> <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"></label>
+            <dl class="states">
+              <div><dt>Boost</dt><dd><output data-out="total"></output></dd></div>
+            </dl>
+            <button type="button" class="play">Pause</button>
+          </div>
+        </div>
+        <div class="why ">
+          <div>
+            <h4>One path</h4>
+            <p>The exhaust of every cylinder ends up at the same turbine. The compressor on the same shaft feeds every cylinder. There is nothing to switch over.</p>
+          </div>
+          <div>
+            <h4>The size is a compromise</h4>
+            <p>A small wheel is light and spools early, but it chokes the engine at high revs. A big wheel lets lots of gas through, but it needs a lot of gas to get going.</p>
+          </div>
+          <div>
+            <h4>Why use two?</h4>
+            <p>The setups below all try to get around this. They use two turbos so that one wheel doesn't have to do everything.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Least weight, cost and plumbing.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>One size has to suit all revs.</li></ul></div>
+        </div>
+        <p class="found">Found in: Volkswagen Golf GTI</p>
+      </div>
+
+      <div class="stage boost setup" id="parallel" data-setup="parallel" data-rpm="2000" data-pace="1">
+        <div class="intro">
+          <h3>Parallel twin-turbo</h3>
+          <p>Two equal turbos work side by side, and each one is fed by half the cylinders. It suits V engines, which have an exhaust on each side.</p>
+        </div>
+        <div class="rig">
+          <svg class="map-view" data-engine="boost-map" data-plan="parallel" viewBox="0 0 680 300" role="group" aria-label="Parallel twin-turbo on a V6, seen from above, animated">
+            <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="27" d="M0 58H104M680 58H576"/><path class="duct" stroke-width="18" d="M0 58H104M680 58H576"/></g>
+            <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="27" d="M104 150V300M576 150V300"/><path class="duct" stroke-width="18" d="M104 150V300M576 150V300"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M252 36H428V264H252Z"/></g>
+            <g data-tag="Equal length pipes" role="img" aria-label="Equal length pipes"><path class="duct hot-duct" stroke-width="23" d="M292 70H172Q148 70 148 94V126Q148 150 124 150H104M292 150H246C232 150 236 124 222 124C204 124 210 176 192 176C178 176 182 150 168 150H104M292 230H172Q148 230 148 206V174Q148 150 124 150H104"/><path class="duct" stroke-width="14" d="M292 70H172Q148 70 148 94V126Q148 150 124 150H104M292 150H246C232 150 236 124 222 124C204 124 210 176 192 176C178 176 182 150 168 150H104M292 230H172Q148 230 148 206V174Q148 150 124 150H104"/></g>
+            <g data-tag="Equal length pipes" role="img" aria-label="Equal length pipes"><path class="duct hot-duct" stroke-width="23" d="M388 70H508Q532 70 532 94V126Q532 150 556 150H576M388 150H434C448 150 444 124 458 124C476 124 470 176 488 176C502 176 498 150 512 150H576M388 230H508Q532 230 532 206V174Q532 150 556 150H576"/><path class="duct" stroke-width="14" d="M388 70H508Q532 70 532 94V126Q532 150 556 150H576M388 150H434C448 150 444 124 458 124C476 124 470 176 488 176C502 176 498 150 512 150H576M388 230H508Q532 230 532 206V174Q532 150 556 150H576"/></g>
+            <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="24" d="M104 58V18H340V230M576 58V18H340M306 70H374M306 150H374M306 230H374"/><path class="duct" stroke-width="15" d="M104 58V18H340V230M576 58V18H340M306 70H374M306 150H374M306 230H374"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="292" cy="70" r="25"/><circle class="bay-floor" cx="292" cy="70" r="22"/><circle class="flash" data-fires="0" cx="292" cy="70" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="292" cy="150" r="25"/><circle class="bay-floor" cx="292" cy="150" r="22"/><circle class="flash" data-fires="240" cx="292" cy="150" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="292" cy="230" r="25"/><circle class="bay-floor" cx="292" cy="230" r="22"/><circle class="flash" data-fires="480" cx="292" cy="230" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="388" cy="70" r="25"/><circle class="bay-floor" cx="388" cy="70" r="22"/><circle class="flash" data-fires="120" cx="388" cy="70" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="388" cy="150" r="25"/><circle class="bay-floor" cx="388" cy="150" r="22"/><circle class="flash" data-fires="360" cx="388" cy="150" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="388" cy="230" r="25"/><circle class="bay-floor" cx="388" cy="230" r="22"/><circle class="flash" data-fires="600" cx="388" cy="230" r="22" opacity="0"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="104" cy="58" r="34"/><circle class="bay-floor" cx="104" cy="58" r="27"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="104" cy="150" r="34"/><circle class="bay-floor" cx="104" cy="150" r="27"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M100 90H108V118H100Z"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="576" cy="58" r="34"/><circle class="bay-floor" cx="576" cy="58" r="27"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="576" cy="150" r="34"/><circle class="bay-floor" cx="576" cy="150" r="27"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M572 90H580V118H572Z"/></g>
+            <g class="gas" data-move="dots"></g>
+            <g transform="translate(104 58)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades cold" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="cold-fill" r="7"/></g></g></g>
+            <g transform="translate(104 150)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades warm" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="warm-fill" r="7"/></g></g></g>
+            <g transform="translate(576 58)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades cold" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="cold-fill" r="7"/></g></g></g>
+            <g transform="translate(576 150)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades warm" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="warm-fill" r="7"/></g></g></g>
+            <path data-flow="in" data-count="8" fill="none" d="M0 58H104"/>
+            <path data-flow="in" data-count="8" fill="none" d="M680 58H576"/>
+            <path data-flow="tail" data-count="13" fill="none" d="M104 150V300"/>
+            <path data-flow="tail" data-count="13" fill="none" d="M576 150V300"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V70H296"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V150H296"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V230H296"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M576 58V18H340V70H384"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M576 58V18H340V150H384"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M576 58V18H340V230H384"/>
+            <path data-pulse="0" data-count="34" fill="none" d="M292 70H172Q148 70 148 94V126Q148 150 124 150H104"/>
+            <path data-pulse="240" data-count="34" fill="none" d="M292 150H246C232 150 236 124 222 124C204 124 210 176 192 176C178 176 182 150 168 150H104"/>
+            <path data-pulse="480" data-count="34" fill="none" d="M292 230H172Q148 230 148 206V174Q148 150 124 150H104"/>
+            <path data-pulse="120" data-count="34" fill="none" d="M388 70H508Q532 70 532 94V126Q532 150 556 150H576"/>
+            <path data-pulse="360" data-count="34" fill="none" d="M388 150H434C448 150 444 124 458 124C476 124 470 176 488 176C502 176 498 150 512 150H576"/>
+            <path data-pulse="600" data-count="34" fill="none" d="M388 230H508Q532 230 532 206V174Q532 150 556 150H576"/>
+          </svg>
+          <div class="dash" data-kind="settings">
+            <svg class="rev-dial" data-engine="rev-meter" viewBox="0 0 240 206" role="group" aria-label="Rev counter. Use the slider below it to set the engine speed">
+              <g data-tag="Drag to rev" role="img" aria-label="Drag to rev">
+                <circle class="alloy-shade" cx="120" cy="112" r="94"/><circle class="bay-floor" cx="120" cy="112" r="87"/>
+                <path class="dial-red" d="M192.1 146.7A80 80 0 0 1 176.6 168.6"/>
+                <path class="dial-ticks" d="M60.6 171.4L69.8 162.2M44.3 148.4L50.6 145.4M36.5 121.4L49.4 119.9M38.1 93.3L44.9 94.9M48.9 67.3L59.9 74.2M67.6 46.3L72 51.8M92.3 32.7L96.6 45M120 28L120 35M147.7 32.7L143.4 45M172.4 46.3L168 51.8M191.1 67.3L180.1 74.2M201.9 93.3L195.1 94.9M203.5 121.4L190.6 119.9M195.7 148.4L189.4 145.4M179.4 171.4L170.2 162.2"/>
+                <text x="80.4" y="157.6">0</text><text x="64.4" y="124.3">1</text><text x="72.6" y="88.2">2</text><text x="101.5" y="65.1">3</text><text x="138.5" y="65.1">4</text><text x="167.4" y="88.2">5</text><text x="175.6" y="124.3">6</text><text x="159.6" y="157.6">7</text>
+              </g>
+              <g data-move="needle"><path class="dial-needle" d="M-3 12L0 -76L3 12Z"/></g><circle class="alloy" cx="120" cy="112" r="9"/>
+            </svg>
+            <label class="revs"><span>Engine speed</span> <output data-out="rpm"></output> <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"></label>
+            <dl class="states">
+              <div><dt>Boost</dt><dd><output data-out="total"></output></dd></div>
+            </dl>
+            <button type="button" class="play">Pause</button>
+          </div>
+        </div>
+        <div class="why four">
+          <div>
+            <h4>Shorter pipes</h4>
+            <p>Each turbo sits right next to the cylinders that feed it, so the exhaust only has a short way to go. Short pipes hold less gas, so the pressure at the turbine builds up sooner. They also lose less heat, and heat is energy the turbine can use.</p>
+          </div>
+          <div>
+            <h4>Pipes of equal length</h4>
+            <p>With only three cylinders close by, there is room to make their three pipes the same length. That's why the middle pipe takes a detour here. Every pulse now needs the same time to reach the turbine.</p>
+          </div>
+          <div>
+            <h4>No backflow</h4>
+            <p>The cylinders on one side fire 240° apart. With equal pipes the pulses also arrive 240° apart, one after the other. A new pulse doesn't run into the last one, so it can't push exhaust back into a cylinder that is still emptying.</p>
+          </div>
+          <div>
+            <h4>Two small wheels</h4>
+            <p>Each turbo only handles half the gas, so its wheels can be smaller and lighter. They spin up more quickly than one big wheel.</p>
+          </div>
+        </div>
+        <div class="type-body compare">
+          <svg class="map-view" data-engine="boost-map" data-plan="crossed" viewBox="0 0 490 300" role="group" aria-label="The same V6 with a single turbo, seen from above, animated">
+            <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="27" d="M0 58H104"/><path class="duct" stroke-width="18" d="M0 58H104"/></g>
+            <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="27" d="M104 150V300"/><path class="duct" stroke-width="18" d="M104 150V300"/></g>
+            <g data-tag="Crossover pipe" role="img" aria-label="Crossover pipe"><path class="duct hot-duct" stroke-width="23" d="M388 70H466V282H148V150M388 150H466M388 230H466"/><path class="duct" stroke-width="14" d="M388 70H466V282H148V150M388 150H466M388 230H466"/></g>
+            <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="23" d="M292 70H148V150H104M292 150H104M292 230H148V150"/><path class="duct" stroke-width="14" d="M292 70H148V150H104M292 150H104M292 230H148V150"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M252 36H428V264H252Z"/></g>
+            <path class="duct hot-duct" stroke-width="23" d="M252 70H292M252 150H292M252 230H292M428 70H388M428 150H388M428 230H388"/><path class="duct" stroke-width="14" d="M250 70H292M250 150H292M250 230H292M430 70H388M430 150H388M430 230H388"/>
+            <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="24" d="M104 58V18H340V230M306 70H374M306 150H374M306 230H374"/><path class="duct" stroke-width="15" d="M104 58V18H340V230M306 70H374M306 150H374M306 230H374"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="292" cy="70" r="25"/><circle class="bay-floor" cx="292" cy="70" r="22"/><circle class="flash" data-fires="0" cx="292" cy="70" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="292" cy="150" r="25"/><circle class="bay-floor" cx="292" cy="150" r="22"/><circle class="flash" data-fires="240" cx="292" cy="150" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="292" cy="230" r="25"/><circle class="bay-floor" cx="292" cy="230" r="22"/><circle class="flash" data-fires="480" cx="292" cy="230" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="388" cy="70" r="25"/><circle class="bay-floor" cx="388" cy="70" r="22"/><circle class="flash" data-fires="120" cx="388" cy="70" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="388" cy="150" r="25"/><circle class="bay-floor" cx="388" cy="150" r="22"/><circle class="flash" data-fires="360" cx="388" cy="150" r="22" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="388" cy="230" r="25"/><circle class="bay-floor" cx="388" cy="230" r="22"/><circle class="flash" data-fires="600" cx="388" cy="230" r="22" opacity="0"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="104" cy="58" r="34"/><circle class="bay-floor" cx="104" cy="58" r="27"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="104" cy="150" r="34"/><circle class="bay-floor" cx="104" cy="150" r="27"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M100 90H108V118H100Z"/></g>
+            <g class="gas" data-move="dots"></g>
+            <g transform="translate(104 58)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades cold" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="cold-fill" r="7"/></g></g></g>
+            <g transform="translate(104 150)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades warm" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="warm-fill" r="7"/></g></g></g>
+            <g data-tag="Collision" role="img" aria-label="Collision"><g transform="translate(148 150)"><path class="flash" data-move="burst" opacity="0" d="M17 0L7.4 3.1L12 12L3.1 7.4L0 17L-3.1 7.4L-12 12L-7.4 3.1L-17 0L-7.4 -3.1L-12 -12L-3.1 -7.4L0 -17L3.1 -7.4L12 -12L7.4 -3.1Z"/></g></g>
+            <path data-flow="in" data-count="8" fill="none" d="M0 58H104"/>
+            <path data-flow="tail" data-count="13" fill="none" d="M104 150V300"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V70H296"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V70H384"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V150H296"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V150H384"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V230H296"/>
+            <path data-flow="charge" data-count="13" data-spread="4" fill="none" d="M104 58V18H340V230H384"/>
+            <path data-pulse="0" data-count="34" fill="none" d="M292 70H148V150H104"/>
+            <path data-pulse="240" data-count="34" fill="none" d="M292 150H104"/>
+            <path data-pulse="480" data-count="34" fill="none" d="M292 230H148V150H104"/>
+            <path data-pulse="120" data-count="34" fill="none" d="M388 70H466V282H148V150H104"/>
+            <path data-pulse="360" data-count="34" fill="none" d="M388 150H466V282H148V150H104"/>
+            <path data-pulse="600" data-count="34" fill="none" d="M388 230H466V282H148V150H104"/>
+          </svg>
+          <div>
+            <h4>The same V6 with only one turbo</h4>
+            <p>The exhaust from the right side has to go all the way round the engine. The longest pipe is about four times as long as the shortest one.</p>
+            <p>The pulses set off evenly, but they arrive out of step. Where the pipes meet, some of them collide. That pushes gas back up the pipes and weakens the push on the wheel.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Two small wheels spool faster than one big one.</li><li>Short pipes of equal length keep the pulses strong and apart.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Two of everything to pay for and cool.</li><li>Both wake up at the same moment, so some lag stays.</li></ul></div>
+        </div>
+        <p class="found">Found in: Nissan GT-R</p>
+        <p class="aside">The pipes are drawn flat. Real ones also bend up and down to get the same length into less space.</p>
+      </div>
+
+      <div class="stage boost setup" id="sequential" data-setup="sequential" data-rpm="1800" data-pace="1">
+        <div class="intro">
+          <h3>Sequential twin-turbo</h3>
+          <p>The two turbos take turns. One works alone at low revs, and the second joins once there is enough exhaust for both. Two control valves decide when. Rev the engine and watch them open and close.</p>
+        </div>
+        <div class="rig">
+          <svg class="map-view" data-engine="boost-map" data-plan="sequential" viewBox="0 56 440 274" role="group" aria-label="Sequential twin-turbo, seen from above, animated">
+            <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="25" d="M0 150H52M440 150H388"/><path class="duct" stroke-width="16" d="M0 150H52M440 150H388"/></g>
+            <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="25" d="M52 240V330M388 240V330"/><path class="duct" stroke-width="16" d="M52 240V330M388 240V330"/></g>
+            <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="25" d="M151 190V240M197 190V240M243 190V240M289 190V240M52 240H388"/><path class="duct" stroke-width="16" d="M151 190V240M197 190V240M243 190V240M289 190V240M52 240H388"/></g>
+            <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="25" d="M151 84V136M197 84V136M243 84V136M289 84V136M52 150V84H388V150"/><path class="duct" stroke-width="16" d="M151 84V136M197 84V136M243 84V136M289 84V136M52 150V84H388V150"/></g>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M122 122H318V204H122Z"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="151" cy="163" r="18"/><circle class="bay-floor" cx="151" cy="163" r="15"/><circle class="flash" data-fires="0" cx="151" cy="163" r="15" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="197" cy="163" r="18"/><circle class="bay-floor" cx="197" cy="163" r="15"/><circle class="flash" data-fires="540" cx="197" cy="163" r="15" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="243" cy="163" r="18"/><circle class="bay-floor" cx="243" cy="163" r="15"/><circle class="flash" data-fires="180" cx="243" cy="163" r="15" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="289" cy="163" r="18"/><circle class="bay-floor" cx="289" cy="163" r="15"/><circle class="flash" data-fires="360" cx="289" cy="163" r="15" opacity="0"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="52" cy="150" r="34"/><circle class="bay-floor" cx="52" cy="150" r="27"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="52" cy="240" r="34"/><circle class="bay-floor" cx="52" cy="240" r="27"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M48 182H56V208H48Z"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="388" cy="150" r="34"/><circle class="bay-floor" cx="388" cy="150" r="27"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="388" cy="240" r="34"/><circle class="bay-floor" cx="388" cy="240" r="27"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M384 182H392V208H384Z"/></g>
+            <g class="gas" data-move="dots"></g>
+            <g data-tag="Air valve" role="img" aria-label="Air valve"><g transform="translate(336 84)"><circle class="alloy" r="14"/><circle class="bay-floor" r="10.500"/><g data-move="flap-air"><path class="paint" d="M-11 -2.8H11V2.8H-11Z"/></g></g></g>
+            <g data-tag="Exhaust valve" role="img" aria-label="Exhaust valve"><g transform="translate(336 240)"><circle class="alloy" r="14"/><circle class="bay-floor" r="10.500"/><g data-move="flap-exhaust"><path class="paint" d="M-11 -2.8H11V2.8H-11Z"/></g></g></g>
+            <g transform="translate(52 150)"><g data-tag="First compressor wheel" role="img" aria-label="First compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades cold" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="cold-fill" r="7"/></g></g></g>
+            <g transform="translate(52 240)"><g data-tag="First turbine wheel" role="img" aria-label="First turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="25"/><path class="blades warm" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="warm-fill" r="7"/></g></g></g>
+            <g transform="translate(388 150)"><g data-tag="Second compressor wheel" role="img" aria-label="Second compressor wheel"><g data-spin="two"><circle class="wheel-plate" r="25"/><path class="blades cold" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="cold-fill" r="7"/></g></g></g>
+            <g transform="translate(388 240)"><g data-tag="Second turbine wheel" role="img" aria-label="Second turbine wheel"><g data-spin="two"><circle class="wheel-plate" r="25"/><path class="blades warm" stroke-width="2.5" d="M6.3,0Q15.1,1.1 18.9,14.8M4.4,4.4Q9.9,11.4 2.9,23.8M0,6.3Q-1.1,15.1 -14.8,18.9M-4.4,4.4Q-11.4,9.9 -23.8,2.9M-6.3,0Q-15.1,-1.1 -18.9,-14.8M-4.4,-4.4Q-9.9,-11.4 -2.9,-23.8M0,-6.3Q1.1,-15.1 14.8,-18.9M4.4,-4.4Q11.4,-9.9 23.8,-2.9"/><circle class="warm-fill" r="7"/></g></g></g>
+            <path data-flow="in" data-count="6" fill="none" d="M0 150H52"/>
+            <path data-flow="tail" data-count="10" fill="none" d="M52 240V330"/>
+            <path data-flow="in-two" data-count="6" fill="none" d="M440 150H388"/>
+            <path data-flow="tail-two" data-count="10" fill="none" d="M388 240V330"/>
+            <path data-flow="charge" data-count="10" fill="none" d="M52 150V84H151V146"/>
+            <path data-flow="charge" data-count="10" fill="none" d="M52 150V84H197V146"/>
+            <path data-flow="charge" data-count="10" fill="none" d="M52 150V84H243V146"/>
+            <path data-flow="charge" data-count="10" fill="none" d="M52 150V84H289V146"/>
+            <path data-flow="exhaust" data-count="10" fill="none" d="M151 180V240H52"/>
+            <path data-flow="exhaust" data-count="10" fill="none" d="M197 180V240H52"/>
+            <path data-flow="exhaust" data-count="10" fill="none" d="M243 180V240H52"/>
+            <path data-flow="exhaust" data-count="10" fill="none" d="M289 180V240H52"/>
+            <path data-flow="charge-two" data-count="8" fill="none" d="M388 150V84H151V146"/>
+            <path data-flow="charge-two" data-count="8" fill="none" d="M388 150V84H197V146"/>
+            <path data-flow="charge-two" data-count="8" fill="none" d="M388 150V84H243V146"/>
+            <path data-flow="charge-two" data-count="8" fill="none" d="M388 150V84H289V146"/>
+            <path data-flow="exhaust-two" data-count="10" fill="none" d="M151 180V240H388"/>
+            <path data-flow="exhaust-two" data-count="10" fill="none" d="M197 180V240H388"/>
+            <path data-flow="exhaust-two" data-count="10" fill="none" d="M243 180V240H388"/>
+            <path data-flow="exhaust-two" data-count="10" fill="none" d="M289 180V240H388"/>
+          </svg>
+          <div class="dash" data-kind="settings">
+            <svg class="rev-dial" data-engine="rev-meter" viewBox="0 0 240 206" role="group" aria-label="Rev counter. Use the slider below it to set the engine speed">
+              <g data-tag="Drag to rev" role="img" aria-label="Drag to rev">
+                <circle class="alloy-shade" cx="120" cy="112" r="94"/><circle class="bay-floor" cx="120" cy="112" r="87"/>
+                <path class="dial-red" d="M192.1 146.7A80 80 0 0 1 176.6 168.6"/>
+                <path class="dial-ticks" d="M60.6 171.4L69.8 162.2M44.3 148.4L50.6 145.4M36.5 121.4L49.4 119.9M38.1 93.3L44.9 94.9M48.9 67.3L59.9 74.2M67.6 46.3L72 51.8M92.3 32.7L96.6 45M120 28L120 35M147.7 32.7L143.4 45M172.4 46.3L168 51.8M191.1 67.3L180.1 74.2M201.9 93.3L195.1 94.9M203.5 121.4L190.6 119.9M195.7 148.4L189.4 145.4M179.4 171.4L170.2 162.2"/>
+                <text x="80.4" y="157.6">0</text><text x="64.4" y="124.3">1</text><text x="72.6" y="88.2">2</text><text x="101.5" y="65.1">3</text><text x="138.5" y="65.1">4</text><text x="167.4" y="88.2">5</text><text x="175.6" y="124.3">6</text><text x="159.6" y="157.6">7</text>
+              </g>
+              <g data-tag="Valves move here" role="img" aria-label="Valves move here"><path class="dial-zone" d="M74.4 46.2A80 80 0 0 1 156.3 40.7"/></g>
+              <g data-move="needle"><path class="dial-needle" d="M-3 12L0 -76L3 12Z"/></g><circle class="alloy" cx="120" cy="112" r="9"/>
+            </svg>
+            <label class="revs"><span>Engine speed</span> <output data-out="rpm"></output> <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="1800"></label>
+            <dl class="states">
+              <div><dt>Boost</dt><dd><output data-out="total"></output></dd></div>
+              <div><dt>Exhaust valve</dt><dd><output data-out="exhaust-valve"></output></dd></div>
+              <div><dt>Air valve</dt><dd><output data-out="air-valve"></output></dd></div>
+              <div><dt>First turbo</dt><dd><output data-out="first"></output></dd></div>
+              <div><dt>Second turbo</dt><dd><output data-out="second"></output></dd></div>
+            </dl>
+            <button type="button" class="play">Pause</button>
+          </div>
+        </div>
+        <ol class="steps across" style="--steps: 4">
+          <li><button type="button" data-choose="rpm:1800" data-range="1000 2600"><strong>1. One turbo gets everything</strong><span>At low revs there is little exhaust. Both valves are shut, so all of it goes to the first turbo. That is enough to spin it up early.</span></button></li>
+          <li><button type="button" data-choose="rpm:3200" data-range="2600 3600"><strong>2. The second one warms up</strong><span>The flow has grown, so the exhaust valve opens a little. The second turbo starts to spin, but the air valve stays shut. The first turbo still makes all the boost.</span></button></li>
+          <li><button type="button" data-choose="rpm:3900" data-range="3600 4200"><strong>3. The second one joins</strong><span>Now there is enough exhaust for both. The exhaust valve opens fully. When the second turbo is fast enough, the air valve opens too.</span></button></li>
+          <li><button type="button" data-choose="rpm:5500" data-range="4200 6501"><strong>4. Both work together</strong><span>Each turbo gets half the exhaust. Together they can feed the engine at high revs, where the first one alone would choke it.</span></button></li>
+        </ol>
+        <div class="why ">
+          <div>
+            <h4>Why not both from the start?</h4>
+            <p>Splitting a weak flow in two would leave both wheels slow. Giving it all to one turbo gets that one up to speed first. As the revs rise there is exhaust to spare, and it spins up the second.</p>
+          </div>
+          <div>
+            <h4>Why the air valve opens last</h4>
+            <p>A slow compressor makes hardly any pressure. If its valve opened too early, boost from the first turbo would escape backwards through it.</p>
+          </div>
+          <div>
+            <h4>Letting the revs drop</h4>
+            <p>The valves shut again in the opposite order, and the first turbo gets all the exhaust back.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Good response at low revs and good flow at high revs.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Complex plumbing and control valves.</li><li>You can feel a step if the second one joins roughly.</li></ul></div>
+        </div>
+        <p class="found">Found in: Porsche 959, Toyota Supra (1993)</p>
+        <p class="aside">The engine speeds here are an example. In real cars the switch also depends on how much air is flowing. While the air valve is shut, the second turbo's air returns to the intake through a small pipe, which is left out here.</p>
+      </div>
+
+      <div class="stage boost setup" id="series" data-setup="series" data-rpm="1500" data-pace="1">
+        <div class="intro">
+          <h3>Series twin-turbo, also called compound</h3>
+          <p>The air goes through both turbos, one after the other. The big one squeezes it first, and the small one squeezes it again. Two bypass valves let the small turbo work alone at low revs. Rev the engine to see them close.</p>
+        </div>
+        <div class="rig">
+          <svg class="map-view" data-engine="boost-map" data-plan="series" viewBox="0 30 640 322" role="group" aria-label="Two turbos in series, seen from above, animated">
+            <g data-tag="Air bypass" role="img" aria-label="Air bypass"><path class="duct cold-duct" stroke-width="23" d="M46 140V52H228V140"/><path class="duct" stroke-width="14" d="M46 140V52H228V140"/></g>
+            <g data-tag="Exhaust bypass" role="img" aria-label="Exhaust bypass"><path class="duct hot-duct" stroke-width="23" d="M228 252V332H46V252"/><path class="duct" stroke-width="14" d="M228 252V332H46V252"/></g>
+            <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="41" d="M0 140H146"/><path class="duct" stroke-width="32" d="M0 140H146"/></g>
+            <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="41" d="M146 252H0"/><path class="duct" stroke-width="32" d="M146 252H0"/></g>
+            <g data-tag="Link pipe" role="img" aria-label="Link pipe"><path class="duct cold-duct" stroke-width="31" d="M146 140H300"/><path class="duct" stroke-width="22" d="M146 140H300"/></g>
+            <g data-tag="Link pipe" role="img" aria-label="Link pipe"><path class="duct hot-duct" stroke-width="31" d="M300 252H146"/><path class="duct" stroke-width="22" d="M300 252H146"/></g>
+            <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="24" d="M406 200V252M462 200V252M518 200V252M574 200V252M574 200V252H300"/><path class="duct" stroke-width="15" d="M406 200V252M462 200V252M518 200V252M574 200V252M574 200V252H300"/></g>
+            <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="24" d="M406 66V146M462 66V146M518 66V146M574 66V146M300 140V66H574V146"/><path class="duct" stroke-width="15" d="M406 66V146M462 66V146M518 66V146M574 66V146M300 140V66H574V146"/></g>
+            <path class="bay-floor" d="M39 126H53V144H39ZM221 131H235V144H221ZM39 248H53V266H39ZM221 248H235V261H221Z"/>
+            <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M374 126H606V214H374Z"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="406" cy="170" r="24"/><circle class="bay-floor" cx="406" cy="170" r="21"/><circle class="flash" data-fires="0" cx="406" cy="170" r="21" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="462" cy="170" r="24"/><circle class="bay-floor" cx="462" cy="170" r="21"/><circle class="flash" data-fires="540" cx="462" cy="170" r="21" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="518" cy="170" r="24"/><circle class="bay-floor" cx="518" cy="170" r="21"/><circle class="flash" data-fires="180" cx="518" cy="170" r="21" opacity="0"/></g>
+            <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="574" cy="170" r="24"/><circle class="bay-floor" cx="574" cy="170" r="21"/><circle class="flash" data-fires="360" cx="574" cy="170" r="21" opacity="0"/></g>
+            <g data-tag="Big compressor housing" role="img" aria-label="Big compressor housing"><circle class="alloy-shade" cx="146" cy="140" r="50"/><circle class="bay-floor" cx="146" cy="140" r="43"/></g>
+            <g data-tag="Big turbine housing" role="img" aria-label="Big turbine housing"><circle class="hot" cx="146" cy="252" r="50"/><circle class="bay-floor" cx="146" cy="252" r="43"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M142 188H150V204H142Z"/></g>
+            <g data-tag="Small compressor housing" role="img" aria-label="Small compressor housing"><circle class="alloy-shade" cx="300" cy="140" r="31"/><circle class="bay-floor" cx="300" cy="140" r="24"/></g>
+            <g data-tag="Small turbine housing" role="img" aria-label="Small turbine housing"><circle class="hot" cx="300" cy="252" r="31"/><circle class="bay-floor" cx="300" cy="252" r="24"/></g>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M296 169H304V223H296Z"/></g>
+            <g class="gas" data-move="dots"></g>
+            <g data-tag="Air bypass valve" role="img" aria-label="Air bypass valve"><g transform="translate(137 52)"><circle class="alloy" r="14"/><circle class="bay-floor" r="10.500"/><g data-move="flap-air"><path class="paint" d="M-11 -2.8H11V2.8H-11Z"/></g></g></g>
+            <g data-tag="Exhaust bypass valve" role="img" aria-label="Exhaust bypass valve"><g transform="translate(137 332)"><circle class="alloy" r="14"/><circle class="bay-floor" r="10.500"/><g data-move="flap-exhaust"><path class="paint" d="M-11 -2.8H11V2.8H-11Z"/></g></g></g>
+            <g transform="translate(146 140)"><g data-tag="Big compressor wheel" role="img" aria-label="Big compressor wheel"><g data-spin="big"><circle class="wheel-plate" r="41"/><path class="blades cold" stroke-width="4.1" d="M10.3,0Q25.1,1.8 31.5,24.6M7.2,7.2Q16.5,19 4.9,39.7M0,10.3Q-1.8,25.1 -24.6,31.5M-7.2,7.2Q-19,16.5 -39.7,4.9M-10.3,0Q-25.1,-1.8 -31.5,-24.6M-7.2,-7.2Q-16.5,-19 -4.9,-39.7M0,-10.3Q1.8,-25.1 24.6,-31.5M7.2,-7.2Q19,-16.5 39.7,-4.9"/><circle class="cold-fill" r="11.5"/></g></g></g>
+            <g transform="translate(146 252)"><g data-tag="Big turbine wheel" role="img" aria-label="Big turbine wheel"><g data-spin="big"><circle class="wheel-plate" r="41"/><path class="blades warm" stroke-width="4.1" d="M10.3,0Q25.1,1.8 31.5,24.6M7.2,7.2Q16.5,19 4.9,39.7M0,10.3Q-1.8,25.1 -24.6,31.5M-7.2,7.2Q-19,16.5 -39.7,4.9M-10.3,0Q-25.1,-1.8 -31.5,-24.6M-7.2,-7.2Q-16.5,-19 -4.9,-39.7M0,-10.3Q1.8,-25.1 24.6,-31.5M7.2,-7.2Q19,-16.5 39.7,-4.9"/><circle class="warm-fill" r="11.5"/></g></g></g>
+            <g transform="translate(300 140)"><g data-tag="Small compressor wheel" role="img" aria-label="Small compressor wheel"><g data-spin="small"><circle class="wheel-plate" r="22"/><path class="blades cold" stroke-width="2.5" d="M5.5,0Q13.2,0.9 16.5,12.9M3.9,3.9Q8.7,10 2.6,20.8M0,5.5Q-0.9,13.2 -12.9,16.5M-3.9,3.9Q-10,8.7 -20.8,2.6M-5.5,0Q-13.2,-0.9 -16.5,-12.9M-3.9,-3.9Q-8.7,-10 -2.6,-20.8M0,-5.5Q0.9,-13.2 12.9,-16.5M3.9,-3.9Q10,-8.7 20.8,-2.6"/><circle class="cold-fill" r="6.2"/></g></g></g>
+            <g transform="translate(300 252)"><g data-tag="Small turbine wheel" role="img" aria-label="Small turbine wheel"><g data-spin="small"><circle class="wheel-plate" r="22"/><path class="blades warm" stroke-width="2.5" d="M5.5,0Q13.2,0.9 16.5,12.9M3.9,3.9Q8.7,10 2.6,20.8M0,5.5Q-0.9,13.2 -12.9,16.5M-3.9,3.9Q-10,8.7 -20.8,2.6M-5.5,0Q-13.2,-0.9 -16.5,-12.9M-3.9,-3.9Q-8.7,-10 -2.6,-20.8M0,-5.5Q0.9,-13.2 12.9,-16.5M3.9,-3.9Q10,-8.7 20.8,-2.6"/><circle class="warm-fill" r="6.2"/></g></g></g>
+            <path data-flow="in" data-count="12" data-spread="11" fill="none" d="M0 140H146"/>
+            <path data-flow="link" data-count="14" data-spread="7" fill="none" d="M146 140H300"/>
+            <path data-flow="past" data-count="34" data-spread="4" fill="none" d="M0 140H46V52H228V140H300"/>
+            <path data-flow="exhaust-link" data-count="14" data-spread="7" fill="none" d="M300 252H146"/>
+            <path data-flow="tail" data-count="12" data-spread="11" fill="none" d="M146 252H0"/>
+            <path data-flow="exhaust-past" data-count="34" data-spread="4" fill="none" d="M300 252H228V332H46V252H0"/>
+            <path data-flow="charge" data-count="16" data-spread="5" fill="none" d="M300 140V66H406V156"/>
+            <path data-flow="charge" data-count="16" data-spread="5" fill="none" d="M300 140V66H462V156"/>
+            <path data-flow="charge" data-count="16" data-spread="5" fill="none" d="M300 140V66H518V156"/>
+            <path data-flow="charge" data-count="16" data-spread="5" fill="none" d="M300 140V66H574V156"/>
+            <path data-flow="exhaust" data-count="12" data-spread="5" fill="none" d="M406 186V252H300"/>
+            <path data-flow="exhaust" data-count="12" data-spread="5" fill="none" d="M462 186V252H300"/>
+            <path data-flow="exhaust" data-count="12" data-spread="5" fill="none" d="M518 186V252H300"/>
+            <path data-flow="exhaust" data-count="12" data-spread="5" fill="none" d="M574 186V252H300"/>
+          </svg>
+          <div class="dash" data-kind="settings">
+            <svg class="rev-dial" data-engine="rev-meter" viewBox="0 0 240 206" role="group" aria-label="Rev counter. Use the slider below it to set the engine speed">
+              <g data-tag="Drag to rev" role="img" aria-label="Drag to rev">
+                <circle class="alloy-shade" cx="120" cy="112" r="94"/><circle class="bay-floor" cx="120" cy="112" r="87"/>
+                <path class="dial-red" d="M192.1 146.7A80 80 0 0 1 176.6 168.6"/>
+                <path class="dial-ticks" d="M60.6 171.4L69.8 162.2M44.3 148.4L50.6 145.4M36.5 121.4L49.4 119.9M38.1 93.3L44.9 94.9M48.9 67.3L59.9 74.2M67.6 46.3L72 51.8M92.3 32.7L96.6 45M120 28L120 35M147.7 32.7L143.4 45M172.4 46.3L168 51.8M191.1 67.3L180.1 74.2M201.9 93.3L195.1 94.9M203.5 121.4L190.6 119.9M195.7 148.4L189.4 145.4M179.4 171.4L170.2 162.2"/>
+                <text x="80.4" y="157.6">0</text><text x="64.4" y="124.3">1</text><text x="72.6" y="88.2">2</text><text x="101.5" y="65.1">3</text><text x="138.5" y="65.1">4</text><text x="167.4" y="88.2">5</text><text x="175.6" y="124.3">6</text><text x="159.6" y="157.6">7</text>
+              </g>
+              <g data-tag="Valves move here" role="img" aria-label="Valves move here"><path class="dial-zone" d="M52.3 69.4A80 80 0 0 1 83.7 40.7"/></g>
+              <g data-move="needle"><path class="dial-needle" d="M-3 12L0 -76L3 12Z"/></g><circle class="alloy" cx="120" cy="112" r="9"/>
+            </svg>
+            <label class="revs"><span>Engine speed</span> <output data-out="rpm"></output> <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="1500"></label>
+            <dl class="states">
+              <div><dt>Boost</dt><dd><output data-out="total"></output></dd></div>
+              <div><dt>Bypass valves</dt><dd><output data-out="bypass-valves"></output></dd></div>
+              <div><dt>Small turbo</dt><dd><output data-out="small"></output></dd></div>
+              <div><dt>Big turbo</dt><dd><output data-out="big"></output></dd></div>
+            </dl>
+            <button type="button" class="play">Pause</button>
+          </div>
+        </div>
+        <ol class="steps across" style="--steps: 3">
+          <li><button type="button" data-choose="rpm:1500" data-range="1000 2000"><strong>1. Only the small turbo</strong><span>Both bypass valves are open. Air and exhaust take the easy way around the big turbo, so it stands still. The small one is light and spins up with little exhaust.</span></button></li>
+          <li><button type="button" data-choose="rpm:2400" data-range="2000 2800"><strong>2. The big one wakes up</strong><span>The bypass valves close bit by bit. More and more exhaust has to go through the big turbine, and it starts to spin.</span></button></li>
+          <li><button type="button" data-choose="rpm:5000" data-range="2800 6501"><strong>3. Both, one after the other</strong><span>The valves are shut. All the air is squeezed twice, and all the exhaust drives the small turbine first and then the big one.</span></button></li>
+        </ol>
+        <h4 class="graph-name">How the pressure builds up</h4>
+        <div class="parcels">
+          <figure><svg class="parcel" data-engine="parcel" data-after="0" viewBox="0 0 120 120" role="group" aria-label="The air before the turbos, animated">
+  <g data-tag="The same air" role="img" aria-label="The same air"><path class="alloy-shade" data-move="wall" d=""/><path class="bay-floor" data-move="room" d=""/></g>
+  <g class="gas" data-move="dots"></g>
+</svg><figcaption>Outside air<b><output data-out="p0"></output></b></figcaption></figure>
+          <figure><svg class="parcel" data-engine="parcel" viewBox="0 0 120 120" role="group" aria-label="Big compressor, animated">
+  <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="60" cy="60" r="55"/><circle class="bay-floor" cx="60" cy="60" r="48"/></g>
+  <g transform="translate(60 60)"><g data-tag="Big compressor" role="img" aria-label="Big compressor"><g data-spin="big"><circle class="wheel-plate" r="46"/><path class="blades cold" stroke-width="4.6" d="M11.5,0Q28.2,2 35.5,27.7M8.1,8.1Q18.5,21.3 5.5,44.7M0,11.5Q-2,28.2 -27.7,35.5M-8.1,8.1Q-21.3,18.5 -44.7,5.5M-11.5,0Q-28.2,-2 -35.5,-27.7M-8.1,-8.1Q-18.5,-21.3 -5.5,-44.7M0,-11.5Q2,-28.2 27.7,-35.5M8.1,-8.1Q21.3,-18.5 44.7,-5.5"/><circle class="cold-fill" r="12.9"/></g></g></g>
+</svg><figcaption>Big turbo<b><output data-out="ratio-big"></output></b></figcaption></figure>
+          <figure><svg class="parcel" data-engine="parcel" data-after="1" viewBox="0 0 120 120" role="group" aria-label="The same air after the big turbo, animated">
+  <g data-tag="The same air" role="img" aria-label="The same air"><path class="alloy-shade" data-move="wall" d=""/><path class="bay-floor" data-move="room" d=""/></g>
+  <g class="gas" data-move="dots"></g>
+</svg><figcaption>After the big turbo<b><output data-out="p1"></output></b></figcaption></figure>
+          <figure><svg class="parcel" data-engine="parcel" viewBox="0 0 120 120" role="group" aria-label="Small compressor, animated">
+  <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="60" cy="60" r="35"/><circle class="bay-floor" cx="60" cy="60" r="28"/></g>
+  <g transform="translate(60 60)"><g data-tag="Small compressor" role="img" aria-label="Small compressor"><g data-spin="small"><circle class="wheel-plate" r="26"/><path class="blades cold" stroke-width="2.6" d="M6.5,0Q15.7,1.1 19.7,15.4M4.6,4.6Q10.3,11.9 3,24.8M0,6.5Q-1.1,15.7 -15.4,19.7M-4.6,4.6Q-11.9,10.3 -24.8,3M-6.5,0Q-15.7,-1.1 -19.7,-15.4M-4.6,-4.6Q-10.3,-11.9 -3,-24.8M0,-6.5Q1.1,-15.7 15.4,-19.7M4.6,-4.6Q11.9,-10.3 24.8,-3"/><circle class="cold-fill" r="7.3"/></g></g></g>
+</svg><figcaption>Small turbo<b><output data-out="ratio-small"></output></b></figcaption></figure>
+          <figure><svg class="parcel" data-engine="parcel" data-after="2" viewBox="0 0 120 120" role="group" aria-label="The same air after both turbos, animated">
+  <g data-tag="The same air" role="img" aria-label="The same air"><path class="alloy-shade" data-move="wall" d=""/><path class="bay-floor" data-move="room" d=""/></g>
+  <g class="gas" data-move="dots"></g>
+</svg><figcaption>After the small turbo<b><output data-out="p2"></output></b></figcaption></figure>
+        </div>
+        <div class="why ">
+          <div>
+            <h4>Pressures multiply</h4>
+            <p>Each turbo multiplies the pressure it is given. If the big one doubles 1 bar to 2 bar, and the small one doubles that again, the engine gets 4 bar. That is 3 bar of boost, as the outside air already has 1 bar. Neither turbo has to work very hard for it.</p>
+          </div>
+          <div>
+            <h4>Why the second turbo is smaller</h4>
+            <p>On a turbo the air inlet is always wider than the outlet, because squeezed air takes up less room. The second turbo starts where the first one ends. The air it gets is already packed into a smaller space, so a smaller wheel is enough to move it.</p>
+          </div>
+          <div>
+            <h4>The exhaust goes the other way</h4>
+            <p>It leaves the engine hot and under high pressure, so it fits through the small turbine first. There it spreads out and needs more room, which suits the big turbine behind it.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Very high boost, as each turbo multiplies the pressure.</li><li>Each one works in the range it is good at.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Big, heavy and hot.</li><li>Mostly used on diesels, since that much boost makes petrol knock.</li></ul></div>
+        </div>
+        <p class="found">Found in: Ford F-250 6.4 diesel (2008)</p>
+        <p class="aside">The boxes always hold the same amount of air, and assume it is cooled after each turbo. In many real engines the big turbo still turns slowly at low revs. Some also have a valve that leads the gas around the small turbo at very high revs.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Four turbocharger setups compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Turbos</th><th scope="col">Exhaust goes to</th><th scope="col">Response</th><th scope="col">Found in</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Single</th><td>1</td><td>The one turbo</td><td>Depends on its size</td><td>Volkswagen Golf GTI</td></tr>
+          <tr><th scope="row">Parallel</th><td>2 equal</td><td>Each turbo gets half</td><td>Better than one big turbo</td><td>Nissan GT-R</td></tr>
+          <tr><th scope="row">Sequential</th><td>2</td><td>First one, then both</td><td>Good at all revs</td><td>Porsche 959, Toyota Supra (1993)</td></tr>
+          <tr><th scope="row">Series (compound)</th><td>1 small, 1 big</td><td>The small one, then the big one</td><td>Good, with very high boost</td><td>Ford F-250 6.4 diesel (2008)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="stage boost" id="wastegates" data-gate="works" data-rpm="4200" data-pace="1">
+        <div class="intro">
+          <h2>How a wastegate limits the boost</h2>
+          <p>A turbo feeds itself. More boost makes more exhaust, which spins it faster, which makes more boost. Without a limit it would climb until something breaks. A wastegate is a valve that lets some of the exhaust go around the turbine instead of through it.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="Wastegate">
+            <button type="button" class="chip" data-choose="gate:works" aria-pressed="false">Wastegate works</button>
+            <button type="button" class="chip" data-choose="gate:stuck" aria-pressed="false">Stuck shut</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="type-body wide">
+          <svg class="gate-view" data-engine="wastegate" viewBox="0 0 640 450" role="group" aria-label="Turbo with a wastegate, animated">
+            <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="43" d="M0 100H300"/><path class="duct" stroke-width="34" d="M0 100H300"/></g>
+            <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="39" d="M300 100V30H640"/><path class="duct" stroke-width="30" d="M300 100V30H640"/></g>
+            <g data-tag="Bypass passage" role="img" aria-label="Bypass passage"><path class="duct hot-duct" stroke-width="41" d="M140 254V312H430V246"/><path class="duct" stroke-width="32" d="M140 254V312H430V246"/></g>
+            <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="51" d="M0 240H640"/><path class="duct" stroke-width="42" d="M0 240H640"/></g>
+            <path class="bay-floor" d="M124 250H156V296H124ZM414 250H446V296H414Z"/>
+            <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M295 140H305V200H295Z"/></g>
+            <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="300" cy="100" r="50"/><circle class="bay-floor" cx="300" cy="100" r="43"/></g>
+            <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="300" cy="240" r="54"/><circle class="bay-floor" cx="300" cy="240" r="47"/></g>
+            <g data-tag="Boost hose" role="img" aria-label="Boost hose"><path class="hose" d="M560 44V372H180"/></g>
+            <g data-tag="Actuator" role="img" aria-label="Actuator"><path class="alloy-shade" d="M94 352H186V442H94Z"/><path class="bay-floor" d="M104 362H176V434H104Z"/></g>
+            <path class="gas" data-move="pressed" d=""/>
+            <g class="gas" data-move="dots"></g>
+            <g data-tag="Actuator spring" role="img" aria-label="Actuator spring"><path class="line" data-move="spring" stroke="#d3dcde" stroke-width="3.5" vector-effect="non-scaling-stroke" d="M-22 0L22 8L-22 16L22 24L-22 32L22 40L-22 44"/></g>
+            <g data-tag="Wastegate" role="img" aria-label="Wastegate" data-move="valve"><path class="paint" d="M118 261H162V269H144V382H136V269H118Z"/><path class="paint" d="M105 381H175V388H105Z"/></g>
+            <g transform="translate(300 100)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="39"/><path class="blades cold" stroke-width="3.9" d="M9.8,0Q23.8,1.7 29.9,23.4M6.9,6.9Q15.7,18 4.6,37.7M0,9.8Q-1.7,23.8 -23.4,29.9M-6.9,6.9Q-18,15.7 -37.7,4.6M-9.8,0Q-23.8,-1.7 -29.9,-23.4M-6.9,-6.9Q-15.7,-18 -4.6,-37.7M0,-9.8Q1.7,-23.8 23.4,-29.9M6.9,-6.9Q18,-15.7 37.7,-4.6"/><circle class="cold-fill" r="10.9"/></g></g></g>
+            <g transform="translate(300 240)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="43"/><path class="blades warm" stroke-width="4.3" d="M10.8,0Q26.3,1.8 33.1,25.9M7.6,7.6Q17.3,19.9 5.1,41.7M0,10.8Q-1.8,26.3 -25.9,33.1M-7.6,7.6Q-19.9,17.3 -41.7,5.1M-10.8,0Q-26.3,-1.8 -33.1,-25.9M-7.6,-7.6Q-17.3,-19.9 -5.1,-41.7M0,-10.8Q1.8,-26.3 25.9,-33.1M7.6,-7.6Q19.9,-17.3 41.7,-5.1"/><circle class="warm-fill" r="12"/></g></g></g>
+            <path data-flow="exhaust" data-count="24" data-spread="15" data-through fill="none" d="M0 240H140"/>
+            <path data-flow="drive" data-count="26" data-spread="15" data-through fill="none" d="M140 240H300"/>
+            <path data-flow="tail" data-count="50" data-spread="15" fill="none" d="M300 240H640"/>
+            <path data-flow="around" data-count="50" data-spread="11" fill="none" d="M140 262V312H430V244"/>
+            <path data-flow="in" data-count="44" data-spread="12" fill="none" d="M0 100H300"/>
+            <path data-flow="charge" data-count="64" data-spread="10" fill="none" d="M300 100V30H640"/>
+          </svg>
+          <div>
+            <h3>Boost against engine speed</h3>
+            <p class="probe-line">With the wastegate <b class="c-r"><output data-out="fixed"></output></b>, stuck shut <b class="c-d"><output data-out="ungated"></output></b></p>
+            <svg class="graph revs-graph" data-engine="boost-graph" data-lines="fixed ungated" data-top="2.7" role="img" aria-label="Graph: with a wastegate the boost levels off at 1 bar, without one it keeps climbing">
+              <path class="grid" data-move="grid" d=""/>
+              <g><path class="curve turbo" data-move="fixed" d=""/><path class="curve danger" data-move="ungated" d=""/></g>
+              <path class="now" data-move="now" d=""/>
+              <circle class="turbo" data-move="fixed-dot" r="6"/><circle class="danger" data-move="ungated-dot" r="6"/>
+              <text data-bar="0">0</text><text data-bar="1">1 bar</text><text data-bar="2">2 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text><text class="before" data-beside="fixed 6400 -24">With the wastegate</text><text class="before" data-beside="ungated 3900 6">Stuck shut</text>
+            </svg>
+            <ol class="plain-steps">
+              <li><b>Below the limit</b> the spring holds the valve shut, and all the exhaust drives the turbine.</li>
+              <li><b>Boost reaches the actuator</b> through a thin hose. Close to the limit, it pushes the spring down.</li>
+              <li><b>The valve opens</b> just enough. Part of the exhaust takes the way round, and the boost holds steady.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h2>Two kinds of wastegate</h2>
+        <div class="versus">
+          <section>
+            <h3>Internal</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Built into the turbine housing, so it is small and cheap.</li><li>Used on most road cars.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The small flap can't let enough exhaust past at very high power.</li></ul>
+          </section>
+          <section>
+            <h3>External</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>A separate, bigger valve on the manifold. It holds the boost more exactly.</li><li>Suits big turbos and high power.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Costs more, and needs room and extra pipes.</li></ul>
+          </section>
+        </div>
+        <p class="note">In modern cars the engine's computer decides. It controls the pressure in the hose with an electric valve, or moves the wastegate directly with an electric motor. A wastegate handles exhaust. The <a href="#blow-off-and-bypass-valves">blow-off and bypass valves</a> handle fresh air.</p>
+      </div>
+
+      <div class="stage boost" id="anti-lag" data-pace="1">
+        <div class="intro">
+          <h2>How anti-lag works</h2>
+          <p>A turbo only spins while exhaust flows. When the driver lifts off before a corner, the flow nearly stops and the wheel slows down. Back on the accelerator, it has to spin up again. That wait is turbo lag. Anti-lag, used mostly in rally cars, keeps the wheel fast by burning petrol in the exhaust manifold, right in front of the turbine.</p>
+        </div>
+        <div class="duo">
+          <div>
+            <h3><i class="line-key blower"></i>Without anti-lag</h3>
+            <svg class="map-view" data-engine="anti-lag" data-lag="without" viewBox="0 62 440 268" role="group" aria-label="Turbo engine without anti-lag, seen from above, animated">
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="25" d="M0 150H58"/><path class="duct" stroke-width="16" d="M0 150H58"/></g>
+              <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="25" d="M58 240V330"/><path class="duct" stroke-width="16" d="M58 240V330"/></g>
+              <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="25" d="M200 190V240M260 190V240M320 190V240M380 190V240M380 190V240H58"/><path class="duct" stroke-width="16" d="M200 190V240M260 190V240M320 190V240M380 190V240M380 190V240H58"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="25" d="M200 84V136M260 84V136M320 84V136M380 84V136M58 150V84H380V136"/><path class="duct" stroke-width="16" d="M200 84V136M260 84V136M320 84V136M380 84V136M58 150V84H380V136"/></g>
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M166 122H414V204H166Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="200" cy="163" r="22"/><circle class="bay-floor" cx="200" cy="163" r="19"/><circle class="flash" data-fires="0" cx="200" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="260" cy="163" r="22"/><circle class="bay-floor" cx="260" cy="163" r="19"/><circle class="flash" data-fires="540" cx="260" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="320" cy="163" r="22"/><circle class="bay-floor" cx="320" cy="163" r="19"/><circle class="flash" data-fires="180" cx="320" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="380" cy="163" r="22"/><circle class="bay-floor" cx="380" cy="163" r="19"/><circle class="flash" data-fires="360" cx="380" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="58" cy="150" r="36"/><circle class="bay-floor" cx="58" cy="150" r="29"/></g>
+              <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="58" cy="240" r="36"/><circle class="bay-floor" cx="58" cy="240" r="29"/></g>
+              <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M54 184H62V206H54Z"/></g>
+              <g class="gas" data-move="dots"></g>
+              <g transform="translate(128 84)"><g data-tag="Throttle" role="img" aria-label="Throttle"><circle class="bay-floor" r="8"/><g data-move="throttle"><path class="alloy" d="M-9 -2.500H9V2.500H-9Z"/></g><circle class="alloy" r="4"/></g></g>
+              <g transform="translate(58 150)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades cold" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="cold-fill" r="7.6"/></g></g></g>
+              <g transform="translate(58 240)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades warm" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="warm-fill" r="7.6"/></g></g></g>
+              <path data-flow="in" data-count="6" fill="none" d="M0 150H58"/>
+              <path data-flow="tail" data-count="10" fill="none" d="M58 240V330"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H200V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H260V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H320V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H380V146"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M200 180V240H58"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M260 180V240H58"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M320 180V240H58"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M380 180V240H58"/>
+            </svg>
+            <p class="reading"><b><output data-out="lag-without"></output></b><span>of full turbo speed</span></p>
+          </div>
+          <div>
+            <h3><i class="line-key turbo"></i>With anti-lag</h3>
+            <svg class="map-view" data-engine="anti-lag" data-lag="with" viewBox="0 62 440 268" role="group" aria-label="Turbo engine with anti-lag, seen from above, animated">
+              <g data-tag="Air intake" role="img" aria-label="Air intake"><path class="duct cold-duct" stroke-width="25" d="M0 150H58"/><path class="duct" stroke-width="16" d="M0 150H58"/></g>
+              <g data-tag="Exhaust pipe" role="img" aria-label="Exhaust pipe"><path class="duct hot-duct" stroke-width="25" d="M58 240V330"/><path class="duct" stroke-width="16" d="M58 240V330"/></g>
+              <g data-tag="Exhaust manifold" role="img" aria-label="Exhaust manifold"><path class="duct hot-duct" stroke-width="25" d="M200 190V240M260 190V240M320 190V240M380 190V240M380 190V240H58"/><path class="duct" stroke-width="16" d="M200 190V240M260 190V240M320 190V240M380 190V240M380 190V240H58"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="duct cold-duct" stroke-width="25" d="M200 84V136M260 84V136M320 84V136M380 84V136M58 150V84H380V136"/><path class="duct" stroke-width="16" d="M200 84V136M260 84V136M320 84V136M380 84V136M58 150V84H380V136"/></g>
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M166 122H414V204H166Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="200" cy="163" r="22"/><circle class="bay-floor" cx="200" cy="163" r="19"/><circle class="flash" data-fires="0" cx="200" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="260" cy="163" r="22"/><circle class="bay-floor" cx="260" cy="163" r="19"/><circle class="flash" data-fires="540" cx="260" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="320" cy="163" r="22"/><circle class="bay-floor" cx="320" cy="163" r="19"/><circle class="flash" data-fires="180" cx="320" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><circle class="alloy" cx="380" cy="163" r="22"/><circle class="bay-floor" cx="380" cy="163" r="19"/><circle class="flash" data-fires="360" cx="380" cy="163" r="19" opacity="0"/></g>
+              <g data-tag="Compressor housing" role="img" aria-label="Compressor housing"><circle class="alloy-shade" cx="58" cy="150" r="36"/><circle class="bay-floor" cx="58" cy="150" r="29"/></g>
+              <g data-tag="Turbine housing" role="img" aria-label="Turbine housing"><circle class="hot" cx="58" cy="240" r="36"/><circle class="bay-floor" cx="58" cy="240" r="29"/></g>
+              <g data-tag="Shaft" role="img" aria-label="Shaft"><path class="alloy" d="M54 184H62V206H54Z"/></g>
+              <g class="gas" data-move="dots"></g>
+              <g transform="translate(128 84)"><g data-tag="Throttle" role="img" aria-label="Throttle"><circle class="bay-floor" r="8"/><g data-move="throttle"><path class="alloy" d="M-9 -2.500H9V2.500H-9Z"/></g><circle class="alloy" r="4"/></g></g>
+              <g data-tag="Burning mixture" role="img" aria-label="Burning mixture" data-flame="0"><g transform="translate(172 240)"><path class="fire" d="M-19 0C-12 -13 -2 -6 4 -14C6 -5 18 -8 20 0C18 8 6 5 4 14C-2 6 -12 13 -19 0Z"/><path class="fire-core" d="M-9 0C-5 -6 1 -3 4 -6C5 -2 10 -3 11 0C10 3 5 2 4 6C1 3 -5 6 -9 0Z"/></g></g>
+              <g data-tag="Burning mixture" role="img" aria-label="Burning mixture" data-flame="1"><g transform="translate(140 240)"><path class="fire" d="M-19 0C-12 -13 -2 -6 4 -14C6 -5 18 -8 20 0C18 8 6 5 4 14C-2 6 -12 13 -19 0Z"/><path class="fire-core" d="M-9 0C-5 -6 1 -3 4 -6C5 -2 10 -3 11 0C10 3 5 2 4 6C1 3 -5 6 -9 0Z"/></g></g>
+              <g data-tag="Burning mixture" role="img" aria-label="Burning mixture" data-flame="2"><g transform="translate(112 240)"><path class="fire" d="M-19 0C-12 -13 -2 -6 4 -14C6 -5 18 -8 20 0C18 8 6 5 4 14C-2 6 -12 13 -19 0Z"/><path class="fire-core" d="M-9 0C-5 -6 1 -3 4 -6C5 -2 10 -3 11 0C10 3 5 2 4 6C1 3 -5 6 -9 0Z"/></g></g>
+              <g transform="translate(58 150)"><g data-tag="Compressor wheel" role="img" aria-label="Compressor wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades cold" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="cold-fill" r="7.6"/></g></g></g>
+              <g transform="translate(58 240)"><g data-tag="Turbine wheel" role="img" aria-label="Turbine wheel"><g data-spin="one"><circle class="wheel-plate" r="27"/><path class="blades warm" stroke-width="2.7" d="M6.8,0Q16.3,1.1 20.5,16M4.8,4.8Q10.7,12.4 3.2,25.8M0,6.8Q-1.1,16.3 -16,20.5M-4.8,4.8Q-12.4,10.7 -25.8,3.2M-6.8,0Q-16.3,-1.1 -20.5,-16M-4.8,-4.8Q-10.7,-12.4 -3.2,-25.8M0,-6.8Q1.1,-16.3 16,-20.5M4.8,-4.8Q12.4,-10.7 25.8,-3.2"/><circle class="warm-fill" r="7.6"/></g></g></g>
+              <path data-flow="in" data-count="6" fill="none" d="M0 150H58"/>
+              <path data-flow="tail" data-count="10" fill="none" d="M58 240V330"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H200V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H260V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H320V146"/>
+              <path data-flow="charge" data-count="11" fill="none" d="M58 150V84H380V146"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M200 180V240H58"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M260 180V240H58"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M320 180V240H58"/>
+              <path data-flow="exhaust" data-count="12" fill="none" d="M380 180V240H58"/>
+            </svg>
+            <p class="reading"><b><output data-out="lag-with"></output></b><span>of full turbo speed</span></p>
+          </div>
+        </div>
+        <svg class="graph press-graph" data-engine="lag-graph" data-scrub="720" role="img" aria-label="Graph over 8 seconds: when the driver lifts off, the turbo without anti-lag slows to about a quarter of its speed and needs over a second to build boost again. With anti-lag it stays fast and the boost is back at once">
+          <path class="pedal" data-move="pedal" d=""/>
+          <path class="grid" data-move="grid" d=""/>
+          <path class="curve blower" data-move="speed-without" d=""/><path class="curve turbo" data-move="speed-with" d=""/>
+          <path class="curve blower" data-move="boost-without" d=""/><path class="curve turbo" data-move="boost-with" d=""/>
+          <text class="lane" x="12" y="18">Turbo speed</text><text class="tick" y="18">100%</text>
+          <text class="lane" x="12" y="132">Boost</text><text class="tick" y="132">1 bar</text>
+          <path class="now" data-move="now" d=""/>
+          <circle class="blower" data-move="speed-without-dot" r="6"/><circle class="turbo" data-move="speed-with-dot" r="6"/>
+          <circle class="blower" data-move="boost-without-dot" r="6"/><circle class="turbo" data-move="boost-with-dot" r="6"/>
+          <text class="second" data-second="0.12" y="256">0 s</text><text class="second" data-second="2" y="256">2 s</text><text class="second" data-second="4" y="256">4 s</text><text class="second" data-second="6" y="256">6 s</text>
+        </svg>
+        <div class="controls"><button type="button" class="play">Pause</button></div>
+        <ol class="steps across">
+          <li><button type="button" data-from="0" data-to="225" data-cycle="720" data-stop="120"><strong>1. On the power</strong><span>Both turbos are at full speed. The petrol burns in the cylinders, as it should.</span></button></li>
+          <li><button type="button" data-from="225" data-to="290" data-cycle="720" data-stop="262"><strong>2. Lifting off</strong><span>Without anti-lag the throttle shuts and the exhaust fades. With it, the throttle stays a little open and petrol keeps flowing.</span></button></li>
+          <li><button type="button" data-from="290" data-to="450" data-cycle="720" data-stop="400"><strong>3. In the corner</strong><span>One wheel is slowing down. The other is driven by the mixture burning in the manifold.</span></button></li>
+          <li><button type="button" data-from="450" data-to="720" data-cycle="720" data-stop="500"><strong>4. Back on the power</strong><span>With anti-lag the boost is there at once. Without it, the turbo has to spin up first.</span></button></li>
+        </ol>
+        <div class="why">
+          <div>
+            <h4>Air gets past</h4>
+            <p>Burning needs air, even with the driver's foot off the accelerator. The throttle is held a little open, or a valve sends boost air around the engine, straight into the exhaust manifold.</p>
+          </div>
+          <div>
+            <h4>The spark comes late</h4>
+            <p>The computer keeps injecting petrol but fires the spark plugs far too late. The piston is already on its way down, so the gas hardly pushes it. The car doesn't speed up.</p>
+          </div>
+          <div>
+            <h4>The manifold does the burning</h4>
+            <p>The exhaust valve opens while the mixture is still burning. It keeps burning in the hot manifold and spreads out. The way out is through the turbine, so that keeps spinning. This makes the loud bangs and the flames.</p>
+          </div>
+        </div>
+        <p class="aside">The pale areas are when the accelerator is pressed. The curves are a typical example, not a measured car. This drawing shows the kind that holds the throttle open.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Advantages</h3>
+            <ul class="pros"><li>Boost is ready the moment the driver wants it.</li><li>Allows a big turbo that would otherwise lag badly.</li></ul>
+          </section>
+          <section>
+            <h3>Disadvantages</h3>
+            <ul class="cons"><li>Extreme heat and small explosions wear out the turbo, the manifold and the exhaust valves quickly.</li><li>Burns petrol without moving the car.</li><li>Very loud, and the engine slows the car down less.</li><li>Made for racing. Road cars don't come with it switched on.</li></ul>
+          </section>
+        </div>
+        <p class="note">Road cars use gentler ways. Some hold the throttle open for a moment after the driver lifts off, without burning anything in the manifold. An <a href="#turbochargers">electrically assisted turbo</a> spins the wheel with a motor instead.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="superchargers" aria-labelledby="superchargers-title" hidden>
+      <div class="stage boost" data-rpm="2500" data-pace="1">
+        <div class="intro">
+          <h2 id="superchargers-title">Types of supercharger</h2>
+          <p>All three are turned by a belt, so they speed up and slow down with the engine. They differ in how they move the air. Roots and twin-screw types carry a fixed amount with every turn. A centrifugal one flings the air outwards, which only works well at high speed.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="Engine speed">
+            <button type="button" class="chip" data-choose="rpm:1500" aria-pressed="false">Low revs</button>
+            <button type="button" class="chip" data-choose="rpm:3500" aria-pressed="false">Middle</button>
+            <button type="button" class="chip" data-choose="rpm:6000" aria-pressed="false">High revs</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="trio">
+          <div>
+            <h3><i class="line-key roots"></i>Roots</h3>
+            <svg class="blower-view" data-engine="roots" viewBox="0 0 300 300" role="group" aria-label="Roots supercharger seen from the end, animated">
+              <g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M96 0H204V88H96ZM96 212H204V300H96Z"/><circle class="alloy-shade" cx="104" cy="150" r="73"/><circle class="alloy-shade" cx="196" cy="150" r="73"/></g>
+              <path class="bay-floor" d="M106 0H194V110H106ZM106 190H194V300H106Z"/><circle class="bay-floor" cx="104" cy="150" r="63.500"/><circle class="bay-floor" cx="196" cy="150" r="63.500"/>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="left"><path class="rotor alloy" d=""/><circle class="trim" r="9"/></g>
+              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="right"><path class="rotor alloy" d=""/><circle class="trim" r="9"/></g>
+              <path data-flow="in" data-count="26" data-spread="36" fill="none" d="M150 0V108"/>
+              <path data-flow="out" data-count="38" data-spread="36" fill="none" d="M150 196V300"/>
+            </svg>
+            <p class="reading"><b><output data-out="roots"></output></b></p>
+            <p>Two rotors turn against each other and carry air round the outside, in the pockets between their lobes. They don't squeeze it. The pressure only builds up behind them, because they deliver more air than the engine takes.</p>
+          </div>
+          <div>
+            <h3><i class="line-key screw"></i>Twin-screw</h3>
+            <svg class="blower-view" data-engine="screws" viewBox="0 0 300 300" role="group" aria-label="Twin-screw supercharger seen from above, animated">
+              <g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M24 42H276V260H24Z"/><path class="bay-floor" d="M34 52H266V250H34Z"/></g>
+              <g data-tag="Air inlet" role="img" aria-label="Air inlet"><path class="duct cold-duct" stroke-width="49" d="M0 150H34"/><path class="duct" stroke-width="40" d="M0 150H34"/></g>
+              <g data-tag="Air outlet" role="img" aria-label="Air outlet"><path class="duct cold-duct" stroke-width="49" d="M266 150H300"/><path class="duct" stroke-width="40" d="M266 150H300"/></g>
+              <path class="bay-floor" d="M20 130H36V170H20ZM264 130H280V170H264Z"/>
+              <g data-tag="Male rotor" role="img" aria-label="Male rotor"><path class="alloy" d="M34 54H266V154H34Z"/><path class="groove" data-move="male" d=""/></g>
+              <g data-tag="Female rotor" role="img" aria-label="Female rotor"><path class="alloy-shade" d="M34 140H266V248H34Z"/><path class="groove" data-move="female" d=""/></g>
+              <g class="gas" data-move="dots"></g>
+              <path data-flow="in" data-count="9" data-spread="15" fill="none" d="M0 150H34"/>
+              <path data-flow="out" data-count="14" data-spread="15" fill="none" d="M266 150H300"/>
+            </svg>
+            <p class="reading"><b><output data-out="screw"></output></b></p>
+            <p>Two screws mesh and push the air along. As a groove reaches the end wall, the space in it gets smaller, so the air is already squeezed before it leaves. That wastes less energy and heats the air less.</p>
+          </div>
+          <div>
+            <h3><i class="line-key centrifugal"></i>Centrifugal</h3>
+            <svg class="blower-view" data-engine="centrifugal" viewBox="0 0 300 300" role="group" aria-label="Centrifugal supercharger seen from the front, animated">
+              <g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M300 19H140L140 19L126.3 20.4L112.9 23.1L99.9 27.1L87.5 32.4L75.6 38.8L64.5 46.2L54.3 54.7L44.9 64.1L36.6 74.3L29.4 85.2L23.3 96.7L18.3 108.7L14.6 121L12.2 133.5L10.9 146.2L10.9 158.9L12.2 171.4L14.6 183.6L18.2 195.5L23 207L28.8 217.8L35.6 228L43.3 237.3L51.8 245.9L61.1 253.5L71 260.1L81.4 265.7L92.3 270.2L103.5 273.7L114.9 275.9L126.4 277.1L137.9 277.1L149.3 276L160.4 273.8L171.2 270.6L181.6 266.3L191.4 261.1L200.6 255L209.1 248L216.8 240.3L223.7 232L229.7 223L234.8 213.6L238.9 203.8L242 193.7L244.1 183.5L245.1 173.1L245.2 162.8L244.2 152.6L242.2 142.6L239.3 132.9L235.5 123.6L230.9 114.8L225.4 106.6L219.2 99L212.3 92L204.9 85.9L196.9 80.5L188.5 76L174.7 94.7H300Z"/><path class="alloy-shade" d="M200 80H300V94H200Z"/></g>
+              <path class="bay-floor" d="M300 28H140L140 28L127.2 29.4L114.7 32L102.5 35.8L90.9 40.7L79.8 46.7L69.5 53.7L60 61.7L51.3 70.5L43.5 80L36.8 90.2L31.2 101L26.6 112.2L23.2 123.7L21 135.4L19.9 147.2L19.9 158.9L21.1 170.6L23.5 182L26.9 193L31.3 203.6L36.8 213.6L43.1 223L50.3 231.7L58.3 239.6L66.9 246.6L76.1 252.7L85.8 257.9L95.9 262L106.3 265.1L116.8 267.1L127.5 268.2L138.1 268.1L148.6 267L158.8 265L168.8 261.9L178.3 257.9L187.3 253.1L195.8 247.4L203.6 240.9L210.6 233.8L216.9 226.1L222.4 217.9L227 209.2L230.7 200.2L233.5 190.9L235.3 181.5L236.2 172L236.2 162.6L235.2 153.2L233.4 144.1L230.7 135.3L227.1 126.8L222.8 118.8L217.8 111.3L212.1 104.5L205.8 98.2L198.9 92.7L191.7 87.8L184 83.8L174.7 94.7H300Z"/><circle class="bay-floor" cx="140" cy="160" r="82"/>
+              <g class="gas" data-move="dots"></g>
+              <g transform="translate(140 160)"><g data-tag="Impeller" role="img" aria-label="Impeller"><g data-spin="wheel"><circle class="wheel-plate" r="70"/><path class="blades cold" stroke-width="7" d="M17.5,0Q43.1,3 54.4,42.5M12.4,12.4Q28.4,32.6 8.4,68.5M0,17.5Q-3,43.1 -42.5,54.4M-12.4,12.4Q-32.6,28.4 -68.5,8.4M-17.5,0Q-43.1,-3 -54.4,-42.5M-12.4,-12.4Q-28.4,-32.6 -8.4,-68.5M0,-17.5Q3,-43.1 42.5,-54.4M12.4,-12.4Q32.6,-28.4 68.5,-8.4"/><circle class="cold-fill" r="19.6"/></g></g></g>
+            </svg>
+            <p class="reading"><b><output data-out="centrifugal"></output></b></p>
+            <p>Works like the compressor of a turbo, but on a belt. A fast wheel flings air outwards, and the widening channel turns that speed into pressure. Boost rises with the square of the speed: half the revs give only a quarter.</p>
+          </div>
+        </div>
+        <h3 class="graph-name">Boost against engine speed</h3>
+        <svg class="graph revs-graph" data-engine="boost-graph" data-lines="roots screw centrifugal" data-top="1.15" role="img" aria-label="Graph: Roots and twin-screw superchargers give nearly full boost from low revs, a centrifugal one builds up with engine speed">
+          <path class="grid" data-move="grid" d=""/>
+          <g><path class="curve roots" data-move="roots" d=""/><path class="curve screw" data-move="screw" d=""/><path class="curve centrifugal" data-move="centrifugal" d=""/></g>
+          <path class="now" data-move="now" d=""/>
+          <circle class="roots" data-move="roots-dot" r="6"/><circle class="screw" data-move="screw-dot" r="6"/><circle class="centrifugal" data-move="centrifugal-dot" r="6"/>
+          <text data-bar="0">0</text><text data-bar="0.5">0.5</text><text data-bar="1">1 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text><text data-beside="roots 1800 -24">Roots</text><text data-beside="screw 1800 12">Twin-screw</text><text data-beside="centrifugal 4100 -22">Centrifugal</text>
+        </svg>
+        <p class="aside">The curves show typical shapes, not measurements. The Roots type is seen from the end of its rotors, the twin-screw from above and the centrifugal from the front. Real wheels and rotors turn much faster.</p>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus three">
+          <section>
+            <h3>Roots</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Strong push from very low revs.</li><li>Simple and tough.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Heats the air most and wastes the most energy, above all at high boost.</li><li>Big, and usually sits on top of the engine.</li></ul>
+          </section>
+          <section>
+            <h3>Twin-screw</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Strong push from very low revs.</li><li>Wastes less energy than a Roots type.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The rotors are hard to make, so it costs more.</li><li>Squeezes the air even when no boost is needed, unless a bypass valve opens.</li></ul>
+          </section>
+          <section>
+            <h3>Centrifugal</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Wastes the least energy at high revs.</li><li>Small and light, and easy to fit at the side of the engine.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Little boost at low revs.</li><li>Needs gears to spin the wheel fast enough.</li></ul>
+          </section>
+        </div>
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0" role="region" aria-label="Three types of supercharger compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Roots</th><th scope="col">Twin-screw</th><th scope="col">Centrifugal</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Squeezes the air</th><td>Behind it, in the intake</td><td>Inside, between the screws</td><td>In the widening channel</td></tr>
+          <tr><th scope="row">Boost at low revs</th><td>Strong</td><td>Strong</td><td>Weak</td></tr>
+          <tr><th scope="row">Boost at high revs</th><td>Drops a little</td><td>Stays level</td><td>Strongest</td></tr>
+          <tr><th scope="row">Energy wasted</th><td>Most</td><td>Less</td><td>Least</td></tr>
+          <tr><th scope="row">Sits</th><td>On top of the engine</td><td>On top of the engine</td><td>At the side, near the belt</td></tr>
+          <tr><th scope="row">Found in</th><td>Mini Cooper S (2002), Cadillac CTS-V (2009)</td><td>Ford GT (2005), Dodge Hellcat (2015)</td><td>Koenigsegg CCX, many tuning kits</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">Modern Roots types have twisted rotors with four lobes. They run more smoothly and waste far less than the old straight ones.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/boost-drawings.js"></script>
+  <script src="js/engine-animation.js"></script>
+</body>
+</html>

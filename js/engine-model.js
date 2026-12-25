@@ -63,17 +63,17 @@ const buildEngine = () => {
   add("crank-seal", C.black, pipe("z", 1.72, 2.25, 25, 25.9), [0, 0, 46]);
   add("crank-seal", C.black, pipe("z", 4.22, 5.5, -21.4, -END, 40), [0, 0, -7]);
   const pan = (d) => rect(-10.2 + d, 10.2 - d, -END + d, 25.8 - d, 1.2); // sump outline, d further in
-  add("sump-gasket", C.navy, band("y", pan(0), pan(1.6), -6.25, -6), [0, -57, 0]);
+  add("sump-gasket", C.navy, band("y", pan(0), pan(1.6), -6.25, -6), [0, -72, 0]);
   add("sump", C.dark, join(
     band("y", pan(0), pan(1.6), -7, -6.25),
-    tray(pan(0.7), -6.9, pan(2.6), -15),
-    tray(pan(1.6), -6.3, pan(3.2), -14.5),
+    tray(pan(0.7), -6.9, pan(2), -15),
+    tray(pan(1.6), -6.3, pan(2.6), -14.5),
     [-12, -4, 4, 12].map((z) => box(-7, 7, -15.35, -15, z - 0.4, z + 0.4)),
-  ), [0, -61, 0]);
-  add("drain-plug", C.copper, move(join(rod("y", 1.4, -15.6, -15.3), extrude("y", hexagon(1.1), -16.6, -15.6), rod("y", 0.6, -15.3, -13.8)), -4, 0, -15), [0, -66, 0]);
+  ), [0, -76, 0]);
+  add("drain-plug", C.copper, move(join(rod("y", 1.4, -15.6, -15.3), extrude("y", hexagon(1.1), -16.6, -15.6), rod("y", 0.6, -15.3, -13.8)), -4, 0, -15), [0, -81, 0]);
   add("oil-pickup", C.steel, join(
-    move(lathe("y", [[0, -13.9], [2.4, -13.9], [2.4, -13.3], [0.8, -12.4], [0, -12.4]]), 0, 0, 2),
-    tube(curve([[0, -12.6, 2], [0, -10.6, 3.6], [1.4, -9.6, 9], [3, -9.4, 17], [3, -8.6, 22.4], [3, -4, 23.4]]), 0.75, 12),
+    move(lathe("y", [[0, -13.9], [2.4, -13.9], [2.4, -13.3], [0.8, -12.4], [0, -12.4]]), 0, 0, 15),
+    tube(curve([[0, -12.6, 15], [0, -10.9, 16.2], [1.4, -9.8, 18.5], [3, -9.3, 20.6], [3, -8, 22.6], [3, -4, 23.4]]), 0.75, 12),
   ), [0, -50, 0]);
   add("oil-pump", C.mid, join(
     extrude("z", rounded([[-4.6, -3], [-3, -4.8], [5, -4.8], [5, -1.5], [4.4, 3], [2.4, 4.7], [-2.4, 4.7], [-4.6, 2.6]], 1), 22.6, 24.2, [circle(1.75, 28)]),
@@ -136,6 +136,29 @@ const buildEngine = () => {
   ), [0, -41, 12]);
   add("crank-pulley", C.amber, pipe("z", 5.7, 6.2, 29.4, 29.6, 56), [0, -41, 12]);
   add("crank-pulley", C.light, extrude("z", hexagon(1.6), 30.2, 31.4), [0, -41, 16]);
+
+  /* ---------- Balance shafts, under the crankshaft ---------- */
+  // A gear on the crankshaft turns the first shaft at twice crank speed, and that one turns the second the other way.
+  // The pistons are at the top and bottom of their travel here, so both weights hang straight down.
+  const BAL = [3.9, -10.5], far = Math.hypot(...BAL), toward = Math.atan2(BAL[1], BAL[0]) * 180 / Math.PI;
+  const gear = (n, r, hole, z, at, tooth) => { // at: the angle where a tooth points, or a gap if tooth is false
+    const pitch = 360 / n;
+    return lean(band("z", teeth(n, r - 0.2, r + 0.15), circle(hole, n * 4), z - 0.5, z + 0.5), at - (tooth ? 0.34 : 0.84) * pitch);
+  };
+  const heavy = [[-1, 0.4], ...arc(0, 0, 2.6, 180, 360, 24), [1, 0.4]];
+  add("crankshaft", C.steel, gear(48, far * 2 / 3, 5.4, -11.95, toward, true), [0, -41, 0]);
+  both((s) => add("balance-shaft", C.amber, move(join(
+    rod("z", 0.9, s > 0 ? -12.8 : -10.6, 9.3, 28),
+    both((e) => extrude("z", heavy, e * 4.4 - 3.7, e * 4.4 + 3.7)),
+  ), BAL[0] * s, BAL[1], 0), [0, -53, 0]));
+  add("balance-shaft", C.copper, move(gear(24, far / 3, 0.9, -11.95, toward + 180, false), BAL[0], BAL[1], 0), [0, -53, 0]);
+  both((s) => add("balance-shaft", C.copper, move(gear(26, BAL[0], 0.9, -9.8, s > 0 ? 180 : 0, s > 0), BAL[0] * s, BAL[1], 0), [0, -53, 0]));
+  const carrier = rounded([[-6.7, -13.5], [6.7, -13.5], [6.7, -9.2], [5.4, -8.6], [2.6, -8.3], [2.6, -4.65], [-2.6, -4.65], [-2.6, -8.3], [-5.4, -8.6], [-6.7, -9.2]], 0.3);
+  add("balance-housing", C.mid, join(
+    [-8.62, 0, 8.62].map((z) => extrude("z", carrier, z - (z ? 0.32 : 0.5), z + (z ? 0.32 : 0.5), [circle(0.92, 28, ...BAL), circle(0.92, 28, -BAL[0], BAL[1])])),
+    box(-7.05, 7.05, -13.9, -13.45, -8.94, 8.94),
+    both((s) => box(6.88 * s - 0.17, 6.88 * s + 0.17, -13.45, -10.6, -8.94, 8.94)),
+  ), [0, -62, 0]);
 
   /* ---------- Cylinder head and valves ---------- */
   const TILT = 18, sin = Math.sin(TILT * Math.PI / 180), cos = Math.cos(TILT * Math.PI / 180);
