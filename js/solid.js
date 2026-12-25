@@ -375,5 +375,5 @@ const Solid = (() => {
     return [p[0] + n[0] * by, p[1] + n[1] * by];
   });
 
-  return { arc, circle, rounded, rect, area, inset, teeth, hexagon, triangulate, extrude, band, frame, lathe, rod, pipe, box, tray, curve, tube, skin, patch, move, lean, tip, spin, mirror, join, wrap, beside };
+  return { finish, arc, circle, rounded, rect, area, inset, teeth, hexagon, triangulate, extrude, band, frame, lathe, rod, pipe, box, tray, curve, tube, skin, patch, move, lean, tip, spin, mirror, join, wrap, beside };
 })();

@@ -1130,64 +1130,402 @@
     </section>
 
     <section class="chapter" id="superchargers" aria-labelledby="superchargers-title" hidden>
-      <div class="stage boost" data-rpm="2500" data-pace="1">
+      <div class="boost-intro boost setups-intro">
+        <h2 id="superchargers-title">Types of supercharger</h2>
+        <p>All superchargers are turned by the engine through a belt, so they speed up and slow down with it. There are three types, and they move air in two different ways.</p>
+        <div class="why two">
+          <div>
+            <h3>Carrying air: Roots and twin-screw</h3>
+            <p>Two rotors catch a fixed amount of air and carry it to the engine with every turn, like buckets. It doesn't matter how fast they turn. Every turn brings the same amount. They are also called positive displacement superchargers.</p>
+          </div>
+          <div>
+            <h3>Throwing air: centrifugal</h3>
+            <p>A wheel throws the air outwards, and the speed of the air turns into pressure. How hard it pushes depends on how fast the wheel spins. At low speed it hardly pushes at all.</p>
+          </div>
+        </div>
+        <p class="aside">You can drag the models to look at them from any side. Dots turn from blue to orange as the pressure rises. Real rotors and wheels turn much faster.</p>
+      </div>
+
+      <div class="stage boost machine" id="roots" data-rpm="2500" data-pace="1">
         <div class="intro">
-          <h2 id="superchargers-title">Types of supercharger</h2>
-          <p>All three are turned by a belt, so they speed up and slow down with the engine. They differ in how they move the air. Roots and twin-screw types carry a fixed amount with every turn. A centrifugal one flings the air outwards, which only works well at high speed.</p>
+          <h3>Roots</h3>
+          <p>Two rotors of the same shape turn against each other in a close-fitting housing. They carry air round the outside, much like a revolving door carries people. They never squeeze it.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="roots" tabindex="0" role="img" aria-label="A Roots supercharger with a see-through housing, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the air</h4>
+            <ol class="plain-steps">
+              <li><b>Air drops in from above</b> and fills the space between two lobes.</li>
+              <li><b>The next lobe closes the pocket</b> against the housing. The air rides round the outside. None of it goes down the middle, because the rotors mesh there.</li>
+              <li><b>The pocket opens at the bottom.</b> Its air is still at outside pressure, but the intake is already at boost pressure. So hot, squeezed air rushes back in. Those are the white dots.</li>
+              <li><b>The lobes mesh</b> and push everything out to the engine.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.62 0.42" aria-pressed="true">From above</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">From the front</button>
+            <button type="button" class="chip" data-look="0.62 -0.6" aria-pressed="false">From below</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Where the pressure comes from</h4>
+            <p>The rotors deliver more air than the engine can take in. The extra air piles up in the intake, and that is the boost.</p>
+          </div>
+          <div>
+            <h4>Why the air gets so hot</h4>
+            <p>Each pocket is squeezed in one blow by the air rushing back. That wastes energy, and the waste turns into heat. The more boost, the worse it gets.</p>
+          </div>
+          <div>
+            <h4>Why there are gears</h4>
+            <p>The belt turns one rotor, and a pair of gears turns the other. The gears keep the rotors a hair apart, so they never touch and need no oil between them.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Strong push from very low revs.</li><li>Simple and tough.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Heats the air most and wastes the most energy, above all at high boost.</li><li>Big, and usually sits on top of the engine.</li></ul></div>
+        </div>
+        <p class="found">Found in: Mini Cooper S (2002), Cadillac CTS-V (2009)</p>
+      </div>
+
+      <div class="stage boost machine" id="twin-screw" data-rpm="2500" data-pace="1">
+        <div class="intro">
+          <h3>Twin-screw</h3>
+          <p>From outside it looks much like a Roots type, but its two rotors have different shapes. The male rotor has thick, round lobes. The female rotor has grooves that those lobes fit into. Together they squeeze the air before they let it go.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="screw" tabindex="0" role="img" aria-label="A twin-screw supercharger with a see-through housing, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the air</h4>
+            <ol class="plain-steps">
+              <li><b>Air enters at the belt end</b> and flows forward into the grooves as they open up.</li>
+              <li><b>The grooves turn away from the inlet.</b> The air is now locked in between the screws and the housing.</li>
+              <li><b>A lobe rolls into each groove</b>, starting at the belt end and moving forward, like squeezing a tube of toothpaste. The pocket gets shorter and the pressure climbs. The dots turn orange.</li>
+              <li><b>The groove reaches the outlet</b> at the front, and the squeezed air slides out.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.62 0.42" aria-pressed="true">From above</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">From the front</button>
+            <button type="button" class="chip" data-look="0.62 -0.6" aria-pressed="false">From below</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Why the rotors differ</h4>
+            <p>To squeeze a pocket down to almost nothing, something has to fill it completely. A round lobe fills a round groove. Two equal Roots rotors can't do that to a pocket.</p>
+          </div>
+          <div>
+            <h4>Four lobes, six grooves</h4>
+            <p>The male rotor here turns three times while the female one turns twice. Other makers use three lobes and five grooves. The idea is the same.</p>
+          </div>
+          <div>
+            <h4>Why the air stays cooler</h4>
+            <p>The pressure climbs bit by bit and is about right when the pocket opens. Hardly any air rushes back, so less energy is wasted.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Strong push from very low revs.</li><li>Wastes less energy and heats the air less than a Roots type.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>The rotors are hard to make, so it costs more.</li><li>Squeezes the air even when no boost is needed, unless a bypass valve opens.</li></ul></div>
+        </div>
+        <p class="found">Found in: Ford GT (2005), Dodge Hellcat (2015)</p>
+      </div>
+
+      <div class="stage boost machine" id="from-the-front" data-rpm="2500" data-pace="0.7">
+        <div class="intro">
+          <h2>Roots and twin-screw from the front</h2>
+          <p>From the side the two are easy to mix up. Cut both open and look from the front, and the difference is clear. One pocket of air is brighter in each, so you can follow it round.</p>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="duo">
+          <div>
+            <h3><i class="line-key roots"></i>Roots</h3>
+            <svg class="front-view" data-engine="front-view" data-blower="roots" viewBox="-140 -125 280 250" role="group" aria-label="Roots supercharger cut open, seen from the front, animated">
+              <clipPath id="room-roots"><path data-move="room" d=""/></clipPath><clipPath id="left-roots"><path d="M-150 -150H0V150H-150Z"/></clipPath><clipPath id="right-roots"><path d="M0 -150H150V150H0Z"/></clipPath>
+              <g data-tag="Housing" role="img" aria-label="Housing"><path class="bore-wall" data-move="room" d=""/></g>
+              <path class="bay-floor" data-move="room" d=""/>
+              <g clip-path="url(#room-roots)">
+                <path class="cold-side" d="M-150 -150H150V0H-150Z"/><path class="warm-side" d="M-150 0H150V150H-150Z"/>
+                <g clip-path="url(#left-roots)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-0"></g></g><g clip-path="url(#right-roots)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-1"></g></g>
+              </g>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="left"><path class="alloy" d=""/><circle class="trim" r="9"/></g>
+              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="right"><path class="alloy" d=""/><circle class="trim" r="9"/></g>
+            </svg>
+            <p>Two equal rotors with three lobes each. The pocket keeps its size and stays blue all the way round. Then it opens at the bottom, and squeezed air from the intake rushes back in (white dots). Only now does the pressure jump.</p>
+          </div>
+          <div>
+            <h3><i class="line-key screw"></i>Twin-screw</h3>
+            <svg class="front-view" data-engine="front-view" data-blower="screw" viewBox="-140 -125 280 250" role="group" aria-label="Twin-screw supercharger cut open, seen from the front, animated">
+              <clipPath id="room-screw"><path data-move="room" d=""/></clipPath><clipPath id="left-screw"><path d="M-150 -150H-11.5V150H-150Z"/></clipPath><clipPath id="right-screw"><path d="M-11.5 -150H150V150H-11.5Z"/></clipPath>
+              <g data-tag="Housing" role="img" aria-label="Housing"><path class="bore-wall" data-move="room" d=""/></g>
+              <path class="bay-floor" data-move="room" d=""/>
+              <g clip-path="url(#room-screw)">
+                <path class="cold-side" d="M-150 -150H150V0H-150Z"/><path class="warm-side" d="M-150 0H150V150H-150Z"/>
+                <g clip-path="url(#left-screw)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-0"></g></g><g clip-path="url(#right-screw)"><g data-tag="Pocket of air" role="img" aria-label="Pocket of air" data-move="pockets-1"></g></g>
+              </g>
+              <g class="gas" data-move="dots"></g>
+              <g data-tag="Male rotor" role="img" aria-label="Male rotor" data-move="left"><path class="alloy" d=""/><circle class="trim" r="9"/></g>
+              <g data-tag="Female rotor" role="img" aria-label="Female rotor" data-move="right"><path class="alloy-shade" d=""/><circle class="trim" r="9"/></g>
+            </svg>
+            <p>Four thick lobes roll into six round grooves. The housing is closed at the bottom here, so the air can't get out yet. The pocket is squeezed and turns orange. Then the air leaves towards you, through the front end.</p>
+          </div>
+        </div>
+        <h3 class="graph-name">What happens to the brighter pocket</h3>
+        <svg class="graph journey" data-engine="pocket-graph" role="img" aria-label="Graph: the Roots pocket keeps its size and its pressure jumps when it opens. The twin-screw pocket shrinks while it is sealed, and its pressure climbs before it opens">
+          <path class="grid" data-move="grid" d=""/><path class="now" data-move="split" d=""/>
+          <path class="curve roots" data-move="size-roots" d=""/><path class="curve screw" data-move="size-screw" d=""/><path class="curve roots" data-move="press-roots" d=""/><path class="curve screw" data-move="press-screw" d=""/>
+          <circle class="roots" data-move="size-roots-dot" r="6"/><circle class="screw" data-move="size-screw-dot" r="6"/><circle class="roots" data-move="press-roots-dot" r="6"/><circle class="screw" data-move="press-screw-dot" r="6"/>
+          <text class="lane" x="10" y="20">Size of the pocket</text><text class="lane" x="10" y="158">Pressure in it</text>
+          <text class="tick" y="246">outside air</text><text class="tick" y="166">boost</text>
+          <text class="phase" data-share="0.5" y="282">Takes air in</text><text class="phase" data-share="1.5" y="282">Sealed</text><text class="phase" data-share="2.5" y="282">Open</text>
+        </svg>
+        <div class="why">
+          <div>
+            <h3>Equal, or a pair that fits</h3>
+            <p>Roots rotors are twins, and both do the same job. Screw rotors are a pair. One has lobes that stick out, the other has grooves that go in.</p>
+          </div>
+          <div>
+            <h3>Carry, or squeeze</h3>
+            <p>The Roots type only carries. All the squeezing happens behind it, in the intake. The twin-screw does it inside, while the pocket is still shut.</p>
+          </div>
+          <div>
+            <h3>One jolt, or a smooth hand-over</h3>
+            <p>When a Roots pocket opens, the pressures don't match, so air slams back in. That makes heat and noise. A twin-screw pocket opens when the pressures are about equal.</p>
+          </div>
+        </div>
+        <p class="aside">The Roots type is cut at the end where its pockets open first. The twin-screw is cut about a third of the way back from its front end. The curves show typical shapes, not measurements.</p>
+      </div>
+
+      <div class="stage boost machine" id="twisted-rotors" data-rpm="2000" data-pace="0.8">
+        <div class="intro">
+          <h2>Why the rotors are twisted</h2>
+          <p>A Roots supercharger also works with straight lobes, and early ones had them. Twisting the lobes doesn't move more air, but it makes the flow far smoother. In a twin-screw the twist does an even bigger job: without it, nothing would be squeezed.</p>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.62 0.42" aria-pressed="true">From above</button>
+            <button type="button" class="chip" data-look="1.35 0.1" aria-pressed="false">From the side</button>
+            <button type="button" class="chip" data-look="0.62 -0.6" aria-pressed="false">From below</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="duo">
+          <div>
+            <h3><i class="line-key straight"></i>Straight lobes</h3>
+            <div class="machine-3d">
+              <canvas data-engine="machine" data-model="straight" tabindex="0" role="img" aria-label="A Roots supercharger with straight lobes, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+              <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+            </div>
+            <p>A lobe passes the edge of the outlet along its whole length at the same moment. The pocket bursts open all at once, and so much air rushes back that the flow turns round for an instant.</p>
+          </div>
+          <div>
+            <h3><i class="line-key twisted"></i>Twisted lobes</h3>
+            <div class="machine-3d">
+              <canvas data-engine="machine" data-model="roots" tabindex="0" role="img" aria-label="A Roots supercharger with twisted lobes, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+              <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+            </div>
+            <p>One end of the lobe gets to the outlet before the other. The pocket opens from the back to the front, like a zip. Air rushes back little by little, and the flow hardly wavers.</p>
+          </div>
+        </div>
+        <h3 class="graph-name">Air leaving the outlet during one turn of the rotors</h3>
+        <svg class="graph journey" data-engine="outlet-graph" role="img" aria-label="Graph: with straight lobes the flow drops below zero six times each turn, with twisted lobes it stays almost level">
+          <path class="grid" data-move="grid" d=""/>
+          <path class="curve straight" data-move="straight" d=""/><path class="curve twisted" data-move="twisted" d=""/>
+          <path class="now" data-move="now" d=""/>
+          <circle class="straight" data-move="straight-dot" r="6"/><circle class="twisted" data-move="twisted-dot" r="6"/>
+          <text class="lane" x="10" y="30">Out to the engine</text><text class="lane" x="10" y="224">Back into the rotors</text>
+          <text class="phase first" data-turned="0" y="246">0°</text><text class="phase" data-turned="120" y="246">120°</text><text class="phase" data-turned="240" y="246">240°</text><text class="phase final" data-turned="360" y="246">360°</text>
+        </svg>
+        <div class="why">
+          <div>
+            <h3>How much twist?</h3>
+            <p>Two rotors with three pockets each make six pockets per turn, so one opens every 60°. The lobes here are twisted by 60° from end to end. When one pocket has finished opening, the next one starts.</p>
+          </div>
+          <div>
+            <h3>What you notice</h3>
+            <p>Each burst is a thump, and hundreds of thumps a second make a loud whine. A steady flow is quieter, shakes the engine less and wastes less energy.</p>
+          </div>
+          <div>
+            <h3>In a twin-screw, the twist squeezes</h3>
+            <p>The twist makes the lobe close its groove at one end first and then move along it. That pushes the air ahead of it against the front end. With straight rotors the whole groove would close at once, and the air would have nowhere to go.</p>
+          </div>
+        </div>
+        <p class="aside">Later Roots types have four lobes and even more twist. That smooths the flow further and wastes less. The curves show typical shapes, not measurements.</p>
+      </div>
+
+      <div class="stage boost machine" id="centrifugal" data-rpm="2500" data-pace="1" data-spin="1.6">
+        <div class="intro">
+          <h3>Centrifugal</h3>
+          <p>This is the compressor half of a turbo, but a belt drives it instead of exhaust. It doesn't carry air in pockets. A fast wheel throws the air outwards, and the housing turns that speed into pressure.</p>
+        </div>
+        <div class="machine-body">
+          <div class="machine-3d">
+            <canvas data-engine="machine" data-model="centrifugal" tabindex="0" role="img" aria-label="A centrifugal supercharger with a see-through housing, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div>
+            <h4>Follow the air</h4>
+            <ol class="plain-steps">
+              <li><b>Air is drawn in</b> through the middle of the wheel.</li>
+              <li><b>The blades fling it outwards.</b> It leaves the rim of the wheel very fast.</li>
+              <li><b>The channel round the wheel gets wider.</b> The air slows down in it, and its speed turns into pressure.</li>
+              <li><b>It leaves through the outlet</b>, already squeezed. Raise the revs and the dots there turn more orange, because the pressure goes up.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="controls" data-kind="settings">
+          <div class="chips" role="group" aria-label="View">
+            <button type="button" class="chip" data-look="0.5 0.22" aria-pressed="true">From an angle</button>
+            <button type="button" class="chip" data-look="0 0" aria-pressed="false">From the front</button>
+            <button type="button" class="chip" data-look="1.35 0.12" aria-pressed="false">From the side</button>
+          </div>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <button type="button" class="play">Pause</button>
+        </div>
+        <div class="why">
+          <div>
+            <h4>Why it needs gears</h4>
+            <p>The wheel is small, so it has to spin many times faster than the engine. The pulley gives it part of that speed, and gears behind the wheel give it the rest.</p>
+          </div>
+          <div>
+            <h4>No sealed pockets</h4>
+            <p>The way from the outlet back to the inlet is always open, and only the speed of the wheel keeps the air from slipping back.</p>
+          </div>
+          <div>
+            <h4>Why it wastes little</h4>
+            <p>The air is squeezed smoothly and nothing rushes back at high revs. That keeps it cooler than in a Roots type.</p>
+          </div>
+        </div>
+        <div class="verdict">
+          <div><h4>Advantages</h4><ul class="marks good"><li>Wastes the least energy at high revs.</li><li>Small and light, and easy to fit at the side of the engine.</li></ul></div>
+          <div><h4>Disadvantages</h4><ul class="marks bad"><li>Little boost at low revs.</li><li>Needs gears to spin the wheel fast enough.</li></ul></div>
+        </div>
+        <p class="found">Found in: Koenigsegg CCX, many tuning kits</p>
+      </div>
+
+      <div class="stage boost machine" id="instant-boost" data-pace="1">
+        <div class="intro">
+          <h2>Instant boost, or boost that builds up</h2>
+          <p>A driver cruises at 1,500 rpm and then floors it. Roots and twin-screw superchargers give nearly full boost at once. A centrifugal one has to wait until the engine has picked up speed.</p>
+        </div>
+        <div class="duo">
+          <div>
+            <h3><i class="line-key roots"></i>Roots or twin-screw</h3>
+            <svg class="charge-view" data-engine="charge" data-blower="fixed" viewBox="0 34 460 194" role="group" aria-label="Twin-rotor supercharger filling the intake, animated">
+              <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="47" d="M150 125H200"/><path class="duct" stroke-width="38" d="M150 125H200"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="alloy-shade" d="M180 62H370V188H180Z"/><path data-move="store" fill="#14222a" d="M187 69H363V181H187Z"/></g>
+              <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="47" d="M362 125H400"/><path class="duct" stroke-width="38" d="M362 125H400"/></g>
+              <path class="bay-floor" d="M186 106H194V144H186ZM356 106H372V144H356Z"/>
+              <g data-tag="Engine" role="img" aria-label="Engine"><path class="alloy" d="M396 40H452V210H396Z"/><path class="alloy-shade" d="M404 52H444V74H404ZM404 176H444V198H404Z"/></g>
+              <g transform="translate(92 125) rotate(-90)"><g data-tag="Housing" role="img" aria-label="Housing"><path class="bore-wall" data-move="room" d=""/></g><path class="bay-floor" data-move="room" d=""/></g><path class="bay-floor" d="M160 109H194V141H160Z"/>
+              <g class="gas" data-move="dots"></g>
+              <path data-flow="in" data-count="22" data-spread="13" fill="none" d="M0 125H70"/>
+              <g transform="translate(92 125) rotate(-90)"><g data-tag="Rotor" role="img" aria-label="Rotor" data-move="left"><path class="alloy" d=""/><circle class="trim" r="9"/></g><g data-tag="Rotor" role="img" aria-label="Rotor" data-move="right"><path class="alloy" d=""/><circle class="trim" r="9"/></g></g>
+              <path data-flow="store" data-count="130" data-spread="50" fill="none" d="M190 125H360"/>
+              <path data-flow="out" data-count="12" data-spread="15" fill="none" d="M160 125H190"/>
+              <path data-flow="out" data-count="14" data-spread="15" fill="none" d="M360 125H396"/>
+            </svg>
+            <p class="reading">Boost <b><output data-out="boost-fixed"></output></b></p>
+          </div>
+          <div>
+            <h3><i class="line-key centrifugal"></i>Centrifugal</h3>
+            <svg class="charge-view" data-engine="charge" data-blower="centrifugal" viewBox="0 34 460 194" role="group" aria-label="Centrifugal supercharger filling the intake, animated">
+              <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="47" d="M150 125H200"/><path class="duct" stroke-width="38" d="M150 125H200"/></g>
+              <g data-tag="Intake manifold" role="img" aria-label="Intake manifold"><path class="alloy-shade" d="M180 62H370V188H180Z"/><path data-move="store" fill="#14222a" d="M187 69H363V181H187Z"/></g>
+              <g data-tag="Boost pipe" role="img" aria-label="Boost pipe"><path class="duct cold-duct" stroke-width="47" d="M362 125H400"/><path class="duct" stroke-width="38" d="M362 125H400"/></g>
+              <path class="bay-floor" d="M186 106H194V144H186ZM356 106H372V144H356Z"/>
+              <g data-tag="Engine" role="img" aria-label="Engine"><path class="alloy" d="M396 40H452V210H396Z"/><path class="alloy-shade" d="M404 52H444V74H404ZM404 176H444V198H404Z"/></g>
+              <g transform="translate(25 97.500) scale(0.45)"><g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M300 14H140L140 14L125.8 15.4L112 18.2L98.5 22.4L85.6 27.7L73.3 34.3L61.8 42.1L51.1 50.8L41.4 60.5L32.8 71.1L25.2 82.4L18.9 94.3L13.7 106.7L9.9 119.5L7.3 132.5L6 145.7L5.9 158.8L7.2 171.8L9.7 184.6L13.4 196.9L18.3 208.8L24.3 220.1L31.4 230.7L39.4 240.5L48.2 249.4L57.8 257.3L68.1 264.2L79 270.1L90.3 274.8L102 278.4L113.9 280.8L125.9 282.1L137.8 282.1L149.7 281L161.3 278.7L172.6 275.4L183.4 271L193.7 265.5L203.3 259.2L212.2 252L220.3 243.9L227.5 235.2L233.8 225.9L239.2 216.1L243.5 205.9L246.8 195.3L249 184.6L250.1 173.7L250.2 162.9L249.2 152.2L247.2 141.8L244.2 131.6L240.2 121.8L235.3 112.6L229.6 103.9L223.1 95.9L216 88.6L208.2 82.1L199.8 76.5L191 71.7L174.7 94.7H300Z"/><path class="alloy-shade" d="M200 80H300V98H200Z"/></g><path class="bay-floor" d="M300 28H140L140 28L127.2 29.4L114.7 32L102.5 35.8L90.9 40.7L79.8 46.7L69.5 53.7L60 61.7L51.3 70.5L43.5 80L36.8 90.2L31.2 101L26.6 112.2L23.2 123.7L21 135.4L19.9 147.2L19.9 158.9L21.1 170.6L23.5 182L26.9 193L31.3 203.6L36.8 213.6L43.1 223L50.3 231.7L58.3 239.6L66.9 246.6L76.1 252.7L85.8 257.9L95.9 262L106.3 265.1L116.8 267.1L127.5 268.2L138.1 268.1L148.6 267L158.8 265L168.8 261.9L178.3 257.9L187.3 253.1L195.8 247.4L203.6 240.9L210.6 233.8L216.9 226.1L222.4 217.9L227 209.2L230.7 200.2L233.5 190.9L235.3 181.5L236.2 172L236.2 162.6L235.2 153.2L233.4 144.1L230.7 135.3L227.1 126.8L222.8 118.8L217.8 111.3L212.1 104.5L205.8 98.2L198.9 92.7L191.7 87.8L184 83.8L174.7 94.7H300Z"/><circle class="bay-floor" cx="140" cy="160" r="82"/></g>
+              <g class="gas" data-move="dots"></g>
+              <g transform="translate(88 169.5)"><g data-tag="Impeller" role="img" aria-label="Impeller"><g data-spin="wheel"><circle class="wheel-plate" r="33"/><path class="blades cold" stroke-width="3.3" d="M8.3,0Q20.1,1.4 25.2,19.7M5.8,5.8Q13.2,15.2 3.9,31.8M0,8.3Q-1.4,20.1 -19.7,25.2M-5.8,5.8Q-15.2,13.2 -31.8,3.9M-8.3,0Q-20.1,-1.4 -25.2,-19.7M-5.8,-5.8Q-13.2,-15.2 -3.9,-31.8M0,-8.3Q1.4,-20.1 19.7,-25.2M5.8,-5.8Q15.2,-13.2 31.8,-3.9"/><circle class="cold-fill" r="9.2"/></g></g></g>
+              <path data-flow="in" data-count="26" data-spread="13" fill="none" d="M30 180Q40 125 95 125H160"/>
+              <path data-flow="store" data-count="130" data-spread="50" fill="none" d="M190 125H360"/>
+              <path data-flow="out" data-count="12" data-spread="15" fill="none" d="M160 125H190"/>
+              <path data-flow="out" data-count="14" data-spread="15" fill="none" d="M360 125H396"/>
+            </svg>
+            <p class="reading">Boost <b><output data-out="boost-centrifugal"></output></b></p>
+          </div>
+        </div>
+        <svg class="graph press-graph floor-graph" data-engine="floor-graph" data-scrub="720" role="img" aria-label="Graph over time: after the accelerator is pressed, twin-rotor boost jumps up at once, while centrifugal boost follows the engine speed">
+          <path class="pedal" data-move="pedal" d=""/><path class="grid" data-move="grid" d=""/>
+          <path class="curve revs-line" data-move="rpm" d=""/><path class="curve roots" data-move="fixed" d=""/><path class="curve centrifugal" data-move="centrifugal" d=""/>
+          <path class="now" data-move="now" d=""/>
+          <circle class="revs-line" data-move="rpm-dot" r="6"/><circle class="roots" data-move="fixed-dot" r="6"/><circle class="centrifugal" data-move="centrifugal-dot" r="6"/>
+          <text class="lane" x="10" y="20">Engine speed</text><text class="lane" x="10" y="130">Boost</text>
+          <text class="tick" y="136">1 bar</text><text class="tick" y="268">seconds after pressing</text>
+          <text class="second" data-second="0" y="268">0</text><text class="second" data-second="1" y="268">1</text><text class="second" data-second="2" y="268">2</text><text class="second wide-only" data-second="3" y="268">3</text><text class="second wide-only" data-second="4" y="268">4</text>
+        </svg>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <p class="probe-line">Engine speed <b><output data-out="revs-now"></output></b></p>
+        </div>
+        <ol class="steps across" style="--steps: 3">
+          <li><button type="button" data-from="0" data-to="100" data-cycle="720" data-stop="60"><strong>1. Cruising</strong><span>The engine needs little air. A bypass valve is open, so the air just goes round in a circle. Neither one makes boost.</span></button></li>
+          <li><button type="button" data-from="100" data-to="200" data-cycle="720" data-stop="150"><strong>2. Foot down</strong><span>The bypass valve shuts. The rotors fill the intake almost at once. The wheel turns too slowly to do much.</span></button></li>
+          <li><button type="button" data-from="200" data-to="640" data-cycle="720" data-stop="520"><strong>3. The revs climb</strong><span>The rotors keep the boost level. The wheel's boost starts to grow, slowly at first and then faster and faster.</span></button></li>
+        </ol>
+        <div class="why two">
+          <div>
+            <h3>Why the rotors are instant</h3>
+            <p>They are already turning with the engine, and each turn pushes in a full load of air, however slow it is. That is more than the engine can take in, so the small space of the intake fills up within a few turns.</p>
+          </div>
+          <div>
+            <h3>Why the wheel lags</h3>
+            <p>Its pressure comes from speed alone. At 1,500 rpm it only stirs the air. There is no way to hurry it, because the belt ties it to the engine. The car has to speed up first.</p>
+          </div>
+          <div>
+            <h3>This is not turbo lag</h3>
+            <p>A turbo lags because its wheel has to spin up, even when the engine is already at high revs. A centrifugal supercharger is always at the right speed for the revs. At high revs it answers at once too.</p>
+          </div>
+          <div>
+            <h3>How it feels</h3>
+            <p>Rotors pull hard from low revs, a bit like a bigger engine. That suits heavy cars and towing. A centrifugal one feels like a normal engine at first and gets stronger towards the top. That is easier on the tyres.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage boost machine" id="boost-and-revs" data-rpm="1500" data-pace="1">
+        <div class="intro">
+          <h2>Boost at every engine speed</h2>
+          <p>An engine is an air pump too. A 2-litre four-stroke engine takes in 1 litre of air with each turn. If the supercharger sends in more than that, the extra becomes boost. So what counts is how much it sends in for each turn of the engine.</p>
         </div>
         <div class="controls" data-kind="settings">
           <div class="chips" role="group" aria-label="Engine speed">
             <button type="button" class="chip" data-choose="rpm:1500" aria-pressed="false">Low revs</button>
             <button type="button" class="chip" data-choose="rpm:3500" aria-pressed="false">Middle</button>
-            <button type="button" class="chip" data-choose="rpm:6000" aria-pressed="false">High revs</button>
+            <button type="button" class="chip" data-choose="rpm:6500" aria-pressed="false">High revs</button>
           </div>
-          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="2000"> <output data-out="rpm"></output></label>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="1000" max="6500" step="50" value="1500"> <output data-out="rpm"></output></label>
           <button type="button" class="play">Pause</button>
         </div>
-        <div class="trio">
-          <div>
-            <h3><i class="line-key roots"></i>Roots</h3>
-            <svg class="blower-view" data-engine="roots" viewBox="0 0 300 300" role="group" aria-label="Roots supercharger seen from the end, animated">
-              <g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M96 0H204V88H96ZM96 212H204V300H96Z"/><circle class="alloy-shade" cx="104" cy="150" r="73"/><circle class="alloy-shade" cx="196" cy="150" r="73"/></g>
-              <path class="bay-floor" d="M106 0H194V110H106ZM106 190H194V300H106Z"/><circle class="bay-floor" cx="104" cy="150" r="63.500"/><circle class="bay-floor" cx="196" cy="150" r="63.500"/>
-              <g class="gas" data-move="dots"></g>
-              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="left"><path class="rotor alloy" d=""/><circle class="trim" r="9"/></g>
-              <g data-tag="Rotor" role="img" aria-label="Rotor" data-move="right"><path class="rotor alloy" d=""/><circle class="trim" r="9"/></g>
-              <path data-flow="in" data-count="26" data-spread="36" fill="none" d="M150 0V108"/>
-              <path data-flow="out" data-count="38" data-spread="36" fill="none" d="M150 196V300"/>
-            </svg>
-            <p class="reading"><b><output data-out="roots"></output></b></p>
-            <p>Two rotors turn against each other and carry air round the outside, in the pockets between their lobes. They don't squeeze it. The pressure only builds up behind them, because they deliver more air than the engine takes.</p>
-          </div>
-          <div>
-            <h3><i class="line-key screw"></i>Twin-screw</h3>
-            <svg class="blower-view" data-engine="screws" viewBox="0 0 300 300" role="group" aria-label="Twin-screw supercharger seen from above, animated">
-              <g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M24 42H276V260H24Z"/><path class="bay-floor" d="M34 52H266V250H34Z"/></g>
-              <g data-tag="Air inlet" role="img" aria-label="Air inlet"><path class="duct cold-duct" stroke-width="49" d="M0 150H34"/><path class="duct" stroke-width="40" d="M0 150H34"/></g>
-              <g data-tag="Air outlet" role="img" aria-label="Air outlet"><path class="duct cold-duct" stroke-width="49" d="M266 150H300"/><path class="duct" stroke-width="40" d="M266 150H300"/></g>
-              <path class="bay-floor" d="M20 130H36V170H20ZM264 130H280V170H264Z"/>
-              <g data-tag="Male rotor" role="img" aria-label="Male rotor"><path class="alloy" d="M34 54H266V154H34Z"/><path class="groove" data-move="male" d=""/></g>
-              <g data-tag="Female rotor" role="img" aria-label="Female rotor"><path class="alloy-shade" d="M34 140H266V248H34Z"/><path class="groove" data-move="female" d=""/></g>
-              <g class="gas" data-move="dots"></g>
-              <path data-flow="in" data-count="9" data-spread="15" fill="none" d="M0 150H34"/>
-              <path data-flow="out" data-count="14" data-spread="15" fill="none" d="M266 150H300"/>
-            </svg>
-            <p class="reading"><b><output data-out="screw"></output></b></p>
-            <p>Two screws mesh and push the air along. As a groove reaches the end wall, the space in it gets smaller, so the air is already squeezed before it leaves. That wastes less energy and heats the air less.</p>
-          </div>
-          <div>
-            <h3><i class="line-key centrifugal"></i>Centrifugal</h3>
-            <svg class="blower-view" data-engine="centrifugal" viewBox="0 0 300 300" role="group" aria-label="Centrifugal supercharger seen from the front, animated">
-              <g data-tag="Housing" role="img" aria-label="Housing"><path class="alloy-shade" d="M300 19H140L140 19L126.3 20.4L112.9 23.1L99.9 27.1L87.5 32.4L75.6 38.8L64.5 46.2L54.3 54.7L44.9 64.1L36.6 74.3L29.4 85.2L23.3 96.7L18.3 108.7L14.6 121L12.2 133.5L10.9 146.2L10.9 158.9L12.2 171.4L14.6 183.6L18.2 195.5L23 207L28.8 217.8L35.6 228L43.3 237.3L51.8 245.9L61.1 253.5L71 260.1L81.4 265.7L92.3 270.2L103.5 273.7L114.9 275.9L126.4 277.1L137.9 277.1L149.3 276L160.4 273.8L171.2 270.6L181.6 266.3L191.4 261.1L200.6 255L209.1 248L216.8 240.3L223.7 232L229.7 223L234.8 213.6L238.9 203.8L242 193.7L244.1 183.5L245.1 173.1L245.2 162.8L244.2 152.6L242.2 142.6L239.3 132.9L235.5 123.6L230.9 114.8L225.4 106.6L219.2 99L212.3 92L204.9 85.9L196.9 80.5L188.5 76L174.7 94.7H300Z"/><path class="alloy-shade" d="M200 80H300V94H200Z"/></g>
-              <path class="bay-floor" d="M300 28H140L140 28L127.2 29.4L114.7 32L102.5 35.8L90.9 40.7L79.8 46.7L69.5 53.7L60 61.7L51.3 70.5L43.5 80L36.8 90.2L31.2 101L26.6 112.2L23.2 123.7L21 135.4L19.9 147.2L19.9 158.9L21.1 170.6L23.5 182L26.9 193L31.3 203.6L36.8 213.6L43.1 223L50.3 231.7L58.3 239.6L66.9 246.6L76.1 252.7L85.8 257.9L95.9 262L106.3 265.1L116.8 267.1L127.5 268.2L138.1 268.1L148.6 267L158.8 265L168.8 261.9L178.3 257.9L187.3 253.1L195.8 247.4L203.6 240.9L210.6 233.8L216.9 226.1L222.4 217.9L227 209.2L230.7 200.2L233.5 190.9L235.3 181.5L236.2 172L236.2 162.6L235.2 153.2L233.4 144.1L230.7 135.3L227.1 126.8L222.8 118.8L217.8 111.3L212.1 104.5L205.8 98.2L198.9 92.7L191.7 87.8L184 83.8L174.7 94.7H300Z"/><circle class="bay-floor" cx="140" cy="160" r="82"/>
-              <g class="gas" data-move="dots"></g>
-              <g transform="translate(140 160)"><g data-tag="Impeller" role="img" aria-label="Impeller"><g data-spin="wheel"><circle class="wheel-plate" r="70"/><path class="blades cold" stroke-width="7" d="M17.5,0Q43.1,3 54.4,42.5M12.4,12.4Q28.4,32.6 8.4,68.5M0,17.5Q-3,43.1 -42.5,54.4M-12.4,12.4Q-32.6,28.4 -68.5,8.4M-17.5,0Q-43.1,-3 -54.4,-42.5M-12.4,-12.4Q-28.4,-32.6 -8.4,-68.5M0,-17.5Q3,-43.1 42.5,-54.4M12.4,-12.4Q32.6,-28.4 68.5,-8.4"/><circle class="cold-fill" r="19.6"/></g></g></g>
-            </svg>
-            <p class="reading"><b><output data-out="centrifugal"></output></b></p>
-            <p>Works like the compressor of a turbo, but on a belt. A fast wheel flings air outwards, and the widening channel turns that speed into pressure. Boost rises with the square of the speed: half the revs give only a quarter.</p>
-          </div>
-        </div>
+        <h3 class="graph-name">Air for each turn of the engine</h3>
+        <dl class="turn-bars" data-engine="per-turn">
+          <div><dt><i class="line-key revs-line"></i>The engine takes in</dt><dd><span class="bar revs-line" data-litres="engine"></span><b><output data-out="litres-engine"></output></b></dd></div>
+          <div><dt><i class="line-key roots"></i>Roots sends in</dt><dd><span class="bar roots" data-litres="roots"></span><b><output data-out="litres-roots"></output></b></dd></div>
+          <div><dt><i class="line-key screw"></i>Twin-screw sends in</dt><dd><span class="bar screw" data-litres="screw"></span><b><output data-out="litres-screw"></output></b></dd></div>
+          <div><dt><i class="line-key centrifugal"></i>Centrifugal sends in</dt><dd><span class="bar centrifugal" data-litres="centrifugal"></span><b><output data-out="litres-centrifugal"></output></b></dd></div>
+        </dl>
         <h3 class="graph-name">Boost against engine speed</h3>
+        <p class="probe-line">Roots <b><output data-out="roots"></output></b>, twin-screw <b><output data-out="screw"></output></b>, centrifugal <b><output data-out="centrifugal"></output></b></p>
         <svg class="graph revs-graph" data-engine="boost-graph" data-lines="roots screw centrifugal" data-top="1.15" role="img" aria-label="Graph: Roots and twin-screw superchargers give nearly full boost from low revs, a centrifugal one builds up with engine speed">
           <path class="grid" data-move="grid" d=""/>
           <g><path class="curve roots" data-move="roots" d=""/><path class="curve screw" data-move="screw" d=""/><path class="curve centrifugal" data-move="centrifugal" d=""/></g>
@@ -1195,41 +1533,33 @@
           <circle class="roots" data-move="roots-dot" r="6"/><circle class="screw" data-move="screw-dot" r="6"/><circle class="centrifugal" data-move="centrifugal-dot" r="6"/>
           <text data-bar="0">0</text><text data-bar="0.5">0.5</text><text data-bar="1">1 bar</text><text data-rev="1000">1,000</text><text data-rev="2000">2,000</text><text data-rev="3000">3,000</text><text data-rev="4000">4,000</text><text data-rev="5000">5,000</text><text data-rev="6000">6,000</text><text data-beside="roots 1800 -24">Roots</text><text data-beside="screw 1800 12">Twin-screw</text><text data-beside="centrifugal 4100 -22">Centrifugal</text>
         </svg>
-        <p class="aside">The curves show typical shapes, not measurements. The Roots type is seen from the end of its rotors, the twin-screw from above and the centrifugal from the front. Real wheels and rotors turn much faster.</p>
+        <div class="why">
+          <div>
+            <h3>Rotors: the balance stays the same</h3>
+            <p>The pulleys fix how often the rotors turn for each turn of the engine. At four times the revs the engine takes in four times the air, and the rotors deliver four times the air. So the boost is about the same at any speed.</p>
+          </div>
+          <div>
+            <h3>Wheel: speed counts twice</h3>
+            <p>The pressure grows with the square of the speed. At half the revs you get only a quarter of the boost. At a quarter of the revs it is just a sixteenth.</p>
+          </div>
+          <div>
+            <h3>Why not turn the wheel faster?</h3>
+            <p>A smaller pulley would give more boost at low revs. But then the wheel would spin too fast at high revs, and the boost would be too much for the engine. So it is sized for the top.</p>
+          </div>
+        </div>
+        <p class="aside">The curves show typical shapes, not measurements. The Roots curve sags at high revs because the air can't get in and out of its pockets fast enough. The bars leave out that a real engine never fills up completely.</p>
       </div>
 
       <div class="notes">
-        <h2>Advantages and disadvantages</h2>
-        <div class="versus three">
-          <section>
-            <h3>Roots</h3>
-            <h4>Advantages</h4>
-            <ul class="pros"><li>Strong push from very low revs.</li><li>Simple and tough.</li></ul>
-            <h4>Disadvantages</h4>
-            <ul class="cons"><li>Heats the air most and wastes the most energy, above all at high boost.</li><li>Big, and usually sits on top of the engine.</li></ul>
-          </section>
-          <section>
-            <h3>Twin-screw</h3>
-            <h4>Advantages</h4>
-            <ul class="pros"><li>Strong push from very low revs.</li><li>Wastes less energy than a Roots type.</li></ul>
-            <h4>Disadvantages</h4>
-            <ul class="cons"><li>The rotors are hard to make, so it costs more.</li><li>Squeezes the air even when no boost is needed, unless a bypass valve opens.</li></ul>
-          </section>
-          <section>
-            <h3>Centrifugal</h3>
-            <h4>Advantages</h4>
-            <ul class="pros"><li>Wastes the least energy at high revs.</li><li>Small and light, and easy to fit at the side of the engine.</li></ul>
-            <h4>Disadvantages</h4>
-            <ul class="cons"><li>Little boost at low revs.</li><li>Needs gears to spin the wheel fast enough.</li></ul>
-          </section>
-        </div>
         <h2>Side by side</h2>
         <div class="table-box" tabindex="0" role="region" aria-label="Three types of supercharger compared">
         <table>
           <thead><tr><td></td><th scope="col">Roots</th><th scope="col">Twin-screw</th><th scope="col">Centrifugal</th></tr></thead>
           <tbody>
+          <tr><th scope="row">Moves air by</th><td>Carrying it in pockets</td><td>Carrying and squeezing it</td><td>Throwing it outwards</td></tr>
+          <tr><th scope="row">Rotors</th><td>Two equal ones</td><td>One with lobes, one with grooves</td><td>One wheel with blades</td></tr>
           <tr><th scope="row">Squeezes the air</th><td>Behind it, in the intake</td><td>Inside, between the screws</td><td>In the widening channel</td></tr>
-          <tr><th scope="row">Boost at low revs</th><td>Strong</td><td>Strong</td><td>Weak</td></tr>
+          <tr><th scope="row">Boost at low revs</th><td>Strong, at once</td><td>Strong, at once</td><td>Weak</td></tr>
           <tr><th scope="row">Boost at high revs</th><td>Drops a little</td><td>Stays level</td><td>Strongest</td></tr>
           <tr><th scope="row">Energy wasted</th><td>Most</td><td>Less</td><td>Least</td></tr>
           <tr><th scope="row">Sits</th><td>On top of the engine</td><td>On top of the engine</td><td>At the side, near the belt</td></tr>
@@ -1237,12 +1567,15 @@
           </tbody>
         </table>
         </div>
-        <p class="note">Modern Roots types have twisted rotors with four lobes. They run more smoothly and waste far less than the old straight ones.</p>
+        <p class="note">Want strong boost at low revs without a supercharger? The <a href="#turbo-setups">turbo setups</a> show how two turbos share the work.</p>
       </div>
     </section>
   </main>
   <script src="js/cursor-tag.js"></script>
   <script src="js/chapters.js"></script>
+  <script src="js/solid.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/blowers.js"></script>
   <script src="js/boost-drawings.js"></script>
   <script src="js/engine-animation.js"></script>
 </body>

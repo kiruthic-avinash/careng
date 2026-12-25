@@ -1,5 +1,5 @@
 // Drawings for forced-induction.html. js/engine-animation.js runs them like all its other
-// drawings and hands over its helpers, so load this file first.
+// drawings and hands over its helpers, so load this file first. The superchargers need js/blowers.js before it.
 const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, placeDot, whenSeen, COLOR }) => {
   const EXHAUST = "#f79a4b", SECOND = "#ff8577", HOT = "#ff6a5c";
   const SVG = "http://www.w3.org/2000/svg";
@@ -539,98 +539,219 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     });
   };
 
-  /* ---------- Three superchargers ---------- */
-  // Rotors with three lobes. Each outline is traced by a small circle rolling round the pitch
-  // circle, outside for a lobe and inside for a valley, so the two always touch and never cut in.
-  const ROOTS = { lobes: 3, pitch: 46, x: 150, y: 150 };
-  const rootsOutline = () => {
-    const { lobes, pitch: R } = ROOTS, r = R / 2 / lobes, points = [];
-    for (let i = 0; i < 360; i++) {
-      const t = rad(i), out = Math.floor(i / (180 / lobes)) % 2 === 0, base = out ? R + r : R - r, k = base / r;
-      points.push(out ? [base * Math.cos(t) - r * Math.cos(k * t), base * Math.sin(t) - r * Math.sin(k * t)]
-        : [base * Math.cos(t) + r * Math.cos(k * t), base * Math.sin(t) - r * Math.sin(k * t)]);
+  /* ---------- Superchargers. Their shapes and air come from js/blowers.js ---------- */
+  // Degrees the rotors have turned, one count for all drawings of a stage. 37800 is a whole number
+  // of rounds for every pattern that repeats.
+  const counts = new WeakMap();
+  const turnsOf = (el) => {
+    const stage = stageOf(el), step = clock();
+    if (!counts.has(stage)) {
+      let last = null, turned = 0;
+      counts.set(stage, (a) => {
+        if (a !== last) turned = (turned + step(a) * (0.3 + 1.9 * rpmOf(stage) / 6500) * Number(stage.dataset.spin ?? 1)) % 37800;
+        last = a;
+        return turned;
+      });
     }
-    return "M" + points.map((p) => p.map((v) => v.toFixed(2)).join(" ")).join("L") + "Z";
+    return counts.get(stage);
   };
-  const roots = (svg) => {
-    const find = finder(svg), flow = streams(svg), step = clock(), { pitch, x, y } = ROOTS;
-    ["left", "right"].forEach((name) => find(name).querySelector(".rotor").setAttribute("d", rootsOutline()));
-    const dots = makeDots(find("dots"), 66);
-    dots.forEach((dot) => dot.el.setAttribute("r", 2.7));
-    let turned = 0;
-    return seen(svg, (a) => {
-      const revs = rpmOf(svg) / 6500, by = step(a), turn = by * (0.35 + 2.6 * revs);
-      turned = (turned + turn) % 360;
-      put(find("left"), `translate(${x - pitch} ${y}) rotate(${-turned})`);
-      put(find("right"), `translate(${x + pitch} ${y}) rotate(${60 + turned})`);
-      flow("in", turn * 0.9, 0.55, COLOR.air);
-      flow("out", turn * 0.5, 0.98, blend(COLOR.air, HOT, 0.45));
-      // Air sits in the valleys and rides round the outside, from the top to the bottom
-      dots.forEach((dot, i) => {
-        const left = i % 2 === 0, valley = 90 + 120 * (Math.floor(i / 2) % 3), n = Math.floor(i / 6), off = ((n * 0.618) % 1 - 0.5) * 42, r = 45 + (n * 0.382 + 0.2) % 1 * 14;
-        const angle = left ? valley + off - turned : 60 + valley + off + turned;
-        const down = ((left ? 270 - angle : angle - 270) % 360 + 360) % 360; // 0 at the top, 180 at the bottom
-        placeDot(dot, [x + (left ? -pitch : pitch) + r * Math.cos(rad(angle)), y + r * Math.sin(rad(angle))], COLOR.air, span(down, 6, 30) * (1 - span(down, 150, 176)));
-      });
-    });
-  };
+  const machine = (canvas) => seen(canvas, Blowers.view3d(canvas, rpmOf, turnsOf(canvas)));
+  const outline = (points, scale) => "M" + points.map(([x, y]) => `${(x * scale).toFixed(2)} ${(-y * scale).toFixed(2)}`).join("L") + "Z";
 
-  // Two screws seen from above. A groove runs along the rotor, and the end wall closes it, so the space gets smaller.
-  const SCREW = {
-    from: 34, to: 266, gap: 58,
-    rotors: [{ name: "male", y: 104, radius: 50, lead: 232, side: 1, edge: 14 }, { name: "female", y: 194, radius: 54, lead: 348, side: -1, edge: 6 }],
+  // Both cut open and seen from the front. All sums use the 3D models' angles: 0 where the rotors meet, over the
+  // top and round the outside. Each entry gives the middle of a pocket, how far it has come and how it is squeezed.
+  // Journey: 0 to 1 takes air in, 1 to 2 sealed, 2 to 3 open to the engine.
+  const SLICE = 70; // the twin-screw is cut a third of the way back, so its pockets are 70 degrees ahead there
+  const JOURNEY = {
+    roots: (t) => { const m = (t + 330) % 360 + 30; return { m, share: span(m, 30, 134) + span(m, 134, 226) + span(m, 226, 330) }; },
+    screw: (t) => {
+      const m = (t + SLICE + 350) % 360 + 10, at = m - SLICE, { seals, opens } = Blowers.SCREW;
+      return { m, share: span(at, SLICE - 130, seals) + span(at, seals, opens) + span(at, opens, 360 - SLICE) };
+    },
   };
-  const screws = (svg) => {
-    const find = finder(svg), flow = streams(svg), step = clock(), { from, to, gap, rotors } = SCREW, EACH = 13;
-    const grooves = Array.from({ length: 11 }, (_, k) => k - 4);
-    const parts = rotors.map((rotor) => ({ ...rotor, path: find(rotor.name), dots: makeDots(find("dots"), grooves.length * EACH) }));
-    parts.forEach((p) => p.dots.forEach((dot) => dot.el.setAttribute("r", 2.5)));
-    let moved = 0;
+  const PRESSED = { cold: "#2f6f9f", hot: "#b85a38" };
+  const frontView = (svg) => {
+    const find = finder(svg), turns = turnsOf(svg), twin = svg.dataset.blower === "screw", { ROOTS, SCREW } = Blowers;
+    const scale = twin ? 11.5 : 10, apart = twin ? SCREW.apart : ROOTS.pitch, radius = [twin ? SCREW.leftBore : ROOTS.bore, twin ? SCREW.bore : ROOTS.bore];
+    const room = outline(Blowers.bores(twin ? { apart, bore: SCREW.bore, leftBore: SCREW.leftBore } : { apart, bore: ROOTS.bore }, ROOTS.slot, !twin, !twin, 15).points, scale);
+    svg.querySelectorAll('[data-move="room"]').forEach((el) => el.setAttribute("d", room));
+    find("left").querySelector("path").setAttribute("d", outline(twin ? Blowers.maleOutline : Blowers.rootsOutline, scale));
+    find("right").querySelector("path").setAttribute("d", outline(twin ? Blowers.femaleOutline : Blowers.rootsOutline, scale));
+    const sectors = [0, 1].map((side) => Array.from({ length: twin ? 7 : 3 }, () => find(`pockets-${side}`).appendChild(document.createElementNS(SVG, "path"))));
+    // side: 0 left, 1 right
+    const point = (side, r, deg) => [(side ? 1 : -1) * (apart - r * Math.cos(rad(deg))) * scale, -r * Math.sin(rad(deg)) * scale];
+    const sector = (el, side, middle, half, hot, followed) => {
+      const from = Math.max(0, middle - half), to = Math.min(360, middle + half);
+      el.style.display = to > from ? "" : "none";
+      if (to <= from) return;
+      const arc = Array.from({ length: 21 }, (_, i) => point(side, radius[side], from + (to - from) * i / 20));
+      el.setAttribute("d", "M" + [[(side ? 1 : -1) * apart * scale, 0], ...arc].map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z");
+      el.setAttribute("fill", blend(PRESSED.cold, PRESSED.hot, hot));
+      el.setAttribute("opacity", followed ? 1 : 0.3);
+    };
+    const PER = twin ? 16 : 20, dots = makeDots(find("dots"), twin ? 12 * PER : 10 * PER), hash = (i, k) => ((i + 0.5) * k) % 1;
+    dots.forEach((dot) => dot.el.setAttribute("r", 2.7));
+    const warm = (hot) => blend(COLOR.air, "#ff9a5c", hot);
+    const squeezed = (at) => (Blowers.squeeze(at) - 1) / (Blowers.squeeze(SCREW.opens) - 1);
+    const own = (m) => 360 - (360 - m) * 2 / 3; // the female rotor turns slower
     return seen(svg, (a) => {
-      const revs = rpmOf(svg) / 6500, by = step(a) * (0.12 + 0.95 * revs);
-      moved = (moved + by) % gap;
-      flow("in", by * 1.6, 0.6, COLOR.air);
-      flow("out", by * 0.9, 0.98, blend(COLOR.air, HOT, 0.3));
-      for (const { y, radius, lead, side, edge, path, dots } of parts) {
-        const crest = (k, phi) => from + moved + k * gap + side * lead * phi / 360, inside = (v) => Math.max(from, Math.min(to, v));
-        const angles = Array.from({ length: 19 }, (_, i) => i * 10 - 90), at = (v, phi) => `${inside(v).toFixed(1)} ${(y + radius * Math.sin(rad(phi))).toFixed(1)}`;
-        path.setAttribute("d", grooves.map((k) => "M" + [...angles.map((p) => at(crest(k, p) + edge, p)), ...[...angles].reverse().map((p) => at(crest(k, p) + gap - edge, p))].join("L") + "Z").join(""));
+      const t = turns(a), { m } = JOURNEY[twin ? "screw" : "roots"](t);
+      if (!twin) {
+        put(find("left"), `translate(${-apart * scale} 0) rotate(${-(t + 30)})`);
+        put(find("right"), `translate(${apart * scale} 0) rotate(${t - 30})`);
+        [0, 1].forEach((side) => sectors[side].forEach((el, k) => {
+          const middle = (t + 120 * k + 60 * side) % 360;
+          sector(el, side, middle, 60, span(middle, 226, 250), !side && Math.abs(middle - m % 360) < 1);
+        }));
         dots.forEach((dot, i) => {
-          const k = grooves[Math.floor(i / EACH)], n = i % EACH, across = edge + 6 + ((n * 0.7549) % 1) * (gap - 2 * edge - 12), start = crest(k, 0) + across;
-          // The part of the groove that lies between the two end walls
-          const ends = [(from - start) * 360 / lead * side, (to - start) * 360 / lead * side].sort((p, q) => p - q);
-          const low = Math.max(-82, ends[0]), high = Math.min(82, ends[1]), left = (high - low) / 164;
-          const phi = low + (high - low) * (n + 0.5) / EACH, leaving = start + side * lead * (side > 0 ? 90 : -90) / 360 > to;
-          const shows = left <= 0 ? 0 : leaving ? span(left, 0.12, 0.4) : span(left, 0, 0.3);
-          placeDot(dot, [start + side * lead * phi / 360, y + radius * 0.93 * Math.sin(rad(phi))], leaving ? blend(COLOR.air, HOT, 0.45 * (1 - left)) : COLOR.air, shows);
+          const n = Math.floor(i / 10), bit = Blowers.rootsAir(t, { side: i % 2 ? 1 : -1, pocket: Math.floor(i / 2) % 5, off: (hash(n, 0.7549) - 0.5) * 50, r: 4.75 + 1.15 * hash(n, 0.5698), s: 0, lane: hash(i, 0.4142) * 2 - 1, back: n >= PER - 6 }, 0);
+          if (!bit) return placeDot(dot, [0, 0], COLOR.air, 0);
+          placeDot(dot, [bit.p[0] * scale, -bit.p[1] * scale], bit.back ? "#ffffff" : warm(bit.hot), bit.show ?? 1);
         });
+        return;
       }
+      put(find("left"), `translate(${-apart * scale} 0) rotate(${-(t + 45 + SLICE)})`);
+      put(find("right"), `translate(${apart * scale} 0) rotate(${(t + SLICE) * 2 / 3 - 90})`);
+      const places = [
+        Array.from({ length: 5 }, (_, k) => (t + SLICE + 20 + 90 * k) % 450 - 20),
+        Array.from({ length: 7 }, (_, k) => (t + SLICE - 45 + 200 + 90 * k) % 630 - 200),
+      ];
+      sectors.forEach((list, side) => list.forEach((el, k) => {
+        const middle = places[side][k];
+        if (middle === undefined) return sector(el, side, 400, 0);
+        sector(el, side, side ? own(middle) : middle, side ? 30 : 45, squeezed(middle - SLICE), Math.abs(middle - (side ? m - 45 : m)) < 1);
+      }));
+      // Air comes in from behind and leaves towards you, so the dots grow on their way
+      dots.forEach((dot, i) => {
+        const side = i % 12 < 5 ? 0 : 1, middle = places[side][side ? i % 12 - 5 : i % 12], n = Math.floor(i / 12), at = middle - SLICE;
+        const deg = side ? own(middle) : middle, start = side ? own(-180) : 0, dense = 0.55 * Blowers.squeeze(at), gone = span(at, SCREW.opens + 25, 360 - SLICE);
+        const off = (hash(n, 0.7549) * 2 - 1) * (side ? 14 : 18) * (1 - 0.7 * gone), r = 4.5 + (side ? 1.2 : 1.6) * hash(n, 0.5698);
+        dot.el.setAttribute("r", 2 + 0.7 * span(deg, start + 15, start + 80) + 1.3 * gone);
+        placeDot(dot, point(side, r, deg + off), warm(squeezed(at)), hash(n, 0.618) < dense ? span(deg, start + 15, start + 60) * (1 - span(at, 255, 288)) : 0);
+      });
     });
   };
 
-  // Air enters the middle, the wheel throws it outwards and the widening channel slows it down
-  const WHIRL = { x: 140, y: 160, wheel: 70, inner: 80, outer: 132 };
-  const centrifugal = (svg) => {
-    const find = finder(svg), step = clock(), spin = spinners(svg), { x, y, wheel, inner, outer } = WHIRL;
-    const dots = makeDots(find("dots"), 170), far = 760, out = (t) => 88 + (outer - 88) * t;
-    dots.forEach((dot) => dot.el.setAttribute("r", 2.7));
-    let at = 0;
+  // How big the followed pocket is and the pressure in it, on its way through
+  const pocketGraph = (svg) => {
+    const find = finder(svg), turns = turnsOf(svg), { seals, opens } = Blowers.SCREW, lanes = { size: [112, 34], press: [252, 172] };
+    const at = (share) => seals + (share - 1) * (opens - seals), ease = (t) => t * t * (3 - 2 * t);
+    const filled = (share) => ease(clamp(share)), left = Blowers.screwSize(opens);
+    const LINES = {
+      size: { roots: (u) => filled(u) * (1 - filled(u - 2)), screw: (u) => u < 1 ? filled(u) : u < 2 ? Blowers.screwSize(at(u)) : left * (1 - (u - 2)) },
+      press: { roots: (u) => ease(span(u, 2, 2.23)), screw: (u) => u < 1 ? 0 : (Blowers.squeeze(at(Math.min(2, u))) - 1) / (Blowers.squeeze(opens) - 1) },
+    };
     return seen(svg, (a) => {
-      const revs = rpmOf(svg) / 6500, by = step(a), boost = revs ** 2;
-      at = (at + by * (0.3 + 3 * revs)) % far;
-      spin("wheel", by * (0.8 + 10 * revs));
-      dots.forEach((dot, i) => {
-        const s = (at + i / dots.length * far) % far, enter = dot.u * 0.93; // where it leaves the wheel, as a share of the channel
-        const round = 2 * Math.PI * 100 * 330 / 360, turn = (t) => -60 + 330 * t, lane = (t) => inner + 4 + (out(t) - inner - 8) * dot.v;
-        const about = (r, deg) => [x + r * Math.cos(rad(deg)), y + r * Math.sin(rad(deg))];
-        const flung = 130, ring = (1 - enter) * round;
-        let point, shows = 1;
-        if (s < flung) { const q = s / flung; point = about(12 + (lane(enter) - 12) * q ** 1.3, turn(enter) - 100 * (1 - q)); shows = span(q, 0, 0.15); }
-        else if (s < flung + ring) { const t = enter + (s - flung) / round; point = about(lane(t), turn(t)); }
-        else { point = [x + s - flung - ring, y - lane(1)]; shows = point[0] < 298 ? 1 : 0; }
-        placeDot(dot, point, blend(COLOR.air, HOT, 0.45 * boost * span(s, 60, 200)), (i * 0.618) % 1 < 0.4 + 0.58 * boost ? shows : 0);
-      });
+      const t = turns(a), wide = svg.clientWidth || 700, x = (u) => 8 + u / 3 * (wide - 16), y = (lane, v) => lanes[lane][0] + (lanes[lane][1] - lanes[lane][0]) * v;
+      svg.setAttribute("viewBox", `0 0 ${wide} 290`);
+      find("grid").setAttribute("d", Object.values(lanes).flat().map((h) => `M8 ${h}H${wide - 8}`).join(""));
+      find("split").setAttribute("d", [1, 2].map((u) => `M${x(u)} 26V258`).join(""));
+      for (const lane in LINES) for (const name in LINES[lane]) {
+        const { share } = JOURNEY[name](t), of = LINES[lane][name];
+        find(`${lane}-${name}`).setAttribute("d", "M" + Array.from({ length: 151 }, (_, i) => `${x(i / 50).toFixed(1)} ${y(lane, of(i / 50)).toFixed(1)}`).join("L"));
+        find(`${lane}-${name}-dot`).setAttribute("cx", x(share));
+        find(`${lane}-${name}-dot`).setAttribute("cy", y(lane, of(share)));
+      }
+      svg.querySelectorAll("[data-share]").forEach((el) => { el.setAttribute("x", x(Number(el.dataset.share))); });
+      svg.querySelectorAll(".tick").forEach((el) => el.setAttribute("x", wide - 10));
     });
+  };
+
+  // Air that leaves a Roots supercharger during one turn, with straight and with twisted lobes
+  const outletGraph = (svg) => {
+    const find = finder(svg), turns = turnsOf(svg), y = (v) => 138 - v * 94;
+    return seen(svg, (a) => {
+      const t = turns(a) % 360, wide = svg.clientWidth || 700, x = (deg) => 8 + deg / 360 * (wide - 16);
+      svg.setAttribute("viewBox", `0 0 ${wide} 250`);
+      find("grid").setAttribute("d", `M8 ${y(0)}H${wide - 8}`);
+      for (const [name, twist] of [["straight", 0], ["twisted", 60]]) {
+        const { flow } = Blowers.FLOWS[twist];
+        find(name).setAttribute("d", "M" + Array.from({ length: 361 }, (_, i) => `${x(i).toFixed(1)} ${y(flow(i)).toFixed(1)}`).join("L"));
+        find(name + "-dot").setAttribute("cx", x(t));
+        find(name + "-dot").setAttribute("cy", y(flow(t)));
+      }
+      find("now").setAttribute("d", `M${x(t)} 22V228`);
+      svg.querySelectorAll("[data-turned]").forEach((el) => el.setAttribute("x", x(Number(el.dataset.turned))));
+    });
+  };
+
+  /* ---------- Foot down at 1,500 rpm ---------- */
+  // Angles are time, 90 a second. While the driver cruises, a bypass valve lets the air go round, so there is no boost.
+  const FLOOR = { down: 100, up: 640, from: 1500, to: 6500, there: 560 };
+  const floored = (() => {
+    const now = { fixed: 0, centrifugal: 0 }, list = [];
+    for (let i = 0; i <= 720; i++) {
+      const on = i >= FLOOR.down && i < FLOOR.up, rpm = FLOOR.from + (FLOOR.to - FLOOR.from) * span(i, FLOOR.down + 8, FLOOR.there) * (1 - span(i, FLOOR.up, 718));
+      now.fixed += ((on ? BOOST.screw(rpm) : 0) - now.fixed) / 9;
+      now.centrifugal += ((on ? BOOST.centrifugal(rpm) : 0) - now.centrifugal) / 9;
+      list.push({ rpm, ...now });
+    }
+    return list;
+  })();
+  const flooredAt = (a) => floored[Math.round(a) % 720];
+  const charge = (svg) => {
+    const find = finder(svg), flow = streams(svg), step = clock(), spin = spinners(svg), out = outputs(stageOf(svg)), name = svg.dataset.blower, wheel = name === "centrifugal";
+    if (!wheel) {
+      const { pitch, bore, slot } = Blowers.ROOTS;
+      svg.querySelectorAll('[data-move="room"]').forEach((el) => el.setAttribute("d", outline(Blowers.bores({ apart: pitch, bore }, slot, true, true, 14).points, 5.6)));
+      ["left", "right"].forEach((side) => find(side).querySelector("path").setAttribute("d", outline(Blowers.rootsOutline, 5.6)));
+    }
+    let turned = 0;
+    return (a) => {
+      const by = step(a), now = flooredAt(a), revs = now.rpm / 6500, boost = now[name];
+      out("boost-" + name, `${boost.toFixed(2)} bar`);
+      if (!svg.getClientRects().length) return;
+      turned = (turned + by * (0.4 + 3.4 * revs)) % 360;
+      if (wheel) spin("wheel", by * (1 + 11 * revs));
+      else {
+        const { pitch } = Blowers.ROOTS;
+        put(find("left"), `translate(${-pitch * 5.6} 0) rotate(${-(turned + 30)})`);
+        put(find("right"), `translate(${pitch * 5.6} 0) rotate(${turned - 30})`);
+      }
+      const dense = 0.3 + 0.68 * clamp(boost), warm = blend(COLOR.air, "#ff9a5c", 0.8 * clamp(boost));
+      flow("in", by * (0.3 + 1.6 * revs), 0.5, COLOR.air);
+      flow("out", by * (0.3 + 1.6 * revs), dense, warm);
+      flow("store", by * (0.15 + 0.6 * revs), dense, warm);
+      find("store").setAttribute("fill", blend("#14222a", "#8a4a35", 0.85 * clamp(boost)));
+    };
+  };
+  const floorGraph = (svg) => {
+    const find = finder(svg), stage = stageOf(svg), out = outputs(stage), lanes = { rpm: [96, 26], boost: [250, 140] };
+    const lines = { rpm: ["rpm", (p) => p.rpm / 6500], fixed: ["boost", (p) => p.fixed], centrifugal: ["boost", (p) => p.centrifugal] };
+    const y = (lane, share) => lanes[lane][0] + (lanes[lane][1] - lanes[lane][0]) * share;
+    return (a) => {
+      const now = flooredAt(a);
+      out("revs-now", `${(Math.round(now.rpm / 50) * 50).toLocaleString("en")} rpm`);
+      if (!svg.getClientRects().length) return;
+      const wide = svg.clientWidth || 700, x = (i) => 8 + i / 720 * (wide - 16);
+      svg.setAttribute("viewBox", `0 0 ${wide} 276`);
+      find("grid").setAttribute("d", Object.values(lanes).flat().map((h) => `M8 ${h}H${wide - 8}`).join(""));
+      find("pedal").setAttribute("d", `M${x(FLOOR.down)} 26H${x(FLOOR.up)}V250H${x(FLOOR.down)}Z`);
+      for (const name in lines) {
+        const [lane, of] = lines[name];
+        find(name).setAttribute("d", "M" + floored.filter((_, i) => i % 3 === 0).map((p, i) => `${x(i * 3).toFixed(1)} ${y(lane, of(p)).toFixed(1)}`).join("L"));
+        find(name + "-dot").setAttribute("cx", x(a));
+        find(name + "-dot").setAttribute("cy", y(lane, of(now)));
+      }
+      find("now").setAttribute("d", `M${x(a)} 22V254`);
+      svg.querySelectorAll("[data-second]").forEach((t) => t.setAttribute("x", x(FLOOR.down + Number(t.dataset.second) * 90)));
+      svg.querySelectorAll(".tick").forEach((t) => t.setAttribute("x", wide - 10));
+      svg.querySelectorAll("[data-from-left]").forEach((t) => t.setAttribute("x", x(Number(t.dataset.fromLeft))));
+    };
+  };
+
+  // Litres of outside air for each turn of a 2-litre engine. It swallows 1 litre without boost.
+  const perTurn = (list) => {
+    const stage = stageOf(list), out = outputs(stage), bars = [...list.querySelectorAll("[data-litres]")], MOST = 2.1;
+    const draw = () => bars.forEach((bar) => {
+      const { litres: name } = bar.dataset, litres = name === "engine" ? 1 : 1 + BOOST[name](rpmOf(list));
+      bar.style.setProperty("--full", `${(litres / MOST * 100).toFixed(1)}%`);
+      bar.style.setProperty("--one", `${(100 / MOST).toFixed(1)}%`);
+      out("litres-" + name, `${litres.toFixed(2)} L`);
+    });
+    stage.addEventListener("redraw", draw);
+    draw();
+    return () => {};
   };
 
   /* ---------- Boost against engine speed ---------- */
@@ -723,7 +844,9 @@ const boostDrawings = ({ rad, clamp, span, mix, along, finder, put, makeDots, pl
     kinds: {
       "boost-map": boostMap, "press-graph": pressGraph, "dump-valve": dumpValve, cooler,
       "rev-meter": revMeter, parcel, "anti-lag": antiLag, "lag-graph": lagGraph,
-      turbine, manifold, wastegate, roots, screws, centrifugal, "boost-graph": boostGraph,
+      turbine, manifold, wastegate, "boost-graph": boostGraph,
+      machine, "front-view": frontView, "pocket-graph": pocketGraph, "outlet-graph": outletGraph,
+      charge, "floor-graph": floorGraph, "per-turn": perTurn,
     },
     panels: { settings },
   };

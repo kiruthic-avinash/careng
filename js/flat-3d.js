@@ -1,4 +1,4 @@
-// Plain WebGL drawing shared by the 3D car, the 3D engine and the 3D crankshaft: flat colours, ink lines, camera.
+// Plain WebGL drawing shared by the 3D car, the 3D engine, the 3D crankshaft and the 3D superchargers: flat colours, ink lines, camera.
 // Shapes come from js/solid.js: x across the engine, y up, z along it (front is +).
 const Flat3D = (() => {
   const LENS = Math.tan(13 * Math.PI / 180); // half the viewing angle
@@ -102,5 +102,99 @@ const Flat3D = (() => {
     return { matrix, eye, light, perPixel: 2 * size / canvas.clientHeight };
   };
 
-  return { LENS, rgb, programs, bind, wipe, lineInk, axes, look };
+  // Centres points in the view and returns the size that just holds them. Near things look bigger, which
+  // depends on the size itself, so it takes a few rounds to settle. Always starts from the same middle, or
+  // the centre would drift as the view turns.
+  const fit = (canvas, camera, points, start) => {
+    const { back, right, up } = axes(camera), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const ratio = canvas.clientHeight / canvas.clientWidth;
+    let size = 20, middle = start;
+    for (let round = 0; round < 6; round++) {
+      const seen = points.map((p) => {
+        const q = p.map((v, k) => v - middle[k]), near = 1 / (1 - dot(q, back) * LENS / size);
+        return [dot(q, right) * near, dot(q, up) * near];
+      });
+      const [x, y] = [0, 1].map((k) => [Math.min(...seen.map((s) => s[k])), Math.max(...seen.map((s) => s[k]))]);
+      const dx = (x[0] + x[1]) / 2, dy = (y[0] + y[1]) / 2;
+      middle = middle.map((v, k) => v + right[k] * dx + up[k] * dy);
+      size = 1.05 * Math.max((y[1] - y[0]) / 2, (x[1] - x[0]) / 2 * ratio);
+    }
+    return { size, middle };
+  };
+
+  // How far along a line (from, direction d) it first meets a shape, or Infinity
+  const hit = (f, from, d) => {
+    let nearest = Infinity;
+    for (let i = 0; i < f.length; i += 18) { // one triangle at a time
+      const ux = f[i + 6] - f[i], uy = f[i + 7] - f[i + 1], uz = f[i + 8] - f[i + 2];
+      const wx = f[i + 12] - f[i], wy = f[i + 13] - f[i + 1], wz = f[i + 14] - f[i + 2];
+      const hx = d[1] * wz - d[2] * wy, hy = d[2] * wx - d[0] * wz, hz = d[0] * wy - d[1] * wx;
+      const area = ux * hx + uy * hy + uz * hz;
+      if (Math.abs(area) < 1e-12) continue;
+      const sx = from[0] - f[i], sy = from[1] - f[i + 1], sz = from[2] - f[i + 2], u = (sx * hx + sy * hy + sz * hz) / area;
+      if (u < 0 || u > 1) continue;
+      const qx = sy * uz - sz * uy, qy = sz * ux - sx * uz, qz = sx * uy - sy * ux, v = (d[0] * qx + d[1] * qy + d[2] * qz) / area;
+      if (v < 0 || u + v > 1) continue;
+      const far = (wx * qx + wy * qy + wz * qz) / area;
+      if (far > 0 && far < nearest) nearest = far;
+    }
+    return nearest;
+  };
+
+  // Drag or arrow keys turn a small model's camera. nameAt(x, y) names the piece under the cursor for the
+  // hover tag. Returns a function that looks up that name again, for when the model has moved.
+  const orbit = (canvas, camera, paint, nameAt) => {
+    let pointer = null, held = null, moved = 0;
+    const nameUnder = () => {
+      const name = pointer && !held && nameAt(...pointer);
+      if (name) canvas.dataset.tag = name; else delete canvas.dataset.tag;
+    };
+    const turn = (dx, dy) => {
+      camera.yaw -= dx * 0.008;
+      camera.pitch = Math.max(-1.2, Math.min(1.2, camera.pitch + dy * 0.008));
+      canvas.dispatchEvent(new Event("turned"));
+      paint();
+    };
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button || !e.isPrimary) return;
+      held = [e.clientX, e.clientY];
+      moved = 0;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!e.isPrimary) return;
+      if (!held) {
+        if (e.pointerType === "mouse") { pointer = [e.clientX, e.clientY]; nameUnder(); }
+        return;
+      }
+      const dx = e.clientX - held[0], dy = e.clientY - held[1];
+      moved += Math.hypot(dx, dy);
+      if (moved < 5) return;
+      delete canvas.dataset.tag;
+      canvas.classList.add("is-turning");
+      held = [e.clientX, e.clientY];
+      turn(dx, e.pointerType === "mouse" ? dy : 0); // up and down on a phone scrolls the page
+    });
+    const letGo = (e) => {
+      if (!held) return;
+      held = null;
+      canvas.classList.remove("is-turning");
+      if (e.type === "pointercancel") return;
+      pointer = e.pointerType === "mouse" || moved < 5 ? [e.clientX, e.clientY] : null;
+      nameUnder();
+      if (e.pointerType !== "mouse") pointer = null;
+    };
+    canvas.addEventListener("pointerup", letGo);
+    canvas.addEventListener("pointercancel", letGo);
+    canvas.addEventListener("pointerleave", () => { pointer = null; if (!held) delete canvas.dataset.tag; });
+    canvas.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: -25, ArrowRight: 25 }[e.key];
+      if (!step || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      turn(step, 0);
+    });
+    return nameUnder;
+  };
+
+  return { LENS, rgb, compile, programs, bind, wipe, lineInk, axes, look, fit, hit, orbit };
 })();

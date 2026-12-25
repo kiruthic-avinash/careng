@@ -880,10 +880,7 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .boost .aside { max-width: 90ch; margin-top: 1.25rem; font-size: 0.95rem; }
 .boost .why { margin-top: 1.5rem; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 4vw, 3.5rem); margin-top: 1.25rem; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 3vw, 2.5rem); margin: 1.25rem 0 2rem; }
-.trio p { margin: 0.4rem 0 0; line-height: 1.5; text-wrap: pretty; }
-:is(.map-view, .turbine-view, .gate-view, .blower-view) { display: block; width: 100%; margin-top: 0.75rem; }
-.blower-view { max-height: 21rem; }
+:is(.map-view, .turbine-view, .gate-view, .front-view, .charge-view) { display: block; width: 100%; margin-top: 0.75rem; }
 .reading { margin: 0.75rem 0 0; line-height: 1.45; text-wrap: pretty; font-variant-numeric: tabular-nums; }
 .reading b { display: block; color: var(--paint-light); font-size: 1.3rem; }
 .type-body { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; }
@@ -937,6 +934,44 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .parcels svg { display: block; width: 100%; max-width: 8.5rem; margin: 0 auto 0.5rem; }
 .parcels figcaption { line-height: 1.35; }
 .parcels b { display: block; color: var(--paint-light); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+/* Superchargers */
+.machine .intro h3 { margin: 0 0 0.35rem; font-size: 1.5rem; line-height: 1.2; }
+.machine h4 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
+.machine-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; }
+.machine-body .plain-steps { margin-top: 0.75rem; }
+.machine-3d { position: relative; }
+.machine-3d canvas { display: block; width: 100%; height: 27rem; cursor: grab; touch-action: pan-y; }
+.duo .machine-3d canvas { height: 21rem; }
+.machine-3d canvas.is-turning { cursor: grabbing; }
+.machine-3d canvas:focus-visible { outline: 3px solid var(--lens); border-radius: 9px; }
+.boost.machine .why { gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 2rem; }
+#superchargers :is(.boost-intro, .machine) .why.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.machine .steps.across { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); margin-top: 1.5rem; }
+.machine .why p { margin-top: 0.5rem; }
+.machine .why h3 { font-size: 1.2rem; }
+.machine .duo > div > p:not(.reading) { margin: 0.75rem 0 0; line-height: 1.5; text-wrap: pretty; }
+.machine .found { margin: 1.25rem 0 0; font-weight: 600; }
+.boost.machine .graph-name { margin-top: 2.25rem; }
+.front-view { max-height: 25rem; }
+.bore-wall { fill: var(--alloy-shade); stroke: var(--alloy-shade); stroke-width: 16; stroke-linejoin: round; }
+.cold-side { fill: #2f6f9f; opacity: 0.3; }
+.warm-side { fill: #b85a38; opacity: 0.3; }
+.graph.journey { cursor: default; margin-top: 0.5rem; }
+.journey .lane { font-weight: 600; }
+.journey .tick { text-anchor: end; }
+.journey .phase { text-anchor: middle; }
+.journey .first { text-anchor: start; }
+.journey .final { text-anchor: end; }
+.press-graph.floor-graph { height: 276px; }
+.turn-bars { display: grid; gap: 0.6rem; margin: 0.9rem 0 0; }
+.turn-bars > div { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: center; gap: 0.25rem 1rem; }
+.turn-bars dt { font-weight: 600; }
+.turn-bars dd { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; align-items: center; gap: 0.75rem; margin: 0; }
+.turn-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+/* The line marks what the engine takes in without boost */
+.turn-bars .bar { position: relative; height: 1.4rem; }
+.turn-bars .bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--full); border-radius: 0 4px 4px 0; background: currentColor; }
+.turn-bars .bar::after { content: ""; position: absolute; top: -0.3rem; bottom: -0.3rem; left: var(--one); width: 2px; background: var(--ink); box-shadow: 1px 0 0 var(--pale); }
 .fire { fill: var(--amber); }
 .fire-core { fill: var(--paint-light); }
 .graph-name { margin-top: 1.5rem; }
@@ -973,23 +1008,23 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .divider { fill: none; stroke: var(--hot-light); stroke-width: 6; stroke-linejoin: round; }
 .windings { fill: none; stroke: var(--copper); stroke-width: 8; }
 .motor.is-live .windings { stroke: var(--paint-light); }
-.groove { fill: var(--trim-soft); }
 
 /* One colour for each line, the same in its graph, dot and heading */
-.graph .revs-line { stroke: var(--pale); }
+.graph .curve:is(.revs-line, .straight) { stroke: var(--pale); }
 .graph .curve:is(.blower, .roots) { stroke: #7cc4f2; }
 .graph .curve.screw { stroke: #f58fb0; }
-.graph .curve:is(.turbo, .centrifugal) { stroke: var(--paint-light); }
+.graph .curve:is(.turbo, .centrifugal, .twisted) { stroke: var(--paint-light); }
 .graph .curve.danger { stroke: #ff8577; }
 .graph .curve.is-faint { stroke: #6f8d97; stroke-width: 2; }
-.graph circle.revs-line { fill: var(--pale); stroke: var(--floor); }
+.graph circle:is(.revs-line, .straight) { fill: var(--pale); stroke: var(--floor); }
 .graph circle:is(.blower, .roots) { fill: #7cc4f2; }
 .graph circle.screw { fill: #f58fb0; }
-.graph circle:is(.turbo, .centrifugal) { fill: var(--paint-light); }
+.graph circle:is(.turbo, .centrifugal, .twisted) { fill: var(--paint-light); }
 .graph circle.danger { fill: #ff8577; }
-.line-key:is(.blower, .roots) { color: #7cc4f2; }
-.line-key.screw { color: #f58fb0; }
-.line-key:is(.turbo, .centrifugal) { color: var(--paint-light); }
+:is(.line-key, .bar):is(.revs-line, .straight) { color: var(--pale); }
+:is(.line-key, .bar):is(.blower, .roots) { color: #7cc4f2; }
+:is(.line-key, .bar).screw { color: #f58fb0; }
+:is(.line-key, .bar):is(.turbo, .centrifugal, .twisted) { color: var(--paint-light); }
 .press-graph { height: 262px; margin-top: 1.25rem; }
 .press-graph .pedal { fill: var(--pale); fill-opacity: 0.09; }
 .press-graph .lane { font-weight: 600; }
@@ -1004,17 +1039,20 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
   .type-body, .type-body.wide { grid-template-columns: minmax(0, 1fr); }
   .turbine-view { max-height: 24rem; }
   .steps.across, .setup .steps.across { grid-template-columns: 1fr 1fr; }
-  .boost .why { grid-template-columns: minmax(0, 1fr); }
+  .boost .why, #superchargers :is(.boost-intro, .machine) .why.two { grid-template-columns: minmax(0, 1fr); }
   .boost.setup .why.four { grid-template-columns: 1fr 1fr; }
-  .rig { grid-template-columns: minmax(0, 1fr); }
+  .rig, .machine-body { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .duo, .trio { grid-template-columns: minmax(0, 1fr); }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .machine-3d canvas, .duo .machine-3d canvas { height: 17rem; }
+  .turn-bars > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  .steps.across, .setup .steps.across, .boost.setup .why.four, .verdict { grid-template-columns: minmax(0, 1fr); }
+  .steps.across, :is(.setup, .machine) .steps.across, .boost.setup .why.four, .verdict { grid-template-columns: minmax(0, 1fr); }
   .boost .revs input { flex-basis: 8rem; }
   .dash .revs input { flex-basis: 15rem; }
+  .floor-graph .wide-only { display: none; }
   .parcels { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .parcels figure { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; text-align: left; }
   .parcels svg { margin: 0; }
