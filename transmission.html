@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transmission | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+  <link rel="stylesheet" href="css/transmission.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Transmission</h1>
+    <a class="back" href="index.html">Back to the car</a>
+  </header>
+  <nav class="chapters" aria-label="Chapters">
+    <a href="#basics"><span>1</span>Basics</a>
+    <a href="#clutch"><span>2</span>Clutch</a>
+    <a href="#manual"><span>3</span>Manual</a>
+    <a href="#sequential"><span>4</span>Sequential</a>
+    <a href="#automatic"><span>5</span>Automatic</a>
+    <a href="#amt"><span>6</span>Automated manual</a>
+    <a href="#dual-clutch"><span>7</span>Dual-clutch</a>
+    <a href="#cvt"><span>8</span>CVT</a>
+  </nav>
+  <main>
+    <section class="chapter" id="basics" aria-labelledby="basics-title">
+      <div class="stage boost gearing">
+        <div class="intro"><h2 id="basics-title">What a transmission does</h2><p>A transmission trades speed for force, or force for speed. Two gears are enough to show how. The falling weight drives the first gear, and the second gear lifts the other weight.</p></div>
+        <div class="pair">
+          <svg class="pair-view" data-pair viewBox="30 20 460 560" role="group" aria-label="Two meshing gears seen from the front. Each has a drum with a rope, and a weight hangs on each rope."></svg>
+          <div class="pair-sums">
+            <div><h3>Work: force × distance</h3>
+              <p class="sum"><span class="is-one">F<sub>1</sub> × s<sub>1</sub></span> = 100 N × 1.00 m = <b>100 J</b></p>
+              <p class="sum"><span class="is-two">F<sub>2</sub> × s<sub>2</sub></span> = <span data-out="force2"></span> × <span data-out="way2"></span> = <b data-out="work2"></b></p></div>
+            <div><h3>Turning force and speed</h3>
+              <p class="sum"><span class="is-one">First gear</span>: 20 N·m at 60 rpm</p>
+              <p class="sum"><span class="is-two">Second gear</span>: <span data-out="turn2"></span> at <span data-out="speed2"></span></p></div>
+            <p>The two sides always come out the same. A bigger second gear lifts more weight, but not as high.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Second gear <input type="range" data-set="teeth" min="16" max="60" step="4" value="48"><output data-out="teeth"></output></label>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+        </div>
+        <div class="why"><div><h3>The teeth push equally</h3><p>Where the gears touch, each pushes the other with the same force. On the bigger gear, that force acts further from the middle. <b class="whole"><span class="is-two">r<sub>2</sub></span> is longer than <span class="is-one">r<sub>1</sub></span></b>, so the same push turns the shaft harder. It is like using a longer spanner.</p></div>
+          <div><h3>The bigger gear turns slower</h3><p>The first gear has 24 teeth. If the second has 48, the first must go round twice to turn the second once. The gear ratio is 48 ÷ 24 = 2, so the turning force doubles and the speed halves.</p></div>
+          <div><h3>Nothing is free</h3><p>A gear never adds energy. In real gears a little is even lost, because the teeth rub on each other and stir the oil. That is usually one or two percent for each pair.</p></div></div>
+      </div>
+
+      <div class="stage boost boost-intro">
+        <div class="intro"><h2>Why a car needs one</h2><p>An engine only works between about 800 and 6,000 rpm, and it pulls well only in part of that range. The wheels need everything from a standstill to motorway speed.</p></div>
+        <div class="why"><div><h3>Low gear: force</h3><p>A small gear drives a big one. The engine turns several times for each turn of the output, which multiplies its turning force. That gets a heavy car moving and up hills, but the engine soon runs out of speed.</p></div>
+          <div><h3>High gear: speed</h3><p>The two gears are close in size, or the big one drives the small one. The wheels turn fast while the engine stays calm and uses less fuel. There is little extra force, so a steep hill calls for a lower gear.</p></div>
+          <div><h3>Neutral and reverse</h3><p>An engine can't stand still without stalling, so there must be a way to disconnect it. And it only turns one way. Reverse needs a third gear in between, because every pair of meshing gears flips the direction.</p></div></div>
+        <p class="aside">The next chapters start with the clutch and then go through each type of transmission. The last one ends with a table that compares them all.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="clutch" aria-labelledby="clutch-title" hidden>
+      <div class="stage boost gearing" data-rig="pedal">
+        <div class="intro"><h2 id="clutch-title">What a clutch does</h2><p>A clutch connects the engine to the gearbox and lets go when you ask it to. You need that to stop without stalling, to change gear without force on the teeth, and to pull away smoothly. To pull away, it slips on purpose until the car has caught up with the engine.</p><p>This is the dry single-plate clutch found in almost every car with a clutch pedal, cut open. The steps show what moves, in order, when you press the pedal.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A dry clutch cut open, with its pedal, the two cylinders, the fluid pipe and the release fork. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <label class="revs hand">Clutch pedal <input type="range" data-hand="p" min="0" max="100" value="0"></label><p class="hint">Drag to press the pedal yourself. <button type="button" class="link" data-loop>Play the steps again</button></p>
+            <ol class="shift-steps" data-steps aria-label="What moves when the pedal is pressed"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Clutch disc</dt><dd data-out="disc"></dd></div><div><dt>Force on the disc</dt><dd data-out="clamp"></dd></div><div><dt>The clutch is</dt><dd data-out="grip"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.18 0.2" aria-pressed="true">Whole system</button><button type="button" class="chip" data-look="0.9 0.35" aria-pressed="false">Plates</button><button type="button" class="chip" data-look="2.3 0.25" aria-pressed="false">From the gearbox</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key hot"></i>Red parts are the ones each step is about.</span> The gaps are drawn wider than they are.</p>
+        <div class="why"><div><h3>A spring holds it closed</h3><p>The spring fingers are one dished steel disc with slots, called a diaphragm spring. With your foot off the pedal, it presses the plates together. The pedal doesn't close the clutch, it opens it.</p></div>
+          <div><h3>Your foot gets help</h3><p>The pedal is a lever, the slave cylinder is wider than the master, and the fork and the fingers are levers too. Together they turn a push of about 100 N into the few thousand newtons needed. In return, the pedal moves a long way and the plate only a millimetre or two.</p></div>
+          <div><h3>Other ways to pull it</h3><p>Older cars use a steel cable in place of the two cylinders. Many newer ones have a concentric slave cylinder: a ring around the shaft that pushes the bearing directly, without a fork.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="clutch-disc" data-rig="disc">
+        <div class="intro"><h2>Inside the clutch disc</h2><p>The disc does more than rub. It also softens the engine's pulses and the moment of grip.</p></div>
+        <div class="rig"><div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A clutch disc with friction linings, cushion springs, side plates, damper springs and a splined hub. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side plain"><p><b>Linings</b> of fibres, resin and a little metal are riveted to both sides. The grooves carry away heat and dust, and stop the disc from sticking.</p><p><b>Cushion springs</b> between the linings are slightly wavy. They flatten bit by bit, so the grip builds up gently.</p><p><b>Damper springs</b> are the only link between the outer part and the hub. They squash a little with every push of the engine, so gears don't rattle.</p><p><b>The splined hub</b> turns with the gearbox shaft but can slide along it. That lets the disc float free when the clutch opens.</p></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Push of the engine <input type="range" data-set="push" min="0" max="1" step="0.05" value="0.6"><output data-out="push"></output></label>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="0.8 0.3" aria-pressed="true">From the front</button><button type="button" class="chip" data-look="0.02 0.02" aria-pressed="false">Face on</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">Edge on</button></div>
+        </div>
+      </div>
+
+      <div class="stage boost gearing" id="multi-plate" data-rig="plates" data-kind="wet">
+        <div class="intro"><h2>Multi-plate clutch</h2><p>A clutch grips harder if it is bigger, pressed harder, or has more faces that rub. A multi-plate clutch does the last one. Every other plate turns with the engine, and the ones between them turn with the gearbox. The same spring presses on all of them at once.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A multi-plate clutch cut open, with rough and smooth plates in turn. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <label class="revs hand">Friction plates <input type="range" data-set="plates" min="1" max="8" step="1" value="4"><output data-out="plates"></output></label><div class="chips" role="group" aria-label="Kind of clutch"><button type="button" class="chip" data-choose="kind:wet" aria-pressed="true">Wet, in oil</button><button type="button" class="chip" data-choose="kind:dry" aria-pressed="false">Dry</button></div>
+            <ol class="shift-steps" data-steps aria-label="How the plates open and close"></ol>
+          </div>
+        </div>
+        <p class="big-sum"><span>M = n × µ × F × r</span> <span>= <i data-out="faces"></i> × <i data-out="rub"></i> × 3,000 N × 0.077 m</span> <span>= <b data-out="torque"></b></span></p>
+        <p class="aside">M is the most turning force it can pass on. n is the number of rubbing faces, two for each friction plate. µ says how well the faces grip, F is the force of the springs, and r is the middle radius of the plates.</p>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1 0.3" aria-pressed="true">Whole clutch</button><button type="button" class="chip" data-look="1.4 0.12" aria-pressed="false">Plates</button><button type="button" class="chip" data-look="2.4 0.3" aria-pressed="false">From behind</button></div>
+        </div>
+        <div class="why"><div><h3>Small but strong</h3><p>With eight plates, a clutch the size of a hand can hold more than a big single one. A small clutch is also light, so the engine speeds up and slows down quickly.</p></div>
+          <div><h3>Where it is used</h3><p>Motorcycles, racing cars, and most dual-clutch gearboxes. Inside an automatic, every clutch and brake is one of these, closed by oil pressure instead of springs.</p></div>
+          <div><h3>The price</h3><p>More parts, more cost, and more plates that must all let go. If they drag on each other, the gearbox creeps or is hard to put into gear.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Wet or dry</h2>
+        <div class="versus">
+          <section><h3>Dry clutch</h3><p class="lead">Runs in air.</p>
+            <h4>Advantages</h4><ul class="pros"><li>Grips well, so one plate is usually enough.</li><li>Wastes almost nothing when open, as there is no oil to drag through.</li><li>Simple, light and cheap.</li></ul>
+            <h4>Disadvantages</h4><ul class="cons"><li>Only air cools it, so long slipping overheats it.</li><li>The linings wear away and have to be replaced.</li><li>Can grab or judder, and oil on the plates ruins it.</li></ul></section>
+          <section><h3>Wet clutch</h3><p class="lead">Runs in oil that flows out from the hub.</p>
+            <h4>Advantages</h4><ul class="pros"><li>The oil carries the heat away, so it can slip for longer.</li><li>Smooth and quiet, with very little wear.</li><li>Handles high turning force when built with many plates.</li></ul>
+            <h4>Disadvantages</h4><ul class="cons"><li>Oil makes it slippery, so it needs more plates or more force.</li><li>The oil drags on the plates even when open, which costs some fuel.</li><li>Needs a pump, seals, and oil that suits the plates.</li></ul></section>
+        </div>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Dry, single-plate</th><th scope="col">Dry, multi-plate</th><th scope="col">Wet, multi-plate</th></tr></thead><tbody><tr><th scope="row">Grip, µ</th><td>About 0.25 to 0.35</td><td>About 0.25 to 0.35</td><td>About 0.07 to 0.15</td></tr>
+          <tr><th scope="row">Cooled by</th><td>Air and the heavy flywheel</td><td>Air</td><td>Flowing oil</td></tr>
+          <tr><th scope="row">Feel</th><td>Progressive</td><td>Sharp, almost on or off</td><td>Smooth</td></tr>
+          <tr><th scope="row">Lasts</th><td>Often 100,000 km or more, much less if slipped a lot</td><td>Short, rebuilt often</td><td>Often as long as the gearbox</td></tr>
+          <tr><th scope="row">Found in</th><td>Cars with a clutch pedal, automated manuals, some dual-clutch gearboxes</td><td>Racing cars</td><td>Motorcycles, automatics, most powerful dual-clutch gearboxes</td></tr></tbody></table></div>
+        <h2 class="later">When a clutch wears out</h2>
+        <div class="sums trio"><div><p class="sum">It slips</p><p>In a high gear at full throttle, the revs rise but the car doesn't go faster. The linings are thin or oily.</p></div><div><p class="sum">It drags</p><p>Gears grind or won't go in, even with the pedal down. The plate doesn't lift far enough, often because of air or a leak in the fluid.</p></div><div><p class="sum">It makes noise</p><p>A whirr or squeal that starts when you press the pedal usually comes from the release bearing.</p></div></div>
+        <p class="note"><b>Riding the clutch</b> means resting your foot on the pedal, or holding the car on a hill with the clutch half closed. The disc then slips all the time, gets very hot and can wear out in weeks. Use the brake to hold the car.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="manual" aria-labelledby="manual-title" hidden>
+      <div class="stage boost gearing" data-rig="manual">
+        <div class="intro"><h2 id="manual-title">Manual transmission (MT)</h2><p>You choose the gear and you work the clutch. This is a 5-speed for a rear-wheel-drive car. The engine turns the input shaft, which always drives the layshaft below it. Each gear on the layshaft drives a partner on the output shaft above.</p><p>The partners spin freely on the output shaft. A gear is selected by locking one of them to the shaft with a sliding collar. Pick a gear to see it happen.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A 5-speed manual gearbox with its clutch, shafts, gears, collars, forks and gear lever. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <div class="gate" role="group" aria-label="Choose a gear">
+              <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M35 25V125M100 25V125M165 25V125M35 75H165"/></svg>
+              <button type="button" data-pick="1" style="left:17.5%;top:16.7%" aria-label="Gear 1">1</button><button type="button" data-pick="3" style="left:50%;top:16.7%" aria-label="Gear 3">3</button><button type="button" data-pick="5" style="left:82.5%;top:16.7%" aria-label="Gear 5">5</button><button type="button" data-pick="2" style="left:17.5%;top:83.3%" aria-label="Gear 2">2</button><button type="button" data-pick="4" style="left:50%;top:83.3%" aria-label="Gear 4">4</button><button type="button" data-pick="R" style="left:82.5%;top:83.3%" aria-label="Reverse">R</button><button type="button" data-pick="N" style="left:50%;top:50%" aria-label="Neutral">N</button>
+              <span class="knob" data-knob aria-hidden="true"></span>
+            </div>
+            <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Input shaft</dt><dd data-out="input"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div><div><dt>Clutch</dt><dd data-out="clutch"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-tour aria-pressed="true">Run through all gears</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.05 0.24" aria-pressed="true">Whole gearbox</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="-1.2 0.25" aria-pressed="false">Other side</button><button type="button" class="chip" data-look="1.57 1.1" aria-pressed="false">From above</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key free"></i>Grey parts only turn along, or stand still.</span></p>
+        <div class="why"><div><h3>Always in mesh</h3><p>The gears never move apart or together. All pairs turn all the time, each at its own speed. Only the collars slide. That is why it is called a constant-mesh gearbox.</p></div>
+          <div><h3>4th is a straight line</h3><p>In 4th, the collar locks the output shaft directly to the input shaft. The layshaft still turns but carries nothing. This direct drive has a ratio of 1 and the least friction.</p></div>
+          <div><h3>Reverse has an extra gear</h3><p>An idler gear sits between the two reverse gears and flips the direction once more. Its teeth are cut straight, which is cheap and strong but noisy. That is the whine you hear when backing up.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="synchronizer" data-rig="synchro">
+        <div class="intro"><h2>The synchronizer, close up</h2><p>A gear and its shaft turn at different speeds before they are joined. Pushing the collar straight on would make the teeth crash. The synchronizer uses friction to match the speeds first.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A gear, a blocker ring, a hub and a sliding collar, cut open. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            
+            <ol class="shift-steps" data-steps aria-label="How a synchronizer works"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Gear</dt><dd data-out="wheel"></dd></div><div><dt>Shaft</dt><dd data-out="shaft"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="0.8"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.2 0.42" aria-pressed="true">Cut open</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="0.5 0.3" aria-pressed="false">From the hub</button></div>
+        </div>
+        <div class="why"><div><h3>Why you wait a moment</h3><p>The cone needs time to rub the speeds together. If you push the lever calmly, you can feel a slight resistance, and then the gear drops in. Forcing it only wears the ring.</p></div>
+          <div><h3>Why gears grind</h3><p>If the clutch isn't fully open, the engine keeps driving the gear, and the ring can't slow it down. A worn ring has the same effect. The noise is dog teeth hitting each other, not the big gears.</p></div>
+          <div><h3>Bigger gaps, bigger rings</h3><p>First and second have the largest jump in speed, so many gearboxes give them two or three cones instead of one. Reverse often has none, so stop before you select it.</p></div></div>
+      </div>
+
+      <div class="stage boost boost-intro">
+        <div class="intro"><h2>Inside the lever and your feet</h2><p>What drivers do, and what it does to the gears.</p></div>
+        <div class="why"><div><h3>Interlock</h3><p>Two gears locked at once would fight each other and jam the gearbox. Small pins between the selector rails stop that: when one rail moves, the pins hold the others in place.</p></div>
+          <div><h3>Rev matching</h3><p>When changing down, the engine must turn faster in the lower gear. A short press on the throttle with the clutch open brings it there. The clutch then closes without a jerk.</p></div>
+          <div><h3>Double-clutching</h3><p>Before synchronizers, drivers let the clutch out in neutral and used the throttle to speed the gears up, then pressed it again to put the gear in. It still works, and spares worn rings.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>Simple, light and cheap to build and repair.</li><li>Very little energy is lost on the way through.</li><li>Lasts long if it is treated well.</li><li>The driver decides, which many people enjoy.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>The pull stops during every change.</li><li>Hard work in traffic.</li><li>A mistake can cost a clutch, or over-rev the engine.</li><li>The slowest type to change gear.</li></ul></section></div>
+        <div class="table-box" tabindex="0"><table><thead><tr><th scope="col">Gear</th><th scope="col">Teeth</th><th scope="col">Sum</th><th scope="col">Ratio</th><th scope="col">At 2,400 rpm the output turns</th></tr></thead><tbody><tr><th scope="row">1st</th><td>15 and 39</td><td>32/22 × 39/15</td><td>3.78</td><td>630 rpm</td></tr>
+          <tr><th scope="row">2nd</th><td>22 and 32</td><td>32/22 × 32/22</td><td>2.12</td><td>1,130 rpm</td></tr>
+          <tr><th scope="row">3rd</th><td>28 and 26</td><td>32/22 × 26/28</td><td>1.35</td><td>1,780 rpm</td></tr>
+          <tr><th scope="row">4th</th><td>Direct</td><td>1</td><td>1.00</td><td>2,400 rpm</td></tr>
+          <tr><th scope="row">5th</th><td>35 and 19</td><td>32/22 × 19/35</td><td>0.79</td><td>3,040 rpm</td></tr>
+          <tr><th scope="row">Reverse</th><td>15, idler 18, 34</td><td>32/22 × 34/15</td><td>3.30</td><td>730 rpm</td></tr></tbody></table></div>
+        <p class="note">The first fraction, 32/22, is the pair that drives the layshaft. The differential gears the speed down once more before the wheels.</p><p class="note"><b>Found in</b> small and affordable cars, vans, lorries, and sports cars for people who like to shift. In a front-wheel-drive car the gearbox has only two main shafts and no direct gear, but the collars and synchronizers work the same.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="sequential" aria-labelledby="sequential-title" hidden>
+      <div class="stage boost gearing" data-rig="sequential">
+        <div class="intro"><h2 id="sequential-title">Sequential manual transmission</h2><p>Here the lever only goes up or down one gear at a time. Each pull turns a drum by one step. Grooves in the drum push the forks from side to side, so a single turning part does the work of the whole H-pattern.</p><p>It also has no synchronizers. Big square teeth, called dogs, catch each other directly.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A 6-speed sequential gearbox with a grooved shift drum above the gears. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <div class="lever"><button type="button" class="chip" data-shift="1">Gear up</button><p><b data-out="gear"></b></p><button type="button" class="chip" data-shift="-1">Gear down</button></div>
+            <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Input shaft</dt><dd data-out="input"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div><div><dt>Clutch</dt><dd data-out="clutch"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-tour aria-pressed="true">Run through all gears</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.05 0.24" aria-pressed="true">Whole gearbox</button><button type="button" class="chip" data-look="1.3 0.7" aria-pressed="false">Drum</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="-1.2 0.25" aria-pressed="false">Other side</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key free"></i>Grey parts only turn along, or stand still.</span></p>
+        <div class="why"><div><h3>The drum is the memory</h3><p>Each fork has a pin in its own groove. The groove is straight where that fork should rest and bent where it should move. The bends are placed one after another, so the gears can only come in order.</p></div>
+          <div><h3>Never two at once</h3><p>A groove brings one fork back to the middle before the next groove pushes its fork out. The drum makes it impossible to have two gears in together, so no interlock is needed.</p></div>
+          <div><h3>No skipping</h3><p>To get from 6th to 2nd, you go through 5th, 4th and 3rd. On a track that is no problem, as you brake through the gears anyway. In town it can be a nuisance.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="dog-rings" data-rig="dogs">
+        <div class="intro"><h2>Dog rings, close up</h2><p>Instead of many fine teeth, a dog ring has a few large ones with wide gaps. They fall into place in a few hundredths of a second.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A dog ring sliding between two gears with large square teeth. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            
+            <ol class="shift-steps" data-steps aria-label="How a dog ring changes gear"></ol>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="0.8"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.05 0.28" aria-pressed="true">Both gears</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="1.57 1.2" aria-pressed="false">From above</button></div>
+        </div>
+        <div class="why"><div><h3>Changing without the clutch</h3><p>Under load the dogs press together so hard that they can't slide. If the engine stops pushing for a moment, they come free. The computer cuts the spark or the fuel for that moment, and the driver keeps the throttle down.</p></div>
+          <div><h3>Changing down</h3><p>The lower gear needs a faster engine. A short blip of the throttle unloads the dogs and lifts the revs at the same time. Modern race cars do this by themselves.</p></div>
+          <div><h3>Why road cars don't use it</h3><p>The dogs clack at every change, the straight-cut gears whine, and gentle driving with half-hearted shifts chips the edges. Race teams check and replace them often.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>Very fast changes, with only a tiny gap in the pull.</li><li>You can't pick the wrong gear by mistake.</li><li>The lever moves the same short way each time, so your hand stays close to the wheel.</li><li>Strong for its size and weight.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>Gears can't be skipped.</li><li>Loud, and jerky at low speed.</li><li>Dogs wear and need regular checks.</li><li>Expensive in cars.</li></ul></section></div>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Motorcycle</th><th scope="col">Race car</th></tr></thead><tbody><tr><th scope="row">Moved by</th><td>The rider's left foot</td><td>A lever, or paddles and an air or electric actuator</td></tr>
+          <tr><th scope="row">Neutral</th><td>Between 1st and 2nd</td><td>Usually below 1st, as on the model</td></tr>
+          <tr><th scope="row">Reverse</th><td>Only on a few heavy bikes</td><td>Often required by the rules, with its own lock</td></tr>
+          <tr><th scope="row">Clutch</th><td>Wet, many small plates</td><td>Dry or wet, a few plates, only used to start and stop</td></tr>
+          <tr><th scope="row">Gears cut</th><td>Straight</td><td>Straight, or slightly slanted</td></tr></tbody></table></div>
+        <p class="note"><b>Found in</b> nearly every motorcycle, rally cars, touring cars and other racing cars. Some road cars have a “sequential mode” on an automatic. That only copies the lever, not the gearbox.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="automatic" aria-labelledby="automatic-title" hidden>
+      <div class="stage boost gearing" data-rig="converter">
+        <div class="intro"><h2 id="automatic-title">Torque converter automatic (AT)</h2><p>The classic automatic has no clutch pedal and no sliding collars. Oil connects it to the engine, planetary gear sets make the ratios, and clutches inside choose between them. It can change gear without ever letting go of the wheels.</p><p>It starts with the torque converter, which takes the place of the clutch. Think of two fans facing each other. Switch one on, and its wind turns the other. Here the wind is oil.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A torque converter cut open, with pump, turbine, stator, lock-up plate and moving oil. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            
+            <ol class="shift-steps" data-steps aria-label="How a torque converter works"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Pump, with the engine</dt><dd data-out="pump"></dd></div><div><dt>Turbine, to the gears</dt><dd data-out="turbine"></dd></div><div><dt>Turning force</dt><dd data-out="more"></dd></div><div><dt>Stator</dt><dd data-out="stator"></dd></div><div><dt>Lost as heat</dt><dd data-out="loss"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.15 0.24" aria-pressed="true">Cut open</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="2.2 0.3" aria-pressed="false">From the gearbox</button></div>
+        </div>
+        <h3 class="graph-name">The vanes, rolled out flat</h3>
+        <svg class="vanes" data-vanes viewBox="0 0 600 200" role="group" aria-label="Oil flowing from the pump through the turbine and the stator, seen from outside with the wheels rolled out flat"></svg>
+        <p class="aside colours"><span><i class="line-key carries"></i>Oil thrown by the pump</span> <span><i class="line-key turbine"></i>Oil in the turbine</span> <span><i class="line-key holds"></i>Oil turned round by the stator</span> The wheels turn upwards in this picture. At the start, the oil leaves the turbine downwards. The stator bends it up again before it returns to the pump.</p>
+        <div class="why"><div><h3>Why it adds force</h3><p>The stator turns the oil round, and the push it needs for that comes from the housing. The turbine gets that push on top of the engine's. At a standstill this makes about 1.5 to 2.5 times the engine's turning force.</p></div>
+          <div><h3>Why it wastes fuel</h3><p>Oil only pushes if the pump is faster than the turbine. That slip turns into heat, so an automatic needs an oil cooler. The extra force fades out when the turbine reaches about 90 % of the pump's speed.</p></div>
+          <div><h3>Why modern ones lock up</h3><p>The lock-up plate removes the slip as soon as the car is rolling well. Old automatics lacked it or used it only in top gear. That is one reason why they used so much more fuel.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="planetary" data-rig="planets">
+        <div class="intro"><h2>One planetary gear set</h2><p>A planetary set has a sun gear in the middle, planets around it in a carrier, and a ring gear outside. All of them turn around the same line. Drive one part, hold another still, and the third gives the output. Holding a different part changes the ratio without moving a single gear.</p></div>
+        <div class="rig"><div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A planetary gear set with a sun gear, three planet gears in a carrier and a ring gear. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side"><div class="chips stack" role="group" aria-label="What is held still"><button type="button" class="chip" data-choose="hold:ring" aria-pressed="true">Hold the ring</button><button type="button" class="chip" data-choose="hold:sun" aria-pressed="false">Hold the sun</button><button type="button" class="chip" data-choose="hold:carrier" aria-pressed="false">Hold the carrier</button><button type="button" class="chip" data-choose="hold:none" aria-pressed="false">Lock two together</button></div>
+            <dl class="states"><div><dt>Sun gear</dt><dd data-out="sun"></dd></div><div><dt>Ring gear</dt><dd data-out="ring"></dd></div><div><dt>Planet carrier</dt><dd data-out="carrier"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div></dl>
+            <div class="told"><p data-for="ring">The sun drives, and the planets roll round inside the still ring. They take the carrier with them, slowly and with a lot of force. A low gear.</p><p data-for="sun">The ring drives, and the planets roll round the still sun. The carrier turns only a little slower than the ring. A middle gear.</p><p data-for="carrier">The planets can only spin on the spot. They pass the motion on to the ring, but the other way round. That is reverse.</p><p data-for="none">Sun and ring are driven at the same speed. The planets can't roll, so the whole set turns as one block. Direct drive.</p></div></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="0.55 0.28" aria-pressed="true">From the front</button><button type="button" class="chip" data-look="0.02 0.02" aria-pressed="false">Face on</button><button type="button" class="chip" data-look="2.6 0.3" aria-pressed="false">From behind</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow is driven.</span> <span><i class="line-key holds"></i>Blue is held still.</span> <span><i class="line-key out"></i>Orange is the output.</span></p>
+      </div>
+
+      <div class="stage boost gearing" id="six-speed" data-rig="automatic">
+        <div class="intro"><h2>A complete 6-speed</h2><p>Two planetary sets are enough for six gears and reverse. The first always slows the engine's speed down. The second is a double set with two suns, and it can be fed with that slower speed, with the engine's own speed, or with both.</p><p>Three clutches (A, B, E) join parts together, and two brakes (C, D) hold parts still. Every gear needs exactly two of the five. To change gear, one opens and another closes. The tooth counts here give the ratios of a widely used 6-speed, the ZF 6HP.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A 6-speed planetary transmission cut open, with two planetary gear sets, three clutches and two brakes. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <div class="chips" role="group" aria-label="Selector lever"><button type="button" class="chip" data-pick="P" aria-label="Park">P</button><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="D" aria-label="Drive">D</button></div>
+            <div class="chips" role="group" aria-label="Choose a gear"><button type="button" class="chip" data-pick="1" aria-label="Gear 1">1</button><button type="button" class="chip" data-pick="2" aria-label="Gear 2">2</button><button type="button" class="chip" data-pick="3" aria-label="Gear 3">3</button><button type="button" class="chip" data-pick="4" aria-label="Gear 4">4</button><button type="button" class="chip" data-pick="5" aria-label="Gear 5">5</button><button type="button" class="chip" data-pick="6" aria-label="Gear 6">6</button></div>
+            <div class="lamps" role="img" aria-label="Which clutches and brakes are closed"><span data-lamp="A">A</span><span data-lamp="B">B</span><span data-lamp="C">C</span><span data-lamp="D">D</span><span data-lamp="E">E</span></div>
+            <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Input shaft</dt><dd data-out="input"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-tour aria-pressed="true">Run through all gears</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.1 0.24" aria-pressed="true">Cut open</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="2.3 0.3" aria-pressed="false">From behind</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key holds"></i>Blue parts are held still.</span> <span><i class="line-key free"></i>Grey parts only turn along, or stand still.</span></p>
+        <h3 class="graph-name">Pull at the wheels over the last seconds</h3>
+        <svg class="graph pull" data-chart="pull" viewBox="0 0 900 102" role="img" aria-label="Line showing how hard the wheels are pulled during the gear changes"></svg>
+        <div class="why"><div><h3>Oil does the work</h3><p>A pump driven by the converter puts the oil under pressure. Small electric valves in the valve body send it to a piston in each clutch. When the pressure drops, springs push the piston back.</p></div>
+          <div><h3>A computer decides</h3><p>It looks at road speed, throttle, engine load and oil temperature. Old automatics did all of this with springs, oil channels and a spinning governor, without any electronics.</p></div>
+          <div><h3>Creep and Park</h3><p>In D the converter always pulls a little, so the car creeps when you lift off the brake. Park locks the output shaft with a small steel pawl. On a slope, set the handbrake first, so the car doesn't hang on that one tooth.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Which clutch and brake is on in each gear</h2>
+        <div class="table-box" tabindex="0"><table class="closed"><thead><tr><th scope="col">Gear</th><th scope="col">Clutch A</th><th scope="col">Clutch B</th><th scope="col">Clutch E</th><th scope="col">Brake C</th><th scope="col">Brake D</th><th scope="col">Ratio</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="on">On</span></td><td></td><td></td><td></td><td><span class="on">On</span></td><td>4.17</td></tr><tr><th scope="row">2</th><td><span class="on">On</span></td><td></td><td></td><td><span class="on">On</span></td><td></td><td>2.34</td></tr><tr><th scope="row">3</th><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td></td><td></td><td>1.52</td></tr><tr><th scope="row">4</th><td><span class="on">On</span></td><td></td><td><span class="on">On</span></td><td></td><td></td><td>1.14</td></tr><tr><th scope="row">5</th><td></td><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td></td><td>0.87</td></tr><tr><th scope="row">6</th><td></td><td></td><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td>0.69</td></tr><tr><th scope="row">Reverse</th><td></td><td><span class="on">On</span></td><td></td><td></td><td><span class="on">On</span></td><td>3.40</td></tr></tbody></table></div>
+        <p class="note">Going up or down one gear always changes just one of the two, which is what makes the change so smooth.</p>
+        <h2 class="later">Advantages and disadvantages</h2>
+        <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>Very smooth, as the pull never stops.</li><li>The converter adds force when pulling away and can't wear out like a clutch.</li><li>Handles high power and heavy loads.</li><li>Easy in traffic and on hills.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>Heavy, complex and costly to repair.</li><li>Slip and the oil pump cost some fuel.</li><li>Needs clean oil at the right temperature.</li><li>Older ones shift slowly.</li></ul></section></div>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Older automatic</th><th scope="col">Modern automatic</th></tr></thead><tbody><tr><th scope="row">Gears</th><td>3 or 4</td><td>6 to 10</td></tr>
+          <tr><th scope="row">Lock-up</th><td>None, or only in top gear</td><td>In almost every gear, soon after pulling away</td></tr>
+          <tr><th scope="row">Controlled by</th><td>Oil pressure and springs</td><td>A computer and electric valves</td></tr>
+          <tr><th scope="row">Fuel use</th><td>Clearly more than a manual</td><td>About the same as a manual</td></tr></tbody></table></div>
+        <p class="note"><b>Found in</b> most large cars, SUVs, pickups, and cars made for comfort.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="amt" aria-labelledby="amt-title" hidden>
+      <div class="stage boost gearing" data-rig="amt">
+        <div class="intro"><h2 id="amt-title">Automated manual transmission (AMT)</h2><p>This is the manual gearbox from chapter 3, with the same shafts, gears, collars and synchronizers. The pedal and the lever are gone. A computer moves the clutch and the forks instead, with small pistons pushed by oil, or with electric motors.</p><p>You can let it choose, or ask for a gear yourself. Watch the line below the model at each change.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="The 5-speed manual gearbox with actuators in place of the pedal and the gear lever. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <div class="lever"><button type="button" class="chip" data-shift="1">Gear up +</button><p><b data-out="gear"></b></p><button type="button" class="chip" data-shift="-1">Gear down −</button></div><div class="chips" role="group" aria-label="Choose a gear"><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="1" aria-label="Gear 1">1</button><button type="button" class="chip" data-pick="2" aria-label="Gear 2">2</button><button type="button" class="chip" data-pick="3" aria-label="Gear 3">3</button><button type="button" class="chip" data-pick="4" aria-label="Gear 4">4</button><button type="button" class="chip" data-pick="5" aria-label="Gear 5">5</button></div>
+            <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Input shaft</dt><dd data-out="input"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div><div><dt>Clutch</dt><dd data-out="clutch"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-tour aria-pressed="true">Run through all gears</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.05 0.24" aria-pressed="true">Whole gearbox</button><button type="button" class="chip" data-look="2 0.45" aria-pressed="false">Actuators</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="1.57 1.1" aria-pressed="false">From above</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key free"></i>Grey parts only turn along, or stand still.</span></p>
+        <h3 class="graph-name">Pull at the wheels over the last seconds</h3>
+        <svg class="graph pull" data-chart="pull" viewBox="0 0 900 102" role="img" aria-label="Line showing how hard the wheels are pulled during the gear changes"></svg>
+        <div class="why"><div><h3>The gap you can feel</h3><p>With only one clutch, the engine has to be cut off for every change. The pull drops to nothing, and heads nod forward. It takes a computer about as long as a good driver, but you didn't expect it.</p></div>
+          <div><h3>How to make it smoother</h3><p>Lift the throttle a little when you feel a change coming, as you would with a manual. Changing by hand with the + and − helps too, because you know when it happens.</p></div>
+          <div><h3>It is still a clutch</h3><p>It wears like any other. Many of these cars creep slowly, and creeping means slipping. On a hill, hold the car with the brake and not with the throttle.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>The cheapest way to drive without a clutch pedal.</li><li>As light as a manual, and just as little energy is lost.</li><li>Can use slightly less fuel than a manual, because it never picks a poor gear.</li><li>The gearbox itself can be repaired like a manual.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>A clear gap in the pull at each change.</li><li>Jerky in slow traffic and when parking.</li><li>Can roll back on hills if it has no hill-hold.</li><li>The actuators and their sensors are extra parts that can fail.</li></ul></section></div>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Manual</th><th scope="col">Automated manual</th></tr></thead><tbody><tr><th scope="row">Clutch</th><td>Your left foot</td><td>Actuator, told by a computer</td></tr>
+          <tr><th scope="row">Gear lever</th><td>Moves the forks</td><td>Only sends a signal</td></tr>
+          <tr><th scope="row">Gears and synchronizers</th><td>The same</td><td>The same</td></tr>
+          <tr><th scope="row">Changes at the right moment</th><td>If the driver does</td><td>Yes, but it can't see the road ahead</td></tr>
+          <tr><th scope="row">Pedals</th><td>3</td><td>2</td></tr></tbody></table></div>
+        <p class="note"><b>Found in</b> small, affordable cars, especially in India, where Maruti Suzuki has sold it as Auto Gear Shift since 2014. Also in many lorries, and in some sports cars from before dual-clutch gearboxes took over.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="dual-clutch" aria-labelledby="dual-clutch-title" hidden>
+      <div class="stage boost gearing" data-rig="dct">
+        <div class="intro"><h2 id="dual-clutch-title">Dual-clutch transmission (DCT)</h2><p>This is two manual gearboxes in one case. One clutch drives gears 1, 3, 5 and 7. The other drives 2, 4, 6 and reverse. While one half pulls the car, the other half already has the next gear locked in and waiting.</p><p>To change gear, one clutch opens while the other closes. Nothing else has to move at that moment, so there is no gap.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A 7-speed dual-clutch gearbox with one clutch inside the other and one input shaft inside the other. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <div class="lever"><button type="button" class="chip" data-shift="1">Gear up +</button><p><b data-out="gear"></b></p><button type="button" class="chip" data-shift="-1">Gear down −</button></div><div class="chips" role="group" aria-label="Choose a gear"><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="1" aria-label="Gear 1">1</button><button type="button" class="chip" data-pick="2" aria-label="Gear 2">2</button><button type="button" class="chip" data-pick="3" aria-label="Gear 3">3</button><button type="button" class="chip" data-pick="4" aria-label="Gear 4">4</button><button type="button" class="chip" data-pick="5" aria-label="Gear 5">5</button><button type="button" class="chip" data-pick="6" aria-label="Gear 6">6</button><button type="button" class="chip" data-pick="7" aria-label="Gear 7">7</button></div>
+            <dl class="meters"><div><dt>Clutch 1, odd gears</dt><dd><i data-meter="k1"></i></dd></div><div><dt>Clutch 2, even gears</dt><dd><i data-meter="k2"></i></dd></div></dl>
+            <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Inner shaft, odd</dt><dd data-out="input"></dd></div><div><dt>Hollow shaft, even</dt><dd data-out="input2"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div><div><dt>Waiting</dt><dd data-out="next"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="chip" data-tour aria-pressed="true">Run through all gears</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.05 0.24" aria-pressed="true">Whole gearbox</button><button type="button" class="chip" data-look="0.7 0.3" aria-pressed="false">Clutches</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="1.57 1.1" aria-pressed="false">From above</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key holds"></i>A light blue collar is locked and waiting.</span> <span><i class="line-key free"></i>Grey parts only turn along.</span></p>
+        <h3 class="graph-name">Pull at the wheels over the last seconds</h3>
+        <svg class="graph pull" data-chart="pull" viewBox="0 0 900 102" role="img" aria-label="Line showing how hard the wheels are pulled during the gear changes"></svg>
+        <div class="why"><div><h3>One shaft inside the other</h3><p>The odd gears sit on a thin shaft that runs through the middle of a hollow one. The even gears are on the hollow shaft. The two can turn at different speeds, each with its own clutch.</p></div>
+          <div><h3>Guessing the next gear</h3><p>The computer looks at throttle, brake and speed to guess whether you will go up or down. If it guessed wrong, it first has to swap the waiting gear, and you notice a short delay. Try going up twice and then down.</p></div>
+          <div><h3>Skipping gears</h3><p>From 6th to 3rd is easy, as they are on different shafts. From 5th to 3rd is not, as both need clutch 1. The gearbox goes through 4th for a moment, so the pull still doesn't stop.</p></div></div>
+      </div>
+
+      <div class="stage boost boost-intro">
+        <div class="intro"><h2>Wet or dry clutches</h2><p>Both kinds from chapter 2 are used here.</p></div>
+        <div class="why"><div><h3>Wet</h3><p>The two sets of plates run in oil, one inside the other as on the model. They can slip for longer and handle strong engines, but the pump and the drag cost some energy.</p></div>
+          <div><h3>Dry</h3><p>Two single plates sit one behind the other, without a pump for cooling. That saves fuel and suits small engines. One well-known 7-speed of this kind is limited to 250 N·m.</p></div>
+          <div><h3>Pulling away</h3><p>There is no torque converter, so a clutch has to slip every time the car starts moving. Long queues and creeping uphill heat it up. If it gets too hot, the car warns you to stop.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>Changes in a fraction of a second without a gap in the pull.</li><li>Wastes little energy, as the gears are those of a manual.</li><li>Comfortable as an automatic, or quick with the paddles.</li><li>Can start hard and evenly with launch control.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>Can be hesitant or jerky when parking and creeping.</li><li>Two clutches and many actuators make repairs expensive.</li><li>Heavier than a manual.</li><li>Slower when the wrong gear was waiting.</li></ul></section></div>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Dual-clutch</th><th scope="col">Torque converter automatic</th><th scope="col">Automated manual</th></tr></thead><tbody><tr><th scope="row">Pulls away with</th><td>A slipping clutch</td><td>Oil</td><td>A slipping clutch</td></tr>
+          <tr><th scope="row">Gap in the pull</th><td>None</td><td>None</td><td>Yes</td></tr>
+          <tr><th scope="row">Gears</th><td>Pairs on two shafts</td><td>Planetary sets</td><td>Pairs on a layshaft</td></tr>
+          <tr><th scope="row">Best at</th><td>Fast driving</td><td>Comfort and towing</td><td>Low cost</td></tr></tbody></table></div>
+        <p class="note"><b>Found in</b> many hot hatches, sports cars and family cars. Porsche raced with one in the 1980s. The first modern one in a series car came in the Volkswagen Golf R32 in 2003.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="cvt" aria-labelledby="cvt-title" hidden>
+      <div class="stage boost gearing" data-rig="cvt">
+        <div class="intro"><h2 id="cvt-title">Continuously variable transmission (CVT)</h2><p>A CVT has no steps between gears. A belt runs between two pulleys, and each pulley is made of two cones. When the cones move together, the belt is squeezed outwards and rides on a bigger circle. When they move apart, it sinks in.</p><p>One pulley always opens as the other closes, because the belt can't get longer. The ratio slides from low to high without a single change of gear.</p></div>
+        <div class="rig">
+          <div class="machine-3d"><canvas tabindex="0" role="img" aria-label="A CVT with two cone pulleys, a steel push belt and a planetary gear set for forward and reverse. Drag it, or use the arrow keys, to see it from another side."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+          <div class="rig-side">
+            <div class="chips" role="group" aria-label="Selector lever"><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="D" aria-label="Drive">D</button></div>
+            <label class="revs hand">Ratio <input type="range" data-set="goal" min="0" max="1" step="0.01" value="0.1"><output data-out="ratio"></output></label>
+            <div class="chips" role="group" aria-label="How it drives"><button type="button" class="chip" data-choose="mode:hand" aria-pressed="false">By hand</button><button type="button" class="chip" data-choose="mode:smooth" aria-pressed="true">Smooth</button><button type="button" class="chip" data-choose="mode:steps" aria-pressed="false">Pretend gears</button></div>
+            <ol class="shift-steps" data-steps aria-label="Steps when choosing a direction"></ol>
+          </div>
+        </div>
+        <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Belt radius, first pulley</dt><dd data-out="r1"></dd></div><div><dt>Belt radius, second pulley</dt><dd data-out="r2"></dd></div></dl>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="2" step="0.1" value="1"></label>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="2.65 0.32" aria-pressed="true">Belt</button><button type="button" class="chip" data-look="3.13 0.05" aria-pressed="false">Face on</button><button type="button" class="chip" data-look="2.2 0.8" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.62 0.3" aria-pressed="false">Forward and reverse</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key holds"></i>Blue parts are held still.</span> The cones nearest to you are see-through in the first views. A real belt has several hundred thinner elements.</p>
+        <h3 class="graph-name">Engine speed while the car speeds up</h3>
+        <svg class="graph revs-line" data-revs viewBox="0 0 720 200" role="img" aria-label="Engine speed against road speed. Smooth stays level, pretend gears go up and down like a saw."></svg>
+        <p class="aside colours"><span><i class="line-key carries"></i>Smooth</span> <span><i class="line-key blue"></i>Pretend gears</span> From left to right, the car goes faster.</p>
+        <div class="why"><div><h3>A belt that pushes</h3><p>The belt is not rubber. It is hundreds of thin steel plates, threaded on two packs of thin steel rings. The first pulley shoves the plates into the second one like a row of blocks. The rings only hold them together. Look for the yellow side of the belt.</p></div>
+          <div><h3>Held by oil pressure</h3><p>The belt has no teeth. It is gripped only by the cones, so oil has to press them together very hard. Too little pressure and the belt slips and scores the cones. Too much, and the pump wastes energy.</p></div>
+          <div><h3>The engine picks its speed</h3><p>Without steps, the engine can stay where it is strongest or uses the least fuel, while the car speeds up. That is efficient, but the sound doesn't match what you feel. Pretend gears bring back the steps people are used to.</p></div></div>
+        <div class="why"><div><h3>Forward and reverse</h3><p>The pulleys can't change direction. A planetary set in front of them does. For forward, a clutch locks it into one block. For reverse, a brake holds its ring, and pairs of planets turn the output the other way.</p></div>
+          <div><h3>Pulling away</h3><p>Most CVTs start with a torque converter. Some use a slipping clutch, and a few add a real first gear, so the belt is spared the hardest push.</p></div>
+          <div><h3>Not the same as an e-CVT</h3><p>Many hybrids are said to have an e-CVT. It has no belt or cones. A planetary set mixes the turning of the engine and two electric motors, and the ratio changes with the motors' speed. It is simpler and very durable.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>Perfectly smooth, as there are no changes.</li><li>Keeps the engine at its best speed, which saves fuel in town.</li><li>Compact, with few gears.</li><li>Always in the right ratio on hills.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>The engine can drone at one speed under full throttle.</li><li>Squeezing the belt costs energy, mostly at high speed.</li><li>The belt limits the turning force it can take.</li><li>Needs its own oil, changed on time. A slipped belt usually means a new gearbox.</li></ul></section></div>
+        <h2 class="later" id="compare">All types side by side</h2>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Manual</th><th scope="col">Sequential</th><th scope="col">Automatic</th><th scope="col">Automated manual</th><th scope="col">Dual-clutch</th><th scope="col">CVT</th></tr></thead><tbody><tr><th scope="row">Clutch</th><td>One, by foot</td><td>One, only to start and stop</td><td>Torque converter, with clutches inside</td><td>One, by actuator</td><td>Two, by actuator</td><td>Torque converter or clutch</td></tr>
+          <tr><th scope="row">Gears change by</th><td>Collar and synchronizer</td><td>Drum and dog rings</td><td>Clutches and brakes on planetary sets</td><td>Collar and synchronizer</td><td>Swapping clutches</td><td>Sliding cones</td></tr>
+          <tr><th scope="row">Steps</th><td>5 to 7</td><td>5 to 7</td><td>6 to 10</td><td>5 or 6</td><td>6 to 8</td><td>None</td></tr>
+          <tr><th scope="row">Gap in the pull</th><td>Long</td><td>Tiny</td><td>None</td><td>Long</td><td>None</td><td>None</td></tr>
+          <tr><th scope="row">Energy lost</th><td>Very little</td><td>Very little</td><td>More</td><td>Very little</td><td>Little</td><td>More</td></tr>
+          <tr><th scope="row">Pedals</th><td>3</td><td>2 or 3</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><th scope="row">Cost</th><td>Lowest</td><td>High</td><td>High</td><td>Low</td><td>High</td><td>Medium</td></tr>
+          <tr><th scope="row">At its best in</th><td>Simple and fun cars</td><td>Racing and motorcycles</td><td>Large and comfortable cars</td><td>Cheap cars in traffic</td><td>Fast cars</td><td>Small cars in town</td></tr></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <script src="js/solid.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/gear-kit.js"></script>
+  <script src="js/gear-view.js"></script>
+  <script src="js/gearboxes.js"></script>
+  <script src="js/clutches.js"></script>
+  <script src="js/automatics.js"></script>
+  <script src="js/transmission-drawings.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/cursor-tag.js"></script>
+</body>
+</html>

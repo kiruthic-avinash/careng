@@ -1,0 +1,136 @@
+/* The transmission page. Shared layout is in engine.css. */
+.gearing { --one: var(--paint-light); --two: #7cc4f2; }
+.gearing .intro p + p { margin-top: 0.75rem; }
+.gearing .why { gap: 1.75rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 2.25rem; }
+.gearing .why h3, .boost-intro .why h3 { margin-bottom: 0.4rem; font-size: 1.2rem; }
+.gearing .aside { margin-top: 1rem; }
+.is-one { color: var(--one, var(--paint-light)); }
+.is-two { color: var(--two, #7cc4f2); }
+
+.gearing input[type="range"] { accent-color: var(--paint); }
+
+/* ---------- Model on the left, controls and steps on the right ---------- */
+.rig { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(17rem, 1fr); gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.25rem; }
+.rig .machine-3d canvas { height: 33rem; }
+.rig-side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; height: 33rem; }
+.rig-side.plain { justify-content: center; }
+.rig-side.plain p { margin: 0; line-height: 1.5; text-wrap: pretty; }
+.rig-side .chips { flex: none; }
+.rig-side .chips .chip { min-width: 2.9rem; padding: 0.6rem 0.75rem; text-align: center; }
+.rig-side .chips.stack { display: grid; grid-template-columns: 1fr 1fr; }
+.rig-side .states { max-width: none; }
+.hand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font-weight: 600; }
+.boost .hand input { flex: 1 1 8rem; }
+.hint { margin: -0.4rem 0 0; font-size: 0.95rem; }
+.link { padding: 0; border: 0; background: none; color: var(--paint-light); font: inherit; text-decoration: underline; cursor: pointer; }
+.link:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+
+/* ---------- Steps: only the one that is playing shows its text ---------- */
+.shift-steps { position: relative; flex: 1 1 0; min-height: 13rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; counter-reset: step; scrollbar-width: thin; scrollbar-color: #5f818c transparent; }
+.shift-steps li + li { margin-top: 0.3rem; }
+.shift-steps button { position: relative; display: block; width: 100%; padding: 0.5rem 0.75rem 0.5rem 2.5rem; border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.shift-steps button::before { content: counter(step); counter-increment: step; position: absolute; left: 0.75rem; top: 0.5rem; width: 1.2rem; color: #9fbcc4; font-weight: 700; }
+.shift-steps strong { display: block; }
+.shift-steps span { display: none; margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.45; text-wrap: pretty; }
+.shift-steps button:hover strong { color: var(--paint-light); }
+.shift-steps button[aria-current] { background: var(--ink); }
+.shift-steps button[aria-current] :is(strong), .shift-steps button[aria-current]::before { color: var(--paint-light); }
+.shift-steps button[aria-current] span { display: block; }
+.shift-steps button:focus-visible { outline: 3px solid var(--lens); outline-offset: -3px; }
+
+/* ---------- Ways to pick a gear ---------- */
+.gate { position: relative; flex: none; width: 13.5rem; aspect-ratio: 200 / 150; border-radius: 14px; background: var(--ink); }
+.gate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gate path { fill: none; stroke: #48666f; stroke-width: 10; stroke-linecap: round; }
+.gate button { position: absolute; z-index: 1; width: 2.7rem; height: 2.7rem; border: 0; border-radius: 50%; background: #2c4c57; color: var(--pale); font: inherit; font-size: 1.15rem; font-weight: 700; translate: -50% -50%; cursor: pointer; }
+.gate button:hover { color: var(--paint-light); }
+.gate button[aria-pressed="true"] { background: var(--paint); color: var(--ink); }
+.gate button:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+.gate .knob { position: absolute; z-index: 2; left: 33.75%; top: 33.35%; width: 32.5%; height: 33.3%; pointer-events: none; }
+.gate .knob::before { content: ""; position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 3.2rem; border: 4px solid var(--lens); border-radius: 50%; translate: -50% -50%; }
+.lever { display: flex; align-items: center; gap: 1rem; flex: none; }
+.lever p { min-width: 4.6rem; margin: 0; text-align: center; }
+.lever b { color: var(--paint-light); font-size: 1.4rem; }
+.chip.is-waiting:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 3px #6fb3d3; }
+.lamps { display: flex; gap: 0.5rem; flex: none; }
+.lamps span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 3px solid #48666f; border-radius: 50%; color: #9fbcc4; font-weight: 700; }
+.lamps .is-on { border-color: var(--paint); background: var(--paint); color: var(--ink); }
+.meters { display: grid; gap: 0.5rem; flex: none; margin: 0; font-size: 0.95rem; }
+.meters div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.meters dd { height: 0.8rem; margin: 0; overflow: hidden; border-radius: 0.4rem; background: var(--ink); }
+.meters i { display: block; height: 100%; background: var(--paint); }
+
+/* ---------- Values in a row ---------- */
+.states.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem 1.5rem; max-width: none; margin-top: 1.25rem; }
+.states.strip div { display: block; padding: 0.4rem 0; border-top: 1.5px solid #4a6b76; border-bottom: 0; }
+.states.strip dt { font-size: 0.95rem; font-weight: 400; }
+.states.strip dd { min-height: 1.6em; font-size: 1.15rem; font-weight: 700; text-align: left; }
+.gearing .controls { margin-top: 1.25rem; }
+
+/* ---------- What the colours mean ---------- */
+.colours span { margin-right: 1.25rem; white-space: nowrap; }
+.line-key.carries { color: var(--paint); }
+.line-key.holds { color: #7cc4f2; }
+.line-key.blue { color: #7cc4f2; }
+.line-key.free { color: #b4c2c6; }
+.line-key.hot { color: #e0523a; }
+.line-key.out { color: #e07a3c; }
+.line-key.turbine { color: #ff9a5c; }
+
+/* ---------- Two gears ---------- */
+.pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1rem; }
+.pair-view { display: block; width: 100%; height: 34rem; }
+.gear-one { fill: var(--paint); }
+.gear-two { fill: #6fb3d3; }
+.pair-view .rope { fill: none; stroke: var(--pale); stroke-width: 3; }
+.pair-view .hook { fill: none; stroke: var(--alloy-shade); stroke-width: 7; }
+.pair-view .drum-mark { fill: none; stroke: var(--alloy-shade); stroke-width: 4; stroke-linecap: round; }
+.pair-view .radius { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.pair-view .way { fill: none; stroke: currentColor; stroke-width: 3; }
+.pair-view text { fill: var(--ink); font-size: 23px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.pair-view text[class] { fill: currentColor; }
+.pair-view text[class=""] { fill: var(--ink); }
+.pair-view .sub { font-size: 15px; }
+.sum sub, .why sub { font-size: 0.65em; line-height: 0; }
+.pair-sums { display: grid; gap: 1.5rem; }
+.pair-sums h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
+.pair-sums p { margin: 0; line-height: 1.5; }
+.pair-sums .sum { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Single drawings ---------- */
+.gearing .big-sum { margin: 1.5rem 0 0; }
+.gearing .big-sum i { font-style: normal; }
+.gearing .big-sum b { color: var(--paint-light); }
+.told { min-height: 7.6rem; }
+.told p { display: none; margin: 0; line-height: 1.5; text-wrap: pretty; }
+.stage[data-hold="ring"] [data-for="ring"], .stage[data-hold="sun"] [data-for="sun"], .stage[data-hold="carrier"] [data-for="carrier"], .stage[data-hold="none"] [data-for="none"] { display: block; }
+.gearing .graph { cursor: default; margin-top: 0.5rem; }
+.gearing .graph-name { margin-top: 2rem; }
+.vanes { display: block; width: 100%; max-width: 60rem; margin-top: 0.75rem; border-radius: 9px; background: var(--ink); }
+.vane path { fill: none; stroke-width: 7; stroke-linejoin: round; }
+.vane.pump { stroke: var(--paint-shade); }
+.vane.turbine { stroke: var(--alloy); }
+.vane.stator { stroke: #3f8fc0; }
+.vane-back { fill: #1f3d47; }
+.graph.revs-line { max-width: 60rem; }
+.graph.revs-line .curve.is-faint { opacity: 0.45; }
+.graph.revs-line .turbo.is-faint { stroke: var(--paint-light); }
+.graph.revs-line .blower.is-faint { stroke: #7cc4f2; }
+.closed td, .closed thead th:not(:first-child) { text-align: center; }
+.closed .on { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 1rem; background: var(--paint); color: var(--ink); font-weight: 700; }
+
+@media (max-width: 62rem) {
+  .rig, .pair { grid-template-columns: minmax(0, 1fr); }
+  .rig .machine-3d canvas { height: 25rem; }
+  .pair-view { height: 28rem; }
+  .rig-side { height: auto; }
+  .shift-steps { flex: none; height: 21rem; }
+}
+@media (max-width: 40rem) {
+  .rig .machine-3d canvas { height: 19rem; }
+  .pair-view { height: 25rem; }
+  .gate { align-self: center; }
+  .states.strip { grid-template-columns: 1fr 1fr; }
+  .colours span { white-space: normal; }
+  .meters div { grid-template-columns: 1fr; gap: 0.25rem; }
+}

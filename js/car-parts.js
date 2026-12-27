@@ -270,7 +270,7 @@ const CAR_PARTS = [
     fails: "When it is worn, the back of the car keeps bouncing after a bump." },
 
   // ---- Drive, fuel, exhaust
-  { id: "transmission", name: "Transmission", group: "drive", count: 1,
+  { id: "transmission", name: "Transmission", group: "drive", count: 1, page: "transmission.html",
     what: "Changes the gearing between the engine and the wheels: strong pull when starting off, low engine speed when cruising. It is bolted to the back of the engine and passes the turning force on to the drive shaft.",
     fails: "Worn parts slip, jerk or grind when changing gear." },
   { id: "drive-shaft", name: "Drive shaft", group: "drive", count: 1,
