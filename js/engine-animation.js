@@ -1918,6 +1918,9 @@
   // Drawings of the forced induction page, only loaded there
   const extra = typeof boostDrawings === "function"
     ? boostDrawings({ rad, clamp, span, mix, along, finder, put, makeDots, placeDot, whenSeen, COLOR }) : { kinds: {}, panels: {} };
+  // And those of the flywheel page
+  const flywheel = typeof flywheelDrawings === "function"
+    ? flywheelDrawings({ rad, clamp, span, finder, put, crankType }) : { kinds: {}, panels: {} };
 
   /* ---------- Controls, one set per animation ---------- */
   document.querySelectorAll(".stage").forEach((stage) => {
@@ -1932,9 +1935,9 @@
       "one-cam": oneCam, "cam-contact": camContact, "valve-areas": valveAreas, "area-bar": areaBar, "area-graph": areaGraph, counterweight, "balance-shafts": balanceShafts,
       injector, "pulse-graph": pulseGraph, "fuel-drops": fuelDrops, intake, venturi, "venturi-graph": venturiGraph,
       layout, "one-crank": oneCrank, "crank-3d": (canvas) => crankView(canvas), "crank-type": crankType,
-      ...extra.kinds,
+      ...extra.kinds, ...flywheel.kinds,
     };
-    const panels = { sources: sourcesText, rocking: rockingPanel, balance: balancePanel, valves: valvesPanel, injector: injectorPanel, mix: mixPanel, venturi: venturiPanel, ...extra.panels };
+    const panels = { sources: sourcesText, rocking: rockingPanel, balance: balancePanel, valves: valvesPanel, injector: injectorPanel, mix: mixPanel, venturi: venturiPanel, ...extra.panels, ...flywheel.panels };
     const engines = svgs.map((svg) => (kinds[svg.dataset.engine] ?? fourStroke)(svg));
     const panel = stage.querySelector(".formula, [data-kind]");
     if (panel) engines.push((panels[panel.dataset.kind] ?? formulaPanel)(panel, svgs));

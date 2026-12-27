@@ -110,7 +110,7 @@ const ENGINE_PARTS = [
   { id: "balance-housing", name: "Balance shaft housing", group: "crank", count: 1,
     what: "The cradle that carries both balance shafts. It bolts up under the crankshaft and sits in the sump, where the oil is.",
     fails: "Worn bearings inside it let the shafts rattle and lower the oil pressure." },
-  { id: "flywheel", name: "Flywheel", group: "crank", count: 1,
+  { id: "flywheel", name: "Flywheel", group: "crank", count: 1, page: "flywheel.html",
     what: "A heavy disc on the back of the crankshaft. Its weight carries the engine smoothly between power strokes, and the clutch presses against it.",
     fails: "A worn face makes the clutch slip or judder." },
   { id: "ring-gear", name: "Ring gear", group: "crank", count: 1,

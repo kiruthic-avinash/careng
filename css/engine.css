@@ -520,8 +520,8 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
   .explorer-tools { flex-wrap: wrap; }
 }
 
-.note a { color: inherit; font-weight: 600; }
-.note a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+:is(.note, .crank-jobs) a { color: inherit; font-weight: 600; }
+:is(.note, .crank-jobs) a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- Crankshaft page ---------- */
 .stage.crank-intro { display: block; }
@@ -1047,4 +1047,56 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
   .parcels { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .parcels figure { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 1rem; text-align: left; }
   .parcels svg { margin: 0; }
+}
+
+/* ---------- Flywheel page ---------- */
+.fly .intro p + p { margin-top: 0.75rem; }
+.fly .intro a { color: var(--paint-light); font-weight: 600; }
+.fly .intro a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+.fly .graph-name { margin-top: 2.25rem; }
+.fly .why p b { display: block; margin-bottom: 0.25rem; font-size: 1.1rem; }
+.sums.trio { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; }
+.fly-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1rem; }
+.fly-top .machine-3d canvas { height: 25rem; }
+.fly-jobs { display: grid; gap: 1rem; }
+.fly-jobs p { margin: 0; line-height: 1.5; text-wrap: pretty; }
+.fly-jobs b { display: block; margin-bottom: 0.15rem; font-size: 1.1rem; }
+.fly-rig, .fly-start { display: grid; align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.5rem; }
+.fly-rig { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 15rem; }
+.fly-start { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr) 16rem; }
+.fly .states { justify-self: center; }
+.pulse-engine, .fly-face { display: block; width: 100%; max-height: 24rem; }
+.duo .fly-face { margin-top: 0.75rem; }
+.fly-metal { fill: var(--alloy-shade); }
+.fly-shade { fill: var(--paint-shade); }
+.fly-hole { fill: var(--trim-soft); }
+.fly-gauge, .fly-held { fill: none; stroke-width: 13; }
+.fly-gauge { stroke: var(--trim-soft); }
+.fly-held { stroke: var(--paint-light); }
+.fly-held.is-giving { stroke: #7cc4f2; }
+.fly-stored { fill: var(--paint); }
+.fly-given { fill: #3f8fc0; }
+.fly-idle { fill: #38565f; }
+.fly-line { border-left: 8px solid var(--paint-light); }
+.fly-line[data-state="giving"] { border-color: #7cc4f2; }
+.fly-line[data-state="stopped"] { border-color: #ff8577; }
+.fly-mark { fill: none; stroke: var(--tail); stroke-width: 6; }
+.fly-steady { fill: none; stroke: #fff; stroke-width: 2; }
+.fly-teeth { fill: none; stroke: var(--trim-soft); stroke-width: 1.5; }
+.arc-spring { fill: none; stroke: var(--copper); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.starter-body { fill: var(--plastic-light); }
+.starter-coil { fill: var(--copper); }
+.starter-coil.is-live { fill: var(--paint-light); }
+.starter-body.is-live { fill: var(--alloy); }
+.starter-lever { fill: none; stroke: var(--alloy); stroke-width: 7; stroke-linecap: round; }
+
+@media (max-width: 1000px) {
+  .fly-rig, .fly-start { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fly-rig .states, .fly-start .states { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .fly-top { grid-template-columns: minmax(0, 1fr); }
+  .fly-top .machine-3d canvas { height: 17rem; }
+  .fly-rig, .fly-start { gap: 1rem 0.75rem; }
+  #dual-mass .graph [data-rpm="1500"], #dual-mass .graph [data-rpm="2500"] { display: none; }
 }

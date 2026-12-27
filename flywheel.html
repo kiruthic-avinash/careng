@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flywheel | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Flywheel</h1>
+    <a class="back" href="engine.html">Back to the engine</a>
+  </header>
+  <main>
+    <section class="chapter" id="flywheel" aria-labelledby="flywheel-title">
+      <div class="stage boost fly">
+        <div class="intro">
+          <h2 id="flywheel-title">What a flywheel is</h2>
+          <p>The flywheel is a heavy metal disc bolted to the back end of the <a href="crankshaft.html">crankshaft</a>, so the two always turn together. It has no moving parts. It does its work simply by being heavy, because something heavy that spins is hard to speed up and hard to slow down.</p>
+        </div>
+        <div class="fly-top">
+          <div class="machine-3d">
+            <canvas data-engine="crank-and-flywheel" tabindex="0" role="img" aria-label="The crankshaft from the 3D engine with the flywheel on its back end, turning. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D flywheel can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <div class="fly-jobs">
+            <h3>Its three jobs</h3>
+            <p><b>It smooths the engine.</b> The pistons push in short bursts. The flywheel turns them into an even pull.</p>
+            <p><b>It helps to start the engine.</b> The starter motor turns the engine by the teeth around the flywheel's edge.</p>
+            <p><b>It carries the clutch.</b> The clutch presses against its flat face, and that is how the power gets to the gearbox.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Speed <input type="range" class="speed" min="0.2" max="3" step="0.1" value="0.6"></label>
+          <p>Drag the model to look around it.</p>
+        </div>
+      </div>
+
+      <div class="stage boost fly" id="power-pulses" data-tells="pulses" data-cyl="1" data-kg="8" data-rpm="800" data-pace="0.8">
+        <div class="intro">
+          <h2>How it smooths out the power pulses</h2>
+          <p>A piston only pushes on its power stroke, which is one stroke in four. On the other three the crank has to push the piston. Squeezing the next charge takes the most effort. Without something to carry it through, the crank would surge forward and then almost stop.</p>
+        </div>
+        <div class="controls" data-kind="flywheel">
+          <button type="button" class="play">Pause</button>
+          <div class="chips"><button type="button" class="chip" data-choose="cyl:1">1 cylinder</button><button type="button" class="chip" data-choose="cyl:4">4 cylinders</button></div>
+          <label class="revs">Flywheel <input type="range" data-set="kg" min="0" max="12" step="1" value="8"><output data-out="kg"></output></label>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="600" max="4000" step="100" value="800"><output data-out="rpm"></output></label>
+        </div>
+        <div class="fly-rig">
+          <div>
+            <svg class="pulse-engine" data-engine="pulse-engine" data-for="1" data-when="cyl:1" data-fires="0" data-x="265" viewBox="99 0 372 326" role="group" aria-label="One-cylinder engine from the side with the flywheel on its right end, animated">
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M218 42V28Q218 20 226 20H304Q312 20 312 28V42Z"/></g>
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M218 41H312V276Q312 284 304 284H226Q218 284 218 276Z"/></g>
+              <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M225 160H305V277H225Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M236 41h58V162h-58z"/></g>
+              <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-0" d=""/></g>
+              <g data-tag="Crank web" role="img" aria-label="Crank web"><path data-move="lobes" class="plastic-light" d=""/></g>
+              <g data-tag="Counterweight" role="img" aria-label="Counterweight"><path data-move="weights" class="plastic" d=""/></g>
+              <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><path data-move="mains" class="alloy-shade" d=""/><path class="alloy-shade" d="M305 197h14v-6h11v50h-11v-6h-14z"/></g>
+              <g data-tag="Crank pin 1" role="img" aria-label="Crank pin 1" data-pin="0"><path class="crank-pin" data-move="pin-0" d=""/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-0" d=""/></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-0"><path class="alloy" d="M237 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M237 -13h56M237 -7h56"/></g>
+              <g data-tag="Flywheel" role="img" aria-label="Flywheel"><path class="fly-metal" data-move="disc" d=""/></g>
+              <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" data-move="teeth" d=""/></g>
+              <text class="cylinder-number" x="265" y="37">1</text>
+            </svg>
+            <svg class="pulse-engine" data-engine="pulse-engine" data-for="4" data-when="cyl:4" data-fires="0,540,180,360" data-x="67,133,199,265" viewBox="0 0 372 326" role="group" aria-label="Four-cylinder engine from the side with the flywheel on its right end, animated">
+              <g data-tag="Cylinder head" role="img" aria-label="Cylinder head"><path class="alloy" d="M20 42V28Q20 20 28 20H304Q312 20 312 28V42Z"/></g>
+              <g data-tag="Engine block" role="img" aria-label="Engine block"><path class="alloy-shade" d="M20 41H312V276Q312 284 304 284H28Q20 284 20 276Z"/></g>
+              <g data-tag="Crankcase" role="img" aria-label="Crankcase"><path class="bay-floor" d="M27 160H305V277H27Z"/></g>
+              <g data-tag="Cylinder" role="img" aria-label="Cylinder"><path class="bay-floor" d="M38 41h58V162h-58zM104 41h58V162h-58zM170 41h58V162h-58zM236 41h58V162h-58z"/></g>
+              <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-0" d=""/></g>
+              <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-1" d=""/></g>
+              <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-2" d=""/></g>
+              <g data-tag="Burning gas" role="img" aria-label="Burning gas"><path class="burning" data-move="gas-3" d=""/></g>
+              <g data-tag="Crank web" role="img" aria-label="Crank web"><path data-move="lobes" class="plastic-light" d=""/></g>
+              <g data-tag="Counterweight" role="img" aria-label="Counterweight"><path data-move="weights" class="plastic" d=""/></g>
+              <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><path data-move="mains" class="alloy-shade" d=""/><path class="alloy-shade" d="M305 197h14v-6h11v50h-11v-6h-14z"/></g>
+              <g data-tag="Crank pin 1" role="img" aria-label="Crank pin 1" data-pin="0"><path class="crank-pin" data-move="pin-0" d=""/></g>
+              <g data-tag="Crank pin 2" role="img" aria-label="Crank pin 2" data-pin="1"><path class="crank-pin" data-move="pin-1" d=""/></g>
+              <g data-tag="Crank pin 3" role="img" aria-label="Crank pin 3" data-pin="2"><path class="crank-pin" data-move="pin-2" d=""/></g>
+              <g data-tag="Crank pin 4" role="img" aria-label="Crank pin 4" data-pin="3"><path class="crank-pin" data-move="pin-3" d=""/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-0" d=""/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-1" d=""/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-2" d=""/></g>
+              <g data-tag="Connecting rod" role="img" aria-label="Connecting rod"><path class="side-rod" data-move="rod-3" d=""/></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-0"><path class="alloy" d="M39 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M39 -13h56M39 -7h56"/></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-1"><path class="alloy" d="M105 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M105 -13h56M105 -7h56"/></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-2"><path class="alloy" d="M171 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M171 -13h56M171 -7h56"/></g>
+              <g data-tag="Piston" role="img" aria-label="Piston" data-move="piston-3"><path class="alloy" d="M237 -19h56v32q0 4 -4 4h-48q-4 0 -4 -4z"/><path stroke="#34474f" stroke-width="2" d="M237 -13h56M237 -7h56"/></g>
+              <g data-tag="Flywheel" role="img" aria-label="Flywheel"><path class="fly-metal" data-move="disc" d=""/></g>
+              <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" data-move="teeth" d=""/></g>
+              <text class="cylinder-number" x="67" y="37">1</text><text class="cylinder-number" x="133" y="37">2</text><text class="cylinder-number" x="199" y="37">3</text><text class="cylinder-number" x="265" y="37">4</text>
+            </svg>
+          </div>
+          <svg class="fly-face" data-engine="store" viewBox="0 0 300 300" role="group" aria-label="The flywheel from the front, turning. The ring around it shows how much energy it holds.">
+            <circle class="bay-floor" cx="150" cy="150" r="146"/>
+            <g data-tag="Stored energy" role="img" aria-label="Stored energy"><circle class="fly-gauge" cx="150" cy="150" r="133"/><path class="fly-held" data-move="held" transform="translate(150 150)" d=""/></g>
+            <g data-move="wheel">
+              <g data-move="disc">
+                <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" data-move="teeth" d=""/></g>
+                <g data-tag="Flywheel" role="img" aria-label="Flywheel"><circle class="fly-metal" r="102"/><circle class="alloy" r="92"/><circle class="fly-metal" r="54"/><circle class="fly-hole" cx="0.0" cy="-76.0" r="7"/><circle class="fly-hole" cx="65.8" cy="-38.0" r="7"/><circle class="fly-hole" cx="65.8" cy="38.0" r="7"/><circle class="fly-hole" cx="0.0" cy="76.0" r="7"/><circle class="fly-hole" cx="-65.8" cy="38.0" r="7"/><circle class="fly-hole" cx="-65.8" cy="-38.0" r="7"/></g>
+              </g>
+              <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><circle class="plastic" r="34"/><circle class="fly-hole" cx="0.0" cy="-22.0" r="5"/><circle class="fly-hole" cx="19.1" cy="-11.0" r="5"/><circle class="fly-hole" cx="19.1" cy="11.0" r="5"/><circle class="fly-hole" cx="0.0" cy="22.0" r="5"/><circle class="fly-hole" cx="-19.1" cy="11.0" r="5"/><circle class="fly-hole" cx="-19.1" cy="-11.0" r="5"/></g>
+            </g>
+          </svg>
+          <dl class="states">
+            <div><dt>Crank speed now</dt><dd data-out="speed"></dd></div>
+            <div><dt>Over two turns</dt><dd data-out="range"></dd></div>
+          </dl>
+        </div>
+        <p class="now-line fly-line" data-out="now"></p>
+        <svg class="graph" data-engine="power-graph" viewBox="0 0 900 344" role="group" aria-label="The push on the crank and the crank's speed over two turns. Drag to turn the engine.">
+          <path class="grid" data-move="grid" d=""/>
+          <text class="lane" x="8" y="18">Push on the crank</text>
+          <g data-tag="Extra push, stored" role="img" aria-label="Extra push, stored"><path class="fly-stored" data-move="above" d=""/></g>
+          <g data-tag="Energy given back" role="img" aria-label="Energy given back"><path class="fly-given" data-move="below" d=""/></g>
+          <g data-tag="Average push" role="img" aria-label="Average push"><path class="zero" data-move="mean" d=""/></g>
+          <path class="curve revs-line" data-move="push" d=""/>
+          <text class="lane" x="8" y="202">Speed of the crank</text>
+          <g data-tag="Average speed" role="img" aria-label="Average speed"><path class="zero" data-move="steady" d=""/></g>
+          <g data-tag="Stopped" role="img" aria-label="Stopped"><path class="zero" data-move="stopped" d=""/></g>
+          <path class="curve turbo" data-move="speed" d=""/>
+          <text class="tick" data-tick="0" text-anchor="start">0°</text><text class="tick" data-tick="180" text-anchor="middle">180°</text><text class="tick" data-tick="360" text-anchor="middle">360°</text><text class="tick" data-tick="540" text-anchor="middle">540°</text><text class="tick" data-tick="720" text-anchor="end">720°</text>
+          <path class="now" data-move="now" d=""/>
+          <circle class="revs-line" data-move="push-dot" r="6"/><circle class="turbo" data-move="speed-dot" r="6"/>
+        </svg>
+        <div class="why">
+          <p><b>Too much push: it stores.</b> While the gas burns, the piston pushes harder than the car needs. The extra goes into speeding up the flywheel. That is the yellow area.</p>
+          <p><b>Too little push: it gives back.</b> Between power strokes the flywheel keeps turning and pulls the crank along. It slows down a little as it does. That is the blue area, and it is as big as the yellow one.</p>
+          <p><b>Heavier means steadier.</b> The same burst of energy changes the speed of a heavy disc less. Try one cylinder with no flywheel at 800 rpm. It stalls, because nothing carries it over the next compression.</p>
+        </div>
+        <p class="aside">More cylinders need less help. With four, a new push starts every half turn, just as the last one ends. The curves are worked out for a small petrol engine with 0.4 litres in each cylinder, at part throttle and with a steady load.</p>
+      </div>
+
+      <div class="notes">
+        <h2>How much it can store</h2>
+        <p class="big-sum"><span>E = ½ × I × ω²</span></p>
+        <div class="sums trio">
+          <div><p class="sum">E is the energy it holds</p><p>It is measured in joules. The flywheel takes in energy by speeding up and gives it out by slowing down.</p></div>
+          <div><p class="sum">I is how hard it is to turn</p><p>This depends on the weight and on how far the weight is from the centre. Metal at twice the distance counts four times as much, so most of the weight sits near the rim.</p></div>
+          <div><p class="sum">ω is how fast it spins</p><p>This is squared, so twice the speed holds four times the energy. That is why an engine feels rough at idle and smooth at high revs.</p></div>
+        </div>
+
+        <h2>Heavy or light</h2>
+        <div class="versus">
+          <section>
+            <h3>Heavy flywheel</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Smooth at idle and at low revs.</li><li>Hard to stall, so pulling away is easy.</li><li>Keeps its speed when the load changes, which suits trucks, diesels and towing.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>The engine is slow to rev up, because it has to speed up the flywheel too.</li><li>The revs are slow to drop between gear changes.</li></ul>
+          </section>
+          <section>
+            <h3>Light flywheel</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>The engine revs up and drops quickly.</li><li>In low gears more of the engine's work goes into speeding up the car.</li><li>Quick gear changes, which suits racing.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Shakes at idle and may need a higher idle speed.</li><li>Easy to stall when pulling away.</li><li>More of each pulse gets through, so the gearbox can rattle.</li></ul>
+          </section>
+        </div>
+        <p class="note">A light flywheel doesn't add power. It only takes less of the engine's work to speed up. At a steady speed there is no difference.</p>
+      </div>
+
+      <div class="stage boost fly" id="starting-the-engine" data-tells="start" data-pace="0.4">
+        <div class="intro">
+          <h2>How it helps to start the engine</h2>
+          <p>An engine can't start by itself. Something has to turn it until it can pull in air and fuel, squeeze them and fire. That is the starter motor's job. It is small, so it needs help from the flywheel in two ways: a big gear to push against, and weight to keep things moving.</p>
+        </div>
+        <div class="fly-start">
+          <svg class="map-view" data-engine="starter-side" viewBox="0 0 330 380" role="group" aria-label="Starter motor and flywheel from the side, animated">
+            <path class="bay-floor" d="M8 8H322V372H8Z"/>
+            <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><path class="plastic" d="M8 158H232V148H250V192H232V182H8Z"/></g>
+            <g data-tag="Flywheel" role="img" aria-label="Flywheel"><path class="fly-metal" d="M250 26h24v288h-24z"/><path class="alloy" d="M274 62h6v68h-6zM274 210h6v68h-6z"/></g>
+            <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" d="M250 17h16v11h-16zM250 312h16v11h-16z"/><path class="fly-teeth" data-move="ring" d=""/></g>
+            <g data-tag="Starter motor" role="img" aria-label="Starter motor"><path class="starter-body" data-move="motor" d="M26 304h122q4 0 4 4v50q0 4 -4 4h-122q-4 0 -4 -4v-50q0 -4 4 -4z"/><path class="plastic" d="M34 304h8v58h-8zM132 304h8v58h-8z"/></g>
+            <g data-tag="Plunger" role="img" aria-label="Plunger"><path class="alloy" data-move="plunger" d="M120 280h40v8h-40z"/></g>
+            <g data-tag="Solenoid" role="img" aria-label="Solenoid"><path class="starter-coil" data-move="solenoid" d="M46 268h84v32h-84z"/></g>
+            <g data-tag="Motor shaft" role="img" aria-label="Motor shaft"><path class="alloy-shade" d="M152 329h128v8h-128z"/></g>
+            <g data-move="pinion">
+              <g data-tag="One-way clutch" role="img" aria-label="One-way clutch"><path class="copper" d="M186 319h26v28h-26z"/></g>
+              <g data-tag="Pinion" role="img" aria-label="Pinion"><path class="paint" d="M212 317h24v32h-24z"/><path class="fly-teeth" d="M212 322h24M212 329h24M212 337h24M212 344h24"/></g>
+            </g>
+            <g data-tag="Lever" role="img" aria-label="Lever"><path class="starter-lever" data-move="lever" d=""/><circle class="plastic" cx="169" cy="297" r="5"/></g>
+          </svg>
+          <svg class="map-view" data-engine="starter-face" viewBox="0 0 360 380" role="group" aria-label="Flywheel and starter pinion from the front, animated">
+            <path class="bay-floor" d="M8 8H352V372H8Z"/>
+            <g data-move="wheel">
+              <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" data-move="teeth" d=""/></g>
+              <g data-tag="Flywheel" role="img" aria-label="Flywheel"><circle class="fly-metal" r="142"/><circle class="alloy" r="126"/><circle class="fly-metal" r="74"/><circle class="fly-hole" cx="0.0" cy="-100.0" r="9"/><circle class="fly-hole" cx="86.6" cy="-50.0" r="9"/><circle class="fly-hole" cx="86.6" cy="50.0" r="9"/><circle class="fly-hole" cx="0.0" cy="100.0" r="9"/><circle class="fly-hole" cx="-86.6" cy="50.0" r="9"/><circle class="fly-hole" cx="-86.6" cy="-50.0" r="9"/></g>
+              <g data-tag="Crankshaft" role="img" aria-label="Crankshaft"><circle class="plastic" r="44"/><circle class="fly-hole" cx="0.0" cy="-29.0" r="6"/><circle class="fly-hole" cx="25.1" cy="-14.5" r="6"/><circle class="fly-hole" cx="25.1" cy="14.5" r="6"/><circle class="fly-hole" cx="0.0" cy="29.0" r="6"/><circle class="fly-hole" cx="-25.1" cy="14.5" r="6"/><circle class="fly-hole" cx="-25.1" cy="-14.5" r="6"/></g>
+            </g>
+            <g data-move="small"><g data-tag="Pinion" role="img" aria-label="Pinion"><path class="paint" data-move="pinion" d=""/><circle class="alloy" r="4"/></g></g>
+          </svg>
+          <dl class="states">
+            <div><dt>Pinion</dt><dd data-out="pinion"></dd></div>
+            <div><dt>Starter motor</dt><dd data-out="motor"></dd></div>
+            <div><dt>Crankshaft</dt><dd data-out="crank"></dd></div>
+          </dl>
+        </div>
+        <ol class="steps across" style="--steps: 4">
+          <li><button type="button" data-from="0" data-to="130" data-cycle="720" data-stop="70"><strong>1. The pinion slides in</strong><span>You turn the key. An electromagnet pulls a lever, which pushes a small gear into the teeth of the flywheel.</span></button></li>
+          <li><button type="button" data-from="130" data-to="420" data-cycle="720" data-stop="300"><strong>2. The motor turns the flywheel</strong><span>The motor spins fast. The flywheel and the crank turn slowly, but with great force.</span></button></li>
+          <li><button type="button" data-from="420" data-to="560" data-cycle="720" data-stop="520"><strong>3. The engine fires</strong><span>Now the engine turns the pinion. A one-way clutch lets the pinion spin freely, so the motor is not dragged along.</span></button></li>
+          <li><button type="button" data-from="560" data-to="720" data-cycle="720" data-stop="660"><strong>4. The pinion slides out</strong><span>You let go of the key. A spring pulls the gear back and the engine runs by itself.</span></button></li>
+        </ol>
+        <div class="controls" data-kind="flywheel"><button type="button" class="play">Pause</button></div>
+        <div class="why">
+          <p><b>A very low gear.</b> Here the ring gear has 120 teeth and the pinion has 10, and 120 ÷ 10 = 12. The motor turns 12 times for each turn of the crank and pushes 12 times harder than it could by itself.</p>
+          <p><b>The best place for the teeth.</b> The flywheel is the widest thing on the crankshaft, so its edge has room for the most teeth. It works like a long spanner: a small push far from the centre turns the crank with great force.</p>
+          <p><b>Weight that carries it over.</b> Squeezing a charge pushes back hard on the crank. The flywheel gathers energy between these moments and gives it back when they come, so the motor never has to beat them alone.</p>
+        </div>
+        <p class="aside">The starter only has to turn the engine at about 200 rpm. As soon as the first cylinders fire, their pulses go into the flywheel, and that carries the engine up to idle speed.</p>
+      </div>
+
+      <div class="stage boost fly" id="dual-mass" data-tells="dual" data-view="ride" data-rpm="800" data-pace="0.7">
+        <div class="intro">
+          <h2>The dual mass flywheel</h2>
+          <p>One disc never takes out the whole pulse. Some of it still reaches the gearbox, where the gear teeth have a tiny gap between them. The shake knocks them back and forth across that gap, and you hear it as a rattle. It is worst at low revs, and in engines with a strong push, such as turbo diesels.</p>
+          <p>A dual mass flywheel splits the disc in two. The first disc is bolted to the crankshaft and the second one carries the clutch. The only things that turn one with the other are long, curved springs between them.</p>
+        </div>
+        <div class="controls" data-kind="flywheel">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Engine speed <input type="range" data-set="rpm" min="300" max="3000" step="25" value="800"><output data-out="rpm"></output></label>
+          <div class="chips"><button type="button" class="chip" data-choose="view:ride">Show only the shake</button><button type="button" class="chip" data-choose="view:spin">Show it spinning</button></div>
+        </div>
+        <div class="duo">
+          <div>
+            <h3>One disc</h3>
+            <svg class="fly-face" data-engine="one-disc" viewBox="0 0 300 300" role="group" aria-label="Single mass flywheel, shaking with the engine">
+              <circle class="bay-floor" cx="150" cy="150" r="146"/>
+              <g data-move="disc">
+                <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" data-move="teeth" d=""/></g>
+                <g data-tag="Flywheel" role="img" aria-label="Flywheel"><circle class="fly-metal" r="131"/><circle class="alloy" r="112"/><circle class="fly-metal" r="64"/><circle class="fly-hole" cx="0.0" cy="-88.0" r="8"/><circle class="fly-hole" cx="76.2" cy="-44.0" r="8"/><circle class="fly-hole" cx="76.2" cy="44.0" r="8"/><circle class="fly-hole" cx="0.0" cy="88.0" r="8"/><circle class="fly-hole" cx="-76.2" cy="44.0" r="8"/><circle class="fly-hole" cx="-76.2" cy="-44.0" r="8"/><circle class="plastic" r="38"/><circle class="fly-hole" cx="0.0" cy="-25.0" r="5.5"/><circle class="fly-hole" cx="21.7" cy="-12.5" r="5.5"/><circle class="fly-hole" cx="21.7" cy="12.5" r="5.5"/><circle class="fly-hole" cx="0.0" cy="25.0" r="5.5"/><circle class="fly-hole" cx="-21.7" cy="12.5" r="5.5"/><circle class="fly-hole" cx="-21.7" cy="-12.5" r="5.5"/></g>
+                <g data-tag="Mark on disc" role="img" aria-label="Mark on disc"><path class="fly-mark" d="M0 -131V-68"/></g>
+              </g>
+              <g data-move="steady"><g data-tag="Steady position" role="img" aria-label="Steady position"><path class="fly-steady" d="M0 -131V-68"/></g></g>
+            </svg>
+            <p class="reading"><b data-out="solid"></b><span class="line-key revs-line"></span>is how much the disc speeds up and slows down. The gearbox gets all of it.</p>
+          </div>
+          <div>
+            <h3>Two discs with springs</h3>
+            <svg class="fly-face" data-engine="two-discs" viewBox="0 0 300 300" role="group" aria-label="Dual mass flywheel opened up: the first disc shakes, the springs flex and the second disc turns almost steadily">
+              <circle class="bay-floor" cx="150" cy="150" r="146"/>
+              <g data-move="first">
+                <g data-tag="Ring gear" role="img" aria-label="Ring gear"><path class="plastic-light" data-move="teeth" d=""/></g>
+                <g data-tag="First disc" role="img" aria-label="First disc"><circle class="fly-metal" r="131"/><circle class="bay-floor" r="121"/><circle class="fly-metal" r="80"/><path class="fly-metal" data-move="stops" d=""/></g>
+                <g data-tag="Mark on disc" role="img" aria-label="Mark on disc"><path class="fly-mark" d="M0 -131V-86"/></g>
+              </g>
+              <g transform="translate(150 150)"><g data-tag="Arc spring" role="img" aria-label="Arc spring"><path class="arc-spring" data-move="spring-0" d=""/></g><g data-tag="Arc spring" role="img" aria-label="Arc spring"><path class="arc-spring" data-move="spring-180" d=""/></g></g>
+              <g data-move="second">
+                <g data-tag="Second disc" role="img" aria-label="Second disc"><path class="paint" data-move="wings" d=""/><circle class="paint" r="76"/><circle class="fly-shade" r="50"/><circle class="fly-hole" cx="0.0" cy="-63.0" r="5"/><circle class="fly-hole" cx="54.6" cy="-31.5" r="5"/><circle class="fly-hole" cx="54.6" cy="31.5" r="5"/><circle class="fly-hole" cx="0.0" cy="63.0" r="5"/><circle class="fly-hole" cx="-54.6" cy="31.5" r="5"/><circle class="fly-hole" cx="-54.6" cy="-31.5" r="5"/><circle class="plastic" r="26"/></g>
+                <g data-tag="Mark on disc" role="img" aria-label="Mark on disc"><path class="fly-mark" d="M0 -108V-30"/></g>
+              </g>
+              <g data-move="steady"><g data-tag="Steady position" role="img" aria-label="Steady position"><path class="fly-steady" d="M0 -131V-86"/></g></g>
+              <g data-move="steady-two"><g data-tag="Steady position" role="img" aria-label="Steady position"><path class="fly-steady" d="M0 -108V-30"/></g></g>
+            </svg>
+            <p class="reading"><b data-out="second"></b><span class="line-key turbo"></span>is what the second disc passes to the gearbox. The first disc shakes by <span data-out="first"></span>, but the springs take most of that up.</p>
+          </div>
+        </div>
+        <p class="aside">In "Show only the shake" the view turns along with the engine, so a perfectly steady disc would stand still. The red line is painted on each disc. The white line is where it would be without any shake.</p>
+        <h3 class="graph-name">How much shake reaches the gearbox</h3>
+        <svg class="graph" data-engine="shake-graph" viewBox="0 0 900 262" role="group" aria-label="Shake reaching the gearbox against engine speed, for one disc and for two. Drag to change the engine speed.">
+          <g data-tag="Usual idle speed" role="img" aria-label="Usual idle speed"><path class="fly-idle" data-move="idle" d=""/></g>
+          <path class="grid" data-move="grid" d=""/>
+          <text data-move="idle-name" y="22" text-anchor="middle">idle</text>
+          <text data-level="0" text-anchor="end">0</text><text data-level="20" text-anchor="end">±20%</text><text data-level="40" text-anchor="end">±40%</text>
+          <g data-tag="One disc" role="img" aria-label="One disc"><path class="curve revs-line" data-move="solid" d=""/></g>
+          <g data-tag="Two discs" role="img" aria-label="Two discs"><path class="curve turbo" data-move="second" d=""/></g>
+          <text data-rpm="500" text-anchor="middle">500</text><text data-rpm="1000" text-anchor="middle">1,000</text><text data-rpm="1500" text-anchor="middle">1,500</text><text data-rpm="2000" text-anchor="middle">2,000</text><text data-rpm="2500" text-anchor="middle">2,500</text><text data-rpm="3000" text-anchor="end">3,000 rpm</text>
+          <path class="now" data-move="now" d=""/>
+          <circle class="revs-line" data-move="solid-dot" r="6"/><circle class="turbo" data-move="second-dot" r="6"/>
+        </svg>
+        <p class="probe-line" data-out="verdict"></p>
+        <div class="why">
+          <p><b>Why springs help.</b> Hang something heavy on a rubber band and shake your hand quickly. Your hand moves, but the weight hardly does. The crank is the hand, the springs are the rubber band and the second disc is the weight.</p>
+          <p><b>Why they are so long.</b> Long, soft springs can take up a big pulse without going solid. They sit in a curved channel filled with grease, and rubbing against it stops them from bouncing on and on.</p>
+          <p><b>Why low revs are the danger.</b> Every spring with a weight has a speed at which it bounces the most. The parts are chosen so that this speed is below idle, where the engine only passes through for a moment.</p>
+        </div>
+      </div>
+
+      <div class="stage boost fly joined" id="inside-a-dual-mass-flywheel" data-apart="100" data-pace="0.25">
+        <div class="intro">
+          <h2>What is inside</h2>
+        </div>
+        <div class="fly-top">
+          <div class="machine-3d">
+            <canvas data-engine="dual-mass-3d" tabindex="0" role="img" aria-label="A dual mass flywheel in 3D that comes apart. Drag it, or use the left and right arrow keys, to see it from another side."></canvas>
+            <p class="sorry">The 3D flywheel can't be shown because WebGL is turned off in this browser.</p>
+          </div>
+          <ol class="plain-steps">
+            <li><b>The first disc</b> is bolted to the crankshaft and shakes with it. It carries the ring gear for the starter motor and has the channel for the springs.</li>
+            <li><b>The arc springs</b> lie in that channel. A stop on the first disc pushes on one end of each.</li>
+            <li><b>The drive plate</b> has two wings that sit at the other end of the springs. They take the push and hand it on.</li>
+            <li><b>The second disc</b> is fixed to the drive plate and carries the clutch. It turns on a bearing in the middle of the first disc, so the two can move against each other.</li>
+          </ol>
+        </div>
+        <div class="controls" data-kind="flywheel">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Take apart <input type="range" data-set="apart" min="0" max="100" step="1" value="100"></label>
+          <p>Drag the model to look around it.</p>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h2>Advantages and disadvantages</h2>
+        <div class="versus">
+          <section>
+            <h3>Single mass</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>One solid piece with nothing inside to wear out.</li><li>Cheap, and its face can often be ground flat and used again.</li><li>Can be made very light for racing.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Passes the leftover shake on to the gearbox.</li><li>Gears can rattle at idle and at low revs.</li><li>Needs springs in the clutch disc to calm the shake, and those can only move a little.</li></ul>
+          </section>
+          <section>
+            <h3>Dual mass</h3>
+            <h4>Advantages</h4>
+            <ul class="pros"><li>Much less shake reaches the gearbox, so it is quiet.</li><li>Comfortable at low revs, which saves fuel because you can change up early.</li><li>Kinder to the gears and shafts behind it.</li></ul>
+            <h4>Disadvantages</h4>
+            <ul class="cons"><li>Expensive to replace.</li><li>The springs, the bearing and the grease wear out.</li><li>The first disc is lighter than one solid flywheel, so the crank itself shakes a little more.</li><li>Driving hard at very low revs squeezes the springs over and over and wears them faster.</li></ul>
+          </section>
+        </div>
+
+        <h2>Side by side</h2>
+        <table>
+          <thead><tr><td></td><th scope="col">Single mass</th><th scope="col">Dual mass</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Built from</th><td>One solid disc</td><td>Two discs with arc springs between them</td></tr>
+          <tr><th scope="row">Smooths by</th><td>Weight only</td><td>Weight and springs</td></tr>
+          <tr><th scope="row">Shake at the gearbox</th><td>All that is left over</td><td>A small part of it</td></tr>
+          <tr><th scope="row">Low revs</th><td>Can rattle</td><td>Quiet</td></tr>
+          <tr><th scope="row">Wears out</th><td>Only its face</td><td>Springs, bearing, grease and face</td></tr>
+          <tr><th scope="row">Cost</th><td>Low</td><td>High</td></tr>
+          <tr><th scope="row">Found in</th><td>Older, simpler and racing cars</td><td>Most modern diesels and many petrol cars with a clutch</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Signs that a dual mass flywheel is worn</h2>
+        <div class="sums trio">
+          <div><p class="sum">A clunk on starting or stopping</p><p>The engine passes through the speed where the springs bounce the most. Worn springs let the two discs knock against each other.</p></div>
+          <div><p class="sum">A rattle at idle</p><p>It often changes or goes away when you press the clutch pedal.</p></div>
+          <div><p class="sum">Shaking as you pull away</p><p>The springs no longer take up the pulses evenly. A worn clutch can feel the same, so both are usually checked together.</p></div>
+        </div>
+        <p class="note">The first car to use one was a BMW in 1985. Many cars with a double-clutch gearbox have one too.</p>
+        <p class="note">Most other automatic cars have no heavy flywheel at all. They use a thin plate with a ring gear, because the torque converter bolted to it is heavy and full of fluid, and that does the smoothing.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/cursor-tag.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/solid.js"></script>
+  <script src="js/engine-model.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/crank-view.js"></script>
+  <script src="js/flywheel-drawings.js"></script>
+  <script src="js/engine-animation.js"></script>
+</body>
+</html>

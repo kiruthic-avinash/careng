@@ -26,6 +26,16 @@ const buildCrankshaft = () => {
   );
 };
 
+// On its own, because flywheel.html shows it too: [part, colour, shape]
+const buildFlywheel = () => {
+  const { circle, teeth, hexagon, extrude, band, lathe, move, join } = Solid;
+  return [
+    ["flywheel", "#96a6ab", lathe("z", [[0, -23], [4, -23], [4.4, -22.7], [13.6, -22.7], [13.6, -25.4], [12.4, -25.4], [12.2, -25], [7.4, -25], [7.2, -25.4], [5, -25.4], [4.6, -24.6], [0, -24.6]], 64)],
+    ["flywheel", "#34474f", join(circle(3, 6).map(([x, y]) => move(extrude("z", hexagon(0.55), -25.2, -24.6), x, y, 0)))],
+    ["ring-gear", CRANK.color, band("z", teeth(72, 14, 14.5), circle(13.62, 288), -24.8, -23)],
+  ];
+};
+
 // add(id, colour, shape, [x, y, z]) - the last value is how far that piece travels when taken apart.
 const buildEngine = () => {
   const { arc, circle, rounded, rect, inset, teeth, hexagon, extrude, band, frame, lathe, rod, pipe, box, tray, curve, tube, move, lean, join, wrap, beside } = Solid;
@@ -123,14 +133,7 @@ const buildEngine = () => {
     add("main-cap", C.black, move(join(both((s) => move(join(extrude("y", hexagon(0.8), -5.3, -4.1), rod("y", 0.45, -4.1, 4, 12)), 4.2 * s, 0, 0))), 0, 0, z), [0, -52.5, 0]);
   });
   add("thrust-washer", C.copper, join(both((s) => extrude("z", halfRing(2.95, 4, true), s * 1.2 - 0.09, s * 1.2 + 0.09))), [0, -34, 0]);
-  add("flywheel", C.grey, join(
-    lathe("z", [[0, -23], [4, -23], [4.4, -22.7], [13.6, -22.7], [13.6, -25.4], [12.4, -25.4], [12.2, -25], [7.4, -25], [7.2, -25.4], [5, -25.4], [4.6, -24.6], [0, -24.6]], 64),
-  ), [0, -41, -14]);
-  add("flywheel", C.black, join(Array.from({ length: 6 }, (_, i) => {
-    const [x, y] = circle(3, 6)[i];
-    return move(extrude("z", hexagon(0.55), -25.2, -24.6), x, y, 0);
-  })), [0, -41, -14]);
-  add("ring-gear", C.steel, band("z", teeth(72, 14, 14.5), circle(13.62, 288), -24.8, -23), [0, -41, -21]);
+  buildFlywheel().forEach(([id, color, shape]) => add(id, color, shape, [0, -41, id === "flywheel" ? -14 : -21]));
   add("crank-pulley", C.black, join(
     lathe("z", [[1.72, 26.4], [2.8, 26.4], [2.8, 27], [6.6, 27], [6.6, 27.6], [7.2, 27.6], [7.2, 28], [6.9, 28.1], [6.9, 29.9], [7.2, 30], [7.2, 30.3], [6.2, 30.3], [6.2, 29.4], [3, 29.4], [3, 30.2], [1.72, 30.2]], 56, true),
   ), [0, -41, 12]);
