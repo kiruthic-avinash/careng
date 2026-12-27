@@ -137,7 +137,7 @@ Load order: `js/solid.js`, `js/flat-3d.js`, `js/blowers.js`, `js/turbos.js`, `js
 
 `transmission.html` opens from the transmission on the 3D car. Its own styles are in `css/transmission.css`. It does not load `js/engine-animation.js`. The basics chapter is a flat 2D drawing (`twoGears` in `js/transmission-drawings.js`); all the others use 3D models.
 
-- Load order: `js/solid.js`, `js/flat-3d.js`, `js/gear-kit.js` (shapes, meshing sums), `js/gear-view.js` (3D view for many moving parts, with a cut-away corner), `js/gearboxes.js`, `js/clutches.js`, `js/automatics.js`, `js/transmission-drawings.js`.
+- Load order: `js/solid.js`, `js/flat-3d.js`, `js/gear-kit.js` (shapes, meshing sums), `js/gear-view.js` (3D view for many moving parts, with a cut-away corner), `js/gearboxes.js`, `js/clutches.js`, `js/automatics.js`, `js/chapters.js`, `js/transmission-drawings.js`. The chapters come before the drawings, so that a chapter is already hidden when its 3D picture is given back.
 - A `.stage` with `data-rig="name"` shows one model. The attributes for pickers, sliders, steps and values are listed at the top of `js/transmission-drawings.js`.
 - **Never set a gear's angle or speed by hand.** Everything follows from the tooth counts through `meshed`, `inRing`, `sunFrom` and `ratioOf`. One pair of gears turns the output against the input, so `ratioOf` is negative there.
 - **A gear change is a list of steps**, made by `plan(from, to)`: title, text, time, and what the state goes to. `align` turns a shaft a little so the teeth meet before a collar slides in. One player runs all types.
@@ -159,7 +159,7 @@ What they cover, in `tests/checks/`:
 | File | Checks |
 |---|---|
 | `source.js` | links, chapters and pages that exist, "Back to ..." links, no gradients, page map in this file |
-| `pages.js` | every page: five widths, all sliders and buttons, a full turn of the crank, play and pause, hover names, reduced motion |
+| `pages.js` | every page: six window sizes, all sliders and buttons, a full turn of the crank, play and pause, hover names, reduced motion |
 | `models.js` | every part of the car and engine has a shape and a text, the number in the hint text, clicks, Explore further, Back |
 | `transmission.js` | every gear button, the sums in basics, closed 3D pictures given back |
 | `gears.js` | every gear change worked through without a browser: ratios, teeth that fit, never two gears locked |

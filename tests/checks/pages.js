@@ -1,6 +1,6 @@
-// Every page, in the browser: layout at five widths, controls, hover names and reduced motion.
+// Every page, in the browser: layout in six windows, controls, hover names and reduced motion.
 const { PAGES, openBrowser, chaptersOf } = require("../browser");
-const WIDTHS = [1920, 1440, 1100, 768, 375];
+const WINDOWS = [[1920, 1000], [1440, 900], [1280, 1300], [1100, 900], [768, 1024], [375, 740]]; // tall ones too, as some drawings follow the height
 
 // Opens every chapter of a page and hands it over
 const eachChapter = async (file, fail, options, look) => {
@@ -28,6 +28,16 @@ const layoutProblems = () => {
     if (!up && box.width && (box.right > wide + 1 || box.left < -1)) found.push(`${name} sticks out of the window`);
     if (!up && !el.children.length && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== "inline") found.push(`${name} is cut off: "${el.textContent.trim().slice(0, 30)}"`);
   }
+  // Numbers in tables get longer and shorter while the engine turns
+  const cells = new Set();
+  for (const stage of root.querySelectorAll(".stage")) {
+    const boxes = stage.querySelectorAll("td, thead th");
+    if (boxes.length) for (let angle = 0; angle < 720; angle += 15) {
+      stage.dispatchEvent(new CustomEvent("turn", { detail: angle }));
+      for (const el of boxes) if (el.scrollWidth > el.clientWidth + 1) cells.add(el);
+    }
+  }
+  if (cells.size) found.push(`${cells.size} table cells are too narrow for their numbers, such as "${[...cells][0].textContent.trim()}"`);
   const wrong = root.outerHTML.match(/.{0,40}\b(NaN|undefined|Infinity)\b.{0,20}/);
   if (wrong) found.push("broken number: " + wrong[0]);
   return found.slice(0, 6);
@@ -121,10 +131,10 @@ const movesByItself = async () => {
 
 module.exports = Object.fromEntries(PAGES.flatMap((file) => [
   [`layout ${file}`, (fail) => eachChapter(file, fail, {}, async (page, say) => {
-    for (const width of WIDTHS) {
-      await page.size(width, 900);
+    for (const [width, height] of WINDOWS) {
+      await page.size(width, height);
       await page.wait(250);
-      (await page.run(layoutProblems)).forEach((text) => say(`${width} wide: ${text}`));
+      (await page.run(layoutProblems)).forEach((text) => say(`${width} x ${height}: ${text}`));
     }
     await page.size(1440, 900);
   })],

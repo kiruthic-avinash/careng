@@ -196,6 +196,8 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
       "lcut  panel rcut" 1fr / auto minmax(0, 38rem) auto;
   }
   .with-formula h3 { padding-inline: 0; }
+  /* In a narrow window the drawings give way, so that the numbers between them fit */
+  .with-formula .cutaway { height: min(clamp(27rem, calc(100vh - 21.5rem), 44rem), calc((100vw - 37rem) * 0.89)); }
 }
 
 /* ---------- Fuel molecules ---------- */
@@ -408,7 +410,7 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 .graph.firing [data-bar] text { fill: var(--ink); font-size: 17px; font-weight: 700; text-anchor: middle; }
 
 /* Text on the left, crank dial beside it */
-.firing-top { display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); gap: 1rem 3rem; align-items: center; }
+.firing-top { display: grid; grid-template-columns: minmax(0, 46rem) minmax(23rem, 1fr); gap: 1rem 3rem; align-items: center; }
 .firing-top .intro { grid-area: auto; }
 .crank-dial { display: flex; align-items: center; gap: 1.25rem; }
 .crank-dial p { margin: 0; line-height: 1.4; }
