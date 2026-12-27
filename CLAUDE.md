@@ -10,7 +10,7 @@ Plain HTML, CSS and JS with inline SVG and plain WebGL. No build step, no depend
 - **Work on `main`.** No other branches unless asked. The remote is `origin` on GitHub. Ask before you commit or push, unless the message already asks for it.
 - Commit messages: one short line that says what changed for a reader of the site, such as "Add the flywheel page with power pulses, starting and dual mass flywheels".
 - `additional_resources/` holds the user's own source material. Read it, never change it.
-- Update this file when a page, a script or a rule changes.
+- Update this file when a page, a script or a rule changes. The checks are described under "Checking your work".
 
 What the user has asked for again and again, so do it from the start:
 
@@ -148,17 +148,25 @@ Load order: `js/solid.js`, `js/flat-3d.js`, `js/blowers.js`, `js/turbos.js`, `js
 
 ## Checking your work
 
-There is no test suite in the project. Check every change in a real browser before you say it is done, and **look at screenshots**, because most mistakes here are visible ones that raise no error.
+The checks need Node 22 or newer and Chrome, nothing to install. They open the pages from disk in a hidden browser. Set `CHROME` to the program if it isn't found.
 
-Node can do this without installing anything: start Chrome with `--headless=new --remote-debugging-port=<port> --user-data-dir=<temp folder>`, open the `file://` page, and drive it over the DevTools protocol with Node's built-in `fetch` and `WebSocket` (Node 22 or newer). WebGL works in headless Chrome. Keep these scripts in a temp folder, not in the project.
+- `node tests/run.js` runs everything, several checks at a time. Do this before every commit.
+- `node tests/run.js flywheel` runs only the checks with that word in their name. Use this while you work.
+- `node tests/look.js "transmission.html#manual" <folder> 1440 "[data-rig=manual]"` takes pictures. **Always look at pictures of what you changed**, at 1440 and 375 wide. Most mistakes here are visible ones that raise no error, and the checks can't see an ugly or wrong drawing. Keep the pictures outside the project.
 
-- **Errors:** none in the console, and no `NaN` or `undefined` in the page or its SVG paths.
-- **Animation:** pause at several angles and look. Test play, pause, speed, every slider at both ends, every button.
-- **Widths:** 1920, 1440, 1100, 768 and 375. No sideways scroll, cut text or overlapping numbers.
-- **Hover tag:** move a mouse over each part. The tag listens to `pointermove`.
-- **Links:** part → side panel → "Explore further" → page → Back, and every chapter link opened directly.
-- **Reduced motion:** nothing moves by itself, and all controls still work.
-- **Shared files:** after a change to `engine.css`, `engine-animation.js`, `solid.js`, `flat-3d.js` or a model, check all pages that load it, not only the one you worked on.
+What they cover, in `tests/checks/`:
+
+| File | Checks |
+|---|---|
+| `source.js` | links, chapters and pages that exist, "Back to ..." links, no gradients, page map in this file |
+| `pages.js` | every page: five widths, all sliders and buttons, a full turn of the crank, play and pause, hover names, reduced motion |
+| `models.js` | every part of the car and engine has a shape and a text, the number in the hint text, clicks, Explore further, Back |
+| `transmission.js` | every gear button, the sums in basics, closed 3D pictures given back |
+| `gears.js` | every gear change worked through without a browser: ratios, teeth that fit, never two gears locked |
+
+A new page is picked up by itself. Give a new kind of sum or model its own check, and break it on purpose once to see that the check notices.
+
+After a change to a shared file such as `engine.css`, `engine-animation.js`, `solid.js`, `flat-3d.js` or a model, look at the other pages that use it too.
 
 Mistakes made before, so watch for them:
 
