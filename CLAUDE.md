@@ -1,8 +1,50 @@
 # Careng
 
-A web app about the tech and engineering in a car, built one component page at a time. Only add a page or make a part clickable when the user asks for it.
+A web app about the tech and engineering in a car, built one component page at a time. It starts at a 3D car. You click a part, read what it does, and open its page if it has one.
 
-Plain HTML, CSS and JS with inline SVG. No build step, no dependencies, no web fonts. Pages must work when opened directly from disk.
+Plain HTML, CSS and JS with inline SVG and plain WebGL. No build step, no dependencies, no web fonts. Pages must work when opened directly from disk (`file://`), so no `fetch` and no JS modules: every script is a plain `<script>` that shares globals, and **load order matters**. To run it, open `index.html` in a browser.
+
+## Working agreements
+
+- **Only add a page, a section or a clickable part when the user asks for it.** Do what was asked and stop. Suggest extras in words.
+- **Work on `main`.** No other branches unless asked. The remote is `origin` on GitHub. Ask before you commit or push, unless the message already asks for it.
+- Commit messages: one short line that says what changed for a reader of the site, such as "Add the flywheel page with power pulses, starting and dual mass flywheels".
+- `additional_resources/` holds the user's own source material. Read it, never change it.
+- Update this file when a page, a script or a rule changes.
+
+What the user has asked for again and again, so do it from the start:
+
+- **No repetition.** One graph or section for each idea. If two graphs say the same thing, keep one. Weave a new point into the text where it belongs, and don't add a loose section at the end.
+- **Correct physics.** Work out movement and numbers from the real sums. Check facts, ratios and example cars on the web. Things that touch must touch, and gears must mesh.
+- **Consistent models.** The same part has the same shape, colour and direction of turning on every page. Take it from the shared script and don't draw it again.
+- **Even spacing** between drawings, text and controls, at every width.
+- **Simple where the topic is simple.** A flat 2D drawing is better than a 3D model for a basic idea.
+
+## Page map
+
+| Page | Opens from | Chapters (`#id`) | Own scripts |
+|---|---|---|---|
+| `index.html` | home | 3D car, `#engine-bay` opens the hood | `car-parts`, `car-model`, `model-viewer` |
+| `engine.html` | Engine on the car | 3D engine, no chapter bar | `engine-parts`, `engine-model`, `model-viewer` |
+| `extra-engineering.html` | "Dive deeper" on the engine page | `4-stroke-vs-2-stroke`, `diesel-vs-petrol`, `oversquare-vs-undersquare`, `engine-layouts` | |
+| `crankshaft.html` | Crankshaft | `crankshaft` | `crank-view` |
+| `camshaft.html` | Camshafts | `flathead-ohv-ohc`, `vtec` | |
+| `valves.html` | Intake and exhaust valves | `four-or-two` | |
+| `injectors.html` | Fuel injectors | `fuel-injectors` | |
+| `primary-and-secondary-forces.html` | Balance shafts | `primary-and-secondary-forces` | |
+| `flywheel.html` | Flywheel | `flywheel` | `crank-view`, `flywheel-drawings` |
+| `forced-induction.html` | Turbo | `forced-induction`, `turbochargers`, `superchargers` | `blowers`, `turbos`, `boost-drawings` |
+| `transmission.html` | Transmission on the car | `basics`, `clutch`, `manual`, `sequential`, `automatic`, `amt`, `dual-clutch`, `cvt` | see "Transmission page" |
+
+Every page loads `css/style.css` (palette, drawing classes, hover tag) and `css/engine.css` (layout of all component pages). Only the transmission page has a stylesheet of its own.
+
+Shared scripts:
+
+- `js/cursor-tag.js`: the hover tag. `js/chapters.js`: the chapter bar and links to sections.
+- `js/engine-animation.js`: runs the drawings on every component page except the engine and transmission pages.
+- `js/solid.js`: 3D shapes from outlines. `js/flat-3d.js`: WebGL drawing, camera, dragging.
+
+Each script starts with a comment that explains how it works. Read that before you change it.
 
 ## Naming parts: always use the hover tag
 
@@ -18,11 +60,42 @@ How to use it:
 3. Keep the text to one to three words. A part that is not a link shows its name ("Alternator"). A clickable part may show its action ("Open hood").
 4. Add an `aria-label`, since the tag is hidden from screen readers. Parts that are not links also need `role="img"`.
 
-The script also covers touch (tap a part that is not a link) and keyboard focus. It adds `.is-tagged` to the part being named, for highlight styles.
+The script also covers touch (tap a part that is not a link) and keyboard focus. It adds `.is-tagged` to the part being named, for highlight styles. A 3D canvas changes its own `data-tag` as the cursor moves over the model.
 
-One exception: when a drawing shows lines and angles for a formula, mark them with the formula's own single-letter symbols (θ, φ, r, d, s, F, M, with subscripts such as F₁) and cylinder numbers, coloured to match the formula. Their full names still go in the hover tag. See chapter 3 of `extra-engineering.html` and `primary-and-secondary-forces.html`.
+One exception: when a drawing shows lines and angles for a formula, mark them with the formula's own single-letter symbols (θ, φ, r, d, s, F, M, with subscripts such as F₁) and cylinder numbers, coloured to match the formula. Their full names still go in the hover tag. See `oversquare-vs-undersquare` in `extra-engineering.html`, and `primary-and-secondary-forces.html`.
 
-The page title, back button, group buttons and Front / Side / Rear switch are navigation, not labels, and keep their text. So do markings that exist on the real part, such as the number plate or "12 V" on the battery.
+The page title, back button, group buttons and Front / Side / Rear switch are navigation, not labels, and keep their text. So do markings that exist on the real part, such as the number plate, "12 V" on the battery or the numbers on a rev counter.
+
+## Drawing style
+
+- Flat vector art: solid fills, no gradients, no photos. The car, the engine and other 3D models use the same flat colours, with four fixed tones and thin edge lines. One four-door sedan, consistent across pages.
+- Use the palette variables and fill classes in `css/style.css`. Page-specific colours go in that page's own CSS file.
+- Give every part its own `<g>` with a clear `id`, large and distinct enough to click later.
+- Dark ink letters and lines must sit on a light fill. They vanish on the dark page background.
+
+## Writing style
+
+Short, plain sentences that someone without technical knowledge can follow. Say what the part does before how it does it. Explain a technical word the first time. Spelling and units: "petrol", "4-stroke", N, N·m, J, bar, rpm, mm, and commas in thousands (1,860 rpm).
+
+## Adding a component page
+
+1. Clicking the part on the 3D model shows its definition in the side panel, like any other part. An "Explore further" button under the definition opens the page. **Never open a page straight from a click on the model.**
+2. To set that up, add `page: "name.html"` to the part in `js/engine-parts.js` or `js/car-parts.js`. The button then appears by itself.
+3. Copy the structure of a small page such as `flywheel.html`: `header.head` with the `h1` and a `.back` link, then `main` with one `<section class="chapter" id="...">` for each chapter.
+4. Every page except the home page has a "Back to ..." link in its header. Pages from the engine go back to `engine.html`, the engine page to `index.html#engine-bay`, and the transmission page to `index.html`.
+5. With more than one chapter, add a matching `<a href="#...">` in the `.chapters` bar at the top. With one chapter there is no bar.
+6. Link to the new page from other pages where they mention the part.
+7. Add the page to the map above.
+
+Chapters that compare two things follow the same layout: animation, advantages and disadvantages (`.versus` with `.pros` and `.cons`), then a table. `engine-layouts` is one long page of `.layout` sections instead, with its own `.jump` links. `js/chapters.js` can open a link to any section inside a chapter.
+
+## How the animations work (`js/engine-animation.js`)
+
+- A `.stage` is one animation with its own controls: `.play`, `.speed`, stroke buttons with `data-stop`, and sliders. Everything in a stage is drawn from one crank angle, 0 to 720 degrees.
+- A drawing inside it has `data-engine="kind"`. The table `kinds` maps the kind to a function that takes the SVG or canvas and returns a function that draws a given angle. An unknown kind falls back to the plain 4-stroke engine.
+- Moving pieces are found with `data-move="name"`. Panels with live numbers have `data-kind`, looked up in `panels`.
+- A page can bring its own kinds and panels, as `boostDrawings` and `flywheelDrawings` do. Such a file must load **before** `js/engine-animation.js`, which hands it its helpers.
+- With `prefers-reduced-motion` nothing starts moving by itself. Keep that for new animations.
 
 ## 3D car (home page)
 
@@ -30,7 +103,7 @@ The page title, back button, group buttons and Front / Side / Rear switch are na
 
 - Names and definitions are in `js/car-parts.js`, shapes in `js/car-model.js`. The engine on the car is built from `js/engine-model.js`, and its outer parts copy their text from `js/engine-parts.js`, so there is one source for both.
 - **The engine bay is not a page.** It is the car with its hood open: `index.html#engine-bay`. Clicking the hood ("Open hood" / "Close hood"), the Hood button or the Engine bay group opens it. This is the only part that does something straight from a click.
-- Everything else shows its definition in the side panel. The engine has `page: "engine.html"`, so its panel has "Explore further".
+- Everything else shows its definition in the side panel.
 - Front / Side / Rear turns the camera. It does not load a page.
 - x is across the car (its left is +), y up from the road, z along it (front is +), in centimetres. Body panels are outlines laid on one shared surface with `onSide` and `onTop`, so neighbouring panels always line up.
 - **Panel gaps.** Two panels that meet share one smooth line (`A_SEAM`, `HOOD_SEAM` and so on, made with `seam`). Each panel stops `GAP` short of it with `shift`, gets a folded edge with `lip` or `lipTop`, and a dark seal sits behind the gap (`onSeam`, `onSeamTop`). Do the same for any new panel. Never leave an open gap or trace the two sides by hand.
@@ -39,17 +112,30 @@ The page title, back button, group buttons and Front / Side / Rear switch are na
 - `hinge` makes a piece swing with the hood, doors or trunk. Give it to everything fixed to that panel, such as the spoiler, number plate and rear camera on the trunk lid. `clear: true` is for glass.
 - The number of parts is written in the hint text in `index.html`. Update it when adding one.
 
-## Links
+## 3D engine
 
-- Every page except the home page has a "Back to ..." link in its header. The engine page goes back to `index.html#engine-bay`.
+`engine.html` is a 3D model drawn with plain WebGL, no library. It is a 16-valve inline-4 petrol engine. Five scripts: `js/solid.js` (shape kit), `js/flat-3d.js` (WebGL drawing, camera, and dragging for the small models), `js/engine-parts.js` (names and definitions), `js/engine-model.js` (shapes and how far each travels when taken apart) and `js/model-viewer.js` (camera, clicks, side panel).
 
-## Chapters
+- A new part needs an entry in `js/engine-parts.js` and an `add("same-id", ...)` in `js/engine-model.js`. Update the number of parts in the hint text in `engine.html`.
+- The crankshaft's and the flywheel's shapes are their own functions, `buildCrankshaft` and `buildFlywheel`, because `js/crank-view.js` also shows them turning on `crankshaft.html` and `flywheel.html`. That viewer takes any model made of pieces that turn around the crank's line, and can take it apart with the stage's `data-apart`.
+- Names still show only in the hover tag, or in the side panel once a part is chosen. No labels on the model and no list of parts.
 
-A component page can hold several chapters. The engine has two pages: `engine.html` opens from the engine on the 3D car and holds only the 3D engine, so it has no chapter bar. Its "Dive deeper" button leads to `extra-engineering.html`, which holds the chapters. Both share `css/engine.css`. `camshaft.html` has its own two chapters. `valves.html` opens from the intake and exhaust valves, `injectors.html` from the fuel injectors, `primary-and-secondary-forces.html` from the balance shafts, and `flywheel.html` from the flywheel. Each holds one chapter, so they have no chapter bar. The flywheel page's drawings and sums are in `js/flywheel-drawings.js`, which must load after `js/crank-view.js` and before `js/engine-animation.js`. The speed swings, the stall and the dual mass springs on it are worked out, not drawn by hand, so change the numbers at the top of each part and not the curves. `forced-induction.html` opens from the turbo and has three chapters. Its drawings are in `js/boost-drawings.js`, which must load before `js/engine-animation.js`. Its four turbo setups each have a rev counter that can be dragged (`data-engine="rev-meter"`). The numbers on that dial are markings of the real part, so they are allowed. The superchargers in its third chapter are 3D models from `js/blowers.js`, which needs `js/solid.js` and `js/flat-3d.js` and must load before `js/boost-drawings.js`. That file also holds the sums for the moving air. Every angle in it that repeats must be a whole number of pockets (90° for the twin-screw, 120° for Roots), or the air drifts out of the grooves. The five turbo types in the second chapter are 3D models too, from `js/turbos.js`, which adds them to the models in `js/blowers.js` and must load right after it. The stage's `data-turbo` picks the boost curve that sets how fast the wheels spin. Their exhaust dots are moved step by step (`advance`), not worked out from the angle, because the gas and the wheel speed up at different times. The variable twin-scroll gate is shut at low revs and opens once the turbo has spooled up, and the wall also runs before the gate. The types show no wastegate. To add one: add a `<section class="chapter" id="...">` and a matching `<a href="#...">` in the `.chapters` bar at the top. `js/chapters.js` shows one chapter at a time. The engine chapters share `js/engine-animation.js`, which animates every `.cutaway` drawing by its `data-engine` type and gives each `.stage` its own play, speed and stroke buttons. Chapters that compare two things follow the same layout: animation, advantages and disadvantages, then a table. `engine-layouts` is one long page of `.layout` sections instead, with its own `.jump` links; `js/chapters.js` can open a link to any section inside a chapter.
+## Flywheel page
+
+The drawings and sums are in `js/flywheel-drawings.js`, which must load after `js/crank-view.js` and before `js/engine-animation.js`. The speed swings, the stall and the dual mass springs are worked out, not drawn by hand, so change the numbers at the top of each part and not the curves.
+
+## Forced induction page
+
+Load order: `js/solid.js`, `js/flat-3d.js`, `js/blowers.js`, `js/turbos.js`, `js/boost-drawings.js`, `js/engine-animation.js`.
+
+- `js/boost-drawings.js` has the flat drawings. The four turbo setups each have a rev counter that can be dragged (`data-engine="rev-meter"`). The numbers on that dial are markings of the real part, so they are allowed.
+- **Superchargers** are 3D models from `js/blowers.js`, which also holds the sums for the moving air. Every angle in it that repeats must be a whole number of pockets (90° for the twin-screw, 120° for Roots), or the air drifts out of the grooves.
+- **The five turbo types** are 3D models from `js/turbos.js`, which adds them to the models in `js/blowers.js`. The stage's `data-turbo` picks the boost curve that sets how fast the wheels spin. Their exhaust dots are moved step by step (`advance`), not worked out from the angle, because the gas and the wheel speed up at different times.
+- The variable twin-scroll gate is shut at low revs and opens once the turbo has spooled up, and the wall also runs before the gate. The types show no wastegate.
 
 ## Transmission page
 
-`transmission.html` opens from the transmission on the 3D car. It has eight chapters: basics, clutch, manual, sequential, automatic, automated manual, dual-clutch and CVT. Its own styles are in `css/transmission.css`. It does not load `js/engine-animation.js`. The basics chapter is a flat 2D drawing (`twoGears` in `js/transmission-drawings.js`); all the others use 3D models.
+`transmission.html` opens from the transmission on the 3D car. Its own styles are in `css/transmission.css`. It does not load `js/engine-animation.js`. The basics chapter is a flat 2D drawing (`twoGears` in `js/transmission-drawings.js`); all the others use 3D models.
 
 - Load order: `js/solid.js`, `js/flat-3d.js`, `js/gear-kit.js` (shapes, meshing sums), `js/gear-view.js` (3D view for many moving parts, with a cut-away corner), `js/gearboxes.js`, `js/clutches.js`, `js/automatics.js`, `js/transmission-drawings.js`.
 - A `.stage` with `data-rig="name"` shows one model. The attributes for pickers, sliders, steps and values are listed at the top of `js/transmission-drawings.js`.
@@ -58,20 +144,25 @@ A component page can hold several chapters. The engine has two pages: `engine.ht
 - Manual and automated manual are one model, `manual(automated)`. The automatic uses the tooth counts and the clutch table of the ZF 6HP.
 - Yellow carries the power, blue is held still, grey turns freely. In the dual-clutch, light blue is locked and waiting.
 - Closed chapters give their 3D pictures back (`sleep`), because browsers allow only a few at once.
+- `window.transmissionStages` gives you the models in the browser console, by rig name.
 
-## 3D engine
+## Checking your work
 
-`engine.html` is a 3D model drawn with plain WebGL, no library. Five scripts: `js/solid.js` (shape kit), `js/flat-3d.js` (WebGL drawing, camera, and dragging for the small models), `js/engine-parts.js` (names and definitions), `js/engine-model.js` (shapes and how far each travels when taken apart) and `js/model-viewer.js` (camera, clicks, side panel).
+There is no test suite in the project. Check every change in a real browser before you say it is done, and **look at screenshots**, because most mistakes here are visible ones that raise no error.
 
-- **Every component that gets its own page follows the crankshaft's pattern.** Clicking the part on the model shows its definition in the side panel, like any other part. An "Explore further" button under the definition opens the page. Never open a page straight from a click on the model.
-- To set that up, add `page: "name.html"` to the part in `js/engine-parts.js`; the button then appears by itself. See `crankshaft.html`, `camshaft.html`, `valves.html`, `injectors.html`, `primary-and-secondary-forces.html`, `flywheel.html` and `forced-induction.html`, which use `css/engine.css` and `js/engine-animation.js`.
-- A new part needs an entry in `js/engine-parts.js` and an `add("same-id", ...)` in `js/engine-model.js`. Update the number of parts in the hint text in `engine.html`.
-- The crankshaft's and the flywheel's shapes are their own functions, `buildCrankshaft` and `buildFlywheel`, because `js/crank-view.js` also shows them turning on `crankshaft.html` and `flywheel.html`. That viewer takes any model made of pieces that turn around the crank's line, and can take it apart with the stage's `data-apart`.
-- Names still show only in the hover tag, or in the side panel once a part is chosen. No labels on the model and no list of parts.
-- Colours are flat with four fixed tones and thin edge lines, to match the 2D drawings.
+Node can do this without installing anything: start Chrome with `--headless=new --remote-debugging-port=<port> --user-data-dir=<temp folder>`, open the `file://` page, and drive it over the DevTools protocol with Node's built-in `fetch` and `WebSocket` (Node 22 or newer). WebGL works in headless Chrome. Keep these scripts in a temp folder, not in the project.
 
-## Drawing style
+- **Errors:** none in the console, and no `NaN` or `undefined` in the page or its SVG paths.
+- **Animation:** pause at several angles and look. Test play, pause, speed, every slider at both ends, every button.
+- **Widths:** 1920, 1440, 1100, 768 and 375. No sideways scroll, cut text or overlapping numbers.
+- **Hover tag:** move a mouse over each part. The tag listens to `pointermove`.
+- **Links:** part → side panel → "Explore further" → page → Back, and every chapter link opened directly.
+- **Reduced motion:** nothing moves by itself, and all controls still work.
+- **Shared files:** after a change to `engine.css`, `engine-animation.js`, `solid.js`, `flat-3d.js` or a model, check all pages that load it, not only the one you worked on.
 
-- Flat vector art: solid fills, no gradients, no photos. The car and the engine are 3D in the same flat colours. One four-door sedan, consistent across pages.
-- Use the palette variables and fill classes in `css/style.css`. Page-specific colours go in that page's own CSS file.
-- Give every part its own `<g>` with a clear `id`, large and distinct enough to click later.
+Mistakes made before, so watch for them:
+
+- A 3D shape with its corners in the wrong order looks inside out.
+- Dots spread with one simple sequence for two directions end up on a line. Use a different sequence for each.
+- A gear train with the wrong sign turns the output backwards. Look at the direction, not only at the ratio.
+- Git on Windows warns that LF will be replaced by CRLF. That is harmless.
