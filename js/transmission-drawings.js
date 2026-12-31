@@ -1,10 +1,15 @@
 // Runs every drawing on transmission.html. A .stage with data-rig="name" shows one model from js/gearboxes.js,
 // js/clutches.js or js/automatics.js, and this file gives it its controls:
 // - data-steps: the list of steps. They light up as they play, and a click plays that one and waits there.
+// - .play stops and starts all movement. data-resume goes on with the steps after a click on one, or after the pedal was used.
 // - data-pick="3" picks a gear, data-shift="1" goes up one, data-tour runs through all gears.
 // - data-set="key" (a slider) and data-choose="key:value" (a button) change a number of the model.
 // - data-hand (the pedal) takes over from the steps. data-out="key" shows a value, data-lamp and data-meter light up.
-// The two gears of the basics chapter are a flat drawing, made by twoGears.
+// The two gears of the basics chapter are a flat drawing, made by twoGears. The synchronizer, the shift ratchet and the lock-up clutch are flat too
+// (js/synchro-drawing.js, js/ratchet-drawing.js, js/lockup-drawing.js), but they have steps, so they have a data-rig and an svg marked with data-picture in place of the canvas. Those of the clutch chapter are in js/clutch-drawings.js.
+// - data-only (a button) leaves only the parts with blade: true, not cut open, and the oil. A second click brings the others back.
+// - data-pace makes a model play slower or faster than 1. The slider .speed sets it, and data-slower="180" is how much slower than in a car that is at 1.
+// Where the drawing's box has the class has-parts, a click on a part explains it (js/clutch-parts.js, js/gear-parts.js).
 // Models are built when they first come into view, and give their 3D picture back when their chapter closes.
 (() => {
   const { clamp, span, ease, mix, range, polar, toothed, meshed, RAD } = GearKit;
@@ -13,16 +18,16 @@
   /* ---------- The 3D models ---------- */
   const BUILD = {
     pedal: Clutches.dry, disc: Clutches.disc, plates: Clutches.multi,
-    manual: () => Gearboxes.manual(), synchro: Gearboxes.synchro, sequential: Gearboxes.sequential, dogs: Gearboxes.dogBox, amt: () => Gearboxes.manual(true), dct: Gearboxes.dualClutch,
-    converter: Automatics.converter, planets: Automatics.planetary, automatic: Automatics.sixSpeed, cvt: Automatics.cvt,
+    manual: () => Gearboxes.manual(), synchro: SynchroDrawing.build, sequential: Gearboxes.sequential, ratchet: RatchetDrawing.build, dogs: Gearboxes.dogBox, amt: () => Gearboxes.manual(true), dct: Gearboxes.dualClutch,
+    converter: Automatics.converter, lockup: LockupDrawing.build, planets: Automatics.planetary, automatic: Automatics.sixSpeed, cvt: Automatics.cvt,
   };
 
   /* ---------- Numbers as text ---------- */
   const rpm = (v) => `${(Math.round(Math.abs(v) / 10) * 10).toLocaleString("en-US")} rpm`;
   const SAY = {
     ratio: (v) => (v === null ? "None" : `${Math.abs(v).toFixed(2)} : 1${v < 0 ? ", backwards" : ""}`), clutch: (v) => (v > 0.98 ? "Closed" : v > 0.04 ? "Slipping" : "Open"),
-    clamp: (v) => `${(Math.round(v / 50) * 50).toLocaleString("en-US")} N`, more: (v) => `${v.toFixed(1)} times`, loss: (v) => `${Math.round(v * 100)} %`,
-    torque: (v) => `${Math.round(v)} N·m`, rub: (v) => v.toFixed(2), faces: String, plates: String, grip: String, stator: String, gear: (v) => (v === "N" ? "Neutral" : v === "R" ? "Reverse" : v === "P" ? "Park" : v),
+    clamp: (v) => `${(Math.round(v / 50) * 50).toLocaleString("en-US")} N`, more: (v) => `${v.toFixed(1)} times`, front: (v) => `${v.toFixed(1)} bar`, behind: (v) => `${v.toFixed(1)} bar`, holds: (v) => (v < 1 ? "Nothing" : `${Math.round(v / 10) * 10} N·m`), loss: (v) => `${Math.round(v * 100)} %`,
+    torque: (v) => `${Math.round(v)} N·m`, depth: (v) => `${v.toFixed(2)} mm`, faces: String, grip: String, stator: String, gear: (v) => (v === "N" ? "Neutral" : v === "R" ? "Reverse" : v === "P" ? "Park" : v),
     teeth: (v) => `${v} teeth`, force2: (v) => `${Math.round(v)} N`, way2: (v) => `${v.toFixed(2)} m`, work2: (v) => `${Math.round(v)} J`, turn2: (v) => `${Math.round(v)} N·m`, speed2: (v) => `${Math.round(v)} rpm`, times: (v) => `${v.toFixed(2)}`,
     r1: (v) => `${Math.round(v)} mm`, r2: (v) => `${Math.round(v)} mm`, push: (v) => (v < 0.05 ? "None" : v < 0.4 ? "Light" : v < 0.75 ? "Medium" : "Full"), next: (v) => (v ? `Gear ${v}` : "None"),
   };
@@ -73,7 +78,7 @@
         const step = steps[at];
         t += dt;
         const q = clamp(t / step.time);
-        for (const key in goal) { const [to, a, b] = read(goal[key]); if (typeof to === "number") S[key] = mix(from[key], to, ease(span(q, a, b))); else if (q > 0.7) S[key] = to; }
+        for (const key in goal) { const [to, a, b] = read(goal[key]); if (typeof to === "number") S[key] = mix(from[key], to, step.even ? span(q, a, b) : ease(span(q, a, b))); else if (q > 0.7) S[key] = to; }
         const [a, b] = step.alignAt ?? [0, 0.3];
         if (step.align && q >= a) line(ease(span(q, a, b)));
         if (t < step.time || holding) return;
@@ -91,8 +96,8 @@
   // Flat, seen from the front. The first gear has 24 teeth. A drum on each gear winds a rope.
   const twoGears = (stage) => {
     const TOOTH = 4.4, FIRST = 24, X = 150, Y = 170, DRUM = 26, FALL = 130, TOP = 325, LASTS = 5, r = (teeth) => teeth * TOOTH / 2;
-    const svg = stage.querySelector("[data-pair]"), slider = stage.querySelector("[data-set=teeth]"), button = stage.querySelector(".play"), speed = stage.querySelector(".speed"), outs = [...stage.querySelectorAll("[data-out]")];
-    const named = (name, into = svg) => drawing("g", { "data-tag": name, role: "img", "aria-label": name }, into);
+    const svg = stage.querySelector("[data-pair]"), slider = stage.querySelector("[data-set=teeth]"), button = stage.querySelector(".play"), outs = [...stage.querySelectorAll("[data-out]")];
+    const groups = [], named = (name) => { const g = drawing("g", { "data-tag": name, role: "img", "aria-label": name }, svg); groups.push(g); return g; };
     const hole = (x, y, q) => `M${x - q} ${y}a${q} ${q} 0 1 0 ${2 * q} 0a${q} ${q} 0 1 0 ${-2 * q} 0Z`;
     const outline = (teeth) => { // small holes near the rim, so that you can see the gear turn
       const holes = r(teeth) > 45 ? range(6, (i) => hole(...polar(r(teeth) - 14, i * 60), 3.5)).join("") : "";
@@ -124,6 +129,8 @@
         sides[1].wheel.setAttribute("d", outline(teeth));
         const says = { teeth, force2: 100 * times, way2: 1 / times, work2: 100, turn2: 20 * times, speed2: 60 / times };
         outs.forEach((el) => { el.textContent = SAY[el.dataset.out](says[el.dataset.out]); });
+        const right = X + r(FIRST) + 2 * r(teeth) + 5, left = X - r(FIRST) - 45, top = Y - r(Math.max(FIRST, teeth)) - 5, bottom = TOP + 10 + Math.max(FALL + 46, FALL / times + 46 * Math.sqrt(times)); // room for everything, with s1 at the left
+        svg.setAttribute("viewBox", `${(left + right) / 2 - 250} ${(top + bottom) / 2 - 250} 500 500`);
       }
       const turn = done * FALL / DRUM / RAD, second = meshed(0, FIRST, turn, teeth);
       sides.forEach((s, i) => {
@@ -144,7 +151,7 @@
     };
     const frame = (now) => {
       if (!seen || !playing) { last = 0; return; }
-      t = (t + (last ? Math.min((now - last) / 1000, 0.05) : 0) * Number(speed.value)) % (2 * LASTS + 2);
+      t = (t + (last ? Math.min((now - last) / 1000, 0.05) : 0)) % (2 * LASTS + 2);
       last = now;
       draw();
       requestAnimationFrame(frame);
@@ -155,14 +162,15 @@
     slider.addEventListener("input", draw);
     label();
     draw();
+    explainDrawing(svg.closest(".has-parts"), [svg], groups, PAIR_PARTS);
     new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; start(); }).observe(svg);
   };
 
   /* ---------- One stage ---------- */
   const setUp = (stage) => {
-    const canvas = stage.querySelector("canvas"), all = (q) => [...stage.querySelectorAll(q)], one = (q) => stage.querySelector(q);
-    const list = one("[data-steps]"), playButton = one(".play"), speed = one(".speed"), outs = all("[data-out]"), lamps = all("[data-lamp]"), meters = all("[data-meter]"), knob = one("[data-knob]"), chart = one("[data-chart]"), tourButton = one("[data-tour]"), picks = all("[data-pick]");
-    let rig, S, view, player, playing = !calm, seen = false, last = 0, tour = !calm && !!tourButton, place = 0, rest = 0, wanted = null, extra = [], clock = 0, stale = true;
+    const canvas = stage.querySelector("canvas, svg[data-picture]"), all = (q) => [...stage.querySelectorAll(q)], one = (q) => stage.querySelector(q);
+    const list = one("[data-steps]"), playButton = one(".play"), outs = all("[data-out]"), lamps = all("[data-lamp]"), meters = all("[data-meter]"), knob = one("[data-knob]"), chart = one("[data-chart]"), tourButton = one("[data-tour]"), resumeButton = one("[data-resume]"), picks = all("[data-pick]");
+    let rig, S, view, player, playing = !calm, seen = false, last = 0, tour = !calm && !!tourButton, place = 0, rest = 0, wanted = null, toured = false, box = null, extra = [], clock = 0, stale = true;
 
     const showSteps = () => {
       if (!list || !player) return;
@@ -170,20 +178,30 @@
         list.made = player.steps;
         list.replaceChildren(...player.steps.map((step, n) => {
           const li = document.createElement("li"), button = document.createElement("button"), title = document.createElement("strong"), text = document.createElement("span");
-          button.type = "button"; title.textContent = step.title; text.textContent = step.text;
+          button.type = "button"; title.textContent = step.title; text.textContent = step.text; text.dataset.title = step.title;
           button.append(title, text); li.append(button);
-          button.addEventListener("click", () => { endTour(); player.jump(n); resume(); });
+          button.addEventListener("click", () => { toured ||= tour; endTour(); player.jump(n); resume(); });
           return li;
         }));
+        shorten();
       }
       [...list.children].forEach((li, n) => {
         const now = n === player.at || (player.at < 0 && !rig.loop && n === player.steps.length - 1);
         li.firstChild.toggleAttribute("aria-current", now);
-        if (now) { li.firstChild.setAttribute("aria-current", "step"); list.scrollTop = li.offsetTop - (list.clientHeight - li.offsetHeight) / 2; }
+        if (now) li.firstChild.setAttribute("aria-current", "step");
       });
       label();
     };
-    const label = () => { if (playButton) playButton.textContent = !playing ? "Play" : player?.holding ? "Go on" : "Pause"; };
+    // If the titles of the steps don't fit in one row, only their numbers stay in it. The title that counts then stands above its text.
+    // A list that never changes may take two rows, as nothing below it can jump. On a phone that would be too many rows.
+    const shorten = () => {
+      if (!list?.children.length || !list.clientWidth) return;
+      list.classList.remove("is-short");
+      if (!rig.loop || innerWidth <= 640) list.classList.toggle("is-short", list.lastChild.offsetTop > list.firstChild.offsetTop);
+    };
+    addEventListener("resize", shorten);
+    const stopped = () => !!player && (player.holding || (!!rig.loop && !player.busy)); // the steps wait, though the parts may still turn
+    const label = () => { if (playButton) playButton.textContent = playing ? "Pause" : "Play"; if (resumeButton) resumeButton.disabled = !stopped(); };
     const resume = () => { playing = true; label(); if (seen && !last) requestAnimationFrame(frame); };
     const endTour = () => { tour = false; tourButton?.setAttribute("aria-pressed", "false"); };
 
@@ -212,9 +230,17 @@
       } else if (rig.loop) player.play(rig.loop, { loop: true });
       if (chart) { extra.push(pullChart(chart, rig)); }
       const vanes = one("[data-vanes]"), revs = one("[data-revs]");
+      const round = one("[data-round]");
+      if (round) extra.push(roundChart(round, rig));
       if (vanes) extra.push(vaneChart(vanes, rig));
       if (revs) extra.push(revsChart(revs, S));
-      view = GearView(canvas, rig.model);
+      if (one("[data-bite]")) extra.push(ClutchDrawings.bite(one("[data-bite]")));
+      view = rig.draw ? rig.draw(canvas) : GearView(canvas, rig.model);
+      if (rig.model && canvas.parentElement.matches(".has-parts")) {
+        const names = () => [...new Set([...rig.model.parts, ...(rig.model.shells ?? [])].filter((p) => !p.hide).map((p) => p.name))];
+        box = PartBox(canvas.parentElement, [canvas], names, RIG_PARTS[stage.dataset.rig], view.choose);
+        canvas.addEventListener("chosen", (e) => box.show(e.detail));
+      }
       showSteps();
     };
     const move = (dt, quiet) => {
@@ -252,17 +278,16 @@
       all("input[data-set=goal]").forEach((input) => { if (S.mode !== "hand") input.value = S.goal; });
       extra.forEach((draw) => draw(S, says, clock));
       const apart = (Number(stage.dataset.apart) || 0) / 100;
-      rig.apart?.(apart);
-      rig.model.shells?.forEach((s) => { s.hide = apart > 0.03; });
+      rig.model?.shells?.forEach((s) => { s.hide = apart > 0.03; });
       rig.pose(S);
-      view.paint();
+      view.paint(S);
     };
     const frame = (now) => {
       if (!seen || (!playing && !stale)) { last = 0; return; }
       const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
       if (playing) {
-        const hurry = wanted ? 5 : 1, by = dt * Number(speed?.value ?? 1) * hurry;
+        const hurry = wanted ? 5 : 1, by = dt * Number(stage.dataset.pace ?? 1) * hurry;
         clock += by;
         move(by);
         if (rig.plan && !player.busy) {
@@ -281,11 +306,18 @@
 
     playButton?.addEventListener("click", () => {
       if (!rig) return;
-      if (playing && player.holding) player.goOn(); else playing = !playing;
+      playing = !playing;
       label();
       if (playing) resume();
     });
-    const drive = (to) => { if (!rig) return; endTour(); if (player.holding) player.goOn(); go(to); resume(); };
+    resumeButton?.addEventListener("click", () => {
+      if (!stopped()) return;
+      if (player.holding) player.goOn(); else player.play(rig.loop, { loop: true });
+      if (toured) { tour = true; toured = false; tourButton.setAttribute("aria-pressed", "true"); place = Math.max(0, rig.tour.indexOf(S.aim)); rest = 0; }
+      resume();
+      playButton?.focus({ preventScroll: true }); // this button is now switched off and would lose the focus
+    });
+    const drive = (to) => { if (!rig) return; endTour(); toured = false; if (player.holding) player.goOn(); go(to); resume(); };
     picks.forEach((b) => b.addEventListener("click", () => { const now = wanted ?? S?.goal, to = b.dataset.pick === "D" && !rig?.gears.includes("D") ? (Number(now) > 0 ? now : "1") : b.dataset.pick; drive(to); }));
     all("[data-shift]").forEach((b) => b.addEventListener("click", () => {
       if (!rig) return;
@@ -317,18 +349,36 @@
       S[input.dataset.hand] = Number(input.value) / 100;
       resume();
     }));
-    one("[data-loop]")?.addEventListener("click", () => { if (rig) { player.play(rig.loop, { loop: true }); resume(); } });
     one("[data-apart-slider]")?.addEventListener("input", (e) => { stage.dataset.apart = e.target.value; refresh(); });
+    const speed = one(".speed"), slower = one("[data-slower]");
+    speed?.addEventListener("input", () => {
+      stage.dataset.pace = speed.value;
+      if (slower) slower.textContent = Math.round(slower.dataset.slower / speed.value);
+    });
+    const only = one("[data-only]");
+    let framing = null; // how the picture is held with all parts
+    only?.addEventListener("click", () => {
+      if (!rig) return;
+      const { model } = rig, on = only.getAttribute("aria-pressed") !== "true", stay = model.parts.filter((p) => p.blade).map((p) => p.name);
+      framing ??= { points: model.points, middle: model.middle };
+      only.setAttribute("aria-pressed", on);
+      model.parts.forEach((p) => { p.hide = on && !p.blade; if (p.blade) p.whole = on; }); // the blades are not cut in half then
+      if (on) { model.middle = null; Gearboxes.framed(rig); } else Object.assign(model, framing); // the parts that are left stand in the middle
+      if (on && box && !box.shown(stay)) box.show(null);
+      refresh();
+    });
     label();
 
-    new IntersectionObserver(([entry]) => {
-      seen = entry.isIntersecting;
+    const inView = new Set(), watch = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => inView[isIntersecting ? "add" : "delete"](target));
+      seen = inView.size > 0;
       if (!seen) return;
       if (!rig) build();
       view.wake();
       stale = true;
       if (!last) requestAnimationFrame(frame);
-    }, { rootMargin: "200px 0px" }).observe(canvas);
+    }, { rootMargin: "200px 0px" });
+    [canvas, ...all("[data-round], [data-vanes], [data-chart], [data-revs], [data-bite]")].forEach((el) => watch.observe(el)); // the flat pictures below a model must also move when the model is out of sight
     return { sleep: () => { if (view && !canvas.offsetParent) view.sleep(); }, peek: () => ({ rig, S, player, view, move, go }) };
   };
 
@@ -344,32 +394,63 @@
       line.setAttribute("d", past.map(([t, v], i) => `${i ? "L" : "M"}${(W - (now - t) / SPAN * W).toFixed(1)} ${(H - 4 - v * (H - 12)).toFixed(1)}`).join(""));
     };
   };
-  // The three wheels of the converter, rolled out flat. They move up as they turn, and oil runs from left to right.
-  const vaneChart = (svg, rig) => {
-    const H = 200, EDGE = [[70, 200], [240, 370], [410, 520]], PITCH = [40, 40, 50], slope = [() => 0, (u) => mix(-0.35, 1.35, u), (u) => mix(1.35, -0.55, u)];
-    const COLORS = ["#ffcb52", "#ff9a5c", "#9fd4f5"], NAMES = ["Pump", "Turbine", "Stator"], clip = "vane-clip";
-    drawing("path", { d: `M0 0H640V${H}H0Z` }, drawing("clipPath", { id: clip }, svg));
-    const wheels = EDGE.map(([a, b], w) => {
-      const group = drawing("g", { "data-tag": NAMES[w], role: "img", "aria-label": NAMES[w], "clip-path": `url(#${clip})` }, svg), inner = drawing("g", { class: "vane " + NAMES[w].toLowerCase() }, group);
-      drawing("path", { class: "vane-back", d: `M${a} 0H${b}V${H}H${a}Z` }, group).after(inner);
-      for (let y = -160; y < H + 160; y += PITCH[w]) { let d = `M${a} ${y}`, up = y; for (let i = 1; i <= 12; i++) { up += slope[w]((i - 0.5) / 12) * (b - a) / 12; d += `L${mix(a, b, i / 12).toFixed(1)} ${up.toFixed(1)}`; } drawing("path", { d }, inner); }
-      return inner;
-    });
-    const drops = range(70, (i) => ({ x: (i * 97) % 640, y: (i * 61.8) % H, el: drawing("circle", { r: 4 }, svg) })), moved = [0, 0, 0];
+  // The upper half of the converter, cut through and seen from the side, with the engine on the left. Only the oil is bright.
+  const roundChart = (svg, rig) => {
+    const { LOCK, Side, outline } = ConverterOil, side = Side(), CM = 30, { point, line, parts, rooms } = outline(CM, 10.5, 440);
+    const groups = [], piece = (name, kind, solids = parts[name], room = rooms[name]) => {
+      const group = drawing("g", { class: "round-" + kind, "data-tag": name, role: "img", "aria-label": name }, svg);
+      if (room) drawing("path", { class: "round-room", d: room }, group);
+      solids.forEach((d) => drawing("path", { d }, group));
+      groups.push(group);
+      return group;
+    };
+    ["Engine shaft", "Flexplate", "Starter ring gear", "Bolts", "Cover", "Gearbox input shaft", "Fixed tube", "One-way clutch"].forEach((name) => piece(name, "rest"));
+    const pressed = ["Lock-up plate", "Friction ring"].map((name) => piece(name, "rest"));
+    ["Pump", "Turbine", "Stator"].forEach((name) => piece(name, name.toLowerCase()));
+    const flow = piece("Oil", "oil", []), dots = drawing("path", { class: "round-dots" }, flow), tails = drawing("path", { class: "round-tails" }, flow), tips = drawing("path", { class: "round-tips" }, flow);
+    explainDrawing(svg.closest(".has-parts"), [svg], groups, ROUND_PARTS);
     let was = 0;
     return (S, says, now) => {
-      const dt = Math.min(now - was, 0.1), across = 60 + 1.6 * Math.max(0, S.wP - S.wT), own = [S.wP, S.wT, S.wS].map((w) => w * 0.9);
+      side.step(S.q, Math.min(now - was, 0.4));
       was = now;
-      own.forEach((w, i) => { moved[i] = (moved[i] + w * dt) % PITCH[i]; wheels[i].setAttribute("transform", `translate(0 ${-moved[i].toFixed(2)})`); });
-      let out = 0;
-      drops.forEach((d) => {
-        const w = EDGE.findIndex(([a, b]) => d.x >= a && d.x < b), prior = d.x < 70 ? 2 : d.x < 240 ? 0 : d.x < 410 ? 1 : 2, i = w < 0 ? prior : w, u = w < 0 ? 1 : (d.x - EDGE[w][0]) / (EDGE[w][1] - EDGE[w][0]);
-        d.y += (slope[i](u) * across - own[i]) * dt;
-        d.x += across * dt;
-        if (d.x > 600) d.x -= 600;
-        d.y = ((d.y % H) + H) % H;
-        d.el.setAttribute("cx", d.x.toFixed(1)); d.el.setAttribute("cy", d.y.toFixed(1)); d.el.setAttribute("fill", COLORS[i]);
-      });
+      pressed.forEach((g) => g.setAttribute("transform", `translate(${(-LOCK.gap * CM * ease(S.lock)).toFixed(2)} 0)`));
+      dots.setAttribute("d", side.bits.map((bit) => `M${point(side.place(bit.psi, bit.rho))}h0`).join(""));
+      tails.setAttribute("d", side.heads.map(({ psi, rho }) => line(range(9, (i) => side.place(psi - 34 + i * 4, rho)))).join(""));
+      tips.setAttribute("d", side.heads.map(({ psi, rho }) => line([side.place(psi - 3, rho - 0.62), side.place(psi + 15, rho), side.place(psi - 3, rho + 0.62)]) + "Z").join(""));
+      tails.style.opacity = tips.style.opacity = clamp(S.q / 10); // no arrows where nothing flows
+    };
+  };
+  // The three wheels of the converter, rolled out flat. They move up as they turn. The oil runs from left to
+  // right between the vanes, simulated in js/converter-oil.js.
+  const vaneChart = (svg, rig) => {
+    const { FLAT, TONES, rise, Sheet } = ConverterOil, { W, HIGH: H, PITCH, edges } = FLAT, { state } = rig;
+    const NAMES = ["Pump", "Turbine", "Stator"], clip = "vane-clip", named = (name) => drawing("g", { "data-tag": name, role: "img", "aria-label": name, "clip-path": `url(#${clip})` }, svg);
+    drawing("path", { d: `M0 0H${W}V${H}H0Z` }, drawing("clipPath", { id: clip }, svg));
+    const groups = [], wheels = edges.map(([a, b], w) => {
+      const group = named(NAMES[w]);
+      groups.push(group);
+      drawing("path", { class: "vane-back", d: `M${a} 0H${b}V${H}H${a}Z` }, group);
+      const inner = drawing("g", { class: "vane " + NAMES[w].toLowerCase() }, group);
+      for (let y = -4 * PITCH; y < H + 5 * PITCH; y += PITCH) drawing("path", { d: range(17, (i) => `${i ? "L" : "M"}${mix(a, b, i / 16).toFixed(1)} ${(y - rise(w, i / 16)).toFixed(1)}`).join("") }, inner);
+      return inner;
+    });
+    const flow = named("Oil"), lines = TONES.map((stroke) => drawing("path", { class: "oil-dot", stroke }, flow)), sheet = Sheet();
+    groups.push(flow);
+    explainDrawing(svg.closest(".has-parts"), [svg], groups, VANE_PARTS);
+    let was = 0;
+    const step = (S, dt) => sheet.step(S.q, [S.wP, S.wT, S.wS], dt);
+    step(state, 0.01); // so that every dot has its colour from the start
+    return (S, says, now) => {
+      step(S, Math.min(now - was, 0.4));
+      was = now;
+      wheels.forEach((el, i) => el.setAttribute("transform", `translate(0 ${-(sheet.turned[i] % PITCH).toFixed(2)})`));
+      const parts = TONES.map(() => []);
+      for (const { x, up, tone } of sheet.bits) {
+        const y = H - (((up % H) + H) % H), at = (v) => `M${x.toFixed(1)} ${v.toFixed(1)}h0`; // a line without length and with round ends is a dot
+        parts[tone].push(at(y));
+        if (y < 4 || y > H - 4) parts[tone].push(at(y < 4 ? y + H : y - H)); // the picture repeats, so a dot on its edge shows at the top and at the bottom
+      }
+      lines.forEach((el, i) => el.setAttribute("d", parts[i].join("")));
     };
   };
   // Engine speed against road speed, for the two ways a CVT can behave
@@ -388,6 +469,7 @@
   };
 
   document.querySelectorAll(".stage:has([data-pair])").forEach(twoGears);
+  for (const [mark, start] of [["beats", ClutchDrawings.damper], ["surface", ClutchDrawings.surfaces], ["kind", ClutchDrawings.grip]]) document.querySelectorAll(`.stage:has([data-${mark}])`).forEach((stage) => start(stage, calm));
   const stages = [...document.querySelectorAll(".stage[data-rig]")].map((stage) => [stage, setUp(stage)]);
   addEventListener("hashchange", () => stages.forEach(([, s]) => s.sleep()));
   window.transmissionStages = Object.fromEntries(stages.map(([stage, s]) => [stage.dataset.rig, s])); // for looking at the models from the console

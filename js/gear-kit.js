@@ -57,9 +57,6 @@ const GearKit = (() => {
 
   // The angle of the gear in the middle that a planet meshes with
   const sunFrom = (toward, teeth, planetAngle, planet) => toward - (planetAngle - toward - 180 + 180 / planet) * planet / teeth;
-  // Points round a circle, to tell the view how big something is
-  const hoop = (r, z, x = 0, y = 0) => range(12, (i) => { const [u, v] = polar(r, i * 30); return [u + x, v + y, z]; });
-
   const sector = (inner, outer, at, half, n = 6) => [...arc(0, 0, outer, at - half, at + half, n), ...arc(0, 0, inner, at + half, at - half, n)];
   // Like Solid.box, but its corners run the right way round for a part that is cut open
   const block = (x0, x1, y0, y1, z0, z1, r = 0) => extrude("z", rect(x0, x1, y0, y1, r), z0, z1);
@@ -88,7 +85,7 @@ const GearKit = (() => {
 
   return {
     RAD, COLOR, clamp, span, ease, mix, range, polar, quad,
-    toothed, gear, ringGear, splined, around, meshed, inRing, sunFrom, hoop, sector, coil, turned,
+    toothed, gear, ringGear, splined, around, meshed, inRing, sunFrom, sector, coil, turned,
     STILL, spinZ, shift, stretch, swing, then, applied,
     finish, arc, circle, extrude, band, rod, pipe, move, join, block, tube,
   };

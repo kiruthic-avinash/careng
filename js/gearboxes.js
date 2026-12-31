@@ -1,5 +1,5 @@
 // The gearboxes with gears on parallel shafts for transmission.html: manual, sequential, automated manual and
-// dual-clutch, and the close-ups of a synchronizer and of dog rings.
+// dual-clutch, and the close-up of dog rings. The synchronizer is a flat drawing in js/synchro-drawing.js.
 // Every gearbox returns { gears, start, model, state, pose, tie, settle, plan, says }:
 // - state holds plain numbers: speeds (w..., degrees a second), angles (a...), clutches from 0 to 1, and collars
 //   from -1 (locked to the gear behind) over 0 to 1 (locked to the gear in front).
@@ -16,15 +16,48 @@ const Gearboxes = (() => {
   const toward = (now, goal, by) => (Math.abs(goal - now) <= by ? goal : now + Math.sign(goal - now) * by);
   const part = (name, color, shape, more) => ({ name, color, shape, ...more });
 
-  // How far each part moves when the model is taken apart. rule gets the part and its place along the shafts.
-  // grow is how much more room the picture then needs, as a share of the model's size in each direction.
-  const spreadOut = (rig, grow, rule) => {
-    rig.pose(rig.state);
-    rig.model.parts.forEach((p) => { p.travel = rule(p.name, p.place?.t[2] ?? 0, p) ?? [0, 0, 0]; });
-    const { points, middle = [0, 0, 0] } = rig.model;
-    rig.model.points = (apart) => points.map((p) => p.map((v, k) => middle[k] + (v - middle[k]) * (1 + grow[k] * apart)));
+  const HALF = { a: [1, 0, 0], b: [1, 0, 0] }; // models that are cut open are cut in half, straight through the middle of the shaft
+
+  // Keeps a model in the middle of its picture, also when it is taken apart, turns, or is seen from another side. The places
+  // the picture has to hold are the outermost corners of what is really drawn, without the half that is cut away.
+  // states: the ends of the movement, so that the picture stays still while the parts move.
+  const WAYS = range(80, (i) => { const up = 1 - (2 * i + 1) / 80, r = Math.sqrt(1 - up * up), a = i * 2.39996; return [r * Math.cos(a), r * Math.sin(a), up]; });
+  const outermost = (points) => [...new Set(WAYS.map(([x, y, z]) => { let best = points[0], far = -Infinity; for (const p of points) { const d = p[0] * x + p[1] * y + p[2] * z; if (d > far) { far = d; best = p; } } return best; }))];
+  const framed = (rig, states = [{}]) => {
+    const { model, state } = rig, rest = { ...state }, corners = new Map(), groups = new Map();
+    const cornersOf = (shape) => {
+      if (!corners.has(shape)) { const all = []; for (let i = 0; i < shape.fill.length; i += 6) all.push([shape.fill[i], shape.fill[i + 1], shape.fill[i + 2]]); corners.set(shape, outermost(all)); }
+      return corners.get(shape);
+    };
+    for (const S of states) for (const turn of rig.angles.length ? range(6, (i) => i * 77) : [0]) { // what turns is measured at several angles
+      Object.assign(state, S);
+      rig.angles.forEach((key) => { state["a" + key] = turn; });
+      rig.pose(state);
+      for (const p of [...model.parts, ...(model.shells ?? [])]) {
+        if (p.hide) continue;
+        const { r, t } = p.place ?? GearKit.STILL, travel = p.travel ?? [0, 0, 0], key = travel.join();
+        const own = cornersOf(p.shape).map((q) => [0, 1, 2].map((k) => r[k] * q[0] + r[k + 3] * q[1] + r[k + 6] * q[2] + t[k])), cut = model.cut && !p.whole;
+        if (cut && own.every((q) => q[0] > 0)) continue;
+        if (!groups.has(key)) groups.set(key, { travel, points: [] });
+        groups.get(key).points.push(...(cut ? own.map(([x, y, z]) => [Math.min(x, 0), y, z]) : own));
+      }
+    }
+    rig.pose(Object.assign(state, rest));
+    const list = [...groups.values()].flatMap(({ travel, points }) => outermost(points).map((p) => [p, travel]));
+    const at = (apart) => ([p, travel]) => p.map((v, k) => v + travel[k] * apart), needed = new Set();
+    for (const apart of [0, 0.5, 1]) { const all = list.map(at(apart)); outermost(all).forEach((p) => needed.add(list[all.indexOf(p)])); }
+    model.points = (apart) => [...needed].map(at(apart));
+    const whole = model.points(0);
+    model.middle ??= [0, 1, 2].map((k) => (Math.min(...whole.map((p) => p[k])) + Math.max(...whole.map((p) => p[k]))) / 2);
     return rig;
   };
+  // How far each part moves when the model is taken apart. rule gets the part and its place along the shafts.
+  const spreadOut = (rig, rule, states) => {
+    rig.pose(rig.state);
+    rig.model.parts.forEach((p) => { p.travel = rule(p.name, p.place?.t[2] ?? 0, p) ?? [0, 0, 0]; });
+    return framed(rig, states);
+  };
+  const GAP = 0.04; // between parts that touch. Two faces in exactly the same place show through each other.
   const CLUTCH_APART = { Flywheel: 20, "Clutch disc": 14, "Pressure plate": 8, "Release bearing": 4 };
 
   /* ---------- Pieces that all of them share ---------- */
@@ -37,8 +70,8 @@ const Gearboxes = (() => {
     band("z", around(splined(DOGS, 2.82, 2.53, 0.2), 2.94), splined(DOGS, 2.82, 2.53, 0.2), -1, 1));
   const blockerShape = (side) => { // side: 1 in front of the hub, -1 behind it
     const at = (a, b) => (side > 0 ? [a, b] : [-b, -a]);
-    const profile = [[2.14, 1.2], [2.46, 1.2], [2.46, 1.66], [2.22, 1.66]].map(([r, z]) => [r, z * side]);
-    return join(turned(profile), band("z", splined(DOGS, 2.46, 2.74), circle(2.46, DOGS * 4), ...at(1.42, 1.66)));
+    const profile = [[2.14, 1.2], [2.46, 1.2], [2.46, 1.62], [2.22, 1.62]].map(([r, z]) => [r, z * side]);
+    return join(turned(profile), band("z", splined(DOGS, 2.46, 2.74), circle(2.46, DOGS * 4), ...at(1.42, 1.62)));
   };
   // side: where its collar is. A gear without one only gets teeth.
   const looseGear = (teeth, r, slant, side, bore) => {
@@ -123,7 +156,7 @@ const Gearboxes = (() => {
     const idler = add("Reverse idler", C.fixed, join(gear(18, r(18), -WIDE, WIDE, { bore: 0.7 })));
     add("Idler shaft", C.shaft, move(rod("z", 0.68, -10.6, -5.2), ...idle, 0));
     for (const [name, { z, x }] of Object.entries(collars)) {
-      hubs[name] = [add("Hub", C.shaft, hubShape(1.35)), add("Collar", C.collar, collarShape())];
+      hubs[name] = [add("Hub", C.shaft, hubShape(1.35 + GAP)), add("Collar", C.collar, collarShape())];
       for (const side of [1, -1]) rings.push({ part: add("Blocker ring", C.ring, blockerShape(side)), name, side, z });
       forks[name] = [add("Shift fork", C.fork, forkShape(x, RAIL)), add("Selector rail", C.light, join(move(rod("z", 0.44, -24, 15.5), x, RAIL, 0), move(block(-0.55, 0.55, -0.35, 1.3, -21.4, -20.7), x, RAIL, 0), move(block(-0.55, 0.55, -0.35, 1.3, -19.3, -18.6), x, RAIL, 0)))];
     }
@@ -172,8 +205,9 @@ const Gearboxes = (() => {
         ring.place = spinZ(S.aO + (pushed ? 3 * S.press : 0), 0, 0, z + (near > 0.1 ? 0.05 * side : 0));
         ring.tone = pushed && S.press > 0.05 ? C.red : null;
       });
-      // The finger below the pivot moves a rail one way, so the knob above moves the other way
-      if (lever) lever.place = then(swing([1, 0, 0], Math.atan(S.ly * THROW / 2.4) / GearKit.RAD), swing([0, 0, 1], -Math.atan(S.lx * 1.3 / 2.4) / GearKit.RAD), shift(0, RAIL + 3.2, -20));
+      // The finger below the pivot moves a rail one way, so the knob above moves the other way. The engine is in front (+z),
+      // so the driver's left is +x: the knob leans there for 1st and 2nd, and the finger reaches for their rail at -x.
+      if (lever) lever.place = then(swing([1, 0, 0], Math.atan(S.ly * THROW / 2.4) / GearKit.RAD), swing([0, 0, 1], Math.atan(S.lx * 1.3 / 2.4) / GearKit.RAD), shift(0, RAIL + 3.2, -20));
     };
     // Whatever is locked together turns together
     const tie = (S) => {
@@ -226,19 +260,18 @@ const Gearboxes = (() => {
       return { engine: S.wE * RPM, input: S.wI * RPM, output: Math.abs(S.wO) * RPM, ratio: on ? Math.abs(ratioOf(on)) : null, clutch: S.clutch, pull: on ? S.clutch * Math.abs(ratioOf(on)) : 0 };
     };
     const model = {
-      look: { yaw: 1.05, pitch: 0.24 }, middle: [0, 0, 2], parts,
-      points: [[-9, -13, -28], [9, -13, -28], [0, automated ? 9 : 19.5, -20], [0, automated ? 9 : 17, -25], [0, 10, 32], [0, -11, 32], [10, 0, 32], [-10, 0, 32], ...(automated ? [[0, 8, -33]] : [])],
+      look: { yaw: 1.05, pitch: 0.24 }, parts,
       shells: [part("Gearbox housing", C.light, housing(3.2, -8, 6.7, -17, 16.4)), part("Bell housing", C.light, bell(16.4, 30))],
     };
     return spreadOut({ gears: ["R", "N", "1", "2", "3", "4", "5"], tour: ["1", "2", "3", "4", "5", "4", "3", "2", "1", "N", "R", "N"], start: "1", first: ["1", "2"], model, state, pose, tie, settle, plan, says, ratioOf, lockedIn, angles: ["E", "I", "O"], collars: Object.keys(collars),
-      apply: (S, g) => { for (const c in collars) S[c] = 0; if (gears[g]) S[gears[g].collar] = gears[g].side; } }, [0.4, 0.45, 0.45], (name, z) => {
+      apply: (S, g) => { for (const c in collars) S[c] = 0; if (gears[g]) S[gears[g].collar] = gears[g].side; } }, (name, z) => {
       if (CLUTCH_APART[name]) return [0, 0, CLUTCH_APART[name]];
       if (name === "Input shaft") return [0, 0, 5];
       if (/^Layshaft/.test(name)) return [0, -7, 0];
       if (/idler/i.test(name)) return [7, -2, 0];
       if (/fork|rail|lever|actuator|piston/i.test(name)) return [0, 6, 0];
       if (name !== "Output shaft") return [0, 0, z * 0.45];
-    });
+    }, automated ? undefined : [{ lx: -1, ly: 1 }, { lx: 1, ly: -1 }]);
   };
 
   /* ---------- Two shafts, for the sequential and the dual-clutch ---------- */
@@ -300,7 +333,7 @@ const Gearboxes = (() => {
     const idler = add("Reverse idler", C.fixed, gear(16, r(16), -WIDE, WIDE, { bore: 0.7 }));
     add("Idler shaft", C.shaft, move(rod("z", 0.68, -20.4, -15), ...idle, 0));
     for (const [name, z] of Object.entries(collars)) {
-      rings[name] = [add("Hub", C.shaft, band("z", splined(DOGS, 2.5, 2.74), around(splined(DOGS, 2.5, 2.74), 1.35), -0.6, 0.6)), add("Dog ring", C.collar, dogRingShape())];
+      rings[name] = [add("Hub", C.shaft, band("z", splined(DOGS, 2.5, 2.74), around(splined(DOGS, 2.5, 2.74), 1.35 + GAP), -0.57, 0.57)), add("Dog ring", C.collar, dogRingShape())];
       forks[name] = add("Shift fork", C.fork, join(forkShape(0, RAIL), block(-0.42, 0.42, RAIL + 0.7, DRUM - 2.15, -0.34, 0.34)));
       forks[name].z = z;
     }
@@ -337,7 +370,7 @@ const Gearboxes = (() => {
       }
       drum.place = spinZ(S.d * TURN, 0, DRUM);
       grooves.forEach((g) => { g.place = drum.place; });
-      star.place = spinZ(-24 * S.arm, 0, DRUM);
+      star.place = spinZ(TURN * S.arm, 0, DRUM); // the lever takes the drum along on its way out, and comes back alone
     };
     const tie = (S) => {
       const on = lockedIn(S);
@@ -362,17 +395,17 @@ const Gearboxes = (() => {
         steps.push({ title: "Clutch in", time: 1.1, to: () => ({ clutch: 0, wE: IDLE }), text: "To start or stop, this gearbox needs its clutch like any other." });
         if (from !== "N") steps.push({ title: "The car stands still", time: 1.2, to: () => ({ wO: 0 }), text: "The output shaft and all the gears come to rest." });
         else steps.push({ title: "The gears stop", time: 0.7, to: () => ({ wI: 0, wO: 0 }), text: "Without the engine, the input shaft slows down and stops." });
-        steps.push({ title: "The drum turns one place", time: 1.3, align: gears[to] ? align(to) : undefined, alignAt: [0, 0.3], to: () => ({ d: [j, 0.2, 1], arm: [0, 0, 1] }), jolt: up ? 1 : -1,
+        steps.push({ title: "The drum turns one place", time: 1.3, align: gears[to] ? align(to) : undefined, alignAt: [0, 0.3], to: () => ({ d: [j, 0.2, 1], arm: [by, 0.2, 1] }), jolt: up ? 1 : -1,
           text: to === "N" ? "The groove pulls the fork back to the middle. No dog ring touches a gear, so this is neutral." : `A bend in the groove pushes the fork sideways. The dog ring drops into ${to === "R" ? "the reverse gear" : `gear ${to}`}.` });
-        steps.push(to === "N" ? { title: "Clutch out", time: 1, to: () => ({ clutch: 1, wE: IDLE, wI: IDLE }), text: "The input shaft and the gears spin, but the output shaft gets nothing." }
-          : { title: "Clutch out", time: 2, to: () => ({ clutch: 1, wE: [IDLE + 6, 0, 0.4], wO: [(IDLE + 6) / ratioOf(to), 0.15, 0.9] }), text: "The clutch slips until the car is moving. After this, you can leave it alone." });
+        steps.push(to === "N" ? { title: "Clutch out", time: 1, to: () => ({ clutch: 1, arm: 0, wE: IDLE, wI: IDLE }), text: "The input shaft and the gears spin, but the output shaft gets nothing." }
+          : { title: "Clutch out", time: 2, to: () => ({ clutch: 1, arm: [0, 0, 0.4], wE: [IDLE + 6, 0, 0.4], wO: [(IDLE + 6) / ratioOf(to), 0.15, 0.9] }), text: "The clutch slips until the car is moving. After this, you can leave it alone." });
         return steps;
       }
       return [
-        { title: up ? "Pull the lever" : "Push the lever", time: 1.1, to: () => ({ arm: up ? 1 : -1, cut: 1, d: i + by * 0.2 }), text: up ? "A sensor feels the pull and cuts the spark for a few hundredths of a second. The engine stops pushing, so the dogs are no longer squeezed together." : "A short blip of the throttle takes the load off the dogs and speeds the engine up for the lower gear." },
-        { title: `${Nth(from)} lets go`, time: 1, to: () => ({ d: i + by * 0.5 }), text: `The drum turns. Its groove slides the fork, and the dog ring comes out of gear ${from}. For a moment no gear is locked.` },
-        { title: `${Nth(to)} drops in`, time: 1.3, align: align(to), alignAt: [0.42, 0.6], to: (S) => ({ d: [j, 0.6, 1], arm: 0, wE: [S.wO * ratioOf(to), 0, 0.4] }), text: `${gears[from].collar === gears[to].collar ? "The same dog ring" : "The next groove moves another dog ring. It"} drops into gear ${to}. The dogs are big and have wide gaps, so they catch even when the speeds don't quite match. You hear a clack.` },
-        { title: "Power again", time: 1, to: () => ({ cut: 0 }), text: `The spark comes back. The engine pulls in ${NTH(to)}, and the clutch was never touched.` },
+        { title: up ? "Pull the lever" : "Push the lever", time: 1.1, to: () => ({ arm: by * 0.2, cut: 1, d: i + by * 0.2 }), text: up ? "A sensor feels the pull and cuts the spark for a few hundredths of a second. The engine stops pushing, so the dogs are no longer squeezed together." : "A short blip of the throttle takes the load off the dogs and speeds the engine up for the lower gear." },
+        { title: `${Nth(from)} lets go`, time: 1, to: () => ({ d: i + by * 0.5, arm: by * 0.5 }), text: `The drum turns. Its groove slides the fork, and the dog ring comes out of gear ${from}. For a moment no gear is locked.` },
+        { title: `${Nth(to)} drops in`, time: 1.3, align: align(to), alignAt: [0.42, 0.6], to: (S) => ({ d: [j, 0.6, 1], arm: [by, 0.6, 1], wE: [S.wO * ratioOf(to), 0, 0.4] }), text: `${gears[from].collar === gears[to].collar ? "The same dog ring" : "The next groove moves another dog ring. It"} drops into gear ${to}. The dogs are big and have wide gaps, so they catch even when the speeds don't quite match. You hear a clack.` },
+        { title: "Power again", time: 1, to: () => ({ cut: 0, arm: 0 }), text: `The spark comes back. The engine pulls in ${NTH(to)}, and the clutch was never touched.` },
       ];
     };
     // No gear can be skipped, so a far one is reached one place at a time
@@ -383,18 +416,17 @@ const Gearboxes = (() => {
     };
     const says = (S) => { const on = lockedIn(S); return { engine: S.wE * RPM, input: S.wI * RPM, output: Math.abs(S.wO) * RPM, ratio: on ? Math.abs(ratioOf(on)) : null, clutch: S.clutch, pull: on ? S.clutch * (1 - S.cut) * Math.abs(ratioOf(on)) : 0 }; };
     const model = {
-      look: { yaw: 1.05, pitch: 0.24 }, middle: [0, 0, 0], parts,
-      points: [[-9, -12, -31], [9, -12, -31], [0, 14, -26], [4, 19.5, 14], [-4, 19.5, 14], [0, 3, 32], [0, -19, 32], [10, -8, 32], [-10, -8, 32]],
+      look: { yaw: 1.05, pitch: 0.24 }, parts,
       shells: [part("Gearbox housing", C.light, housing(4.8, -8, 6.7, -23.6, 16.4)), part("Bell housing", C.light, bell(16.4, 30, -apart))],
     };
-    return spreadOut({ gears: order, tour: ["1", "2", "3", "4", "5", "6", "5", "4", "3", "2", "1", "N", "R", "N"], start: "1", first: ["1", "2"], model, state, pose, tie, settle, plan, says, ratioOf, lockedIn, angles: ["E", "I", "O"], apply: (S, g) => { S.d = order.indexOf(g); } }, [0.4, 0.4, 0.4], (name, z) => {
+    return spreadOut({ gears: order, tour: ["1", "2", "3", "4", "5", "6", "5", "4", "3", "2", "1", "N", "R", "N"], start: "1", first: ["1", "2"], model, state, pose, tie, settle, plan, says, ratioOf, lockedIn, angles: ["E", "I", "O"], apply: (S, g) => { S.d = order.indexOf(g); } }, (name, z) => {
       if (CLUTCH_APART[name]) return [0, 0, CLUTCH_APART[name]];
       if (/^Input/.test(name)) return [0, -6, 0];
       if (/idler/i.test(name)) return [7, -2, 0];
       if (/drum|groove|lever/i.test(name)) return [0, 9, 0];
       if (/fork/i.test(name)) return [0, 5, 0];
       if (name !== "Output shaft") return [0, 0, z * 0.4];
-    });
+    }, [{ arm: -1 }, { arm: 1 }]);
   };
 
   /* ---------- Dual-clutch ---------- */
@@ -417,14 +449,14 @@ const Gearboxes = (() => {
     const cut = (...of) => { const p = add(...of); p.whole = false; return p; };
     /* The two clutches, one inside the other */
     const drum = cut("Clutch drum", C.dark, turned([[2, 20], [9.8, 20], [9.8, 28.4], [1, 28.4], [1, 27.9], [9.3, 27.9], [9.3, 20.5], [6.3, 20.5], [6.3, 25.4], [6, 25.4], [6, 20.5], [2, 20.5]], 72));
-    add("Engine shaft", C.dark, rod("z", 2.2, 28.4, 33));
+    add("Engine shaft", C.dark, rod("z", 2.2, 28.43, 33));
     const engineShaft = parts.at(-1);
     const hub1 = cut("Odd clutch hub", C.fixed, turned([[0.9, 26.4], [6.9, 26.4], [6.9, 21.4], [6.6, 21.4], [6.6, 26], [1.8, 26], [1.8, 25], [0.9, 25]], 72));
     const hub2 = cut("Even clutch hub", C.fixed, turned([[1.5, 21], [3.4, 21], [3.4, 25.2], [3.1, 25.2], [3.1, 21.4], [1.5, 21.4]], 72));
     const packs = { 1: [6.9, 9.3], 2: [3.4, 6] }, plates = [];
     for (const n of [1, 2]) range(9, (i) => {
       const [a, b] = packs[n], lining = i % 2 === 1;
-      const shape = turned(lining ? [[a, -0.13], [b - 0.25, -0.13], [b - 0.25, 0.13], [a, 0.13]] : [[a + 0.25, -0.13], [b, -0.13], [b, 0.13], [a + 0.25, 0.13]], 64);
+      const shape = turned(lining ? [[a + GAP, -0.13], [b - 0.25, -0.13], [b - 0.25, 0.13], [a + GAP, 0.13]] : [[a + 0.25, -0.13], [b - GAP, -0.13], [b - GAP, 0.13], [a + 0.25, 0.13]], 64);
       plates.push({ n, i, lining, part: cut(lining ? "Friction plate" : "Steel plate", lining ? C.lining : C.light, shape) });
     });
     const pistons = { 1: cut("Odd clutch piston", C.held, turned([[7.1, 20.6], [9.2, 20.6], [9.2, 21.05], [7.1, 21.05]], 64)), 2: cut("Even clutch piston", C.held, turned([[3.7, 20.6], [5.9, 20.6], [5.9, 21.05], [3.7, 21.05]], 64)) };
@@ -442,7 +474,7 @@ const Gearboxes = (() => {
     const idler = add("Reverse idler", C.fixed, gear(16, r(16), -WIDE, WIDE, { bore: 0.7 }));
     add("Idler shaft", C.shaft, move(rod("z", 0.68, -6.6, -1.2), ...idle, 0));
     for (const [name, { z, x }] of Object.entries(collars)) {
-      hubs[name] = [add("Hub", C.shaft, hubShape(1.35)), add("Collar", C.collar, collarShape())];
+      hubs[name] = [add("Hub", C.shaft, hubShape(1.35 + GAP)), add("Collar", C.collar, collarShape())];
       for (const side of [1, -1]) { const b = add("Blocker ring", C.ring, blockerShape(side)); b.at = { name, z }; blockers.push(b); }
       forks[name] = [add("Shift fork", C.fork, forkShape(x, RAIL)), add("Selector rail", C.light, move(rod("z", 0.4, -26, 15.5), x, RAIL, 0))];
     }
@@ -539,11 +571,10 @@ const Gearboxes = (() => {
     const says = (S) => { const on = lockedIn(S), pulls = [1, 2].reduce((sum, n) => { const g = locked(S).find((q) => gears[q].shaft === n); return sum + (g ? S["k" + n] * Math.abs(ratioOf(g)) : 0); }, 0);
       return { engine: S.wE * RPM, input: S.w1 * RPM, input2: S.w2 * RPM, output: Math.abs(S.wO) * RPM, ratio: on ? Math.abs(ratioOf(on)) : null, k1: S.k1, k2: S.k2, next: S.next, pull: pulls }; };
     const model = {
-      look: { yaw: 1.05, pitch: 0.24 }, middle: [0, -3, 0], parts, cut: { a: [1, 0, 0], b: [0, 1, 0], at: [0, Y, 0] },
-      points: [[-9, -13, -33], [9, -13, -33], [0, 11, -27], [0, 11.5, 17], [0, 3, 33], [0, -19.4, 32], [10, -8, 32], [-10, -8, 32]],
-      shells: [part("Gearbox housing", C.light, housing(3.6, -8.4, 7.3, -26.6, 16.8)), part("Bell housing", C.light, bell(16.8, 30, Y))],
+      look: { yaw: 1.05, pitch: 0.24 }, parts, cut: HALF,
+      shells: [part("Gearbox housing", C.light, housing(3.6, -8.4, 7.3, -26.6, 16.8), { whole: true }), part("Bell housing", C.light, bell(16.8, 30, Y), { whole: true })],
     };
-    return spreadOut({ gears: ["R", "N", "1", "2", "3", "4", "5", "6", "7"], tour: ["1", "2", "3", "4", "5", "6", "7", "6", "4", "3", "2", "1", "N", "R", "N"], start: "1", first: ["1", "2"], model, state, pose, tie, settle, plan, says, ratioOf, lockedIn, locked, angles: ["E", "1", "2", "O"], apply: (S, g) => { for (const c in collars) S[c] = 0; S.k1 = S.k2 = 0; S.next = null; if (gears[g]) { S[col(g)] = gears[g].side; S[k(g)] = 1; } } }, [0.4, 0.35, 0.5], (name, z, p) => {
+    return spreadOut({ gears: ["R", "N", "1", "2", "3", "4", "5", "6", "7"], tour: ["1", "2", "3", "4", "5", "6", "7", "6", "4", "3", "2", "1", "N", "R", "N"], start: "1", first: ["1", "2"], model, state, pose, tie, settle, plan, says, ratioOf, lockedIn, locked, angles: ["E", "1", "2", "O"], apply: (S, g) => { for (const c in collars) S[c] = 0; S.k1 = S.k2 = 0; S.next = null; if (gears[g]) { S[col(g)] = gears[g].side; S[k(g)] = 1; } } }, (name, z, p) => {
       const plate = plates.find((q) => q.part === p);
       if (plate) return [0, 0, (plate.n === 1 ? 13 : 7) - plate.i * 0.55];
       const clutch = { "Engine shaft": 27, "Clutch drum": 22, "Odd clutch hub": 17, "Even clutch hub": 8, "Odd clutch piston": 7, "Even clutch piston": 1 }[name];
@@ -556,42 +587,12 @@ const Gearboxes = (() => {
     });
   };
 
-  /* ---------- Close-ups ---------- */
-  // One gear, its blocker ring, the hub and the collar, cut open. All sizes are those of the gearbox.
-  const synchro = () => {
-    const parts = [], add = (...of) => { parts.push(part(...of)); return parts.at(-1); };
-    const shaft = add("Output shaft", C.shaft, rod("z", 1.35, -5.8, 2.8)), wheel = add("Gear", C.fixed, move(looseGear(32, 4.74, -0.32, 1, 1.42), 0, 0, -BESIDE));
-    const ring = add("Blocker ring", C.ring, blockerShape(-1)), hub = add("Hub", C.fork, hubShape(1.35)), collar = add("Collar", C.collar, collarShape()), fork = add("Shift fork", C.fork, extrude("z", [...arc(0, 0, 4.4, 100, 215, 18), ...arc(0, 0, 3.36, 215, 100, 18)], -0.34, 0.34));
-    shaft.whole = fork.whole = true;
-    const state = { x: 0, press: 0, turn: 0, wG: 70, wO: 40, aG: 0, aO: 0 };
-    const pose = (S) => {
-      const on = S.x < -0.6, hot = S.press > 0.05;
-      shaft.place = spinZ(S.aO);
-      hub.place = spinZ(S.aO);
-      collar.place = spinZ(S.aO + 180 / DOGS, 0, 0, S.x * THROW);
-      fork.place = shift(0, 0, S.x * THROW);
-      ring.place = spinZ(S.aO + S.turn * 3.75, 0, 0, -0.05 * S.press);
-      wheel.place = spinZ(S.aG);
-      ring.tone = hot ? C.red : null;
-      [shaft, hub, collar, wheel].forEach((p) => { p.tone = on ? C.power : null; });
-    };
-    const loop = [
-      { title: "Neutral", time: 1.6, to: () => ({}), text: "The gear spins freely on the shaft, here faster than the shaft itself. The collar sits in the middle and turns with the hub." },
-      { title: "The ring rubs on the cone", time: 1.5, to: () => ({ x: -0.36, press: [1, 0.4, 1], turn: [1, 0.3, 0.7] }), text: "The fork pushes the collar, and the collar pushes the blocker ring onto the gear's cone. The gear drags the ring round a little, until the ring's teeth stand in the collar's way." },
-      { title: "The speeds become equal", time: 2.4, to: () => ({ wG: [40, 0, 0.9] }), text: "As long as the speeds differ, the rubbing holds the ring in that blocking place. However hard you push, the collar can't get past. The cone acts like a small brake." },
-      { title: "The ring gives way", time: 1.1, align: () => ["aG", -wrap(state.aG - state.aO, 360 / DOGS)], to: () => ({ turn: [0, 0.2, 0.9], x: [-0.46, 0.5, 1], press: [0.6, 0.2, 1] }), text: "Both turn at the same speed, so nothing drags the ring any more. The collar nudges it aside, and the teeth line up." },
-      { title: "The collar locks", time: 1.3, to: () => ({ x: -1, press: [0, 0, 0.4] }), text: "The collar slides over the ring and over the gear's dog teeth. Gear, hub and shaft are now one piece, without a scrape." },
-      { title: "Drive", time: 2, to: () => ({}), text: "The force goes from the gear through its dog teeth into the collar, on to the hub and into the shaft." },
-      { title: "Back to neutral", time: 1.4, to: () => ({ x: 0, wG: [70, 0.6, 1] }), text: "The fork pulls the collar back. The gear is free again." },
-    ];
-    return { state, pose, loop, angles: ["G", "O"], tie: (S) => { if (S.x < -0.6) S.wG = S.wO; }, says: (S) => ({ wheel: S.wG * RPM, shaft: S.wO * RPM }),
-      model: { look: { yaw: 1.2, pitch: 0.42 }, middle: [0, 0, -1.5], parts, cut: { a: [1, 0, 0], b: [0, 1, 0] }, points: [[0, 5.1, -4.7], [0, -5.1, -4.7], [5.1, 0, -4.7], [-5.1, 0, -4.7], [0, 0, 2.8], [0, 4, 1], [4, 0, 1], [0, -4, 1], [-4, 0, 1], [0, 0, -5.8]] } };
-  };
+  /* ---------- Close-up ---------- */
   // A dog ring between two gears
   const dogBox = () => {
     const parts = [], add = (...of) => { parts.push(part(...of)); return parts.at(-1); };
     const shaft = add("Output shaft", C.shaft, rod("z", 1.35, -7.4, 7.4)), front = add("Gear 2", C.loose, move(dogGear(32, 5.12, -0.22, -1), 0, 0, BESIDE)), back = add("Gear 1", C.loose, move(dogGear(36, 5.76, -0.22, 1), 0, 0, -BESIDE));
-    const hub = add("Hub", C.shaft, band("z", splined(DOGS, 2.5, 2.74), around(splined(DOGS, 2.5, 2.74), 1.35), -0.6, 0.6)), ring = add("Dog ring", C.collar, dogRingShape()), fork = add("Shift fork", C.fork, extrude("z", [...arc(0, 0, 4.5, -18, 198, 28), ...arc(0, 0, 3.4, 198, -18, 28)], -0.32, 0.32));
+    const hub = add("Hub", C.shaft, band("z", splined(DOGS, 2.5, 2.74), around(splined(DOGS, 2.5, 2.74), 1.35 + GAP), -0.57, 0.57)), ring = add("Dog ring", C.collar, dogRingShape()), fork = add("Shift fork", C.fork, extrude("z", [...arc(0, 0, 4.5, -18, 198, 28), ...arc(0, 0, 3.4, 198, -18, 28)], -0.32, 0.32));
     // Gear 2 turns faster than gear 1 for the same input shaft
     const RATIO = (36 / 14) / (32 / 18), state = { x: -1, load: 1, wA: 34, wB: 34 * RATIO, wO: 34, aA: -CATCH, aB: 20, aO: 0 };
     const pose = (S) => {
@@ -607,16 +608,16 @@ const Gearboxes = (() => {
     };
     const line = (key) => (S) => [key, -wrap(S[key] - S.aO + CATCH, SIX)];
     const loop = [
-      { title: "Drive in gear 1", time: 1.8, to: () => ({}), text: "Six dogs on the ring push against six dogs on gear 1. Gear 2 spins freely beside it, faster, because it has a higher ratio." },
+      { title: "Drive in gear 1", time: 1.8, to: () => ({}), text: "Six dogs on the ring push against six dogs on gear 1. Gear 2 spins freely beside it, faster, because it is the higher gear." },
       { title: "The load goes", time: 0.9, to: () => ({ load: 0 }), text: "The spark is cut. The dogs no longer press on each other, so they can slide apart." },
       { title: "The ring slides across", time: 1, to: () => ({ x: 0 }), text: "The fork moves the ring to the middle. It touches neither gear." },
       { title: "The ring drops into gear 2", time: 1.3, align: line("aB"), alignAt: [0.42, 0.6], to: (S) => ({ wB: [S.wO, 0, 0.4], x: [1, 0.6, 1] }), text: "The gaps are much wider than the dogs. The ring can fall in without waiting for the speeds to match exactly." },
       { title: "Drive in gear 2", time: 2, to: () => ({ load: [1, 0, 0.4] }), text: "The dogs of gear 2 catch the ring and push it round." },
       { title: "And back again", time: 1.6, align: line("aA"), alignAt: [0.45, 0.6], to: (S) => ({ load: [0, 0, 0.2], x: [-1, 0.62, 1], wA: [S.wO, 0.2, 0.42] }), mid: true, text: "Changing down works the same way, with a blip of the throttle to speed the engine up." },
     ];
-    return { state, pose, loop, angles: ["A", "B", "O"], says: () => ({}), tie: (S) => { if (S.x < -0.6) { S.wA = S.wO; S.wB = S.wO * RATIO; } else if (S.x > 0.6) { S.wB = S.wO; S.wA = S.wO / RATIO; } },
-      model: { look: { yaw: 1.05, pitch: 0.28 }, parts, points: [[0, 6, -4.7], [0, -6, -4.7], [6, 0, -4.7], [-6, 0, -4.7], [0, 5.4, 4.7], [0, -5.4, 4.7], [5.4, 0, 4.7], [0, 0, 7.4], [0, 0, -7.4]] } };
+    return spreadOut({ state, pose, loop, angles: ["A", "B", "O"], says: () => ({}), tie: (S) => { if (S.x < -0.6) { S.wA = S.wO; S.wB = S.wO * RATIO; } else if (S.x > 0.6) { S.wB = S.wO; S.wA = S.wO / RATIO; } },
+      model: { look: { yaw: 1.05, pitch: 0.28 }, parts } }, (name) => [0, 0, { "Gear 1": -6, "Gear 2": 6 }[name] ?? 0], [{ x: -1 }, { x: 1 }]);
   };
 
-  return { manual, sequential, dualClutch, synchro, dogBox, spreadOut, C, part, wrap, toward, hubShape, collarShape, blockerShape, looseGear, forkShape, housing, bell, clutchParts, RPM, IDLE, CRUISE, CREEP, DOGS, THROW, WIDE };
+  return { manual, sequential, dualClutch, dogBox, spreadOut, framed, HALF, GAP, C, part, wrap, toward, hubShape, collarShape, blockerShape, looseGear, forkShape, housing, bell, clutchParts, RPM, IDLE, CRUISE, CREEP, DOGS, THROW, WIDE };
 })();

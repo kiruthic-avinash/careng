@@ -69,6 +69,9 @@ const Flat3D = (() => {
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // Once everything is drawn, wait for the graphics card. Without this, some NVIDIA drivers show a picture whose size has
+    // just changed before all its faces are in it, and a paused drawing would stay that way.
+    queueMicrotask(() => gl.finish());
   };
 
   // Edge lines fade as the model gets smaller, so fine parts don't turn into dark blots
@@ -142,8 +145,9 @@ const Flat3D = (() => {
   };
 
   // Drag or arrow keys turn a small model's camera. nameAt(x, y) names the piece under the cursor for the
-  // hover tag. Returns a function that looks up that name again, for when the model has moved.
-  const orbit = (canvas, camera, paint, nameAt) => {
+  // hover tag. A click or a tap that doesn't turn the model gives that name to chosen, if there is one.
+  // Returns a function that looks up the name again, for when the model has moved.
+  const orbit = (canvas, camera, paint, nameAt, chosen) => {
     let pointer = null, held = null, moved = 0;
     const nameUnder = () => {
       const name = pointer && !held && nameAt(...pointer);
@@ -182,6 +186,7 @@ const Flat3D = (() => {
       if (e.type === "pointercancel") return;
       pointer = e.pointerType === "mouse" || moved < 5 ? [e.clientX, e.clientY] : null;
       nameUnder();
+      if (moved < 5) chosen?.(canvas.dataset.tag ?? null);
       if (e.pointerType !== "mouse") pointer = null;
     };
     canvas.addEventListener("pointerup", letGo);

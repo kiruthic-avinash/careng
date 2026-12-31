@@ -1,19 +1,21 @@
 // The 3D view for the models on transmission.html, where many parts move on their own.
-// A model is { look: { yaw, pitch }, points, parts, shells, cut, dots, pose }:
+// A model is { look: { yaw, pitch }, points, parts, shells, cut, pose }:
 // - points: places the picture must hold, or a function that returns them.
 // - parts: { name, color, shape, place, tone, hide, whole, alpha, travel }. place comes from GearKit, tone is a colour
 //   for now only, and travel is how far the part moves when the model is taken apart.
 // - shells: see-through housings.
+// - dots: a list of { spot: [x, y, z], tone }, always of the same length, and tones: their colours. They are drawn as flat
+//   round dots. They are never cut, and whatever stands in front of them hides them.
 // - cut: { a, b, at } takes away everything on the far side of both planes. Parts with whole: true are never cut.
 //   Where a solid part is cut you see the inside of its far wall. Painted in one flat colour, that looks like the cut.
-// - dots: { count, size, fill(list) } draws oil. fill writes x y z r g b for each dot and returns how many.
+// A click on a part sends the canvas a "chosen" event with its name. choose(name) lights that part up.
 const GearView = (canvas, model) => {
-  const { LENS, rgb, compile, axes, look, fit, hit, orbit, lineInk } = Flat3D, { STILL } = GearKit;
+  const { rgb, compile, axes, look, fit, hit, orbit, lineInk } = Flat3D, { STILL } = GearKit;
   const camera = { ...model.look }, stage = canvas.closest(".stage"), looks = [...stage.querySelectorAll("[data-look]")];
   const shells = model.shells ?? [], everything = [...model.parts, ...shells];
   const tones = new Map(), toneOf = (hex) => { if (!tones.has(hex)) tones.set(hex, rgb(hex)); return tones.get(hex); };
-  const NOWHERE = [0, 0, 0], drops = model.dots ? new Float32Array(model.dots.count * 6) : null;
-  let gl = null, programs, dropBuffer, view = null, middle = NOWHERE, moving = 0, apart = 0;
+  const NOWHERE = [0, 0, 0];
+  let gl = null, programs, dotBuffer, dotData, view = null, middle = NOWHERE, moving = 0, apart = 0, chosen = null;
 
   const PLACE = `
     attribute vec3 point; uniform mat4 view; uniform mat3 turn; uniform vec3 shift; varying vec3 spot;`;
@@ -41,12 +43,22 @@ const GearView = (canvas, model) => {
         void main() { spot = turn * point + shift; gl_Position = view * vec4(spot, 1.0); }`, `${CUT}
         uniform vec4 ink;
         void main() { if (gone()) discard; gl_FragColor = ink; }`),
-      dots: compile(gl, `
-        attribute vec3 point, normal; uniform mat4 view; uniform float size; varying vec3 tint;
-        void main() { tint = normal; gl_Position = view * vec4(point, 1.0); gl_PointSize = size / gl_Position.w; }`, `
-        precision mediump float; varying vec3 tint;
-        void main() { if (length(gl_PointCoord - 0.5) > 0.5) discard; gl_FragColor = vec4(tint, 1.0); }`),
+      dot: model.dots && compile(gl, `
+        attribute vec3 point, normal; uniform mat4 view; uniform float wide; varying vec3 tint; varying float across;
+        void main() { tint = normal; gl_Position = view * vec4(point, 1.0); across = wide / gl_Position.w; gl_PointSize = across + 1.0; }`, `
+        precision mediump float; varying vec3 tint; varying float across;
+        void main() {
+          float edge = across * 0.5 - length(gl_PointCoord - 0.5) * (across + 1.0) + 0.5;
+          if (edge <= 0.0) discard;
+          gl_FragColor = vec4(tint, min(edge, 1.0));
+        }`),
     };
+    if (model.dots) { // one block of memory for good. A new one in every frame made some NVIDIA drivers leave out faces of the model
+      dotData = new Float32Array(model.dots.length * 6);
+      dotBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, dotBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, dotData.byteLength, gl.DYNAMIC_DRAW);
+    }
     const made = new Map(); // parts of the same shape share it
     everything.forEach((part) => {
       if (!made.has(part.shape)) made.set(part.shape, ["fill", "lines"].map((key) => {
@@ -57,7 +69,6 @@ const GearView = (canvas, model) => {
       }));
       part.buffers = made.get(part.shape);
     });
-    if (drops) dropBuffer = gl.createBuffer();
     gl.enable(gl.DEPTH_TEST);
     gl.polygonOffset(1, 1);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -92,7 +103,8 @@ const GearView = (canvas, model) => {
     gl.uniform3fv(solid.at.light, view.light);
     list.forEach((part) => {
       ready(solid, part, 0);
-      gl.uniform3fv(solid.at.color, toneOf(part.tone ?? part.color));
+      const color = toneOf(part.tone ?? part.color);
+      gl.uniform3fv(solid.at.color, part.name === chosen ? color.map((v) => v * 0.45 + 0.55) : color);
       gl.uniform1f(solid.at.alpha, alphaOf(part));
       gl.drawArrays(gl.TRIANGLES, 0, part.shape.fill.length / 6);
     });
@@ -102,6 +114,21 @@ const GearView = (canvas, model) => {
     start(plain);
     gl.uniform4f(plain.at.ink, ...ink);
     list.forEach((part) => { ready(plain, part, 1); gl.drawArrays(gl.LINES, 0, part.shape.lines.length / 3); });
+  };
+
+  const DOT = 0.35; // how wide a dot is, in cm
+  const dotsIn = () => {
+    const { dot } = programs, m = view.matrix;
+    model.dots.forEach(({ spot, tone }, i) => { dotData.set(spot, i * 6); dotData.set(toneOf(model.tones[tone]), i * 6 + 3); });
+    start(dot);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dotBuffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, dotData);
+    gl.enableVertexAttribArray(0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.uniform1f(dot.at.wide, DOT * Math.hypot(m[1], m[5], m[9]) * canvas.height / 2); // in pixels, at a distance of 1
+    gl.drawArrays(gl.POINTS, 0, model.dots.length);
   };
 
   const paint = () => {
@@ -117,17 +144,8 @@ const GearView = (canvas, model) => {
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.enable(gl.BLEND);
     inkIn(solidParts, lineInk(view));
-    if (drops) {
-      const n = model.dots.fill(drops), { dots } = programs;
-      gl.useProgram(dots.program);
-      gl.bindBuffer(gl.ARRAY_BUFFER, dropBuffer);
-      gl.bufferData(gl.ARRAY_BUFFER, drops.subarray(0, n * 6), gl.DYNAMIC_DRAW);
-      [0, 1].forEach((k) => { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, 3, gl.FLOAT, false, 24, k * 12); });
-      gl.uniformMatrix4fv(dots.at.view, false, view.matrix);
-      gl.uniform1f(dots.at.size, model.dots.size * canvas.height / LENS);
-      gl.drawArrays(gl.POINTS, 0, n);
-    }
     gl.depthMask(false);
+    if (model.dots && apart < 0.03) dotsIn(); // taken apart, there is no ring left for the oil to run in
     fillIn(clear, (p) => p.alpha);
     inkIn(clear, [0.72, 0.85, 0.89, 0.5]);
     gl.enable(gl.CULL_FACE);
@@ -174,7 +192,7 @@ const GearView = (canvas, model) => {
     }, { far: Infinity, name: null }).name;
     return nearest(model.parts) ?? nearest(shells);
   };
-  orbit(canvas, camera, () => paint(), nameAt);
+  orbit(canvas, camera, () => paint(), nameAt, (name) => canvas.dispatchEvent(new CustomEvent("chosen", { detail: name })));
 
   /* ---------- Buttons that turn the camera: data-look="yaw pitch" ---------- */
   const press = (chosen) => looks.forEach((b) => b.setAttribute("aria-pressed", b === chosen));
@@ -202,6 +220,7 @@ const GearView = (canvas, model) => {
   new ResizeObserver(() => paint()).observe(canvas);
   return {
     paint, camera,
+    choose: (name) => { chosen = name; paint(); },
     wake: () => {
       if (!started) { started = true; setUp(); } else if (asleep) { asleep.restoreContext(); asleep = null; }
     },

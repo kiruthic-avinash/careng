@@ -135,12 +135,27 @@ Load order: `js/solid.js`, `js/flat-3d.js`, `js/blowers.js`, `js/turbos.js`, `js
 
 ## Transmission page
 
-`transmission.html` opens from the transmission on the 3D car. Its own styles are in `css/transmission.css`. It does not load `js/engine-animation.js`. The basics chapter is a flat 2D drawing (`twoGears` in `js/transmission-drawings.js`); all the others use 3D models.
+`transmission.html` opens from the transmission on the 3D car. Its own styles are in `css/transmission.css`. It does not load `js/engine-animation.js`. The basics chapter is a flat 2D drawing (`twoGears` in `js/transmission-drawings.js`), and so are the synchronizer in the manual chapter (`js/synchro-drawing.js`), the shift ratchet in the sequential chapter (`js/ratchet-drawing.js`) and the lock-up clutch in the automatic chapter (`js/lockup-drawing.js`). The clutch chapter has flat drawings and 3D models. Everything else is 3D.
 
-- Load order: `js/solid.js`, `js/flat-3d.js`, `js/gear-kit.js` (shapes, meshing sums), `js/gear-view.js` (3D view for many moving parts, with a cut-away corner), `js/gearboxes.js`, `js/clutches.js`, `js/automatics.js`, `js/chapters.js`, `js/transmission-drawings.js`. The chapters come before the drawings, so that a chapter is already hidden when its 3D picture is given back.
+- Load order: `js/solid.js`, `js/flat-3d.js`, `js/gear-kit.js` (shapes, meshing sums), `js/gear-view.js` (3D view for many moving parts, cut open), `js/gearboxes.js`, `js/clutches.js`, `js/clutch-parts.js` (what each part of a clutch does, and the box that shows it), `js/gear-parts.js` (the same texts for all other models), `js/synchro-drawing.js`, `js/ratchet-drawing.js`, `js/clutch-drawings.js` (flat drawings and graphs), `js/converter-oil.js`, `js/automatics.js`, `js/lockup-drawing.js`, `js/chapters.js`, `js/transmission-drawings.js`. The chapters come before the drawings, so that a chapter is already hidden when its 3D picture is given back.
+- **Two separate buttons.** `.play` (Pause and Play) only stops and starts all movement. `data-resume` ("Resume animation") goes on with the steps after a click on one of them, or after the pedal was used, and is switched off while the steps run.
 - A `.stage` with `data-rig="name"` shows one model. The attributes for pickers, sliders, steps and values are listed at the top of `js/transmission-drawings.js`.
+- **Nothing stands beside an animation.** The drawing takes the full width. Pickers (`.pickers`, `.gate-row`), steps, controls and values are under it. `--text` keeps room for the longest step text, so nothing below moves. If the step titles of a gear change don't fit in one row, only their numbers stay.
+- **A Speed slider only in the torque converter.** The user had it removed everywhere, and later asked for one there. `data-pace` on a stage sets how fast it plays.
+- **Moving oil only in the torque converter.** The user had the oil dots removed from the clutches, and later asked for a simulation in the converter. `js/converter-oil.js` works out the flow from the speeds and the vane angles, and the turning force, the loss and the free stator follow from it. The vanes of the 3D model, the flat picture and the oil all use the angles in `WHEELS`. Change those, not the numbers on the page. The oil is drawn as dots, not as lines, and never shines through other parts: the user asked for both. "The way of the oil" (`roundChart`) is the upper half cut through, kept simple on purpose: only the oil is bright, and it shows only the way round the ring. It shares its outlines (`SECTION`, `outline`) with the 3D model.
+- The housing of the converter carries painted stripes, one wider than the others, because a smooth shell doesn't show that it turns. The user asked for them. The flexplate has its sizes in `FLEX`. "Only the blades and the oil" (`data-only`) hides the shells of pump and turbine too, and shows the full circle instead of a half: the user wants to see just the blades and the dots there.
+- **The lock-up clutch** has its sizes in `LOCK` and `SECTION` (`js/converter-oil.js`), used by the 3D model, "The way of the oil" and the close-up. The plate moves only to the side with less oil pressure. Oil comes in through the hollow gearbox shaft to open it, and between that shaft and the fixed tube to close it. When it grips, the engine slows down to the turbine, because the car keeps its speed. What it can pass on and how far the springs give are worked out in `js/lockup-drawing.js`.
+- **Nothing spins in the clutch chapter.** The user wants to see what moves when the clutch opens and closes, and the spinning hides that. The numbers still show both speeds, and the text says that the spinning is left out. In the gearboxes the gears do turn, because their speed and direction are the point.
+- **Models that are cut open are cut in half**, straight through the shaft (`HALF` in `js/gearboxes.js`), not with a quarter taken out. Parts beside the shaft that would float in front of the cut are cut too.
+- Every model stands in the middle of its picture, from every side and taken apart. `framed` in `js/gearboxes.js` works that out from the parts that are drawn, so don't set the places by hand. `spreadOut` calls it and takes the ends of the movement.
+- **A click on a part opens a box** at the right edge of the screen, or under the drawing where the screen is narrow. It must never make the drawing smaller. This happens where the drawing's holder has the class `has-parts`. Every part name needs a text in `js/clutch-parts.js` or `js/gear-parts.js`.
+- **An introduction starts with what the thing is**, then says how its parts help. The why comes in the blocks at the end of the section.
+- The clutch graphs and numbers are worked out in `js/clutch-drawings.js` and `js/clutches.js`: cushion springs, damper springs, dry and wet faces, number of plates. Change the numbers at the top of each, not the curves. `plot` draws a graph again when its width changes, so that its letters keep their size.
 - **Never set a gear's angle or speed by hand.** Everything follows from the tooth counts through `meshed`, `inRing`, `sunFrom` and `ratioOf`. One pair of gears turns the output against the input, so `ratioOf` is negative there.
 - **A gear change is a list of steps**, made by `plan(from, to)`: title, text, time, and what the state goes to. `align` turns a shaft a little so the teeth meet before a collar slides in. One player runs all types.
+- In the synchronizer, **yellow is the output gear and never changes its speed. Blue is the input shaft from the engine and speeds up to match it.** The output gear spins freely on the input shaft and reaches the output shaft through another gear, which isn't drawn. The user corrected this three times. No dark marks on the turning parts: the user had them removed.
+- In the shift ratchet, a pawl is only lifted where the drum or the guide plate pushes it up (`pawl`). Change the shapes, not the angles. The lever turns the drum only on its way out from the middle, in the drawing and on the 3D model.
+- The engine is in front (+z) in every gearbox, so **the driver's left is +x**. The gear lever of the manual leans there for 1st and 2nd.
 - Manual and automated manual are one model, `manual(automated)`. The automatic uses the tooth counts and the clutch table of the ZF 6HP.
 - Yellow carries the power, blue is held still, grey turns freely. In the dual-clutch, light blue is locked and waiting.
 - Closed chapters give their 3D pictures back (`sleep`), because browsers allow only a few at once.
@@ -148,7 +163,7 @@ Load order: `js/solid.js`, `js/flat-3d.js`, `js/blowers.js`, `js/turbos.js`, `js
 
 ## Checking your work
 
-The checks need Node 22 or newer and Chrome, nothing to install. They open the pages from disk in a hidden browser. Set `CHROME` to the program if it isn't found.
+The checks need Node 22 or newer and Chrome, nothing to install. They open the pages from disk in a hidden browser. Set `CHROME` to the program if it isn't found. Extensions are turned off in it: one that opens a tab of its own would push the page into the background, where Chrome slows it to one frame a second and moving things seem to stand still.
 
 - `node tests/run.js` runs everything, several checks at a time. Do this before every commit.
 - `node tests/run.js flywheel` runs only the checks with that word in their name. Use this while you work.
@@ -162,7 +177,9 @@ What they cover, in `tests/checks/`:
 | `pages.js` | every page: six window sizes, all sliders and buttons, a full turn of the crank, play and pause, hover names, reduced motion |
 | `models.js` | every part of the car and engine has a shape and a text, the number in the hint text, clicks, Explore further, Back |
 | `transmission.js` | every gear button, the sums in basics, closed 3D pictures given back |
-| `gears.js` | every gear change worked through without a browser: ratios, teeth that fit, never two gears locked |
+| `clutch.js` | the sums behind the clutch graphs, that nothing spins |
+| `drawings.js` | every drawing of the transmission page: a text for every part, the box that opens on a click, nothing beside the drawing, room for the step texts, drawings in the middle, cut in half, no two faces in the same place, flat pictures that go on moving when the 3D model above them is out of sight |
+| `gears.js` | every gear change worked through without a browser: ratios, teeth that fit, never two gears locked, a synchronizer that blocks until the speeds are the same, a shift lever that comes back without the drum, a lock-up plate that follows the oil pressure and holds the engine, and oil that behaves as in a real converter and never runs through a vane |
 
 A new page is picked up by itself. Give a new kind of sum or model its own check, and break it on purpose once to see that the check notices.
 
@@ -170,6 +187,7 @@ After a change to a shared file such as `engine.css`, `engine-animation.js`, `so
 
 Mistakes made before, so watch for them:
 
+- Two parts of a 3D model with a face in exactly the same place show through each other in patches. Leave about 0.03 cm between them (`GAP` in `js/gearboxes.js`).
 - A 3D shape with its corners in the wrong order looks inside out.
 - Dots spread with one simple sequence for two directions end up on a line. Use a different sequence for each.
 - A gear train with the wrong sign turns the output backwards. Look at the direction, not only at the ratio.

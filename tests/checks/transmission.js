@@ -5,8 +5,8 @@ const PICKERS = { manual: "manual", sequential: "sequential", automatic: "automa
 // Presses every gear button and waits for the change to end
 const pickAll = async (rig) => {
   const found = [], stage = document.querySelector(`[data-rig="${rig}"]`), { S, player, rig: box } = transmissionStages[rig].peek();
-  const speed = stage.querySelector(".speed"), sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-  speed.max = speed.value = 8;
+  const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+  stage.dataset.pace = 8;
   const ends = async (what, gear) => {
     for (let i = 0; i < 200; i++) {
       await sleep(50);
@@ -34,7 +34,8 @@ module.exports = {
   ...Object.fromEntries(Object.entries(PICKERS).map(([rig, chapter]) => [`transmission gears ${rig}`, withPage(async (page, fail) => {
     await page.go("transmission.html#" + chapter);
     await page.run((name) => document.querySelector(`[data-rig="${name}"] canvas`).scrollIntoView({ block: "center", behavior: "instant" }), rig);
-    await page.wait(900);
+    for (let i = 0; i < 100 && !await page.run((name) => !!transmissionStages[name].peek().player, rig); i++) await page.wait(100); // built when it comes into view, which takes longer on a busy computer
+    await page.wait(300);
     (await page.run(pickAll, rig)).forEach(fail);
   })])),
   "transmission basics": withPage(async (page, fail) => {

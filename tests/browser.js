@@ -7,16 +7,19 @@ const PLACES = [
   process.env.CHROME,
   ...[process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA].filter(Boolean).map((dir) => path.join(dir, "Google/Chrome/Application/chrome.exe")),
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+  "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser",
 ];
+// Hidden Chrome on Linux has no WebGL unless you ask for the graphics card. Without a card it draws in software, which is slow.
+const DRAWING = process.platform === "linux" ? ["--use-angle=gl-egl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"] : [];
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const openBrowser = async ({ width = 1440, height = 900, calm = false } = {}) => {
   const program = PLACES.find((place) => place && fs.existsSync(place));
   if (!program) throw Error("Chrome was not found. Set CHROME to the full path of the program.");
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "careng-test-"));
+  // An extension that opens a welcome tab would push the page into the background, where Chrome all but stops it
   // Port 0 lets Chrome pick a free one, which it writes into its profile
-  const chrome = spawn(program, ["--headless=new", "--remote-debugging-port=0", "--no-first-run", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+  const chrome = spawn(program, ["--headless=new", "--remote-debugging-port=0", "--no-first-run", "--disable-extensions", ...DRAWING, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
   const note = path.join(profile, "DevToolsActivePort");
   let target;
   for (let i = 0; i < 80 && !target; i++) {

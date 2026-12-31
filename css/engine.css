@@ -99,7 +99,9 @@ main { flex: 1; display: flex; flex-direction: column; background: var(--wall); 
   font-weight: 600;
   cursor: pointer;
 }
-.play:focus-visible, .speed:focus-visible, .steps button:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+.resume { padding: 0.7rem 1rem; border: 0; border-radius: 9px; background: transparent; box-shadow: inset 0 0 0 2px var(--paint-light); color: var(--paint-light); font: inherit; font-weight: 600; cursor: pointer; }
+.resume:disabled { opacity: 0.4; cursor: default; }
+.play:focus-visible, .resume:focus-visible, .speed:focus-visible, .steps button:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 
 @media (min-width: 1050px) {
   .stage {
@@ -133,6 +135,10 @@ thead th { font-size: 1.1rem; }
 tbody th { width: 34%; font-weight: 600; }
 tbody tr { border-top: 1.5px solid #6fa5ac; }
 .note { max-width: 68ch; margin: 0 0 0.75rem; }
+@media (max-width: 700px) {
+  .notes :is(th, td) { padding-right: 0.5rem; }
+  .notes thead th { font-size: 1rem; }
+}
 
 /* ---------- Drawing with lines, angles and a live formula ---------- */
 .stage h3 span { display: block; font-size: 1rem; font-weight: 400; }
@@ -1053,8 +1059,8 @@ tbody tr { border-top: 1.5px solid #6fa5ac; }
 
 /* ---------- Flywheel page ---------- */
 .fly .intro p + p { margin-top: 0.75rem; }
-.fly .intro a { color: var(--paint-light); font-weight: 600; }
-.fly .intro a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+.fly :is(.intro, .fly-jobs) a { color: var(--paint-light); font-weight: 600; }
+.fly :is(.intro, .fly-jobs) a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 .fly .graph-name { margin-top: 2.25rem; }
 .fly .why p b { display: block; margin-bottom: 0.25rem; font-size: 1.1rem; }
 .sums.trio { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; }

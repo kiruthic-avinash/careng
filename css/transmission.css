@@ -1,45 +1,52 @@
 /* The transmission page. Shared layout is in engine.css. */
 .gearing { --one: var(--paint-light); --two: #7cc4f2; }
+/* Room between a heading and what it is about */
+.intro h2 { margin-bottom: 1rem; }
+.gearing .graph-name { margin-bottom: 1rem; }
+.notes h2 { margin-bottom: 1.25rem; }
+.versus h4 { margin: 1.5rem 0 0.75rem; }
 .gearing .intro p + p { margin-top: 0.75rem; }
 .gearing .why { gap: 1.75rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 2.25rem; }
-.gearing .why h3, .boost-intro .why h3 { margin-bottom: 0.4rem; font-size: 1.2rem; }
+.gearing .why h3, .boost-intro .why h3 { margin-bottom: 0.8rem; font-size: 1.2rem; }
 .gearing .aside { margin-top: 1rem; }
 .is-one { color: var(--one, var(--paint-light)); }
 .is-two { color: var(--two, #7cc4f2); }
 
 .gearing input[type="range"] { accent-color: var(--paint); }
 
-/* ---------- Model on the left, controls and steps on the right ---------- */
-.rig { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(17rem, 1fr); gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.25rem; }
-.rig .machine-3d canvas { height: 33rem; }
-.rig-side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; height: 33rem; }
-.rig-side.plain { justify-content: center; }
-.rig-side.plain p { margin: 0; line-height: 1.5; text-wrap: pretty; }
-.rig-side .chips { flex: none; }
-.rig-side .chips .chip { min-width: 2.9rem; padding: 0.6rem 0.75rem; text-align: center; }
-.rig-side .chips.stack { display: grid; grid-template-columns: 1fr 1fr; }
-.rig-side .states { max-width: none; }
+/* ---------- The drawing first ---------- */
+/* Nothing stands beside a drawing: pickers, steps, controls and values are all under it */
+.machine-3d.big { margin-top: 1.25rem; }
+.machine-3d.big canvas { height: min(42rem, 78vh); }
+.flat-view.big { margin-top: 1.25rem; }
+.flat-view.big svg { height: min(40rem, 76vh); }
+.pickers { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin-top: 1rem; }
+.pickers .chips .chip, .lever .chip { min-width: 2.9rem; padding: 0.6rem 0.75rem; text-align: center; }
 .hand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font-weight: 600; }
 .boost .hand input { flex: 1 1 8rem; }
-.hint { margin: -0.4rem 0 0; font-size: 0.95rem; }
-.link { padding: 0; border: 0; background: none; color: var(--paint-light); font: inherit; text-decoration: underline; cursor: pointer; }
-.link:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 
-/* ---------- Steps: only the one that is playing shows its text ---------- */
-.shift-steps { position: relative; flex: 1 1 0; min-height: 13rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; counter-reset: step; scrollbar-width: thin; scrollbar-color: #5f818c transparent; }
-.shift-steps li + li { margin-top: 0.3rem; }
-.shift-steps button { position: relative; display: block; width: 100%; padding: 0.5rem 0.75rem 0.5rem 2.5rem; border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.shift-steps button::before { content: counter(step); counter-increment: step; position: absolute; left: 0.75rem; top: 0.5rem; width: 1.2rem; color: #9fbcc4; font-weight: 700; }
-.shift-steps strong { display: block; }
-.shift-steps span { display: none; margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.45; text-wrap: pretty; }
+/* ---------- Steps: the titles stand in a row, with the text of the one that is playing below them ---------- */
+/* --text is the room kept for the longest text, so that nothing below moves. A check measures it. */
+.shift-steps { --text: 3.2rem; position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem; min-width: 0; margin: 1rem 0 0; padding: 0 0 calc(var(--text) + 0.75rem); list-style: none; counter-reset: step; }
+.shift-steps button { display: flex; gap: 0.5rem; padding: 0.55rem 0.8rem; border: 0; border-radius: 9px; background: var(--ink); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.shift-steps button::before { content: counter(step); counter-increment: step; color: #9fbcc4; font-weight: 700; }
+.shift-steps span { position: absolute; left: 0; right: 0; top: calc(100% - var(--text)); display: none; max-width: 62rem; color: var(--pale); font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
 .shift-steps button:hover strong { color: var(--paint-light); }
-.shift-steps button[aria-current] { background: var(--ink); }
-.shift-steps button[aria-current] :is(strong), .shift-steps button[aria-current]::before { color: var(--paint-light); }
+.shift-steps button[aria-current] { background: var(--paint); }
+.shift-steps button[aria-current] :is(strong), .shift-steps button[aria-current]::before { color: var(--ink); }
 .shift-steps button[aria-current] span { display: block; }
-.shift-steps button:focus-visible { outline: 3px solid var(--lens); outline-offset: -3px; }
+.shift-steps button:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+/* No room for the titles: only the numbers stay in the row, and the title stands above its text */
+.shift-steps.is-short { padding-bottom: calc(var(--text) + 2.4rem); }
+.is-short strong { margin-left: -0.5rem; font-size: 0; }
+.is-short button { min-width: 2.6rem; justify-content: center; }
+.is-short span { top: calc(100% - var(--text) - 1.65rem); }
+.is-short span::before { content: attr(data-title); display: block; color: var(--paint-light); font-weight: 700; }
 
 /* ---------- Ways to pick a gear ---------- */
-.gate { position: relative; flex: none; width: 13.5rem; aspect-ratio: 200 / 150; border-radius: 14px; background: var(--ink); }
+.gate-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1rem 2rem; margin-top: 1rem; }
+.gate-row .shift-steps { margin-top: 0; }
+.gate { position: relative; width: 13.5rem; aspect-ratio: 200 / 150; border-radius: 14px; background: var(--ink); }
 .gate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gate path { fill: none; stroke: #48666f; stroke-width: 10; stroke-linecap: round; }
 .gate button { position: absolute; z-index: 1; width: 2.7rem; height: 2.7rem; border: 0; border-radius: 50%; background: #2c4c57; color: var(--pale); font: inherit; font-size: 1.15rem; font-weight: 700; translate: -50% -50%; cursor: pointer; }
@@ -55,9 +62,9 @@
 .lamps { display: flex; gap: 0.5rem; flex: none; }
 .lamps span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 3px solid #48666f; border-radius: 50%; color: #9fbcc4; font-weight: 700; }
 .lamps .is-on { border-color: var(--paint); background: var(--paint); color: var(--ink); }
-.meters { display: grid; gap: 0.5rem; flex: none; margin: 0; font-size: 0.95rem; }
-.meters div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
-.meters dd { height: 0.8rem; margin: 0; overflow: hidden; border-radius: 0.4rem; background: var(--ink); }
+.meters { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; }
+.meters div { display: flex; align-items: center; gap: 0.75rem; }
+.meters dd { width: 9rem; height: 0.8rem; margin: 0; overflow: hidden; border-radius: 0.4rem; background: var(--ink); }
 .meters i { display: block; height: 100%; background: var(--paint); }
 
 /* ---------- Values in a row ---------- */
@@ -75,11 +82,8 @@
 .line-key.free { color: #b4c2c6; }
 .line-key.hot { color: #e0523a; }
 .line-key.out { color: #e07a3c; }
-.line-key.turbine { color: #ff9a5c; }
 
 /* ---------- Two gears ---------- */
-.pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1rem; }
-.pair-view { display: block; width: 100%; height: 34rem; }
 .gear-one { fill: var(--paint); }
 .gear-two { fill: #6fb3d3; }
 .pair-view .rope { fill: none; stroke: var(--pale); stroke-width: 3; }
@@ -92,45 +96,160 @@
 .pair-view text[class=""] { fill: var(--ink); }
 .pair-view .sub { font-size: 15px; }
 .sum sub, .why sub { font-size: 0.65em; line-height: 0; }
-.pair-sums { display: grid; gap: 1.5rem; }
-.pair-sums h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
+.pair-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 1.75rem; }
+.pair-sums h3 { margin-bottom: 0.8rem; font-size: 1.2rem; }
 .pair-sums p { margin: 0; line-height: 1.5; }
 .pair-sums .sum { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Synchronizer: yellow is the output gear, blue turns with the input shaft ---------- */
+.flat-view.big svg.synchro { height: auto; }
+.synchro-gear { fill: var(--paint); }
+.synchro-gear-dark { fill: var(--paint-shade); }
+.synchro-dogs { fill: #ffcb52; }
+.synchro-cone { fill: #ffe0a0; }
+.synchro-shaft { fill: #4f97bd; }
+.synchro-hub { fill: #6fb3d3; }
+.synchro-hub-dark { fill: #3b7da0; }
+.synchro-collar { fill: #a9d8ee; }
+.synchro-collar-teeth { fill: #e3f4fc; }
+.synchro-glass { fill: #a9d8ee; opacity: 0.22; }
+.synchro-ring { fill: #a8662f; }
+.synchro-ring-teeth { fill: #d08a4e; }
+.is-hot .synchro-ring { fill: #b5352a; }
+.is-hot .synchro-ring-teeth { fill: #ff6a5c; }
+.synchro-fork { fill: #8fa7af; }
+.synchro-arrow { fill: none; stroke: currentColor; stroke-width: 7; }
+.synchro-tip { fill: currentColor; }
+.gearing .two-sides .is-two { color: var(--two); }
+
+/* ---------- Shift ratchet: the pawl that pushes is yellow, what never moves is blue ---------- */
+.ratchet-lever { fill: #56727c; }
+.ratchet-knob { fill: #8fa7af; }
+.ratchet-drum { fill: #8fa7af; }
+.ratchet-floor { fill: #56727c; }
+.ratchet-star { fill: #b9c9cf; }
+.ratchet-pin { fill: #ffe0a0; }
+.ratchet-plate, .ratchet-base { fill: #4f97bd; }
+.ratchet-coil { fill: none; stroke: #b9c9cf; stroke-width: 5; stroke-linejoin: round; }
+.ratchet-rod { fill: #56727c; }
+.ratchet-roller { fill: #eaf2f4; }
+.ratchet-pawl { fill: #eaf2f4; }
+.is-pushing .ratchet-pawl { fill: var(--paint); }
+.ratchet-pivot { fill: #56727c; }
 
 /* ---------- Single drawings ---------- */
 .gearing .big-sum { margin: 1.5rem 0 0; }
 .gearing .big-sum i { font-style: normal; }
 .gearing .big-sum b { color: var(--paint-light); }
-.told { min-height: 7.6rem; }
-.told p { display: none; margin: 0; line-height: 1.5; text-wrap: pretty; }
+.told { min-height: 3.2rem; margin-top: 1rem; }
+.told p { display: none; max-width: 62rem; margin: 0; font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
 .stage[data-hold="ring"] [data-for="ring"], .stage[data-hold="sun"] [data-for="sun"], .stage[data-hold="carrier"] [data-for="carrier"], .stage[data-hold="none"] [data-for="none"] { display: block; }
 .gearing .graph { cursor: default; margin-top: 0.5rem; }
 .gearing .graph-name { margin-top: 2rem; }
-.vanes { display: block; width: 100%; max-width: 60rem; margin-top: 0.75rem; border-radius: 9px; background: var(--ink); }
-.vane path { fill: none; stroke-width: 7; stroke-linejoin: round; }
+.flat-view svg.vanes { height: auto; max-width: 60rem; margin-inline: auto; background: var(--ink); }
+.oil-dot { fill: none; stroke-width: 5.5; stroke-linecap: round; }
+.line-key:is(.oil-slow, .oil-fast) { width: 0.8rem; height: 0.8rem; border-radius: 50%; }
+.line-key.oil-slow { color: #c92f52; }
+.line-key.oil-fast { color: #ffb9c2; }
+.round-rest { fill: #35525d; }
+.round-pump { fill: #a87316; }
+.round-pump .round-room { fill: #453f2b; }
+.round-turbine { fill: #87989e; }
+.round-turbine .round-room { fill: #34484f; }
+.round-stator { fill: #35789f; }
+.round-stator .round-room { fill: #214c62; }
+.round-dots { fill: none; stroke: #ff4f6d; stroke-width: 7; stroke-linecap: round; }
+.round-tails { fill: none; stroke: #ffb9c2; stroke-width: 11; }
+.round-tips { fill: #ffb9c2; }
+.lock-views { display: flex; margin-top: 1.25rem; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+.flat-view .lock-views svg { flex: 1 1 18rem; width: auto; min-width: 0; height: auto; background: var(--ink); }
+.flat-view .lock-views svg:first-child { flex-grow: 1.057; max-width: 37.4rem; }
+.flat-view .lock-views svg:last-child { max-width: 35.4rem; }
+.lock-dots { fill: none; stroke: #ffb9c2; stroke-width: 7; stroke-linecap: round; pointer-events: none; }
+.lock-pump { fill: #a87316; }
+.lock-turbine { fill: var(--alloy); }
+.lock-stator { fill: #35789f; }
+.lock-vane { opacity: 0.45; }
+.lock-plate { fill: #87989e; }
+.lock-tab { fill: #5f737b; }
+.lock-plate.is-on { fill: var(--paint); }
+.lock-plate.is-on .lock-tab { fill: var(--paint-shade); }
+.lock-lining { fill: #b5744f; }
+.lock-spring { fill: #6fb3d3; }
+.lock-coil path { fill: none; stroke: #6fb3d3; stroke-width: 5; stroke-linejoin: round; }
+.lock-mark { fill: #f4f1e6; }
+.lock-starter { fill: #5b7683; }
+.line-key.oil-low { color: rgb(51 49 64); outline: 1px solid #87989e; }
+.line-key.oil-high { color: rgb(176 38 78); }
+.line-key.round-key-pump { color: #a87316; }
+.line-key.round-key-turbine { color: #87989e; }
+.line-key.round-key-stator { color: #35789f; }
+.line-key.round-key-oil { color: #ff4f6d; width: 0.8rem; height: 0.8rem; border-radius: 50%; }
+.vane path { fill: none; stroke-width: 6; stroke-linejoin: round; }
 .vane.pump { stroke: var(--paint-shade); }
 .vane.turbine { stroke: var(--alloy); }
 .vane.stator { stroke: #3f8fc0; }
 .vane-back { fill: #1f3d47; }
-.graph.revs-line { max-width: 60rem; }
+.graph.revs-line { max-width: 60rem; margin-inline: auto; }
 .graph.revs-line .curve.is-faint { opacity: 0.45; }
 .graph.revs-line .turbo.is-faint { stroke: var(--paint-light); }
 .graph.revs-line .blower.is-faint { stroke: #7cc4f2; }
 .closed td, .closed thead th:not(:first-child) { text-align: center; }
 .closed .on { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 1rem; background: var(--paint); color: var(--ink); font-weight: 700; }
 
+/* ---------- Clutch chapter ---------- */
+.gearing .intro a, .gearing .why a { color: var(--paint-light); font-weight: 600; }
+:is(.gearing .intro, .gearing .why) a:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+/* The box about a part opens to the right of everything and covers no more than the empty end of a drawing */
+.gearing { position: relative; }
+.has-parts { position: static; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.part-box { position: absolute; z-index: 1; right: max(1rem, (100% - 78rem) / 2 - 16.25rem); width: 15rem; padding: 0.9rem 1rem 1rem; border-left: 8px solid var(--paint-light); border-radius: 9px; background: var(--ink); }
+.part-box[hidden] { display: none; }
+.stage .part-box h3 { color: var(--paint-light); font-size: 1.25rem; }
+.part-box p { margin: 0.75rem 0 0; line-height: 1.5; text-wrap: pretty; }
+.part-box-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+.part-box-tools .chip { padding: 0.5rem 0.75rem; background: #2c4c57; }
+.has-parts canvas[data-tag]:not(.is-turning), .flat-view [data-tag] { cursor: pointer; }
+.flat-view svg { display: block; width: 100%; border-radius: 9px; }
+.flat-view svg:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
+.flat-view .is-tagged { opacity: 0.85; }
+.flat-view .is-chosen { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.lining { fill: #8a5a44; }
+.steel { fill: #dce6e8; }
+.oil-film { fill: #e0a13a; }
+.hot-spot { fill: #e0523a; stroke: #e0523a; stroke-width: 4; stroke-linejoin: round; }
+.strips { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.strips svg { height: 21rem; }
+.strip-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; margin-bottom: 1rem; }
+.strip-name h3 { min-width: 7.5rem; }
+.strip-name .reading { margin: 0; }
+.strip-name .reading b { display: inline-block; min-width: 1.6rem; text-align: right; }
+.damper-hub { fill: var(--paint); }
+.damper-coil { fill: none; stroke: #6fb3d3; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.damper-mark { fill: none; stroke: #ff6a5c; stroke-width: 6; }
+.damper-steady { fill: none; stroke: #fff; stroke-width: 5; }
+/* Graphs that compare two ways: the one not chosen keeps its colour, but fades */
+.graph.either .curve.is-faint { opacity: 0.5; }
+.graph.either .turbo.is-faint { stroke: var(--paint-light); }
+.graph.either .blower.is-faint { stroke: #7cc4f2; }
+.gearing .why + .aside { margin-top: 1.75rem; }
+.grip-line { border-left: 8px solid #7fd1a8; }
+.grip-line[data-state="slips"] { border-color: #ff8577; }
+
+/* No room at the right: the box opens under the drawing */
+@media (max-width: 75rem) {
+  .part-box { position: static; width: auto; margin-top: 0.75rem; }
+}
 @media (max-width: 62rem) {
-  .rig, .pair { grid-template-columns: minmax(0, 1fr); }
-  .rig .machine-3d canvas { height: 25rem; }
-  .pair-view { height: 28rem; }
-  .rig-side { height: auto; }
-  .shift-steps { flex: none; height: 21rem; }
+  .shift-steps { --text: 4.7rem; }
 }
 @media (max-width: 40rem) {
-  .rig .machine-3d canvas { height: 19rem; }
-  .pair-view { height: 25rem; }
-  .gate { align-self: center; }
+  .machine-3d.big canvas, .flat-view.big svg { height: 21rem; }
+  .strips svg { height: 14rem; }
+  .shift-steps { --text: 9.4rem; }
+  .told { min-height: 7.6rem; }
+  .gate-row { grid-template-columns: minmax(0, 1fr); }
+  .gate { justify-self: center; }
   .states.strip { grid-template-columns: 1fr 1fr; }
   .colours span { white-space: normal; }
-  .meters div { grid-template-columns: 1fr; gap: 0.25rem; }
 }
