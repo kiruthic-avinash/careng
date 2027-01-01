@@ -9,7 +9,7 @@
 // - data-hand (the pedal) takes over from the steps. data-out="key" shows a value, data-lamp and data-meter light up.
 // The two gears of the basics chapter are a flat drawing, made by twoGears. The synchronizer and the shift ratchet are flat too
 // (js/synchro-drawing.js, js/ratchet-drawing.js), and so are the sums of the planetary set (js/planet-sums.js), but they have steps, so they have a data-rig and an svg marked with data-picture in place of the canvas. Those of the clutch chapter are in js/clutch-drawings.js.
-// - data-ways: the way of the power (js/power-flow.js).
+// - data-ways: the ways through the gearbox and the speed of each part (js/gear-ways.js).
 // - data-only (a button) leaves only the parts with blade: true, not cut open, and the oil. A second click brings the others back.
 // - data-pace makes a model play slower or faster than 1. The slider .speed sets it, and data-slower="180" is how much slower than in a car that is at 1.
 // Where the drawing's box has the class has-parts, a click on a part explains it (js/clutch-parts.js, js/gear-parts.js).
@@ -261,7 +261,7 @@
       if (round) extra.push(roundChart(round, rig));
       if (vanes) extra.push(vaneChart(vanes, rig));
       if (revs) extra.push(revsChart(revs, S));
-      if (one("[data-ways]")) extra.push(PowerFlow(stage, rig.power, rig.names));
+      if (one("[data-ways]")) extra.push(GearWays(stage, rig.ways, rig.names));
       if (one("[data-bite]")) extra.push(ClutchDrawings.bite(one("[data-bite]")));
       view = rig.draw ? rig.draw(canvas) : GearView(canvas, rig.model);
       if (rig.model && canvas.parentElement.matches(".has-parts")) {

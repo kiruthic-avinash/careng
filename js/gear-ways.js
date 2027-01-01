@@ -1,27 +1,28 @@
-// The way of the power, under the 3D model of the complete 6-speed (data-ways), for the gear that is picked: each way the force
-// takes from the input to the output, as a line of parts, with its share of the power. It comes from POWER in js/automatics.js.
+// The speeds under the 3D model of the complete 6-speed (data-ways), for the gear that is picked: each way through the gearbox as
+// a line of parts, with how fast each one turns. It comes from WAYS in js/automatics.js.
 // While a step explains one way, only that one is bright, here and on the model.
 // All gears lie on top of each other and only one is shown, so that nothing below moves.
-const PowerFlow = (stage, { GEARS, PIECES }, names) => {
+const GearWays = (stage, { GEARS, SPEEDS, PIECES }, names) => {
   const make = (tag, name, text, into) => { const el = document.createElement(tag); if (name) el.className = name; if (text !== undefined) el.textContent = text; into?.append(el); return el; };
   const pages = {}, box = stage.querySelector("[data-ways]");
   const page = (g, title) => { const el = make("div", "flow-page", undefined, box); make("h3", "flow-title", title, el); return (pages[g] = { el, rows: [] }); };
   for (const g of Object.keys(names)) {
-    const gear = GEARS[g], ways = page(g, gear ? `The way of the power in ${names[g]}` : "No way through");
+    const gear = GEARS[g], ways = page(g, gear ? `Speeds in ${names[g]}, with the input shaft at 1.00` : "No way through");
     if (!gear) {
-      make("p", "flow-held", "Clutches C1 and C2 are open, and nothing holds ring 1. So the power ends at the clutch drum and sun 1.", ways.el);
+      make("p", "flow-held", "Clutches C1 and C2 are open, and nothing holds ring 1. So only the clutch drum and the gears of set 1 turn. Sets 2 and 3 and the output stand still.", ways.el);
       continue;
     }
     const list = make("ul", "flow-ways", undefined, ways.el);
-    gear.ways.forEach(([share, parts, note, effect]) => {
+    gear.ways.forEach(([parts, effect], n) => {
       const li = make("li", "", undefined, list), keys = parts.split(" ");
-      make("b", "", `${Math.round(share * 100)} %`, li);
+      if (gear.ways.length > 1) make("b", "", `Way ${n + 1}`, li);
       const line = make("span", "flow-line", undefined, li);
-      if (note) line.append(`${note}: `);
       const row = { li, parts: keys.map((key, i) => {
         if (i) line.append(" ", make("i", "", "→"), " ");
         const el = make("span", key === "o" || key === "out" ? "is-output" : "is-driven", PIECES[key], line);
         el.dataset.key = key;
+        const speed = SPEEDS[g][key];
+        if (speed !== undefined) make("small", "", `${speed < 0 ? "−" : ""}${Math.abs(speed).toFixed(2)}`, el);
         return el;
       }) };
       if (effect) line.append(` (${effect})`);

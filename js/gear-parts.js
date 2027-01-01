@@ -220,6 +220,7 @@ const { RIG_PARTS, PAIR_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
     "Sun gear": "The middle of the planetary set. It always turns with the input shaft.",
     "Ring gear": "The outside of the planetary set. In reverse, the brake holds it still.",
     "Planet carrier": "The output of the planetary set. It drives the first pulley.",
+    "Clutch drum": "Fixed to the front of the planet carrier. The outer plates of the forward clutch sit in it.",
     "Inner planet": "Meshes with the sun and with an outer planet.",
     "Outer planet": "Meshes with an inner planet and the ring. With two planets in a row, the carrier turns backwards when the ring is held.",
     "Clutch hub": "Fixed to the input shaft. It carries the inner plates of the forward clutch.",

@@ -354,35 +354,28 @@ const allison = async (fail) => {
   }
 };
 
-// How the power flows through the 6-speed. The forces are worked out a second time, from the balance on every part, and must
-// give the shares on the page. In each set, what comes in goes out. Each way is a chain of parts that touch.
-const power = async (fail) => {
-  const { sixSpeed, POWER: { GEARS, FLOW, PIECES }, SETS } = load().Automatics, rig = sixSpeed(), ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35" };
+// The speeds on the page for the 6-speed. They are worked out a second time, from one equation for each set and one for each
+// closed clutch. Each way is a chain of parts that touch and that are connected in that gear.
+const speeds = async (fail) => {
+  const { sixSpeed, WAYS: { GEARS, SPEEDS, PIECES }, SETS } = load().Automatics, rig = sixSpeed(), ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35" };
   const [a, b, c] = [1, 2, 3].map((n) => SETS[n].ring / SETS[n].sun), same = (x, y) => Math.abs(x - y) < 1e-9;
   const solve = (m) => { const n = m.length; for (let i = 0; i < n; i++) { const p = m.slice(i).reduce((best, row, k) => (Math.abs(row[i]) > Math.abs(m[best][i]) ? i + k : best), i); [m[i], m[p]] = [m[p], m[i]]; m.forEach((row, j) => { if (j !== i) { const f = row[i] / m[i][i]; for (let k = i; k <= n; k++) row[k] -= f * m[i][k]; } }); } return m.map((row, i) => row[n] / row[i]); };
   const TOUCH = ["in drum", "drum C1", "drum C2", "drum s1", "C1 main", "C2 w", "main s2", "main s3", "s1 p1", "p1 x", "x p2", "s2 p2", "p2 w", "w p3", "s3 p3", "p3 o", "o out"];
+  const CLOSED = { 1: [1, 0, 0, 0, 0, 1], 2: [0, 0, 1, 0, 0, 1], 3: [0, 0, 0, 0, 1, 0], 4: [0, 1, 0, 0, 0, 0], 5: [0, 0, 1, 0, 0, 0] }; // of the main shaft, carriers 1 to 3 and ring 1
   for (const g in ON) {
-    // forces on suns 1 to 3, clutches C1 and C2, and brakes C3 to C5. An open one carries nothing.
-    const open = [..."12345"].flatMap((id, i) => (ON[g].includes(id) ? [] : [Array.from({ length: 9 }, (_, k) => Number(k === 3 + i))]));
-    const [t1, t2, t3, c1, c2] = solve([[1, 0, 0, 1, 1, 0, 0, 0, 1], [0, 1, 1, -1, 0, 0, 0, 0, 0], [0, 1 + b, -c, 0, 1, 0, 0, 1, 0], [1 + a, -b, 0, 0, 0, 0, 1, 0, 0], [a, 0, 0, 0, 0, -1, 0, 0, 0], ...open]);
-    const { T, sets } = FLOW[g], of = (n, part) => sets[n - 1].find((m) => m.part.startsWith(part))?.power ?? 0;
-    if (![t1, t2, t3].every((t, i) => same(t, T[i]))) fail(`gear ${g}: wrong forces`);
-    if (!same((1 + c) * t3, rig.ratioOf(g)) || !same(-of(3, "Carrier"), 1)) fail(`gear ${g}: the output doesn't get all of the power`);
-    sets.forEach((members, n) => {
-      if (Math.abs(members.reduce((sum, m) => sum + m.power, 0)) > 1e-9) fail(`gear ${g}, set ${n + 1}: what comes in doesn't go out`);
-    });
-    const { ways, steps } = GEARS[g], forward = ways.filter((w) => !w[2]);
-    if (!same(forward.reduce((sum, [share]) => sum + share, 0), 1)) fail(`gear ${g}: the ways don't add up to all of the power`);
-    for (const [share, parts] of ways) {
+    const [main, x, w, o] = solve([[0, 1 + a, 0, 0, -a, 1], [1, b, -(1 + b), 0, 0, 0], [1, 0, c, -(1 + c), 0, 0], ...[...ON[g]].map((id) => [...CLOSED[id]])]);
+    const real = { in: 1, drum: 1, C1: 1, C2: 1, s1: 1, main, s2: main, s3: main, x, w, o, out: o };
+    for (const key in PIECES) if (key[0] === "p" ? SPEEDS[g][key] !== undefined : !same(SPEEDS[g][key], real[key])) fail(`gear ${g}: ${PIECES[key]} turns at ${real[key]}, not at ${SPEEDS[g][key]}`);
+    if (!same(1 / o, rig.ratioOf(g))) fail(`gear ${g}: the output doesn't turn at the ratio`);
+    const { ways, steps } = GEARS[g];
+    for (const [parts, effect] of ways) {
       const keys = parts.split(" ");
+      if (keys[0] !== "in" || (keys.at(-1) !== "out") !== !!effect) fail(`gear ${g}: a way doesn't lead from the input to the output, and doesn't say why`);
       keys.forEach((key, i) => { if (!PIECES[key] || (i && !TOUCH.includes(`${keys[i - 1]} ${key}`) && !TOUCH.includes(`${key} ${keys[i - 1]}`))) fail(`gear ${g}: the way breaks at ${key}`); });
-      const by = keys.includes("C1") ? "1" : keys.includes("C2") ? "2" : null;
-      if (by && !ON[g].includes(by)) fail(`gear ${g}: a way goes through C${by}, which is open`);
-      if (!(share > 0)) fail(`gear ${g}: a way without power`);
+      for (const id of "12") if (keys.includes("C" + id) && !ON[g].includes(id)) fail(`gear ${g}: a way goes through C${id}, which is open`);
     }
     if (ways.some((_, i) => !steps.some((s) => s.way === i))) fail(`gear ${g}: a way isn't explained`);
-    const through = (key) => ways.some(([, parts]) => parts.split(" ").includes(key));
-    if (through("C1") !== Math.abs(c1) > 1e-9 || through("C2") !== Math.abs(c2) > 1e-9 || through("p1") !== Math.abs(t1) > 1e-9 || through("p2") !== Math.abs(t2) > 1e-9) fail(`gear ${g}: the ways leave out a part that carries power, or show one that doesn't`);
+    for (const id of "12") if (ON[g].includes(id) && !ways.some(([parts]) => parts.split(" ").includes("C" + id))) fail(`gear ${g}: no way goes through C${id}, though it is closed`);
   }
 };
 
@@ -420,4 +413,4 @@ const parking = async (fail) => {
   tour.slice(1).forEach((to, i) => { go(tour[i], to); S.aO += 7.3 * (to !== "P"); });
 };
 
-module.exports = { "gears allison": allison, "gears power": power, "gears parking": parking, "gears equations": equations, "gears planet": planet, "gears lockup": lockup, "gears synchro": synchro, "gears lever": lever, "gears oil": oil, "gears ratchet": ratchet, ...Object.fromEntries(Object.keys(BOXES).map((name) => [`gears ${name}`, changes(name)])), "gears mesh": mesh };
+module.exports = { "gears allison": allison, "gears speeds": speeds, "gears parking": parking, "gears equations": equations, "gears planet": planet, "gears lockup": lockup, "gears synchro": synchro, "gears lever": lever, "gears oil": oil, "gears ratchet": ratchet, ...Object.fromEntries(Object.keys(BOXES).map((name) => [`gears ${name}`, changes(name)])), "gears mesh": mesh };
