@@ -441,6 +441,9 @@ const Gearboxes = (() => {
     },
     collars: { c13: { z: -10.3, x: -1.8 }, c57: { z: -20.2, x: -0.6 }, c24: { z: 9.5, x: 0.6 }, c6R: { z: -0.4, x: 1.8 } },
   };
+  // Everything that belongs to one clutch has its colour. on: carries the power, off: only turns along, waits: a collar that is
+  // locked while its clutch is open. What both clutches share is grey, and the output takes the colour of the clutch that drives it.
+  const HALVES = { 1: { on: "#f2ae1c", off: "#a5874a", waits: "#ffe6a6" }, 2: { on: "#3f9cf0", off: "#4d7ca8", waits: "#c3e2ff" } };
   const dualClutch = () => {
     const { gears, collars, apart, sum } = DC, { r, low, idle, idlerAt, ratioOf, looseAt } = directPairs(apart, sum, gears), RAIL = 8.1, Y = -apart;
     const locked = (S) => Object.keys(gears).filter((g) => S[gears[g].collar] * gears[g].side > 0.6);
@@ -448,8 +451,8 @@ const Gearboxes = (() => {
     const parts = [], add = (...of) => { parts.push({ whole: true, ...part(...of) }); return parts.at(-1); };
     const cut = (...of) => { const p = add(...of); p.whole = false; return p; };
     /* The two clutches, one inside the other */
-    const drum = cut("Clutch drum", C.dark, turned([[2, 20], [9.8, 20], [9.8, 28.4], [1, 28.4], [1, 27.9], [9.3, 27.9], [9.3, 20.5], [6.3, 20.5], [6.3, 25.4], [6, 25.4], [6, 20.5], [2, 20.5]], 72));
-    add("Engine shaft", C.dark, rod("z", 2.2, 28.43, 33));
+    const drum = cut("Clutch drum", C.loose, turned([[2, 20], [9.8, 20], [9.8, 28.4], [1, 28.4], [1, 27.9], [9.3, 27.9], [9.3, 20.5], [6.3, 20.5], [6.3, 25.4], [6, 25.4], [6, 20.5], [2, 20.5]], 72));
+    add("Engine shaft", C.loose, rod("z", 2.2, 28.43, 33));
     const engineShaft = parts.at(-1);
     const hub1 = cut("Odd clutch hub", C.fixed, turned([[0.9, 26.4], [6.9, 26.4], [6.9, 21.4], [6.6, 21.4], [6.6, 26], [1.8, 26], [1.8, 25], [0.9, 25]], 72));
     const hub2 = cut("Even clutch hub", C.fixed, turned([[1.5, 21], [3.4, 21], [3.4, 25.2], [3.1, 25.2], [3.1, 21.4], [1.5, 21.4]], 72));
@@ -481,35 +484,34 @@ const Gearboxes = (() => {
     const state = { gear: "1", next: "2", k1: 1, k2: 0, c13: 1, c57: 0, c24: 1, c6R: 0, wE: CRUISE, w1: CRUISE, w2: 0, wO: CRUISE / ratioOf("1"), aE: 0, a1: 0, a2: 0, aO: 0 };
     state.w2 = state.wO * ratioOf("2");
     const pose = (S) => {
-      const on = lockedIn(S), using = on ? gears[on].shaft : 0, tone = (yes) => (yes ? C.power : null), live = (g) => locked(S).includes(g) && S["k" + gears[g].shaft] > 0.04, flows = (n) => S["k" + n] > 0.04 && locked(S).some((g) => gears[g].shaft === n);
+      const on = lockedIn(S), using = on ? gears[on].shaft : 0, half = (n, yes) => HALVES[n][yes ? "on" : "off"], live = (g) => locked(S).includes(g) && S["k" + gears[g].shaft] > 0.04, flows = (n) => S["k" + n] > 0.04 && locked(S).some((g) => gears[g].shaft === n);
       drum.place = engineShaft.place = spinZ(S.aE, 0, Y);
-      drum.tone = engineShaft.tone = tone(using && flows(using));
       hub1.place = spinZ(S.a1, 0, Y);
       hub2.place = spinZ(S.a2, 0, Y);
-      hub1.tone = shafts[1].tone = tone(flows(1));
-      hub2.tone = shafts[2].tone = tone(flows(2));
+      hub1.tone = shafts[1].tone = pistons[1].tone = half(1, flows(1));
+      hub2.tone = shafts[2].tone = pistons[2].tone = half(2, flows(2));
       shafts[1].place = spinZ(S.a1, 0, Y);
       shafts[2].place = spinZ(S.a2, 0, Y);
       plates.forEach(({ n, i, lining, part: p }) => {
         p.place = spinZ(lining ? S["a" + n] : S.aE, 0, Y, 25.1 - i * mix(0.42, 0.29, S["k" + n]));
-        p.tone = tone(flows(n) && !lining);
+        p.tone = lining ? null : half(n, flows(n));
       });
       for (const n of [1, 2]) pistons[n].place = spinZ(S.aE, 0, Y, mix(0, 1.35, S["k" + n]));
       output.place = spinZ(S.aO);
-      output.tone = tone(flows(1) || flows(2));
+      output.tone = using && flows(using) ? half(using, true) : null;
       idler.place = spinZ(idlerAt(S.a2), ...idle, gears.R.z);
-      idler.tone = tone(live("R"));
+      idler.tone = half(2, live("R"));
       for (const g in gears) {
         const a = S["a" + gears[g].shaft];
         fixed[g].place = spinZ(a, ...low, gears[g].z);
         loose[g].place = spinZ(looseAt(g, a), 0, 0, gears[g].z);
-        fixed[g].tone = loose[g].tone = live(g) ? C.power : null;
+        fixed[g].tone = loose[g].tone = half(gears[g].shaft, live(g));
       }
       for (const name in collars) {
-        const { z } = collars[name], out = S[name] * THROW, own = locked(S).find((g) => gears[g].collar === name);
+        const { z } = collars[name], out = S[name] * THROW, own = locked(S).find((g) => gears[g].collar === name), { shaft } = Object.values(gears).find((g) => g.collar === name);
         hubs[name][0].place = spinZ(S.aO, 0, 0, z);
         hubs[name][1].place = spinZ(S.aO + 180 / DOGS, 0, 0, z + out);
-        hubs[name].forEach((p) => { p.tone = own ? (live(own) ? C.power : C.spring) : null; }); // light blue: locked and waiting
+        hubs[name].forEach((p) => { p.tone = own && !live(own) ? HALVES[shaft].waits : half(shaft, own); });
         forks[name].forEach((p, i) => { p.place = shift(0, 0, (i ? 0 : z) + out); });
       }
       blockers.forEach((b) => { b.place = spinZ(S.aO, 0, 0, b.at.z); });
@@ -619,5 +621,5 @@ const Gearboxes = (() => {
       model: { look: { yaw: 1.05, pitch: 0.28 }, parts } }, (name) => [0, 0, { "Gear 1": -6, "Gear 2": 6 }[name] ?? 0], [{ x: -1 }, { x: 1 }]);
   };
 
-  return { manual, sequential, dualClutch, dogBox, spreadOut, framed, HALF, GAP, C, part, wrap, toward, hubShape, collarShape, blockerShape, looseGear, forkShape, housing, bell, clutchParts, RPM, IDLE, CRUISE, CREEP, DOGS, THROW, WIDE };
+  return { manual, sequential, dualClutch, DC, HALVES, dogBox, spreadOut, framed, HALF, GAP, C, part, wrap, toward, hubShape, collarShape, blockerShape, looseGear, forkShape, housing, bell, clutchParts, RPM, IDLE, CRUISE, CREEP, DOGS, THROW, WIDE };
 })();

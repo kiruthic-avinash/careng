@@ -7,10 +7,11 @@
 const { openBrowser, read, chaptersOf } = require("../browser");
 
 const load = () => {
-  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "clutch-parts", "gear-parts", "converter-oil", "automatics"].map((name) => read(`js/${name}.js`)).join("\n");
-  return new Function(`${scripts}\nreturn { Clutches, Gearboxes, Automatics, RIG_PARTS, STILL: GearKit.STILL };`)();
+  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "clutch-parts", "gear-parts", "clutch-drawings", "gear-teeth", "converter-oil", "automatics"].map((name) => read(`js/${name}.js`)).join("\n");
+  return new Function(`${scripts}\nreturn { Clutches, Gearboxes, GearTeeth, Automatics, RIG_PARTS, STILL: GearKit.STILL };`)();
 };
 const RIGS = {
+  teeth: (k) => k.GearTeeth.pairs(),
   pedal: (k) => k.Clutches.dry(), disc: (k) => k.Clutches.disc(), plates: (k) => k.Clutches.multi(),
   manual: (k) => k.Gearboxes.manual(), amt: (k) => k.Gearboxes.manual(true), sequential: (k) => k.Gearboxes.sequential(), dogs: (k) => k.Gearboxes.dogBox(), dct: (k) => k.Gearboxes.dualClutch(),
   converter: (k) => k.Automatics.converter(), planets: (k) => k.Automatics.planetary(), automatic: (k) => k.Automatics.sixSpeed(), cvt: (k) => k.Automatics.cvt(),
@@ -18,7 +19,7 @@ const RIGS = {
 // The places a model is looked at in: the ends of what moves
 const STATES = {
   pedal: [{ p: 0 }, { p: 0.5 }, { p: 1 }], disc: [{ p: 0 }, { p: 0.5 }, { p: 1 }, { p: 1, cushion: "no" }], plates: [{ k: 1 }, { k: 0.5 }, { k: 0 }],
-  dogs: [{ x: -1, aA: -26, aO: 0 }, { x: 0 }, { x: 1, aB: -26, aO: 0 }], converter: [{ lock: 0 }, { lock: 1 }], planets: [{}],
+  dogs: [{ x: -1, aA: -26, aO: 0 }, { x: 0 }, { x: 1, aB: -26, aO: 0 }], converter: [{ lock: 0 }, { lock: 1 }], planets: [{}], teeth: [{}],
   cvt: [{ g: 0, kF: 1 }, { g: 1, kF: 0, kR: 1 }],
 };
 const CUT = ["pedal", "disc", "plates", "dct", "converter", "automatic", "cvt"];

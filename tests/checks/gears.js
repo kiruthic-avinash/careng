@@ -1,13 +1,13 @@
 // Works through every gear change of every gearbox without a browser, a fiftieth of a second at a time:
 // the ratios must follow from the teeth, a collar must meet its teeth, and one shaft never has two gears locked.
 // "mesh" turns the gears to many angles and measures how far the teeth of neighbours run into each other.
-const { read } = require("../browser");
+const { read, openBrowser } = require("../browser");
 
 const load = () => {
   const drawings = read("js/transmission-drawings.js"), from = drawings.indexOf("  const Player ="), to = drawings.indexOf("  /* ----------", from);
   if (from < 0 || to < 0) throw Error("Player was not found in js/transmission-drawings.js. This check cuts it out from there.");
-  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "converter-oil", "automatics", "synchro-drawing", "ratchet-drawing", "planet-equations", "planet-sums"].map((name) => read(`js/${name}.js`)).join("\n");
-  return new Function(`${scripts}\nconst { clamp, span, ease, mix } = GearKit;\n${drawings.slice(from, to)}\nreturn { GearKit, Gearboxes, Automatics, SynchroDrawing, RatchetDrawing, PlanetSums, PlanetEquations, ConverterOil, Player };`)();
+  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "clutch-drawings", "gear-teeth", "converter-oil", "automatics", "synchro-drawing", "ratchet-drawing", "planet-equations", "planet-sums"].map((name) => read(`js/${name}.js`)).join("\n");
+  return new Function(`${scripts}\nconst { clamp, span, ease, mix } = GearKit;\n${drawings.slice(from, to)}\nreturn { GearKit, Gearboxes, GearTeeth, Automatics, SynchroDrawing, RatchetDrawing, PlanetSums, PlanetEquations, ConverterOil, Player };`)();
 };
 const angle = (part) => Math.atan2(part.place.r[1], part.place.r[0]) / Math.PI * 180;
 const wrap = (a, step) => a - step * Math.round(a / step); // how far an angle is from the nearest step
@@ -120,6 +120,7 @@ const mesh = async (fail) => {
   test("sequential", Gearboxes.sequential(), 16 / 50, (r) => [
     ...[[14, 36, 5, 1], [18, 32, 12, 2], [21, 29, 2.1, 3], [23, 27, -4.9, 4], [25, 25, -7.8, 5], [27, 23, -14.8, 6]].map(([a, b, z, g]) => [near(r, "Input gear", z), a, one(r, "Gear " + g), b]),
     [one(r, "Reverse idler"), 16, one(r, "Reverse gear"), 32], [one(r, "Reverse idler"), 16, near(r, "Input gear", -17.7), 13]]);
+  test("gear teeth", kit.GearTeeth.pairs(), 0.5, (r) => ["Straight-cut gear", "Helical gear"].map((name) => { const [a, b] = named(r, name); return [a, 18, b, 24]; }));
   test("planetary set", Automatics.planetary(), 0.25, (r) => named(r, "Planet gear").flatMap((p) => [[p, 18, one(r, "Sun gear"), 24], [p, 18, one(r, "Ring gear"), 60, true]]));
   test("automatic", Automatics.sixSpeed(), 0.15, (r) => [[1, 61, 25, 111], [2, 57, 27, 111], [3, 49, 27, 103]].flatMap(([n, s, p, q]) =>
     named(r, `Planet gear ${n}`).flatMap((g) => [[g, p, one(r, `Sun gear ${n}`), s], [g, p, one(r, `Ring gear ${n}`), q, true]])));
@@ -379,6 +380,27 @@ const speeds = async (fail) => {
   }
 };
 
+// The dual-clutch: every part that belongs to one clutch has its colour, in every gear, and only the parts on the way of the power are bright
+const halves = async (fail) => {
+  const kit = load(), { HALVES } = kit.Gearboxes, rig = kit.Gearboxes.dualClutch(), S = rig.state, OWN = { 1: /^(Odd .*|Inner shaft|Gear [1357])$/, 2: /^(Even .*|Hollow shaft|Gear [246]|Reverse gear|Reverse idler)$/ };
+  for (const g of rig.gears) {
+    rig.apply(S, g);
+    rig.pose(S);
+    const mine = g === "N" ? 0 : "1357".includes(g) ? 1 : 2, output = named(rig, "Output shaft")[0].tone;
+    for (const n of [1, 2]) {
+      const list = rig.model.parts.filter((p) => OWN[n].test(p.name)), { on, off } = HALVES[n];
+      if (list.length < 11) fail(`clutch ${n}: only ${list.length} parts found`);
+      if (named(rig, "Steel plate").filter((p) => p.tone === (n === mine ? on : off)).length !== 5) fail(`gear ${g}: the steel plates of clutch ${n} have the wrong colour`);
+      for (const p of list) if (p.tone !== on && p.tone !== off) fail(`gear ${g}: ${p.name} doesn't have the colour of clutch ${n}`);
+      const bright = list.filter((p) => p.tone === on).map((p) => p.name), gear = g === "R" ? "Reverse gear" : `Gear ${g}`;
+      if (n !== mine ? bright.length : !bright.includes(gear) || bright.filter((name) => /^(Gear|Reverse gear)/.test(name)).length !== 1) fail(`gear ${g}: bright for clutch ${n} are ${bright}`);
+    }
+    if (output !== (mine ? HALVES[mine].on : null)) fail(`gear ${g}: the output doesn't have the colour of the clutch that drives it`);
+    if (named(rig, "Clutch drum")[0].tone) fail("the drum belongs to both clutches, so it must be grey");
+  }
+  for (const [colour, file, find] of [[HALVES[2].on, "css/transmission.css", ".line-key.even { color: "], [HALVES[2].on, "css/transmission.css", "--half: "]]) if (!read(file).includes(find + colour)) fail(`the page shows another colour than the model: ${find}`);
+};
+
 // The parking pawl: clear of the turning gear in every position but Park, and there its tooth sits in a notch and holds it.
 // It never runs into a tooth on the way, and its pin is inside the housing.
 const parking = async (fail) => {
@@ -413,4 +435,70 @@ const parking = async (fail) => {
   tour.slice(1).forEach((to, i) => { go(tour[i], to); S.aO += 7.3 * (to !== "P"); });
 };
 
-module.exports = { "gears allison": allison, "gears speeds": speeds, "gears parking": parking, "gears equations": equations, "gears planet": planet, "gears lockup": lockup, "gears synchro": synchro, "gears lever": lever, "gears oil": oil, "gears ratchet": ratchet, ...Object.fromEntries(Object.keys(BOXES).map((name) => [`gears ${name}`, changes(name)])), "gears mesh": mesh };
+// The graph of the velocity from gear to gear: the dual-clutch pulls all the time, the manual lets go at every change and gets
+// no faster then, both change at the same moment, and no engine turns too fast. The graph stands still.
+const velocity = async (fail) => {
+  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "clutch-parts", "clutch-drawings", "shift-speed"].map((name) => read(`js/${name}.js`)).join("\n");
+  const { both, turns, CAR } = new Function(`${scripts}\nreturn ShiftSpeed;`)(), { dual, manual, when } = both();
+  if (when.length !== 3 || dual.at(-1).gear !== 4) fail(`${when.length} changes, the graph names four gears`);
+  if (dual.some((p, i) => i && p.speed <= dual[i - 1].speed)) fail("the dual-clutch stops getting faster");
+  if (dual.some((p, i) => p.gear !== manual[i].gear)) fail("the two don't change at the same moment");
+  for (const [name, run] of [["dual-clutch", dual], ["manual", manual]]) {
+    if (run.some((p) => turns(p.speed, p.gear) * 30 / Math.PI > CAR.top + 60)) fail(`${name}: the engine turns too fast`);
+    if (Math.max(...run.map((p) => p.speed)) * 3.6 > 148) fail(`${name}: the line leaves the graph`);
+    // The energy of the car is the work of the push less drag and rolling
+    const work = run.slice(0, -1).reduce((sum, p) => sum + (p.force - CAR.drag * p.speed ** 2 - CAR.roll) * p.speed * 0.01, 0), energy = CAR.mass * run.at(-1).speed ** 2 / 2;
+    if (Math.abs(work / energy - 1) > 0.01) fail(`${name}: ${Math.round(work)} J of work, but ${Math.round(energy)} J in the car`);
+  }
+  let missing = 0;
+  when.forEach((from, n) => {
+    const gap = manual.slice(from, from + 85), open = gap.filter((p) => p.force < 1e-6);
+    if (open.length < 35 || open.at(-1).speed >= open[0].speed) fail(`change ${n + 1}: the manual gets faster with its clutch open`);
+    const lost = (dual[from + 85].speed ** 2 - manual[from + 85].speed ** 2);
+    if (lost <= missing) fail(`change ${n + 1}: the manual doesn't fall behind`);
+    missing = lost;
+  });
+  const page = await openBrowser({ width: 1440, height: 800 });
+  try {
+    await page.go("transmission.html#dual-clutch", 1000);
+    const look = () => page.run(() => { const svg = document.querySelector("[data-rig=dct] [data-shift-speed]"); svg.scrollIntoView({ block: "center", behavior: "instant" }); return svg.innerHTML; });
+    await look();
+    await page.wait(400);
+    const first = await look();
+    await page.wait(1500);
+    if (!first.includes("curve") || first !== await look()) fail("the graph is empty or moves");
+  } finally { await page.close(); }
+};
+
+// Straight-cut and helical teeth: straight ones touch along one or two whole widths, the total of slanted ones hardly changes,
+// without a slant both are the same, and the numbers on the page are those of the sums.
+const teeth = async (fail) => {
+  const { GearTeeth: T } = load(), html = read("transmission.html"), longs = (slant) => Array.from({ length: 1000 }, (_, i) => T.touching(slant, i / 1000)), all = (slant) => longs(slant).map((t) => t.long);
+  const straight = new Set(all(0).map((v) => v.toFixed(6)));
+  if ([...straight].map(Number).sort((a, b) => a - b).join() !== `${T.WIDTH},${2 * T.WIDTH}`) fail(`straight teeth touch along ${[...straight].join(" or ")} mm`);
+  // The share of the time in which two touch, against the textbook formula for the contact ratio
+  const mean = all(0).reduce((a, b) => a + b) / 1000 / T.WIDTH, cos = Math.cos(Math.PI / 9), sin = Math.sin(Math.PI / 9), [a, b] = T.TEETH, ratio = (Math.sqrt((a + 2) ** 2 - (a * cos) ** 2) + Math.sqrt((b + 2) ** 2 - (b * cos) ** 2) - (a + b) * sin) / (2 * Math.PI * cos);
+  if (Math.abs(mean - ratio) > 0.01) fail(`${mean.toFixed(3)} straight teeth touch on average, the formula says ${ratio.toFixed(3)}`);
+  const slanted = all(T.SLANT);
+  if (Math.max(...slanted) - Math.min(...slanted) > 1.5) fail(`the slanted lines go from ${Math.min(...slanted).toFixed(1)} to ${Math.max(...slanted).toFixed(1)} mm`);
+  for (let slant = 5; slant <= 40; slant += 5) {
+    const now = longs(slant).map((t) => t.long), jump = Math.max(...now.map((v, i) => Math.abs(v - now.at(i - 1))));
+    if (jump > 0.5) fail(`at ${slant} degrees the length of contact jumps by ${jump.toFixed(1)} mm`);
+  }
+  if (Math.round(T.sidePush(30, 1000)) !== 577 || T.sidePush(0, 1000) !== 0) fail("the side push is wrong");
+  if (!html.includes(`${T.TEETH[0]} and ${T.TEETH[1]} teeth that are ${T.WIDTH} mm wide`) || !html.includes(`data-set="slant" min="0" max="40" step="5" value="${T.SLANT}"`)) fail("the page names other gears than the sums");
+  const page = await openBrowser({ width: 1440, height: 900 });
+  try {
+    await page.go("transmission.html#gear-teeth", 800);
+    const at = (slant) => page.run((v) => {
+      const stage = document.querySelector("#teeth-meet"), slider = stage.querySelector("[data-set=slant]"), play = stage.querySelector(".play");
+      if (play.textContent === "Pause") play.click();
+      slider.value = v;
+      slider.dispatchEvent(new Event("input"));
+      return { side: stage.querySelector("[data-out=side]").textContent, same: stage.querySelector("[data-out=straight]").textContent === stage.querySelector("[data-out=helical]").textContent };
+    }, slant);
+    if ((await at(30)).side !== "577 N" || !(await at(0)).same) fail("the slider doesn't change the drawing and the side push");
+  } finally { await page.close(); }
+};
+
+module.exports = { "gears teeth": teeth, "gears allison": allison, "gears velocity": velocity, "gears speeds": speeds, "gears halves": halves, "gears parking": parking, "gears equations": equations, "gears planet": planet, "gears lockup": lockup, "gears synchro": synchro, "gears lever": lever, "gears oil": oil, "gears ratchet": ratchet, ...Object.fromEntries(Object.keys(BOXES).map((name) => [`gears ${name}`, changes(name)])), "gears mesh": mesh };

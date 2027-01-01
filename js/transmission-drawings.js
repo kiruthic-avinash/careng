@@ -20,6 +20,7 @@
 
   /* ---------- The 3D models ---------- */
   const BUILD = {
+    teeth: GearTeeth.pairs,
     pedal: Clutches.dry, disc: Clutches.disc, plates: Clutches.multi,
     manual: () => Gearboxes.manual(), synchro: SynchroDrawing.build, sequential: Gearboxes.sequential, ratchet: RatchetDrawing.build, dogs: Gearboxes.dogBox, amt: () => Gearboxes.manual(true), dct: Gearboxes.dualClutch,
     converter: Automatics.converter, planets: Automatics.planetary, rolling: PlanetSums.rolling, speeds: PlanetSums.speeds, ratios: PlanetSums.ratios, automatic: Automatics.sixSpeed, cvt: Automatics.cvt,
@@ -502,7 +503,7 @@
   };
 
   document.querySelectorAll(".stage:has([data-pair])").forEach(twoGears);
-  for (const [mark, start] of [["beats", ClutchDrawings.damper], ["surface", ClutchDrawings.surfaces], ["kind", ClutchDrawings.grip]]) document.querySelectorAll(`.stage:has([data-${mark}])`).forEach((stage) => start(stage, calm));
+  for (const [mark, start] of [["beats", ClutchDrawings.damper], ["surface", ClutchDrawings.surfaces], ["kind", ClutchDrawings.grip], ["touch", GearTeeth.meeting]]) document.querySelectorAll(`.stage:has([data-${mark}])`).forEach((stage) => start(stage, calm));
   const stages = [...document.querySelectorAll(".stage[data-rig]")].map((stage) => [stage, setUp(stage)]);
   addEventListener("hashchange", () => stages.forEach(([, s]) => s.sleep()));
   window.transmissionStages = Object.fromEntries(stages.map(([stage, s]) => [stage.dataset.rig, s])); // for looking at the models from the console

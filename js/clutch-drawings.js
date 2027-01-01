@@ -214,5 +214,5 @@ const ClutchDrawings = (() => {
     draw();
   };
 
-  return { bite, damper, surfaces, close, FACES, grip, damped, swing, DAMPER, holds, ENGINE };
+  return { bite, damper, surfaces, close, FACES, grip, damped, swing, DAMPER, holds, ENGINE, plot, frame, make, write, line, runs };
 })();

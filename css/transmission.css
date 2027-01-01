@@ -82,7 +82,10 @@
 .lever { display: flex; align-items: center; gap: 1rem; flex: none; }
 .lever p { min-width: 4.6rem; margin: 0; text-align: center; }
 .lever b { color: var(--paint-light); font-size: 1.4rem; }
-.chip.is-waiting:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 3px #6fb3d3; }
+/* The buttons and bars of the dual-clutch have the colour of their clutch, as on the model (HALVES in js/gearboxes.js) */
+.chip.is-waiting:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 3px var(--half, var(--paint)); }
+[data-rig="dct"] :is([data-pick="2"], [data-pick="4"], [data-pick="6"], [data-pick="R"], [data-meter="k2"]) { --half: #3f9cf0; }
+[data-rig="dct"] .chip[aria-pressed="true"] { background: var(--half, var(--paint)); }
 .lamps, .lamps div { display: flex; flex-wrap: wrap; gap: 0.75rem 0.25rem; }
 .lamps p { display: grid; justify-items: center; width: 5.4rem; margin: 0; color: var(--pale); line-height: 1.3; }
 .lamps b { display: grid; place-items: center; box-sizing: border-box; width: 2.75rem; height: 2.75rem; margin-bottom: 0.3rem; border: 3px solid #48666f; border-radius: 50%; color: #9fbcc4; }
@@ -93,7 +96,7 @@
 .meters { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; }
 .meters div { display: flex; align-items: center; gap: 0.75rem; }
 .meters dd { width: 9rem; height: 0.8rem; margin: 0; overflow: hidden; border-radius: 0.4rem; background: var(--ink); }
-.meters i { display: block; height: 100%; background: var(--paint); }
+.meters i { display: block; height: 100%; background: var(--half, var(--paint)); }
 
 /* ---------- Values in a row ---------- */
 .states.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem 1.5rem; max-width: none; margin-top: 1.25rem; }
@@ -108,6 +111,7 @@
 .line-key.holds { color: #7cc4f2; }
 .line-key.blue { color: #7cc4f2; }
 .line-key.free { color: #b4c2c6; }
+.line-key.even { color: #3f9cf0; }
 .line-key.driven { color: #4fae62; }
 .line-key.stopped { color: #d2483a; }
 .line-key.final { color: #4c9ee0; }
@@ -315,6 +319,17 @@
 .damper-coil { fill: none; stroke: #6fb3d3; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .damper-mark { fill: none; stroke: #ff6a5c; stroke-width: 6; }
 .damper-steady { fill: none; stroke: #fff; stroke-width: 5; }
+.graph .curve.dual { stroke-width: 7; }
+.graph .curve.by-hand { stroke: #fff; stroke-width: 2.5; }
+.line-key.by-hand { color: #fff; }
+/* Gear teeth, rolled out flat */
+.rim.is-straight { fill: #5c4a1f; }
+.rim.is-helical { fill: #234a6e; }
+.rim-tooth.is-straight { fill: var(--paint); }
+.rim-tooth.is-helical { fill: #3f9cf0; }
+.touch-zone { fill: #fff; fill-opacity: 0.22; }
+.touch-line { fill: #fff; }
+.strip-name .reading .touch-long { min-width: 3.6rem; }
 /* Graphs that compare two ways: the one not chosen keeps its colour, but fades */
 .graph.either .curve.is-faint { opacity: 0.5; }
 .graph.either .turbo.is-faint { stroke: var(--paint-light); }

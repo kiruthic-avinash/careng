@@ -16,13 +16,14 @@
   </header>
   <nav class="chapters" aria-label="Chapters">
     <a href="#basics"><span>1</span>Basics</a>
-    <a href="#clutch"><span>2</span>Clutch</a>
-    <a href="#manual"><span>3</span>Manual</a>
-    <a href="#sequential"><span>4</span>Sequential</a>
-    <a href="#automatic"><span>5</span>Automatic</a>
-    <a href="#amt"><span>6</span>Automated manual</a>
-    <a href="#dual-clutch"><span>7</span>Dual-clutch</a>
-    <a href="#cvt"><span>8</span>CVT</a>
+    <a href="#gear-teeth"><span>2</span>Gear teeth</a>
+    <a href="#clutch"><span>3</span>Clutch</a>
+    <a href="#manual"><span>4</span>Manual</a>
+    <a href="#sequential"><span>5</span>Sequential</a>
+    <a href="#automatic"><span>6</span>Automatic</a>
+    <a href="#amt"><span>7</span>Automated manual</a>
+    <a href="#dual-clutch"><span>8</span>Dual-clutch</a>
+    <a href="#cvt"><span>9</span>CVT</a>
   </nav>
   <main>
     <section class="chapter" id="basics" aria-labelledby="basics-title">
@@ -55,7 +56,48 @@
         <div class="why"><div><h3>Low gear: force</h3><p>A small gear drives a big one. The engine turns several times for each turn of the output, which multiplies its turning force. That gets a heavy car moving and up hills, but the engine soon runs out of speed.</p></div>
           <div><h3>High gear: speed</h3><p>The two gears are close in size, or the big one drives the small one. The wheels turn fast while the engine stays calm and uses less fuel. There is little extra force, so a steep hill calls for a lower gear.</p></div>
           <div><h3>Neutral and reverse</h3><p>An engine can't stand still without stalling, so there must be a way to disconnect it. And it only turns one way. Reverse needs a third gear in between, because every pair of meshing gears flips the direction.</p></div></div>
-        <p class="aside">The next chapters start with the clutch and then go through each type of transmission. The last one ends with a table that compares them all.</p>
+        <p class="aside">The next chapters look at the teeth of the gears and at the clutch, and then go through each type of transmission. The last one ends with a table that compares them all.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="gear-teeth" aria-labelledby="gear-teeth-title" hidden>
+      <div class="stage boost gearing" data-rig="teeth">
+        <div class="intro"><h2 id="gear-teeth-title">Straight-cut and helical gears</h2><p>The teeth of a gear can be cut in two ways. On a straight-cut gear, they run parallel to the shaft. On a helical gear, they run across the rim at a slant, like the thread of a screw.</p><p>The slant doesn't change the gear ratio. It changes how the teeth meet, and with that the noise, the load on each tooth and the push on the shaft. Here both kinds sit on the same two shafts. Click any part to read what it does.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="Two shafts joined by a pair of straight-cut gears and a pair of helical gears. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="1.05 0.2" aria-pressed="true">Both pairs</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="1.57 1.2" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.02 0.02" aria-pressed="false">Face on</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key carries"></i>Straight-cut gears</span> <span><i class="line-key even"></i>Helical gears</span></p>
+      </div>
+
+      <div class="stage boost gearing" id="teeth-meet">
+        <div class="intro"><h2>How the teeth meet</h2><p>Here the rim of one gear of each kind is rolled out flat, and its teeth move to the right. The other gear touches them only in the light zone in the middle. The white lines show where tooth presses on tooth.</p></div>
+        <div class="flat-view has-parts"><div class="strips">
+          <div><div class="strip-name"><h3>Straight-cut</h3><p class="reading"><b class="touch-long" data-out="straight"></b> of tooth touch now.</p></div><svg data-touch="straight" tabindex="0" viewBox="0 0 640 176" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Straight teeth seen from above. Each one starts to touch along its whole width at once and lets go at once. Press Enter to go through the parts."></svg></div>
+          <div><div class="strip-name"><h3>Helical</h3><p class="reading"><b class="touch-long" data-out="helical"></b> of tooth touch now.</p></div><svg data-touch="helical" tabindex="0" viewBox="0 0 640 176" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Slanted teeth seen from above. Each one starts to touch at one end, and the contact moves across to the other end. Press Enter to go through the parts."></svg></div>
+        </div></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Slant of the helical teeth <input type="range" data-set="slant" min="0" max="40" step="5" value="30"><output data-out="slant"></output></label>
+        </div>
+        <p class="big-sum"><span>Side push = drive force × tan(slant)</span> <span>= 1,000 N × tan(<i data-out="slant"></i>)</span> <span>= <b data-out="side"></b></span></p>
+        <p class="aside">Worked out for two gears with 18 and 24 teeth that are 14 mm wide, about the size of those in a small car.</p>
+        <div class="why"><div><h3>Straight: all at once</h3><p>A straight tooth takes its load along the whole width in one moment, and drops it in one moment. One tooth carries everything, then two share it, then one again. Each change is a small knock. Hundreds of them a second make the whine.</p></div>
+          <div><h3>Helical: bit by bit</h3><p>A slanted tooth starts to touch at one end, and the contact moves across. The next teeth have begun before it lets go. The total length that touches hardly changes, so the gears run quietly, and the load is shared by more teeth.</p></div>
+          <div><h3>The price is a side push</h3><p>Slanted teeth also push each other along the shaft, like a screw that is being turned. The steeper the slant, the harder they push. The bearings have to hold this force, and it costs a little energy. Straight teeth don't push sideways at all.</p></div></div>
+      </div>
+
+      <div class="notes">
+        <h2>Side by side</h2>
+        <div class="table-box" tabindex="0"><table><thead><tr><td></td><th scope="col">Straight-cut</th><th scope="col">Helical</th></tr></thead><tbody><tr><th scope="row">Noise</th><td>Whines</td><td>Quiet</td></tr>
+          <tr><th scope="row">Load</th><td>On one or two teeth</td><td>Shared by more teeth</td></tr>
+          <tr><th scope="row">Push along the shaft</th><td>None</td><td>Yes, and the bearings must hold it</td></tr>
+          <tr><th scope="row">Energy lost</th><td>Very little</td><td>A little more</td></tr>
+          <tr><th scope="row">To make</th><td>Simple and cheap</td><td>More work</td></tr>
+          <tr><th scope="row">Found in</th><td>Reverse gears, motorcycles and many race cars</td><td>The forward gears of almost all road cars</td></tr></tbody></table></div>
+        <p class="note"><b>Aren't straight-cut gears stronger?</b> Many people think so, because race cars use them. But at the same size, a helical gear can usually carry a little more, as more teeth share the load. Race cars choose straight teeth because nothing pushes sideways. The bearings and the case can be lighter, less energy is lost, and nobody minds the noise.</p>
       </div>
     </section>
 
@@ -216,7 +258,7 @@
         <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key free"></i>Grey parts only turn along, or stand still.</span></p>
         <div class="why"><div><h3>Always in mesh</h3><p>The gears never move apart or together. All pairs turn all the time, each at its own speed. Only the collars slide. That is why it is called a constant-mesh gearbox.</p></div>
           <div><h3>4th is a straight line</h3><p>In 4th, the collar locks the output shaft directly to the input shaft. The layshaft still turns but carries nothing. This direct drive has a ratio of 1 and the least friction.</p></div>
-          <div><h3>Reverse has an extra gear</h3><p>An idler gear sits between the two reverse gears and flips the direction once more. Its teeth are cut straight, which is cheap and strong but noisy. That is the whine you hear when backing up.</p></div></div>
+          <div><h3>Reverse has an extra gear</h3><p>An idler gear sits between the two reverse gears and flips the direction once more. Its teeth are <a href="#gear-teeth">cut straight</a>, which is cheap but noisy. That is the whine you hear when backing up.</p></div></div>
       </div>
 
       <div class="stage boost gearing" id="synchronizer" data-rig="synchro">
@@ -445,7 +487,7 @@
 
     <section class="chapter" id="amt" aria-labelledby="amt-title" hidden>
       <div class="stage boost gearing" data-rig="amt">
-        <div class="intro"><h2 id="amt-title">Automated manual transmission (AMT)</h2><p>An automated manual is a manual gearbox in which a computer works the clutch and picks the gears. It has the same shafts, gears, collars and synchronizers as the one in chapter 3.</p><p>The pedal and the lever are gone. Small pistons pushed by oil move the clutch and the forks instead. Some cars use electric motors for this.</p><p>You can let it choose, or ask for a gear yourself. Watch the line below the model at each change. Click any part to read what it does.</p></div>
+        <div class="intro"><h2 id="amt-title">Automated manual transmission (AMT)</h2><p>An automated manual is a manual gearbox in which a computer works the clutch and picks the gears. It has the same shafts, gears, collars and synchronizers as the one in chapter 4.</p><p>The pedal and the lever are gone. Small pistons pushed by oil move the clutch and the forks instead. Some cars use electric motors for this.</p><p>You can let it choose, or ask for a gear yourself. Watch the line below the model at each change. Click any part to read what it does.</p></div>
         <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="The 5-speed manual gearbox with actuators in place of the pedal and the gear lever. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
         <div class="pickers">
           <div class="lever"><button type="button" class="chip" data-shift="1">Gear up +</button><p><b data-out="gear"></b></p><button type="button" class="chip" data-shift="-1">Gear down −</button></div><div class="chips" role="group" aria-label="Choose a gear"><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="1" aria-label="Gear 1">1</button><button type="button" class="chip" data-pick="2" aria-label="Gear 2">2</button><button type="button" class="chip" data-pick="3" aria-label="Gear 3">3</button><button type="button" class="chip" data-pick="4" aria-label="Gear 4">4</button><button type="button" class="chip" data-pick="5" aria-label="Gear 5">5</button></div>
@@ -496,16 +538,17 @@
           <div class="chips"><button type="button" class="chip" data-look="1.05 0.24" aria-pressed="true">Whole gearbox</button><button type="button" class="chip" data-look="0.7 0.3" aria-pressed="false">Clutches</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="1.57 1.1" aria-pressed="false">From above</button></div>
         </div>
         <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Inner shaft, odd</dt><dd data-out="input"></dd></div><div><dt>Hollow shaft, even</dt><dd data-out="input2"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div><div><dt>Waiting</dt><dd data-out="next"></dd></div></dl>
-        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key holds"></i>A light blue collar is locked and waiting.</span> <span><i class="line-key free"></i>Grey parts only turn along.</span></p>
-        <h3 class="graph-name">Pull at the wheels over the last seconds</h3>
-        <svg class="graph pull" data-chart="pull" viewBox="0 0 900 102" role="img" aria-label="Line showing how hard the wheels are pulled during the gear changes"></svg>
+        <p class="aside colours"><span><i class="line-key carries"></i>Yellow is clutch 1 and all it controls: gears 1, 3, 5 and 7.</span> <span><i class="line-key even"></i>Blue is clutch 2 and all it controls: gears 2, 4, 6 and reverse.</span> <span><i class="line-key free"></i>Grey parts belong to both.</span> <span>Bright colours carry the power, dull ones only turn along.</span> <span>A pale collar is locked and waiting.</span> <span>The output shaft takes the colour of the clutch that drives it.</span></p>
+        <h3 class="graph-name">Velocity at the wheels: dual-clutch and manual</h3>
+        <svg class="graph" data-shift-speed role="img" aria-label="Velocity of a car from a standstill through the first four gears. With the dual-clutch it rises without a break. With a manual it stops rising at every change, so the car stays slower."></svg>
+        <p class="aside colours"><span><i class="line-key carries"></i><i class="line-key even"></i>Dual-clutch, in the colour of the clutch that drives</span> <span><i class="line-key by-hand"></i>Manual</span> Worked out for the same car at full throttle, with the same engine and gears. Both change gear at the same moment. A good driver needs about 0.8 seconds for a change, and the car doesn't get faster while the clutch is open.</p>
         <div class="why"><div><h3>One shaft inside the other</h3><p>The odd gears sit on a thin shaft that runs through the middle of a hollow one. The even gears are on the hollow shaft. The two can turn at different speeds, each with its own clutch.</p></div>
           <div><h3>Guessing the next gear</h3><p>The computer looks at throttle, brake and speed to guess whether you will go up or down. If it guessed wrong, it first has to swap the waiting gear, and you notice a short delay. Try going up twice and then down.</p></div>
           <div><h3>Skipping gears</h3><p>From 6th to 3rd is easy, as they are on different shafts. From 5th to 3rd is not, as both need clutch 1. The gearbox goes through 4th for a moment, so the pull still doesn't stop.</p></div></div>
       </div>
 
       <div class="stage boost boost-intro">
-        <div class="intro"><h2>Wet or dry clutches</h2><p>Both kinds from chapter 2 are used here.</p></div>
+        <div class="intro"><h2>Wet or dry clutches</h2><p>Both kinds from chapter 3 are used here.</p></div>
         <div class="why"><div><h3>Wet</h3><p>The two sets of plates run in oil, one inside the other as on the model. They can slip for longer and handle strong engines, but the pump and the drag cost some energy.</p></div>
           <div><h3>Dry</h3><p>Two single plates sit one behind the other, without a pump for cooling. That saves fuel and suits small engines. One well-known 7-speed of this kind is limited to 250 N·m.</p></div>
           <div><h3>Pulling away</h3><p>There is no torque converter, so a clutch has to slip every time the car starts moving. Long queues and creeping uphill heat it up. If it gets too hot, the car warns you to stop.</p></div></div>
@@ -577,6 +620,8 @@
   <script src="js/synchro-drawing.js"></script>
   <script src="js/ratchet-drawing.js"></script>
   <script src="js/clutch-drawings.js"></script>
+  <script src="js/shift-speed.js"></script>
+  <script src="js/gear-teeth.js"></script>
   <script src="js/converter-oil.js"></script>
   <script src="js/automatics.js"></script>
   <script src="js/planet-equations.js"></script>

@@ -1,7 +1,7 @@
 // What every part of the gearboxes, the converter and the CVT on transmission.html does. The names are the ones the models in
 // js/gearboxes.js and js/automatics.js use. RIG_PARTS gives the texts for each data-rig. The clutch chapter's texts and the
 // box that shows them all are in js/clutch-parts.js. A part missing here is found by the checks.
-const { RIG_PARTS, PAIR_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
+const { RIG_PARTS, PAIR_PARTS, TEETH_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
   /* ---------- Shared by the gearboxes with gears on parallel shafts ---------- */
   const CLUTCH = {
     "Flywheel": CLUTCH_PARTS["Flywheel"],
@@ -113,7 +113,7 @@ const { RIG_PARTS, PAIR_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
     "Odd gear": "Fixed to the inner shaft. There is one each for gears 1, 3, 5 and 7.",
     "Even gear": "Fixed to the hollow shaft. There is one each for gears 2, 4, 6 and reverse.",
     "Output shaft": "Leads to the wheels. Both halves of the gearbox drive this one shaft, so either can take over from the other.",
-    "Collar": "Locks a gear to the output shaft. It is light blue while its gear is locked in and waiting for its clutch.",
+    "Collar": "Locks a gear to the output shaft. It is pale while its gear is locked in and waiting for its clutch.",
   };
 
   /* ---------- Automatic ---------- */
@@ -229,6 +229,19 @@ const { RIG_PARTS, PAIR_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
   };
 
   /* ---------- Flat drawings ---------- */
+  /* ---------- Straight-cut and helical gears ---------- */
+  const teeth = {
+    "Driving shaft": "The engine turns this shaft. It drives one gear of each kind, so both pairs always turn at the same speed.",
+    "Driven shaft": "Both larger gears sit on it. They have 24 teeth and the smaller ones 18, so this shaft turns slower. The slant makes no difference to that.",
+    "Straight-cut gear": "Its teeth run parallel to the shaft. Each tooth meets the other gear along its whole width at once. It is also called a spur gear.",
+    "Helical gear": "Its teeth run across the rim at a slant of 30 degrees. Each tooth starts to touch at one end, and the contact moves across to the other. Two gears that mesh lean opposite ways.",
+  };
+  const TEETH_PARTS = {
+    "Gear rim": "The outside of one gear, rolled out flat. The teeth stand on it and move to the right as the gear turns.",
+    "Tooth": "Seen from above. Its front edge pushes the tooth of the other gear.",
+    "Contact zone": "The narrow space between the two gears where their teeth can touch. Outside it, the round gears are too far apart.",
+    "Line of contact": "Where a tooth presses on the other gear at this moment. The longer all lines are together, the further the load is spread.",
+  };
   const PAIR_PARTS = {
     "First gear": "The gear that drives. It has 24 teeth. The falling weight turns it.",
     "Second gear": "The gear that is driven. Its teeth are the same size as those of the first gear, so more teeth make it bigger.",
@@ -246,5 +259,5 @@ const { RIG_PARTS, PAIR_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
     ...converter,
     "Oil": "Runs in a circle, over and over: outwards in the pump, inwards in the turbine and back through the stator. It carries the engine's force to the turbine.",
   };
-  return { PAIR_PARTS, VANE_PARTS, ROUND_PARTS, RIG_PARTS: { pedal: CLUTCH_PARTS, disc: CLUTCH_PARTS, plates: CLUTCH_PACK_PARTS, manual, amt, synchro, dogs, sequential, ratchet, dct, converter, planets, rolling, speeds, ratios, automatic, cvt } };
+  return { PAIR_PARTS, TEETH_PARTS, VANE_PARTS, ROUND_PARTS, RIG_PARTS: { teeth, pedal: CLUTCH_PARTS, disc: CLUTCH_PARTS, plates: CLUTCH_PACK_PARTS, manual, amt, synchro, dogs, sequential, ratchet, dct, converter, planets, rolling, speeds, ratios, automatic, cvt } };
 })();
