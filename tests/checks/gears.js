@@ -357,7 +357,7 @@ const allison = async (fail) => {
 // How the power flows through the 6-speed. The forces are worked out a second time, from the balance on every part, and must
 // give the shares on the page. In each set, what comes in goes out. Each way is a chain of parts that touch.
 const power = async (fail) => {
-  const { sixSpeed, POWER: { GEARS, FLOW, PIECES, DOES, ENDS }, SETS } = load().Automatics, rig = sixSpeed(), ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35" };
+  const { sixSpeed, POWER: { GEARS, FLOW, PIECES }, SETS } = load().Automatics, rig = sixSpeed(), ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35" };
   const [a, b, c] = [1, 2, 3].map((n) => SETS[n].ring / SETS[n].sun), same = (x, y) => Math.abs(x - y) < 1e-9;
   const solve = (m) => { const n = m.length; for (let i = 0; i < n; i++) { const p = m.slice(i).reduce((best, row, k) => (Math.abs(row[i]) > Math.abs(m[best][i]) ? i + k : best), i); [m[i], m[p]] = [m[p], m[i]]; m.forEach((row, j) => { if (j !== i) { const f = row[i] / m[i][i]; for (let k = i; k <= n; k++) row[k] -= f * m[i][k]; } }); } return m.map((row, i) => row[n] / row[i]); };
   const TOUCH = ["in drum", "drum C1", "drum C2", "drum s1", "C1 main", "C2 w", "main s2", "main s3", "s1 p1", "p1 x", "x p2", "s2 p2", "p2 w", "w p3", "s3 p3", "p3 o", "o out"];
@@ -370,8 +370,6 @@ const power = async (fail) => {
     if (!same((1 + c) * t3, rig.ratioOf(g)) || !same(-of(3, "Carrier"), 1)) fail(`gear ${g}: the output doesn't get all of the power`);
     sets.forEach((members, n) => {
       if (Math.abs(members.reduce((sum, m) => sum + m.power, 0)) > 1e-9) fail(`gear ${g}, set ${n + 1}: what comes in doesn't go out`);
-      if (!!members.length !== !!DOES[g][n]) fail(`gear ${g}, set ${n + 1}: the text doesn't fit`);
-      members.forEach((m) => { if (m.power > 0 ? !ENDS.from(g, m.part) : m.power < 0 && !ENDS.to(m.part)) fail(`gear ${g}: no word on where ${m.part} gets its power from or hands it to`); });
     });
     const { ways, steps } = GEARS[g], forward = ways.filter((w) => !w[2]);
     if (!same(forward.reduce((sum, [share]) => sum + share, 0), 1)) fail(`gear ${g}: the ways don't add up to all of the power`);

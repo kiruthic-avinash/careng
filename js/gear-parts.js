@@ -182,7 +182,7 @@ const { RIG_PARTS, PAIR_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
     "C1 hub": "Sits on the main shaft. When clutch C1 closes, the main shaft turns with the input.",
     "C2 hub": "Leads through the first sun to the second carrier. When clutch C2 closes, that carrier turns with the input.",
     "Main shaft": "Carries the second and the third sun, so those two always turn together.",
-    "Sun gear 1": "It has 61 teeth and always turns with the input. It only passes force on when brake C3 holds the ring around it.",
+    "Sun gear 1": "It has 61 teeth. It is fixed to the clutch drum. The two turn as one piece, always at the same speed. It is not attached to the main shaft, which only runs through its middle. It only passes force on when brake C3 holds the ring around it.",
     "Planet gear 1": "Has 25 teeth. Four of them roll between the first sun and the first ring, and take carrier 1 along.",
     "Ring gear 1": "It has 111 teeth inside. Brake C3 can hold it. When nothing holds it, it turns freely and the first set does nothing.",
     "Carrier 1": "Holds the first planets. It is fixed to the second ring, so both always turn together.",

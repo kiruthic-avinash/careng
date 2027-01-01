@@ -156,7 +156,7 @@ const Automatics = (() => {
   const pc = (v) => `${Math.round(Math.abs(v) * 100)} %`, times = (v) => Math.abs(v).toFixed(2);
   const powerOf = (g, n, part) => Math.abs(FLOW[g].sets[n - 1].find((m) => m.part.startsWith(part)).power);
   const SUN3 = "in drum C1 main s3 p3 o out", RING3 = "in drum C2 w p3 o out";
-  // ways: each way the force takes from the input to the output, and its share. steps: the texts, one way at a time. A step
+  // ways: each way the force takes from the input to the output, and its share, with words before and after it if it needs them. steps: the texts, one way at a time. A step
   // names its way, and its parts where it is only about a piece of it. all: what the ways do together.
   const GEARS = {
     1: { held: "Ring 3 and carrier 2, by brake C5", ways: [[1, SUN3]], steps: [
@@ -175,7 +175,7 @@ const Automatics = (() => {
       { title: "Way 1: clutch C1 to sun 3", way: 0, text: "Clutch C1 still turns the main shaft and sun 3 as fast as the input." },
       { title: "Way 2: clutch C2 to ring 3", way: 1, text: "Clutch C2 is closed for the first time. It joins the clutch drum to carrier 2, through a hollow shaft round the main shaft. Carrier 2 is fixed to ring 3, so ring 3 now turns as fast as the input too." }],
       all: "Sun 3 and ring 3 turn equally fast, so the planets between them can't roll. Set 3 turns as one block: one turn in gives one turn out, with the same force. Sets 1 and 2 turn along as part of the block and carry nothing." },
-    5: { held: "Ring 1, by brake C3", ways: [[powerOf(5, 3, "Ring"), RING3], [powerOf(5, 3, "Sun"), "in drum C2 w p2 s2 main s3 p3 o out"], [powerOf(5, 1, "Sun"), "w p2 x p1 s1 drum", "goes back"]], steps: [
+    5: { held: "Ring 1, by brake C3", ways: [[powerOf(5, 3, "Ring"), RING3], [powerOf(5, 3, "Sun"), "in drum C2 w p2 s2 main s3 p3 o out"], [powerOf(5, 1, "Sun"), "w p2 x p1 s1 drum", "goes back", "reduces the speed of sun 2"]], steps: [
       { title: "Way 1: straight to ring 3", way: 0, text: "Clutch C1 is open now. Clutch C2 turns carrier 2, and ring 3 with it, as fast as the input." },
       { title: "Way 2: through set 2", way: 1, text: `Carrier 2 also pushes planets 2 round. Ring 2 turns at only ${pc(SLOW)} of the input's speed, so the planets roll along it and drive sun 2 ahead, to ${times(MAIN[5])} times the input's speed. Here sun 2 drives the main shaft, which takes this speed to sun 3.` },
       { title: "What slows ring 2 down", way: 2, text: "Planets 2 push on ring 2 as well. It is fixed to carrier 1. Brake C3 holds ring 1, so set 1 lets them turn only slowly. Their push goes on through planets 1 and sun 1, back into the clutch drum. So a small part of the power goes round in a circle." }],
@@ -190,22 +190,7 @@ const Automatics = (() => {
       { title: "Set 3 slows down again", way: 0, parts: "main s3 p3 o out", text: "Brake C5 holds ring 3 too. So set 3 works as in 1st: planets 3 climb along the ring and take carrier 3 with them. But sun 3 turns backwards, so the output does too." }],
       all: `The force goes through all three sets, one after the other. The output turns backwards once for every ${times(ratios.R)} turns of the input. That makes reverse slower and stronger than 1st.` },
   };
-  // What each set does to the power, and where it hands it on
-  const IDLE_SET = (n) => `Nothing holds ring ${n}, so the planets have nothing to push against. This set only turns along and hands nothing on.`;
-  const DOES = {
-    1: [0, 0, "Ring 3 is held. Carrier 3 turns at about a third of the speed of sun 3, with about three times the force. It hands this to the output shaft."],
-    2: [0, "Ring 2 is held. Carrier 2 turns slower than sun 2, with more force. It is fixed to ring 3, and that is how it hands the power to set 3.", "Gets power from two sides: from sun 3, and from set 2 through ring 3. Carrier 3 adds the two up and hands the sum to the output shaft."],
-    3: ["Ring 1 is held. Carrier 1 turns much slower than sun 1, with nearly three times the force. It is fixed to ring 2, and that is how it hands the power to set 2.", "Gets power from set 1 through ring 2, and its own share through sun 2. Carrier 2 adds them up and hands the sum to ring 3.", "Gets the sum of sets 1 and 2 through ring 3, and its own share through sun 3. Carrier 3 adds them up again and hands all of it to the output shaft."],
-    4: [0, 0, "Sun 3 and ring 3 turn equally fast, so nothing rolls and nothing is changed. Carrier 3 just adds up the two halves and hands them to the output shaft."],
-    5: ["Works the other way round. It gets a little power from set 2 through carrier 1, and sun 1 takes it back to the clutch drum. By doing so, it slows ring 2 down without stopping it.", "Carrier 2 drives it. Sun 2 turns faster than the carrier, with less force, and hands this to sun 3 through the main shaft. A small part goes to set 1 through ring 2.", "Sun 3 comes in fast with little force, and ring 3 slower with more. Carrier 3 adds them up. It turns faster than the input, with less force."],
-    6: [0, "Carrier 2 drives it, and ring 2 is held. Sun 2 turns nearly three times as fast as the carrier, with a third of the force. It hands this to sun 3 through the main shaft.", "As in 5th, it adds up a fast sun 3 and a slower ring 3. Carrier 3 turns faster than the input, with less force."],
-    R: ["Ring 1 is held, as in 3rd. Carrier 1 turns slower than sun 1, with more force, and hands this to set 2 through ring 2.", "Carrier 2 is held, so this set turns the direction round. Ring 2 comes in forwards, and sun 2 leaves backwards. The main shaft hands this to sun 3.", "Ring 3 is held, as in 1st. Carrier 3 turns slower than sun 3, with three times the force, and hands this to the output shaft, backwards."],
-  };
-  const ENDS = { // where a part gets its power from, and where it hands it to
-    from: (g, part) => ({ "Sun 1": "clutch drum", "Sun 2": "clutch C1", "Sun 3": Number(g) < 5 ? "clutch C1" : "set 2", "Ring 2": "set 1", "Ring 3": Number(g) < 4 ? "set 2" : "clutch C2", "Carrier 1": "set 2", "Carrier 2": "clutch C2" })[part],
-    to: (part) => ({ "Sun 1": "clutch drum", "Sun 2": "set 3", "Ring 2": "set 1", "Carrier 1": "set 2", "Carrier 2": "set 3", "Carrier 3": "output shaft" })[part],
-  };
-  const POWER = { GEARS, FLOW, PIECES, DOES, IDLE_SET, ENDS };
+  const POWER = { GEARS, FLOW, PIECES };
   // The parking gear on the third carrier, and the pawl that hangs on a pin in the housing. Its outline is given as it lies
   // in Park, with the tooth at the top and the pin beside it. Then all of it is turned round the shaft by "at".
   const PARK = { teeth: 22, root: 5.6, tip: 6.5, wide: 0.22, pin: [-3.7, 6.5], lift: 15, at: -40, room: 10.5 };

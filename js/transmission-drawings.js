@@ -9,7 +9,7 @@
 // - data-hand (the pedal) takes over from the steps. data-out="key" shows a value, data-lamp and data-meter light up.
 // The two gears of the basics chapter are a flat drawing, made by twoGears. The synchronizer and the shift ratchet are flat too
 // (js/synchro-drawing.js, js/ratchet-drawing.js), and so are the sums of the planetary set (js/planet-sums.js), but they have steps, so they have a data-rig and an svg marked with data-picture in place of the canvas. Those of the clutch chapter are in js/clutch-drawings.js.
-// - data-ways and data-sets: the way of the power and what each planetary set does to it (js/power-flow.js).
+// - data-ways: the way of the power (js/power-flow.js).
 // - data-only (a button) leaves only the parts with blade: true, not cut open, and the oil. A second click brings the others back.
 // - data-pace makes a model play slower or faster than 1. The slider .speed sets it, and data-slower="180" is how much slower than in a car that is at 1.
 // Where the drawing's box has the class has-parts, a click on a part explains it (js/clutch-parts.js, js/gear-parts.js).
