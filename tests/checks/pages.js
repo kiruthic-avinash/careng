@@ -74,10 +74,9 @@ const useControls = async () => {
     const play = stage.querySelector(".play"), drawings = [...stage.querySelectorAll("svg")], picture = () => drawings.map((svg) => svg.outerHTML).join("");
     if (!play || !play.getClientRects().length || !stage.querySelector("svg[data-engine], svg[data-pair]")) continue;
     if (play.textContent.trim() === "Pause") play.click();
-    await sleep(120);
-    const still = picture();
-    await sleep(250);
-    if (picture() !== still) found.push(`"${name}" keeps moving after Pause`);
+    let moving = true, still; // a part may finish its short way first, such as the pins of VTEC, but then everything must stand still
+    for (const until = performance.now() + 3000; moving && performance.now() < until;) { await sleep(120); still = picture(); await sleep(250); moving = picture() !== still; }
+    if (moving) found.push(`"${name}" keeps moving after Pause`);
     play.click();
     await sleep(700);
     if (picture() === still) found.push(`"${name}" does not move after Play`);

@@ -8,6 +8,8 @@
 .gearing .intro p + p { margin-top: 0.75rem; }
 .gearing .why { gap: 1.75rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 2.25rem; }
 .gearing .why h3, .boost-intro .why h3 { margin-bottom: 0.8rem; font-size: 1.2rem; }
+:is(.boost-intro .why, .boost-intro .intro) p + p { margin-top: 0.75rem; }
+@media (min-width: 901px) { .boost-intro .why.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gearing .aside { margin-top: 1rem; }
 .is-one { color: var(--one, var(--paint-light)); }
 .is-two { color: var(--two, #7cc4f2); }
@@ -38,6 +40,36 @@
 .shift-steps button:focus-visible { outline: 3px solid var(--lens); outline-offset: 2px; }
 /* No room for the titles: only the numbers stay in the row, and the title stands above its text */
 .shift-steps.is-short { padding-bottom: calc(var(--text) + 2.4rem); }
+.shift-steps.is-short { column-gap: 0.35rem; }
+#six-speed { --driven: #7fd694; --held: #ff8a7a; --output: #7cc4f2; }
+
+/* The way of the power, and what each planetary set does to it. All gears lie on top of each other, so that nothing below moves. */
+.flow { display: grid; margin-top: 1rem; line-height: 1.5; }
+.flow-page { grid-area: 1 / 1; visibility: hidden; min-width: 0; }
+.flow-page.is-now { visibility: visible; }
+.boost .flow-title { margin: 0 0 0.6rem; font-size: 1.1rem; }
+.flow-ways { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.flow-ways li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; transition: opacity 200ms; }
+.flow-ways b { color: #fff; }
+.flow-line i { color: #9fbcc4; font-style: normal; }
+.flow-line span { white-space: nowrap; transition: opacity 200ms; }
+.flow .is-driven { color: var(--driven); font-weight: 700; }
+.flow .is-held { color: var(--held); font-weight: 700; }
+.flow .is-output { color: var(--output); font-weight: 700; }
+.flow .is-dim { opacity: 0.35; }
+.is-changing .flow-ways { opacity: 0.35; }
+.flow-held { margin: 0.6rem 0 0; }
+.flow-intro { max-width: 62rem; margin: 0; line-height: 1.5; }
+.flow-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3.5vw, 3rem); }
+.flow-cards h4 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.flow-cards p { margin: 0.6rem 0 0; }
+.flow-cards table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.flow-cards :is(th, td) { padding: 0.35rem 0 0.35rem 0.5rem; border-bottom: 1.5px solid #4a6b76; text-align: right; vertical-align: top; }
+.flow-cards :is(th, td):first-child { padding-left: 0; text-align: left; }
+.flow-cards table { table-layout: fixed; }
+.flow-cards thead td { width: 43%; }
+.flow-cards thead th { color: var(--pale); font-weight: 400; }
+.flow-cards small { display: block; color: var(--pale); font-size: 0.9rem; font-weight: 400; }
 .is-short strong { margin-left: -0.5rem; font-size: 0; }
 .is-short button { min-width: 2.6rem; justify-content: center; }
 .is-short span { top: calc(100% - var(--text) - 1.65rem); }
@@ -59,9 +91,13 @@
 .lever p { min-width: 4.6rem; margin: 0; text-align: center; }
 .lever b { color: var(--paint-light); font-size: 1.4rem; }
 .chip.is-waiting:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 3px #6fb3d3; }
-.lamps { display: flex; gap: 0.5rem; flex: none; }
-.lamps span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 3px solid #48666f; border-radius: 50%; color: #9fbcc4; font-weight: 700; }
-.lamps .is-on { border-color: var(--paint); background: var(--paint); color: var(--ink); }
+.lamps, .lamps div { display: flex; flex-wrap: wrap; gap: 0.75rem 0.25rem; }
+.lamps p { display: grid; justify-items: center; width: 5.4rem; margin: 0; color: var(--pale); line-height: 1.3; }
+.lamps b { display: grid; place-items: center; box-sizing: border-box; width: 2.75rem; height: 2.75rem; margin-bottom: 0.3rem; border: 3px solid #48666f; border-radius: 50%; color: #9fbcc4; }
+.lamps small { font-size: 0.9rem; }
+.lamps .is-on { color: #fff; }
+.lamps .is-on b { border-color: var(--paint); background: var(--paint); color: var(--ink); }
+.lamps .is-on small { color: var(--paint); font-weight: 700; }
 .meters { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; }
 .meters div { display: flex; align-items: center; gap: 0.75rem; }
 .meters dd { width: 9rem; height: 0.8rem; margin: 0; overflow: hidden; border-radius: 0.4rem; background: var(--ink); }
@@ -80,6 +116,9 @@
 .line-key.holds { color: #7cc4f2; }
 .line-key.blue { color: #7cc4f2; }
 .line-key.free { color: #b4c2c6; }
+.line-key.driven { color: #4fae62; }
+.line-key.stopped { color: #d2483a; }
+.line-key.final { color: #4c9ee0; }
 .line-key.hot { color: #e0523a; }
 .line-key.out { color: #e07a3c; }
 
@@ -96,7 +135,7 @@
 .pair-view text[class=""] { fill: var(--ink); }
 .pair-view .sub { font-size: 15px; }
 .sum sub, .why sub { font-size: 0.65em; line-height: 0; }
-.pair-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 1.75rem; }
+.pair-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1.5rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 1.75rem; }
 .pair-sums h3 { margin-bottom: 0.8rem; font-size: 1.2rem; }
 .pair-sums p { margin: 0; line-height: 1.5; }
 .pair-sums .sum { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
@@ -137,6 +176,82 @@
 .is-pushing .ratchet-pawl { fill: var(--paint); }
 .ratchet-pivot { fill: #56727c; }
 
+/* ---------- The sums of the planetary set: each part keeps its colour in the drawing and in the formulas ---------- */
+.of-sun { color: var(--paint-light); }
+.of-planet { color: #8fd0f5; }
+.of-carrier { color: #8fe0b8; }
+.of-ring { color: #ff9d8f; }
+.of-all { color: #fff; }
+.sums-room { fill: #1f3d47; }
+.sums-sun { fill: #a87316; fill-rule: evenodd; }
+.sums-planet { fill: #35789f; fill-rule: evenodd; }
+.sums-arm { fill: #5fb58c; }
+.sums-angle { fill: currentColor; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.sums-line { fill: none; stroke: var(--pale); stroke-width: 2; }
+.sums-line.is-still { stroke-dasharray: 7 6; }
+.sums-way { fill: none; stroke: #fff; stroke-width: 6; }
+.sums-mark { fill: #fff; }
+.sums-ring { fill: #d9705f; fill-rule: evenodd; }
+.sums-arms { fill: none; stroke: #5fb58c; stroke-linecap: round; stroke-linejoin: round; }
+.sums-pin { fill: #8fe0b8; }
+.ratio-case .sums-sun { fill: var(--paint); }
+.ratio-case .sums-planet { fill: #6fb3d3; }
+.ratio-case .is-held .sums-sun { fill: #80591a; }
+.ratio-case .is-held .sums-ring { fill: #7d443c; }
+.ratio-case .is-held .sums-arms { stroke: #2f6b52; }
+.ratio-case .is-held .sums-pin { fill: #3f8767; }
+/* Dark parts, so that the arrows on them stand out */
+.is-dim .sums-sun { fill: #80591a; }
+.is-dim .sums-planet { fill: #2b5f7d; }
+.is-dim .sums-ring { fill: #7d443c; }
+.is-dim .sums-arms { stroke: #2f6b52; }
+.is-dim .sums-pin { fill: #3f8767; }
+:is(.sums-arrow, .flat-view text).is-s { fill: var(--paint-light); }
+:is(.sums-arrow, .flat-view text).is-p { fill: #a9dcf8; }
+:is(.sums-arrow, .flat-view text).is-c { fill: #8fe0b8; }
+:is(.sums-arrow, .flat-view text).is-r { fill: #ff9d8f; }
+.sums-radius { fill: none; stroke-width: 5; }
+.sums-radius.is-s { stroke: var(--paint-light); }
+.sums-radius.is-p { stroke: #a9dcf8; }
+.sums-radius.is-r { stroke: #ff9d8f; }
+:is([data-rig="rolling"], [data-rig="speeds"]) text { fill: #fff; font-size: 23px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+[data-rig="rolling"] text.on-light { fill: var(--ink); }
+:is([data-rig="rolling"], [data-rig="speeds"]) .sub { font-size: 15px; }
+.ratio-case p { margin: 0; }
+.ratio-case p > span { display: block; margin-bottom: 0.3rem; color: var(--pale); font-size: 0.95rem; }
+.ratio-case [data-sum] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.4em; min-height: 3.1rem; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.is-result [data-sum] { padding: 0.15rem 0.8rem; border-radius: 9px; background: var(--ink); }
+[data-sum] .side { white-space: nowrap; }
+[data-sum] sub { font-size: 0.65em; line-height: 0; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; }
+.frac > span { padding: 0 0.25em; }
+.frac > span + span { border-top: 2px solid currentColor; }
+/* The equations line by line, below the drawing. The sheets of all steps lie on top of each other, so that nothing below moves */
+.flat-view.big svg[data-picture]:is([data-rig="rolling"] *, [data-rig="speeds"] *) { height: min(31rem, 50vh); }
+.equations { position: relative; display: grid; margin-top: 0.75rem; padding: 1rem; border-radius: 9px; background: #1f3d47; }
+.sheet { grid-area: 1 / 1; display: grid; align-content: start; gap: 0.3rem; width: 100%; max-width: 66rem; margin-inline: auto; visibility: hidden; }
+.sheet.is-on { visibility: visible; }
+.sheet-row { display: grid; grid-template-columns: 19rem minmax(0, 1fr); align-items: center; column-gap: 1.5rem; }
+.sheet-says { color: var(--pale); line-height: 1.3; text-wrap: balance; }
+.sheet-eq { display: grid; grid-template-columns: 11.5rem auto minmax(0, 1fr); align-items: center; padding-block: 0.2rem; border-radius: 9px; font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet-eq .side { display: flex; align-items: center; }
+.sheet-eq .side:first-child { justify-content: flex-end; }
+.sheet-eq .is { margin: 0 0.15em; }
+.sheet .bit { padding: 0.1rem 0.16em; border-radius: 6px; will-change: transform; }
+.sheet .is-open { padding-right: 0; }
+.sheet .is-open + .bit { padding-left: 0; }
+.sheet .bit.is-lit { background: #3d6573; }
+.sheet sub { font-size: 0.65em; line-height: 0; }
+.sheet-says sub { font-size: 0.75em; }
+.sheet-row.is-result.is-done .sheet-eq { background: var(--ink); }
+.sheet-cards { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.sheet-cards .sheet-eq { display: flex; }
+
+.has-parts.ratio-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.25rem; }
+.ratio-case h3 { margin: 1.25rem 0 0.6rem; font-size: 1.2rem; }
+.ratio-case p { line-height: 1.5; text-wrap: pretty; }
+.ratio-case p + p { margin-top: 0.8rem; }
+
 /* ---------- Single drawings ---------- */
 .gearing .big-sum { margin: 1.5rem 0 0; }
 .gearing .big-sum i { font-style: normal; }
@@ -161,26 +276,6 @@
 .round-dots { fill: none; stroke: #ff4f6d; stroke-width: 7; stroke-linecap: round; }
 .round-tails { fill: none; stroke: #ffb9c2; stroke-width: 11; }
 .round-tips { fill: #ffb9c2; }
-.lock-views { display: flex; margin-top: 1.25rem; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
-.flat-view .lock-views svg { flex: 1 1 18rem; width: auto; min-width: 0; height: auto; background: var(--ink); }
-.flat-view .lock-views svg:first-child { flex-grow: 1.057; max-width: 37.4rem; }
-.flat-view .lock-views svg:last-child { max-width: 35.4rem; }
-.lock-dots { fill: none; stroke: #ffb9c2; stroke-width: 7; stroke-linecap: round; pointer-events: none; }
-.lock-pump { fill: #a87316; }
-.lock-turbine { fill: var(--alloy); }
-.lock-stator { fill: #35789f; }
-.lock-vane { opacity: 0.45; }
-.lock-plate { fill: #87989e; }
-.lock-tab { fill: #5f737b; }
-.lock-plate.is-on { fill: var(--paint); }
-.lock-plate.is-on .lock-tab { fill: var(--paint-shade); }
-.lock-lining { fill: #b5744f; }
-.lock-spring { fill: #6fb3d3; }
-.lock-coil path { fill: none; stroke: #6fb3d3; stroke-width: 5; stroke-linejoin: round; }
-.lock-mark { fill: #f4f1e6; }
-.lock-starter { fill: #5b7683; }
-.line-key.oil-low { color: rgb(51 49 64); outline: 1px solid #87989e; }
-.line-key.oil-high { color: rgb(176 38 78); }
 .line-key.round-key-pump { color: #a87316; }
 .line-key.round-key-turbine { color: #87989e; }
 .line-key.round-key-stator { color: #35789f; }
@@ -238,15 +333,29 @@
 
 /* No room at the right: the box opens under the drawing */
 @media (max-width: 75rem) {
+  .ratio-cases .part-box { grid-column: 1 / -1; }
   .part-box { position: static; width: auto; margin-top: 0.75rem; }
+  #six-speed .shift-steps { --text: 4.7rem; }
 }
 @media (max-width: 62rem) {
   .shift-steps { --text: 4.7rem; }
+  #six-speed .shift-steps { --text: 7rem; }
+  .flow-cards { grid-template-columns: minmax(0, 1fr); }
+  .flow[data-sets] .flow-page:not(.is-now) { display: none; }
 }
 @media (max-width: 40rem) {
+  .flat-view.big svg[data-picture]:is([data-rig="rolling"] *, [data-rig="speeds"] *) { height: 21rem; }
+  .equations { padding-inline: 0.5rem; }
+  .sheet { gap: 0.7rem; }
+  .sheet-row { grid-template-columns: minmax(0, 1fr); row-gap: 0.2rem; }
+  .sheet-eq { display: flex; flex-wrap: wrap; font-size: 1.12rem; }
+  .sheet-cards { gap: 0.3rem 1rem; }
+  .has-parts.ratio-cases { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .machine-3d.big canvas, .flat-view.big svg { height: 21rem; }
   .strips svg { height: 14rem; }
   .shift-steps { --text: 9.4rem; }
+  #six-speed .shift-steps { --text: 12.5rem; }
+  .flow-ways li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .told { min-height: 7.6rem; }
   .gate-row { grid-template-columns: minmax(0, 1fr); }
   .gate { justify-self: center; }

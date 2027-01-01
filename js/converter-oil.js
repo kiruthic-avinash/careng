@@ -33,7 +33,7 @@ const ConverterOil = (() => {
   const FLEX = { arms: 6, half: 13, middle: 6, rim: 9, teeth: 100, gear: 14, gearAt: [8, 8.9], lug: { r: 10.4, wide: 0.75, at: [7.35, 8.26] }, bolt: { wide: 0.5, at: [8.54, 9] }, crank: { r: 3, wide: 0.45, at: [9.24, 9.7] }, flange: { r: 3.7, at: [8.54, 9.2] } };
   // The lock-up clutch. gap: how far the plate moves, drawn a few times larger than it is. The springs stand between tabs of the
   // plate (drive, two beside each other) and tabs of the turbine (driven, in between), which can pass each other. tab: half the width of a tab, in degrees.
-  const LOCK = { gap: 0.4, LINING: [9.4, 11.3], SPRING: { count: 8, r: 9.8, z: 4.9, coil: 0.72, tab: 3.5, drive: [[8.95, 9.35], [10.25, 10.65]], driven: [9.45, 10.15] } };
+  const LOCK = { gap: 0.4, SPRING: { count: 8, r: 9.8, z: 4.9, coil: 0.72, tab: 3.5, drive: [[8.95, 9.35], [10.25, 10.65]], driven: [9.45, 10.15] } };
   const RUB = 0.25; // the share of its energy that the oil loses by rubbing along the vanes
   const radius = (psi, rho = MID) => RING.R + rho * Math.cos(psi * RAD);
   const metric = (psi, rho) => rho * RAD * Math.hypot(Math.sin(psi * RAD), RING.flat * Math.cos(psi * RAD)); // cm for one degree of psi
@@ -148,7 +148,7 @@ const ConverterOil = (() => {
     const across = ({ r, wide, at }) => bar(r - wide, r + wide, ...at);
     const coil = (q, turn) => range(24, (i) => { const [x, y] = polar(q, turn * i * 15); return [SPRING.r + x, SPRING.z + y]; });
     return {
-      point, line, closed, bar,
+      point, line,
       parts: {
         "Engine shaft": [bar(0, FLEX.flange.r, ...FLEX.flange.at) , bar(0, 2.4, 9.2, 14)], "Cover": [closed(SECTION.cover), across(FLEX.lug)], "Flexplate": [closed(SECTION.flexplate)], "Starter ring gear": [bar(13.42, FLEX.gear + 0.25, ...FLEX.gearAt)],
         "Bolts": [across({ ...FLEX.bolt, r: FLEX.lug.r }), across(FLEX.crank)], "Gearbox input shaft": [closed(SECTION.shaft)], "Fixed tube": [closed(SECTION.tube)], "One-way clutch": [bar(2.76, 3.54, -1.4, 1.4)],
@@ -159,7 +159,6 @@ const ConverterOil = (() => {
         "Damper spring": [closed(coil(SPRING.coil + 0.13, 1)) + closed(coil(SPRING.coil - 0.13, -1))],
       },
       rooms: { "Pump": wall(353, 222, core, shell), "Turbine": wall(138, 7, core, shell), "Stator": closed([...arc(146, 214, core), [4.4, -1.7], [4.4, 1.7]]) },
-      inside: closed([[2.15, 6.9], [11.7, 6.9], [12.8, 5.9], [12.8, 0], ...arc(356, 218, shell + 0.1), [2.9, -2.6], [2.15, -2.6]]), // all the room inside the closed shell
     };
   };
   // Every bit stays in its own lane round the core. part is how much of its round is done, measured in time, so the bits

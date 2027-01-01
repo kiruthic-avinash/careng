@@ -87,7 +87,7 @@ const PartBox = (holder, hosts, names, texts, mark) => {
 
 // The box for flat drawings. groups are their named parts, which say with data-tag what they are.
 const explainDrawing = (holder, svgs, groups, texts) => {
-  const names = [...new Set(groups.map((g) => g.dataset.tag))];
-  const box = PartBox(holder, svgs, () => names, texts, (name) => groups.forEach((g) => g.classList.toggle("is-chosen", g.dataset.tag === name)));
+  const names = () => [...new Set(groups.filter((g) => g.style.display !== "none").map((g) => g.dataset.tag))]; // only what can be seen in this step
+  const box = PartBox(holder, svgs, names, texts, (name) => groups.forEach((g) => g.classList.toggle("is-chosen", g.dataset.tag === name)));
   svgs.forEach((svg) => svg.addEventListener("click", (e) => box.show(e.target.closest("[data-tag]")?.dataset.tag)));
 };

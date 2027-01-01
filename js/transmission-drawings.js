@@ -2,11 +2,14 @@
 // js/clutches.js or js/automatics.js, and this file gives it its controls:
 // - data-steps: the list of steps. They light up as they play, and a click plays that one and waits there.
 // - .play stops and starts all movement. data-resume goes on with the steps after a click on one, or after the pedal was used.
-// - data-pick="3" picks a gear, data-shift="1" goes up one, data-tour runs through all gears.
+// - data-pick="3" picks a gear, data-shift="1" goes up one, data-tour runs through all gears. Without that button, and without tour and first in the
+//   model, the gear only changes when one is picked. With explain in the
+//   model, its steps don't play the change: they explain the picked gear and wait for a click.
 // - data-set="key" (a slider) and data-choose="key:value" (a button) change a number of the model.
 // - data-hand (the pedal) takes over from the steps. data-out="key" shows a value, data-lamp and data-meter light up.
-// The two gears of the basics chapter are a flat drawing, made by twoGears. The synchronizer, the shift ratchet and the lock-up clutch are flat too
-// (js/synchro-drawing.js, js/ratchet-drawing.js, js/lockup-drawing.js), but they have steps, so they have a data-rig and an svg marked with data-picture in place of the canvas. Those of the clutch chapter are in js/clutch-drawings.js.
+// The two gears of the basics chapter are a flat drawing, made by twoGears. The synchronizer and the shift ratchet are flat too
+// (js/synchro-drawing.js, js/ratchet-drawing.js), and so are the sums of the planetary set (js/planet-sums.js), but they have steps, so they have a data-rig and an svg marked with data-picture in place of the canvas. Those of the clutch chapter are in js/clutch-drawings.js.
+// - data-ways and data-sets: the way of the power and what each planetary set does to it (js/power-flow.js).
 // - data-only (a button) leaves only the parts with blade: true, not cut open, and the oil. A second click brings the others back.
 // - data-pace makes a model play slower or faster than 1. The slider .speed sets it, and data-slower="180" is how much slower than in a car that is at 1.
 // Where the drawing's box has the class has-parts, a click on a part explains it (js/clutch-parts.js, js/gear-parts.js).
@@ -19,14 +22,14 @@
   const BUILD = {
     pedal: Clutches.dry, disc: Clutches.disc, plates: Clutches.multi,
     manual: () => Gearboxes.manual(), synchro: SynchroDrawing.build, sequential: Gearboxes.sequential, ratchet: RatchetDrawing.build, dogs: Gearboxes.dogBox, amt: () => Gearboxes.manual(true), dct: Gearboxes.dualClutch,
-    converter: Automatics.converter, lockup: LockupDrawing.build, planets: Automatics.planetary, automatic: Automatics.sixSpeed, cvt: Automatics.cvt,
+    converter: Automatics.converter, planets: Automatics.planetary, rolling: PlanetSums.rolling, speeds: PlanetSums.speeds, ratios: PlanetSums.ratios, automatic: Automatics.sixSpeed, cvt: Automatics.cvt,
   };
 
   /* ---------- Numbers as text ---------- */
   const rpm = (v) => `${(Math.round(Math.abs(v) / 10) * 10).toLocaleString("en-US")} rpm`;
   const SAY = {
     ratio: (v) => (v === null ? "None" : `${Math.abs(v).toFixed(2)} : 1${v < 0 ? ", backwards" : ""}`), clutch: (v) => (v > 0.98 ? "Closed" : v > 0.04 ? "Slipping" : "Open"),
-    clamp: (v) => `${(Math.round(v / 50) * 50).toLocaleString("en-US")} N`, more: (v) => `${v.toFixed(1)} times`, front: (v) => `${v.toFixed(1)} bar`, behind: (v) => `${v.toFixed(1)} bar`, holds: (v) => (v < 1 ? "Nothing" : `${Math.round(v / 10) * 10} N·m`), loss: (v) => `${Math.round(v * 100)} %`,
+    clamp: (v) => `${(Math.round(v / 50) * 50).toLocaleString("en-US")} N`, more: (v) => `${v.toFixed(1)} times`, loss: (v) => `${Math.round(v * 100)} %`,
     torque: (v) => `${Math.round(v)} N·m`, depth: (v) => `${v.toFixed(2)} mm`, faces: String, grip: String, stator: String, gear: (v) => (v === "N" ? "Neutral" : v === "R" ? "Reverse" : v === "P" ? "Park" : v),
     teeth: (v) => `${v} teeth`, force2: (v) => `${Math.round(v)} N`, way2: (v) => `${v.toFixed(2)} m`, work2: (v) => `${Math.round(v)} J`, turn2: (v) => `${Math.round(v)} N·m`, speed2: (v) => `${Math.round(v)} rpm`, times: (v) => `${v.toFixed(2)}`,
     r1: (v) => `${Math.round(v)} mm`, r2: (v) => `${Math.round(v)} mm`, push: (v) => (v < 0.05 ? "None" : v < 0.4 ? "Light" : v < 0.75 ? "Medium" : "Full"), next: (v) => (v ? `Gear ${v}` : "None"),
@@ -70,6 +73,12 @@
         for (let i = 0; i < n; i++) { begin(i); finish(); }
         begin(n); holding = true;
         changed();
+      },
+      end: () => { // goes straight to the end of the change
+        if (at < 0) return;
+        if (t < steps[at].time) finish();
+        for (let i = at + 1; i < steps.length; i++) { begin(i); finish(); }
+        at = -1; holding = false;
       },
       goOn: () => { holding = false; changed(); },
       stop: () => { at = -1; holding = false; changed(); },
@@ -127,7 +136,7 @@
       if (now !== teeth) {
         teeth = now;
         sides[1].wheel.setAttribute("d", outline(teeth));
-        const says = { teeth, force2: 100 * times, way2: 1 / times, work2: 100, turn2: 20 * times, speed2: 60 / times };
+        const says = { teeth, times, force2: 100 * times, way2: 1 / times, work2: 100, turn2: 20 * times, speed2: 60 / times };
         outs.forEach((el) => { el.textContent = SAY[el.dataset.out](says[el.dataset.out]); });
         const right = X + r(FIRST) + 2 * r(teeth) + 5, left = X - r(FIRST) - 45, top = Y - r(Math.max(FIRST, teeth)) - 5, bottom = TOP + 10 + Math.max(FALL + 46, FALL / times + 46 * Math.sqrt(times)); // room for everything, with s1 at the left
         svg.setAttribute("viewBox", `${(left + right) / 2 - 250} ${(top + bottom) / 2 - 250} 500 500`);
@@ -170,23 +179,31 @@
   const setUp = (stage) => {
     const canvas = stage.querySelector("canvas, svg[data-picture]"), all = (q) => [...stage.querySelectorAll(q)], one = (q) => stage.querySelector(q);
     const list = one("[data-steps]"), playButton = one(".play"), outs = all("[data-out]"), lamps = all("[data-lamp]"), meters = all("[data-meter]"), knob = one("[data-knob]"), chart = one("[data-chart]"), tourButton = one("[data-tour]"), resumeButton = one("[data-resume]"), picks = all("[data-pick]");
-    let rig, S, view, player, playing = !calm, seen = false, last = 0, tour = !calm && !!tourButton, place = 0, rest = 0, wanted = null, toured = false, box = null, extra = [], clock = 0, stale = true;
+    let rig, S, view, player, playing = !calm, seen = false, last = 0, tour = !calm && !!tourButton, place = 0, rest = 0, wanted = null, toured = false, box = null, extra = [], clock = 0, stale = true, told = [];
 
+    const tell = (gear, n) => { // for a model that explains its gears and not the change: picks one of its texts, or the last one
+      if (told.gear !== gear) told = Object.assign(rig.explain(gear), { gear });
+      told.at = n ?? told.length - 1;
+      S.way = told.at < told.length - 1 ? told.at + 1 : 0;
+      showSteps();
+      refresh();
+    };
     const showSteps = () => {
       if (!list || !player) return;
-      if (list.made !== player.steps) {
-        list.made = player.steps;
-        list.replaceChildren(...player.steps.map((step, n) => {
+      const steps = rig.explain ? told : player.steps;
+      if (list.made !== steps) {
+        list.made = steps;
+        list.replaceChildren(...steps.map((step, n) => {
           const li = document.createElement("li"), button = document.createElement("button"), title = document.createElement("strong"), text = document.createElement("span");
           button.type = "button"; title.textContent = step.title; text.textContent = step.text; text.dataset.title = step.title;
           button.append(title, text); li.append(button);
-          button.addEventListener("click", () => { toured ||= tour; endTour(); player.jump(n); resume(); });
+          button.addEventListener("click", () => { if (rig.explain) { tell(told.gear, n); return; } toured ||= tour; endTour(); player.jump(n); resume(); });
           return li;
         }));
         shorten();
       }
       [...list.children].forEach((li, n) => {
-        const now = n === player.at || (player.at < 0 && !rig.loop && n === player.steps.length - 1);
+        const now = rig.explain ? n === told.at : n === player.at || (player.at < 0 && !rig.loop && n === player.steps.length - 1);
         li.firstChild.toggleAttribute("aria-current", now);
         if (now) li.firstChild.setAttribute("aria-current", "step");
       });
@@ -206,6 +223,14 @@
     const endTour = () => { tour = false; tourButton?.setAttribute("aria-pressed", "false"); };
 
     const go = (to) => {
+      if (rig.explain) { // a picked gear goes in at once, and so does its text
+        player.end();
+        S.gear = S.aim;
+        S.aim = to;
+        if (S.gear !== to) player.play(rig.plan(S.gear, to, S));
+        tell(to);
+        return;
+      }
       if (player.busy) { wanted = to === S.aim ? null : to; return; }
       if (to === S.gear) return;
       const steps = rig.plan(S.gear, to, S);
@@ -224,9 +249,11 @@
         if (rig.start !== "N") player.play(rig.plan("N", rig.start, S), { quick: true });
         S.gear = S.aim = rig.start;
         for (let i = 0; i < 300; i++) move(0.03, true);
-        S.aim = rig.first[1];
-        player.play(rig.plan(...rig.first, S));
-        place = 1; // in rig.tour, which starts with the same two gears
+        if (rig.first) {
+          S.aim = rig.first[1];
+          player.play(rig.plan(...rig.first, S));
+          place = 1; // in rig.tour, which starts with the same two gears
+        } else tell(rig.start); // changes gear only when one is picked
       } else if (rig.loop) player.play(rig.loop, { loop: true });
       if (chart) { extra.push(pullChart(chart, rig)); }
       const vanes = one("[data-vanes]"), revs = one("[data-revs]");
@@ -234,6 +261,7 @@
       if (round) extra.push(roundChart(round, rig));
       if (vanes) extra.push(vaneChart(vanes, rig));
       if (revs) extra.push(revsChart(revs, S));
+      if (one("[data-ways]")) extra.push(PowerFlow(stage, rig.power, rig.names));
       if (one("[data-bite]")) extra.push(ClutchDrawings.bite(one("[data-bite]")));
       view = rig.draw ? rig.draw(canvas) : GearView(canvas, rig.model);
       if (rig.model && canvas.parentElement.matches(".has-parts")) {
@@ -265,7 +293,11 @@
         const key = el.dataset.out, v = says[key], text = v === undefined ? "" : key in SAY ? SAY[key](v) : rpm(v);
         if (el.textContent !== text) el.textContent = text;
       });
-      lamps.forEach((el) => el.classList.toggle("is-on", !!says.on?.includes(el.dataset.lamp)));
+      lamps.forEach((el) => {
+        const on = !!says.on?.includes(el.dataset.lamp), word = el.querySelector("small");
+        el.classList.toggle("is-on", on);
+        if (word && word.textContent !== (on ? "engaged" : "disengaged")) word.textContent = on ? "engaged" : "disengaged";
+      });
       meters.forEach((el) => { el.style.width = `${Math.round(clamp(says[el.dataset.meter]) * 100)}%`; });
       if (knob) knob.style.translate = `${S.lx * 100}% ${-S.ly * 100}%`;
       const now = wanted ?? (rig.plan ? S.aim ?? S.gear : null);
@@ -276,6 +308,7 @@
       });
       all("[data-hand]").forEach((input) => { if (document.activeElement !== input || player.busy) input.value = S[input.dataset.hand] * 100; });
       all("input[data-set=goal]").forEach((input) => { if (S.mode !== "hand") input.value = S.goal; });
+      says.picked = now;
       extra.forEach((draw) => draw(S, says, clock));
       const apart = (Number(stage.dataset.apart) || 0) / 100;
       rig.model?.shells?.forEach((s) => { s.hide = apart > 0.03; });
@@ -378,7 +411,7 @@
       stale = true;
       if (!last) requestAnimationFrame(frame);
     }, { rootMargin: "200px 0px" });
-    [canvas, ...all("[data-round], [data-vanes], [data-chart], [data-revs], [data-bite]")].forEach((el) => watch.observe(el)); // the flat pictures below a model must also move when the model is out of sight
+    [canvas, ...all(".ratio-case svg, [data-round], [data-vanes], [data-chart], [data-revs], [data-bite]")].forEach((el) => watch.observe(el)); // the flat pictures below a model must also move when the model is out of sight
     return { sleep: () => { if (view && !canvas.offsetParent) view.sleep(); }, peek: () => ({ rig, S, player, view, move, go }) };
   };
 

@@ -6,6 +6,14 @@ const Automatics = (() => {
   const { part, toward, spreadOut, HALF, GAP, RPM, IDLE, CRUISE, CREEP } = Gearboxes;
   const OUT = "#e07a3c"; // the driven part where a model has one part driving and another driven
 
+  // Stripes painted on smooth round parts, because those look the same however far they have turned. One is wider, so that turns
+  // can be counted. line runs along the surface: [distance from the shaft, place along it]. half is in degrees.
+  const PAINT = "#f4f1e6", stripes = (count, half, wide) => range(count, (i) => [(i + 0.5) * 360 / count, i ? half : wide]);
+  const painted = (line, list) => finish(list.flatMap(([at, half]) => line.slice(1).flatMap(([r2, z2], i) => range(6, (k) => {
+    const [r1, z1] = line[i], a = at - half + k * half / 3, b = a + half / 3;
+    return quad([...polar(r1, a), z1], [...polar(r1, b), z1], [...polar(r2, b), z2], [...polar(r2, a), z2]);
+  }).flat())));
+
   /* ---------- Torque converter ---------- */
   // The oil runs round inside a ring. Its sizes, the vanes and all the sums are in js/converter-oil.js, which also explains
   // what psi, rho and alpha are.
@@ -34,15 +42,10 @@ const Automatics = (() => {
     const flexplate = add("Flexplate", C.fork, join(disc(1.7, FLEX.middle), disc(FLEX.rim, 13.4), range(arms, (i) => extrude("z", sector(FLEX.middle - 0.05, FLEX.rim + 0.05, i * 360 / arms, FLEX.half), back, front))));
     const starter = add("Starter ring gear", C.fixed, gear(FLEX.teeth, FLEX.gear, ...FLEX.gearAt, { bore: 13.42 }));
     const bolts = add("Bolts", C.collar, ringOf(arms, { ...FLEX.bolt, r: FLEX.lug.r }, 6));
-    // Stripes painted on the housing, because a smooth round shell looks the same however far it has turned. One is wider, so that turns can be counted.
-    const stripes = range(6, (i) => [i * 60 + 30, i ? 3 : 8]), PAINT = "#f4f1e6";
-    const painted = (line) => finish(stripes.flatMap(([at, half]) => line.slice(1).flatMap(([r2, z2], i) => range(6, (k) => { // along a line of [distance from the shaft, place along it]
-      const [r1, z1] = line[i], a = at - half + k * half / 3, b = a + half / 3;
-      return quad([...polar(r1, a), z1], [...polar(r1, b), z1], [...polar(r2, b), z2], [...polar(r2, a), z2]);
-    }).flat())));
-    const coverMarks = add("Cover", PAINT, join(painted([[13.25, -0.55], [13.25, 6.22], [11.92, 7.45], [4.2, 7.45]]), painted([[11.67, 6.85], [12.74, 5.88], [12.74, 2.4]]))); // outside, and inside where the friction ring doesn't press
-    const pumpMarks = add("Pump", PAINT, painted(range(17, (i) => { const [x, , z] = inside(mix(232, 342, i / 16), shell + 0.36); return [x, z]; })));
-    const flexMarks = add("Flexplate", PAINT, join(stripes.map(([at, half]) => extrude("z", sector(FLEX.rim + 0.5, 12.9, at, half), 8.45, 8.55))));
+    const marks = stripes(6, 3, 8);
+    const coverMarks = add("Cover", PAINT, join(painted([[13.25, -0.55], [13.25, 6.22], [11.92, 7.45], [4.2, 7.45]], marks), painted([[11.67, 6.85], [12.74, 5.88], [12.74, 2.4]], marks))); // outside, and inside where the friction ring doesn't press
+    const pumpMarks = add("Pump", PAINT, painted(range(17, (i) => { const [x, , z] = inside(mix(232, 342, i / 16), shell + 0.36); return [x, z]; }), marks));
+    const flexMarks = add("Flexplate", PAINT, join(marks.map(([at, half]) => extrude("z", sector(FLEX.rim + 0.5, 12.9, at, half), 8.45, 8.55))));
     const pump = add("Pump", C.power, join(bowl(356, 218, shell, 0.3), bowl(350, 222, core - 0.18, 0.18), turned(SECTION.pump, 48)));
     const turbine = add("Turbine", C.light, join(bowl(142, 6, shell - 0.05, 0.28), bowl(138, 10, core - 0.18, 0.18), turned(SECTION.turbine, 48), tabs([SPRING.driven], 3.2, 5.3)));
     const output = add("Gearbox input shaft", C.light, turned(SECTION.shaft, 36));
@@ -126,158 +129,233 @@ const Automatics = (() => {
   };
 
   /* ---------- The 6-speed ---------- */
-  // Tooth counts of the ZF 6HP26. The first set always turns its carrier slower than the engine. The second one, a
-  // Ravigneaux set, has two suns, long planets and short planets in one carrier, and its ring is the output.
-  const Z = { ring1: 71, sun1: 37, planet1: 17, small: 31, large: 38, ring: 85, long: 24, short: 18 };
-  const SLOW = Z.ring1 / (Z.ring1 + Z.sun1);
-  const ON = { 1: "AD", 2: "AC", 3: "AB", 4: "AE", 5: "BE", 6: "CE", R: "BD", N: "D", P: "D" };
-  // How fast the second carrier turns, as input times i plus output times o
-  const CARRIER = { 1: [0, 0], 2: [0, Z.ring / (Z.ring + Z.large)], 3: [SLOW, 0], 4: [1, 0], 5: [1, 0], 6: [1, 0], R: [0, 0] };
-  const ratios = (() => {
-    const p = Z.ring / Z.small, q = Z.ring / Z.large, k = Z.ring / (Z.ring + Z.large); // small sun = c + p (out - c), large sun = c - q (out - c)
-    return { 1: p / SLOW, 2: (k + p * (1 - k)) / SLOW, 3: 1 / SLOW, 4: 1 / (1 + (SLOW - 1) / p), 5: 1 / (1 - (SLOW - 1) / q), 6: 1 / (1 + 1 / q), R: -q / SLOW };
-  })();
-  const CLUTCHES = {
-    A: { name: "clutch A", does: "joins the first set to the small sun" }, B: { name: "clutch B", does: "joins the first set to the large sun" },
-    C: { name: "brake C", does: "holds the large sun still" }, D: { name: "brake D", does: "holds the second carrier still" }, E: { name: "clutch E", does: "joins the engine straight to the second carrier" },
+  // Built like the Allison 1000: three simple planetary sets in a row, with the tooth counts of the real gears. Each carrier
+  // turns the ring of the next set: carrier 1 is ring 2, carrier 2 is ring 3, and carrier 3 is the output. The input always
+  // turns sun 1. Clutch C1 joins the input to the main shaft with suns 2 and 3, and clutch C2 joins it to carrier 2. Brakes C3,
+  // C4 and C5 hold rings 1, 2 and 3. Everything follows from three speeds: input (I), carrier 2 (W) and output (O).
+  const SETS = { 1: { sun: 61, planet: 25, ring: 111 }, 2: { sun: 57, planet: 27, ring: 111 }, 3: { sun: 49, planet: 27, ring: 103 } };
+  const ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35", N: "5", P: "5" };
+  const [Q1, Q2, Q3] = [1, 2, 3].map((n) => SETS[n].ring / SETS[n].sun);
+  const SLOW = 1 / (1 + Q1); // carrier 1 when ring 1 is held, as a share of the input
+  // How fast carrier 2 and the main shaft turn in each gear, with the input at 1
+  const CARRIER = { 1: 0, 2: 1 / (1 + Q2), 3: (1 + Q2 * SLOW) / (1 + Q2), 4: 1, 5: 1, 6: 1, R: 0 };
+  const MAIN = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 + Q2 * (1 - SLOW), 6: 1 + Q2, R: -Q2 * SLOW };
+  const ratios = Object.fromEntries(Object.keys(MAIN).map((g) => [g, (1 + Q3) / (MAIN[g] + Q3 * CARRIER[g])]));
+  /* How the power flows, worked out from the teeth. T holds the turning force on the three suns, with the input's at 1. */
+  const FLOW = Object.fromEntries(Object.keys(ratios).map((g) => {
+    const t3 = ratios[g] / (1 + Q3), t2 = "23".includes(g) ? Q3 * t3 / (1 + Q2) : "56R".includes(g) ? -t3 : 0, t1 = "35R".includes(g) ? Q2 * t2 / (1 + Q1) : 0;
+    const M = MAIN[g], W = CARRIER[g], X = ((1 + Q2) * W - M) / Q2, Y = ((1 + Q1) * X - 1) / Q1;
+    const member = (part, speed, force) => ({ part, speed: Math.abs(speed) < 1e-9 ? 0 : speed, force, power: Math.abs(speed) < 1e-9 ? 0 : speed * force }); // power above 0 goes into the set
+    const set = (n, t, q, sun, ring, carrier) => (t ? [member(`Sun ${n}`, sun, t), member(`Ring ${n}`, ring, q * t), member(`Carrier ${n}`, carrier, -(1 + q) * t)] : []);
+    return [g, { T: [t1, t2, t3], sets: [set(1, t1, Q1, 1, Y, X), set(2, t2, Q2, M, X, W), set(3, t3, Q3, M, W, 1 / ratios[g])] }];
+  }));
+  const PIECES = {
+    in: "Input shaft", drum: "Clutch drum", C1: "Clutch C1", C2: "Clutch C2", main: "Main shaft", s1: "Sun 1", p1: "Planets 1", x: "Carrier 1 + ring 2",
+    s2: "Sun 2", p2: "Planets 2", w: "Carrier 2 + ring 3", s3: "Sun 3", p3: "Planets 3", o: "Carrier 3", out: "Output shaft",
   };
+  const pc = (v) => `${Math.round(Math.abs(v) * 100)} %`, times = (v) => Math.abs(v).toFixed(2);
+  const powerOf = (g, n, part) => Math.abs(FLOW[g].sets[n - 1].find((m) => m.part.startsWith(part)).power);
+  const SUN3 = "in drum C1 main s3 p3 o out", RING3 = "in drum C2 w p3 o out";
+  // ways: each way the force takes from the input to the output, and its share. steps: the texts, one way at a time. A step
+  // names its way, and its parts where it is only about a piece of it. all: what the ways do together.
+  const GEARS = {
+    1: { held: "Ring 3 and carrier 2, by brake C5", ways: [[1, SUN3]], steps: [
+      { title: "Through set 3", way: 0, text: "Clutch C1 joins the clutch drum to the main shaft, so sun 3 turns as fast as the input. It pushes planets 3 round. Brake C5 holds ring 3, so the planets can't just spin on the spot. They climb along the inside of the ring and take carrier 3 with them, and that is the output." }],
+      all: `Sun 3 turns ${times(ratios[1])} times while the output turns once. What is lost in speed is won in force: the output pushes about three times as hard as the input. Sets 1 and 2 only turn along.` },
+    2: { held: "Ring 2 and carrier 1, by brake C4", ways: [[powerOf(2, 3, "Sun"), SUN3], [powerOf(2, 3, "Ring"), "in drum C1 main s2 p2 w p3 o out"]], steps: [
+      { title: "Way 1: straight to sun 3", way: 0, text: "This way is the same as in 1st: through clutch C1 and the main shaft to sun 3, which pushes planets 3 from the inside." },
+      { title: "Way 2: through set 2", way: 1, text: `Sun 2 sits on the main shaft as well. Brake C4 holds ring 2, so planets 2 climb along it and turn carrier 2, at ${pc(CARRIER[2])} of the input's speed. Carrier 2 is fixed to ring 3. So ring 3, which stood still in 1st, now pushes planets 3 from the outside.` }],
+      all: `Both ways meet in planets 3. Because ring 3 moves along, carrier 3 has to turn faster: the output turns once for every ${times(ratios[2])} turns of the input.` },
+    3: { held: "Ring 1, by brake C3", ways: [[powerOf(3, 3, "Sun"), SUN3], [powerOf(3, 2, "Sun"), "in drum C1 main s2 p2 w p3 o out"], [powerOf(3, 1, "Sun"), "in drum s1 p1 x p2 w p3 o out"]], steps: [
+      { title: "Way 1: straight to sun 3", way: 0, text: "This way stays as it was in 1st and 2nd: clutch C1, the main shaft and sun 3." },
+      { title: "Way 2: through set 2", way: 1, text: "This way was there in 2nd too. Sun 2 pushes planets 2, and they turn carrier 2 and ring 3." },
+      { title: "Way 3: through set 1", way: 2, text: `This way is new. Sun 1 always turns with the clutch drum. Brake C3 now holds ring 1, so planets 1 climb along it and turn carrier 1, at ${pc(SLOW)} of the input's speed. Carrier 1 is fixed to ring 2, which stood still in 2nd. Now it helps to push planets 2.` }],
+      all: `All three sets work. With ring 2 moving, carrier 2 and ring 3 speed up from ${pc(CARRIER[2])} to ${pc(CARRIER[3])} of the input's speed. So the output turns once for every ${times(ratios[3])} turns of the input.` },
+    4: { held: "Nothing", ways: [[powerOf(4, 3, "Sun"), SUN3], [powerOf(4, 3, "Ring"), RING3]], steps: [
+      { title: "Way 1: clutch C1 to sun 3", way: 0, text: "Clutch C1 still turns the main shaft and sun 3 as fast as the input." },
+      { title: "Way 2: clutch C2 to ring 3", way: 1, text: "Clutch C2 is closed for the first time. It joins the clutch drum to carrier 2, through a hollow shaft round the main shaft. Carrier 2 is fixed to ring 3, so ring 3 now turns as fast as the input too." }],
+      all: "Sun 3 and ring 3 turn equally fast, so the planets between them can't roll. Set 3 turns as one block: one turn in gives one turn out, with the same force. Sets 1 and 2 turn along as part of the block and carry nothing." },
+    5: { held: "Ring 1, by brake C3", ways: [[powerOf(5, 3, "Ring"), RING3], [powerOf(5, 3, "Sun"), "in drum C2 w p2 s2 main s3 p3 o out"], [powerOf(5, 1, "Sun"), "w p2 x p1 s1 drum", "goes back"]], steps: [
+      { title: "Way 1: straight to ring 3", way: 0, text: "Clutch C1 is open now. Clutch C2 turns carrier 2, and ring 3 with it, as fast as the input." },
+      { title: "Way 2: through set 2", way: 1, text: `Carrier 2 also pushes planets 2 round. Ring 2 turns at only ${pc(SLOW)} of the input's speed, so the planets roll along it and drive sun 2 ahead, to ${times(MAIN[5])} times the input's speed. Here sun 2 drives the main shaft, which takes this speed to sun 3.` },
+      { title: "What slows ring 2 down", way: 2, text: "Planets 2 push on ring 2 as well. It is fixed to carrier 1. Brake C3 holds ring 1, so set 1 lets them turn only slowly. Their push goes on through planets 1 and sun 1, back into the clutch drum. So a small part of the power goes round in a circle." }],
+      all: `Ring 3 is as fast as the input, and sun 3 is even faster. So the output turns ${times(1 / ratios[5])} times for each turn of the input. This is an overdrive: more speed, but less force.` },
+    6: { held: "Ring 2 and carrier 1, by brake C4", ways: [[powerOf(6, 3, "Ring"), RING3], [powerOf(6, 3, "Sun"), "in drum C2 w p2 s2 main s3 p3 o out"]], steps: [
+      { title: "Way 1: straight to ring 3", way: 0, text: "As in 5th, clutch C2 turns carrier 2 and ring 3 as fast as the input." },
+      { title: "Way 2: through set 2", way: 1, text: `Brake C4 now holds ring 2 completely. Planets 2 have to roll along a ring that stands still, so they drive sun 2 even further ahead, to ${times(MAIN[6])} times the input's speed. The main shaft takes this to sun 3.` }],
+      all: `Ring 3 is as fast as in 5th, but sun 3 is faster. So the output turns ${times(1 / ratios[6])} times for each turn of the input. That is the highest gear. Set 1 only turns along.` },
+    R: { held: "Ring 1, by brake C3. Ring 3 and carrier 2, by brake C5", ways: [[1, "in drum s1 p1 x p2 s2 main s3 p3 o out"]], steps: [
+      { title: "Set 1 slows down", way: 0, parts: "in drum s1 p1 x", text: `Clutches C1 and C2 are both open, so sun 1 is the only way out of the clutch drum. Brake C3 holds ring 1. Planets 1 climb along it and turn carrier 1 and ring 2 forwards, at ${pc(SLOW)} of the input's speed.` },
+      { title: "Set 2 turns it round", way: 0, parts: "x p2 s2 main", text: `Brake C5 holds carrier 2, so planets 2 can only spin on the spot. Ring 2 turns them, and they push sun 2 the other way. So sun 2 and the main shaft turn backwards, at ${pc(MAIN.R)} of the input's speed.` },
+      { title: "Set 3 slows down again", way: 0, parts: "main s3 p3 o out", text: "Brake C5 holds ring 3 too. So set 3 works as in 1st: planets 3 climb along the ring and take carrier 3 with them. But sun 3 turns backwards, so the output does too." }],
+      all: `The force goes through all three sets, one after the other. The output turns backwards once for every ${times(ratios.R)} turns of the input. That makes reverse slower and stronger than 1st.` },
+  };
+  // What each set does to the power, and where it hands it on
+  const IDLE_SET = (n) => `Nothing holds ring ${n}, so the planets have nothing to push against. This set only turns along and hands nothing on.`;
+  const DOES = {
+    1: [0, 0, "Ring 3 is held. Carrier 3 turns at about a third of the speed of sun 3, with about three times the force. It hands this to the output shaft."],
+    2: [0, "Ring 2 is held. Carrier 2 turns slower than sun 2, with more force. It is fixed to ring 3, and that is how it hands the power to set 3.", "Gets power from two sides: from sun 3, and from set 2 through ring 3. Carrier 3 adds the two up and hands the sum to the output shaft."],
+    3: ["Ring 1 is held. Carrier 1 turns much slower than sun 1, with nearly three times the force. It is fixed to ring 2, and that is how it hands the power to set 2.", "Gets power from set 1 through ring 2, and its own share through sun 2. Carrier 2 adds them up and hands the sum to ring 3.", "Gets the sum of sets 1 and 2 through ring 3, and its own share through sun 3. Carrier 3 adds them up again and hands all of it to the output shaft."],
+    4: [0, 0, "Sun 3 and ring 3 turn equally fast, so nothing rolls and nothing is changed. Carrier 3 just adds up the two halves and hands them to the output shaft."],
+    5: ["Works the other way round. It gets a little power from set 2 through carrier 1, and sun 1 takes it back to the clutch drum. By doing so, it slows ring 2 down without stopping it.", "Carrier 2 drives it. Sun 2 turns faster than the carrier, with less force, and hands this to sun 3 through the main shaft. A small part goes to set 1 through ring 2.", "Sun 3 comes in fast with little force, and ring 3 slower with more. Carrier 3 adds them up. It turns faster than the input, with less force."],
+    6: [0, "Carrier 2 drives it, and ring 2 is held. Sun 2 turns nearly three times as fast as the carrier, with a third of the force. It hands this to sun 3 through the main shaft.", "As in 5th, it adds up a fast sun 3 and a slower ring 3. Carrier 3 turns faster than the input, with less force."],
+    R: ["Ring 1 is held, as in 3rd. Carrier 1 turns slower than sun 1, with more force, and hands this to set 2 through ring 2.", "Carrier 2 is held, so this set turns the direction round. Ring 2 comes in forwards, and sun 2 leaves backwards. The main shaft hands this to sun 3.", "Ring 3 is held, as in 1st. Carrier 3 turns slower than sun 3, with three times the force, and hands this to the output shaft, backwards."],
+  };
+  const ENDS = { // where a part gets its power from, and where it hands it to
+    from: (g, part) => ({ "Sun 1": "clutch drum", "Sun 2": "clutch C1", "Sun 3": Number(g) < 5 ? "clutch C1" : "set 2", "Ring 2": "set 1", "Ring 3": Number(g) < 4 ? "set 2" : "clutch C2", "Carrier 1": "set 2", "Carrier 2": "clutch C2" })[part],
+    to: (part) => ({ "Sun 1": "clutch drum", "Sun 2": "set 3", "Ring 2": "set 1", "Carrier 1": "set 2", "Carrier 2": "set 3", "Carrier 3": "output shaft" })[part],
+  };
+  const POWER = { GEARS, FLOW, PIECES, DOES, IDLE_SET, ENDS };
+  // The parking gear on the third carrier, and the pawl that hangs on a pin in the housing. Its outline is given as it lies
+  // in Park, with the tooth at the top and the pin beside it. Then all of it is turned round the shaft by "at".
+  const PARK = { teeth: 22, root: 5.6, tip: 6.5, wide: 0.22, pin: [-3.7, 6.5], lift: 15, at: -40, room: 10.5 };
+  PARK.pawl = [[-0.44, 6.65], [-0.26, 5.8], [0.26, 5.8], [0.44, 6.65], [0.55, 7.4], [0.2, 7.55], ...arc(...PARK.pin, 0.6, 75, 285, 14)];
+  // How far the output shaft must turn until a notch is under the tooth, the shorter way
+  PARK.toNotch = (angle) => { const step = 360 / PARK.teeth, off = 90 + PARK.at - step / 2 - angle; return off - step * Math.round(off / step); };
+  PARK.place = (park) => then(swing([0, 0, 1], PARK.lift * (1 - park), [...PARK.pin, 0]), spinZ(PARK.at));
+  // The colours of this model only, chosen by the user: what is held still, what passes the force on, and the output
+  const SIGNAL = { held: "#d2483a", power: "#4fae62", output: "#4c9ee0" };
   const sixSpeed = () => {
-    const m = 0.2, r = (teeth) => teeth * m / 2, parts = [], add = (...of) => { parts.push(part(...of)); return parts.at(-1); }, THREE = [0, 120, 240];
-    const orbit1 = r(Z.sun1 + Z.planet1), orbitL = (r(Z.ring) + r(Z.large)) / 2, rLong = (r(Z.ring) - r(Z.large)) / 2, orbitS = r(Z.small) + r(Z.short), gapS = rLong + r(Z.short);
-    const beside = Math.acos((orbitL ** 2 + orbitS ** 2 - gapS ** 2) / (2 * orbitL * orbitS)) / RAD; // short planet, ahead of its long one
+    const m = 0.15, r = (teeth) => teeth * m / 2, parts = [], add = (...of) => { parts.push(part(...of)); return parts.at(-1); }, FOUR = [0, 90, 180, 270];
+    // The gears, the pins they turn on, the parking pawl and the three shafts are whole. Everything else is cut in half.
+    const whole = (...of) => Object.assign(add(...of), { whole: true });
+    const FRONT = { 1: 4.6, 2: -2.4, 3: -8.6 }, WIDE = 2.2, orbit = (n) => r(SETS[n].sun + SETS[n].planet), OUTER = { 1: 8.95, 2: 8.95, 3: 8.4 };
+    const pins = (n, from, to) => join(...FOUR.map((a) => { const [x, y] = polar(orbit(n), a); return move(rod("z", 0.6, from, to), x, y, 0); }));
+    const planets = (n) => FOUR.map((at) => Object.assign(whole(`Planet gear ${n}`, C.loose, gear(SETS[n].planet, r(SETS[n].planet), FRONT[n] - WIDE + 0.05, FRONT[n] - 0.05, { bore: 0.64 })), { at }));
+    const sun = (n, bore) => whole(`Sun gear ${n}`, C.fixed, gear(SETS[n].sun, r(SETS[n].sun), FRONT[n] - WIDE, FRONT[n], { bore }));
+    const ring = (n) => whole(`Ring gear ${n}`, C.fixed, ringGear(SETS[n].ring, r(SETS[n].ring), OUTER[n], FRONT[n] - WIDE, FRONT[n]));
     /* Shapes, from the engine backwards */
-    const input = add("Input shaft", C.shaft, turned([[0.02, 25], [1.1, 25], [1.1, 12.5], [5.3, 12.5], [7.75, 12.5], [7.75, 16.3], [8.1, 16.3], [8.1, 12.1], [5.3, 12.1], [5.3, 8.8], [5, 8.8], [5, 12.1], [0.02, 12.1]], 64));
-    const ring1 = add("Ring gear 1", C.fixed, ringGear(Z.ring1, r(Z.ring1), 7.71, 14, 16.2));
-    const sun1 = add("Fixed sun gear", C.held, join(gear(Z.sun1, r(Z.sun1), 14, 16.2, { bore: 1.3 }), pipe("z", 1.3, 1.8, 16.2, 21.5)));
-    const planets1 = THREE.map((at) => { const p = add("Planet gear 1", C.loose, gear(Z.planet1, r(Z.planet1), 14.1, 16.1, { bore: 0.5 })); p.at = at; return p; });
-    const carrier1 = add("Carrier 1", C.fixed, join(turned([[2.4, 17], [8.9, 17], [8.9, 1.5], [8.55, 1.5], [8.55, 16.6], [2.4, 16.6]], 72), THREE.map((a) => { const [x, y] = polar(orbit1, a); return move(rod("z", 0.48, 13.8, 16.7), x, y, 0); })));
-    const hubs = {
-      E: add("Hub of clutch E", C.fixed, turned([[0.02, 11.6], [2.7, 11.6], [2.7, 8.9], [2.4, 8.9], [2.4, 11.2], [0.02, 11.2]], 48)),
-      A: add("Hub of clutch A", C.fixed, turned([[1.05, 5.3], [5.2, 5.3], [5.2, 8], [5.5, 8], [5.5, 4.9], [1.05, 4.9]], 56)),
-      B: add("Hub of clutch B", C.fixed, turned([[1.55, 1.6], [5.2, 1.6], [5.2, 4.3], [5.5, 4.3], [5.5, 1.2], [1.55, 1.2]], 56)),
-      C: add("Hub of brake C", C.fixed, turned([[1.55, -1.3], [6.8, -1.3], [6.8, 0.6], [7.1, 0.6], [7.1, -1.6], [1.55, -1.6]], 56)),
-      D: add("Carrier 2", C.fixed, join(turned([[2.1, -4.6], [6.8, -4.6], [6.8, -2.6], [7.1, -2.6], [7.1, -4.95], [2.1, -4.95]], 56), turned([[0.02, -11], [6.9, -11], [6.9, -11.4], [0.02, -11.4]], 56), THREE.flatMap((a) => [[orbitL, a, 0.6], [orbitS, a + beside, 0.5]].map(([o, b, w]) => { const [x, y] = polar(o, b); return move(rod("z", w, -11, -4.8), x, y, 0); })))),
-    };
-    const middle = add("Middle shaft", C.shaft, rod("z", 0.85, -10.97, 11.17));
-    const small = add("Small sun", C.fixed, join(gear(Z.small, r(Z.small), -10.6, -8.5, { bore: 0.95 }), pipe("z", 0.95, 1.35, -8.5, 5)));
-    const large = add("Large sun", C.fixed, join(gear(Z.large, r(Z.large), -7.7, -5.5, { bore: 1.45 }), pipe("z", 1.45, 1.85, -5.5, 1.4)));
-    const longs = THREE.map((at) => { const p = add("Long planet", C.loose, gear(Z.long, rLong, -10.6, -5.5, { bore: 0.65 })); p.at = at; return p; });
-    const shorts = THREE.map((at) => { const p = add("Short planet", C.loose, gear(Z.short, r(Z.short), -10.6, -8.5, { bore: 0.55 })); p.at = at + beside; return p; });
-    const ring = add("Ring gear 2", C.fixed, ringGear(Z.ring, r(Z.ring), 9.1, -7.7, -5.5));
-    const output = add("Output shaft", C.shaft, join(turned([[0.02, -12.1], [8.75, -12.1], [8.75, -7.74], [9.1, -7.74], [9.1, -12.6], [1.7, -12.6], [1.7, -24], [0.02, -24]], 64), band("z", splined(16, 3, 3.9, 0.22), circle(1.6, 64), -17, -15.4)));
-    const pawl = add("Parking pawl", C.red, extrude("z", [[0, 0], [5.6, -0.6], [5.8, -1.5], [4.7, -1.9], [4.3, -1.1], [0, -1.1]].map(([x, y]) => [-x, y]), -16.9, -15.5));
-    pawl.whole = output.whole = false;
-    const rings = add("Brake drum, fixed", C.held, join(turned([[9.8, 0.9], [10.3, 0.9], [10.3, -4.9], [9.8, -4.9]], 72)));
+    const input = [whole("Input shaft", C.shaft, rod("z", 1.1, 16.7, 25)), add("Input shaft", C.shaft, turned([[0.02, 16.9], [8, 16.9], [8, 16.5], [0.02, 16.5]], 64))];
+    const drum = add("Clutch drum", C.fixed, turned([[7.6, 16.46], [8, 16.46], [8, 6.3], [2.6, 6.3], [2.6, 4.64], [2.15, 4.64], [2.15, 6.7], [7.6, 6.7]], 64));
+    const hub1 = add("C1 hub", C.fixed, turned([[4.6, 15.9], [4.9, 15.9], [4.9, 12.7], [1.44, 12.7], [1.44, 13], [4.6, 13]], 56));
+    const hub2 = add("C2 hub", C.fixed, turned([[4.6, 10.9], [4.9, 10.9], [4.9, 7.6], [2, 7.6], [2, -1.56], [1.55, -1.56], [1.55, 7.9], [4.6, 7.9]], 56));
+    const main = whole("Main shaft", C.shaft, rod("z", 1.35, -10.7, 15.6));
+    const sun1 = sun(1, 2.15), planets1 = planets(1), ring1 = ring(1), sun2 = sun(2, 1.4), planets2 = planets(2), ring2 = ring(2), sun3 = sun(3, 1.4), planets3 = planets(3), ring3 = ring(3);
+    const carrier1 = [add("Carrier 1", C.fixed, turned([[2.1, 1.9], [8.95, 1.9], [8.95, -2.36], [8.6, -2.36], [8.6, 1.5], [2.1, 1.5]], 72)), whole("Carrier 1", C.fixed, pins(1, 1.7, 4.8))];
+    const carrier2 = [add("Carrier 2", C.fixed, join(turned([[1.55, -1.6], [7.3, -1.6], [7.3, -2], [1.55, -2]], 64), turned([[1.5, -5], [8.4, -5], [8.4, -8.56], [8, -8.56], [8, -5.4], [1.5, -5.4]], 64))), whole("Carrier 2", C.fixed, pins(2, -5.2, -1.8))];
+    const carrier3 = [add("Carrier 3", C.fixed, join(turned([[0.02, -11.2], [6.5, -11.2], [6.5, -11.6], [0.02, -11.6]], 64), pipe("z", 5, 5.42, -13.36, -11.6, 64))), whole("Carrier 3", C.fixed, pins(3, -11.4, -8.4))];
+    const output = whole("Output shaft", C.shaft, rod("z", 1.7, -23, -11.4));
+    const parking = whole("Parking gear", C.shaft, band("z", splined(PARK.teeth, PARK.root, PARK.tip, PARK.wide), circle(5.45, 88), -13.4, -12.2));
+    const pawl = whole("Parking pawl", C.collar, join(extrude("z", PARK.pawl, -13.3, -12.3), move(rod("z", 0.3, -13.8, -11.9), ...PARK.pin, 0)));
     // Every pack: plates in turn on the outer and on the inner part, and a piston that presses them together
-    const PACKS = { E: [2.7, 5, 11, 9], A: [5.5, 8.55, 7.8, 5.7], B: [5.5, 8.55, 4.1, 2], C: [7.1, 9.8, 0.5, -1.2], D: [7.1, 9.8, -2.7, -4.4] };
+    const PACKS = { 1: [4.9, 7.6, 15.7, 13.6], 2: [4.9, 7.6, 10.7, 8.6], 3: [OUTER[1], 11, FRONT[1] - 0.05], 4: [OUTER[2], 11, FRONT[2] - 0.05], 5: [OUTER[3], 11, FRONT[3] - 0.05] };
     const plates = [];
-    for (const [id, [a, b, front]] of Object.entries(PACKS)) range(7, (i) => {
-      const lined = i % 2 === 1, shape = turned(lined ? [[a + GAP, -0.11], [b - 0.3, -0.11], [b - 0.3, 0.11], [a + GAP, 0.11]] : [[a + 0.3, -0.11], [b - GAP, -0.11], [b - GAP, 0.11], [a + 0.3, 0.11]], 56);
-      const p = add(id === "C" || id === "D" ? `Brake ${id} plate` : `Clutch ${id} plate`, lined ? C.lining : C.collar, shape);
-      plates.push(Object.assign(p, { id, i, lined, front }));
-    });
-    const state = { gear: "1", kA: 1, kB: 0, kC: 0, kD: 1, kE: 0, park: 0, wE: CRUISE, wI: CRUISE, wW: 0, wO: CRUISE / ratios[1], aE: 0, aI: 0, aW: 0, aO: 0 };
-    const gearOf = (S) => Object.keys(ratios).find((g) => [...ON[g]].every((id) => S["k" + id] > 0.55));
-    const PATH = { 1: ["first", "A", "small", "short", "long"], 2: ["first", "A", "small", "short", "long"], 3: ["first", "A", "B", "small", "large", "short", "long"], 4: ["first", "A", "E", "small", "short", "long", "mid"], 5: ["first", "B", "E", "large", "long", "mid"], 6: ["E", "long", "mid"], R: ["first", "B", "large", "long"] };
-    const pose = (S) => {
-      const g = S.wO !== 0 || S.wI !== 0 ? gearOf(S) : undefined, path = new Set(g ? PATH[g] : []), tone = (yes) => (yes ? C.power : null), aC1 = S.aI * SLOW, held = (id) => S["k" + id] > 0.55;
-      input.place = ring1.place = spinZ(S.aI);
-      input.tone = tone(g);
-      ring1.tone = tone(path.has("first"));
-      let a = 0;
-      planets1.forEach((p) => { const at = aC1 + p.at, turn = inRing(at, Z.ring1, S.aI, Z.planet1), [x, y] = polar(orbit1, at); p.place = spinZ(turn, x, y); p.tone = tone(path.has("first")); a = sunFrom(at, Z.sun1, turn, Z.planet1); });
-      sun1.place = spinZ(a);
-      carrier1.place = spinZ(aC1);
-      carrier1.tone = tone(path.has("first"));
-      ring.place = output.place = spinZ(S.aO);
-      ring.tone = output.tone = tone(g);
-      hubs.D.place = middle.place = hubs.E.place = spinZ(S.aW);
-      hubs.D.tone = held("D") ? C.held : tone(path.has("mid") || g === "3");
-      middle.tone = hubs.E.tone = held("D") ? C.held : tone(path.has("mid"));
-      let aL = 0, aS = 0;
-      longs.forEach((p, i) => {
-        const at = S.aW + p.at, turn = inRing(at, Z.ring, S.aO, Z.long), [x, y] = polar(orbitL, at), q = shorts[i], to = S.aW + q.at, [u, v] = polar(orbitS, to), way = Math.atan2(v - y, u - x) / RAD;
-        const other = meshed(way, Z.long, turn, Z.short);
-        p.place = spinZ(turn, x, y);
-        q.place = spinZ(other, u, v);
-        p.tone = tone(path.has("long"));
-        q.tone = tone(path.has("short"));
-        aL = sunFrom(at, Z.large, turn, Z.long);
-        aS = sunFrom(to, Z.small, other, Z.short);
+    for (const [id, [a, b, front]] of Object.entries(PACKS)) {
+      range(7, (i) => {
+        const lined = i % 2 === 1, shape = turned(lined ? [[a + 2 * GAP, -0.11], [b - 0.3, -0.11], [b - 0.3, 0.11], [a + 2 * GAP, 0.11]] : [[a + 0.3, -0.11], [b - 2 * GAP, -0.11], [b - 2 * GAP, 0.11], [a + 0.3, 0.11]], 56);
+        plates.push(Object.assign(add(`${id > 2 ? "Brake" : "Clutch"} C${id} plate`, lined ? C.lining : C.collar, shape), { id, i, lined, front }));
       });
-      large.place = hubs.B.place = hubs.C.place = spinZ(aL);
-      small.place = hubs.A.place = spinZ(aS);
-      small.tone = hubs.A.tone = tone(path.has("small"));
-      large.tone = hubs.B.tone = hubs.C.tone = held("C") ? C.held : tone(path.has("large"));
-      const outer = { A: aC1, B: aC1, C: 0, D: 0, E: S.aI }, inner = { A: aS, B: aL, C: aL, D: S.aW, E: S.aW };
+      if (id > 2) add("Case wall", C.fork, join(turned([[11, front + 0.3], [11.35, front + 0.3], [11.35, front - 2.5], [11, front - 2.5]], 72), ...range(12, (i) => extrude("z", sector(11.3, 11.66, i * 30 + 15, 3.5), front - 2.2, front)))).pack = id; // keys lock it to the housing
+    }
+    // Stripes on everything that can turn. The fixed walls have none. They lie just above the surface, outside and inside.
+    const SIX = stripes(6, 3, 8), HUB = stripes(6, 5, 13), SHAFT = stripes(3, 11, 28), up = 0.03;
+    const marks = [
+      [input[0], SHAFT, [[0.3, 25 + up], [1.1 + up, 25 + up], [1.1 + up, 16.9]]], [input[1], SIX, [[1.5, 16.9 + up], [8 + up, 16.9 + up], [8 + up, 16.5]]], [input[1], SIX, [[2, 16.5 - up], [7.5, 16.5 - up]]],
+      [drum, SIX, [[8 + up, 16.46], [8 + up, 6.3 - up], [2.7, 6.3 - up]]], [drum, SIX, [[7.6 - up, 16.4], [7.6 - up, 6.7 + up], [2.3, 6.7 + up]]],
+      [hub1, HUB, [[4.6 - up, 15.85], [4.6 - up, 13 + up], [1.5, 13 + up]]], [hub1, HUB, [[1.5, 12.7 - up], [4.9, 12.7 - up]]],
+      [hub2, HUB, [[4.6 - up, 10.85], [4.6 - up, 7.9 + up], [1.6, 7.9 + up]]], [hub2, HUB, [[4.9, 7.6 - up], [2 + up, 7.6 - up], [2 + up, -1.5]]],
+      [main, SHAFT, [[0.3, 15.6 + up], [1.35 + up, 15.6 + up], [1.35 + up, -10.65]]],
+      [ring1, SIX, [[8.56, 4.6 + up], [8.95 + up, 4.6 + up], [8.95 + up, 2.4 - up], [8.56, 2.4 - up]]], [ring2, SIX, [[8.95 + up, -2.3], [8.95 + up, -4.6 - up], [8.56, -4.6 - up]]], [ring3, SIX, [[8.4 + up, -8.5], [8.4 + up, -10.8 - up], [7.96, -10.8 - up]]],
+      [carrier1[0], SIX, [[2.2, 1.9 + up], [8.95 + up, 1.9 + up], [8.95 + up, -2.3]]], [carrier1[0], SIX, [[8.6 - up, -2.3], [8.6 - up, 1.5 - up], [2.2, 1.5 - up]]],
+      [carrier2[0], SIX, [[2.1, -1.6 + up], [7.3, -1.6 + up]]], [carrier2[0], SIX, [[1.6, -5 + up], [8.4 + up, -5 + up], [8.4 + up, -8.5]]], [carrier2[0], SIX, [[8 - up, -8.5], [8 - up, -5.4 - up], [1.6, -5.4 - up]]],
+      [carrier3[0], HUB, [[1.8, -11.2 + up], [6.5 + up, -11.2 + up], [6.5 + up, -11.6]]], [carrier3[0], HUB, [[1.8, -11.6 - up], [5 - up, -11.6 - up], [5 - up, -13.3]]],
+      [output, SHAFT, [[1.7 + up, -11.7], [1.7 + up, -23 - up], [0.3, -23 - up]]],
+    ].map(([owner, list, line]) => Object.assign(add(owner.name, PAINT, painted(line, list)), { whole: owner.whole, owner }));
+    const state = { gear: "1", k1: 1, k2: 0, k3: 0, k4: 0, k5: 1, park: 0, way: 0, wE: CRUISE, wI: CRUISE, wW: 0, wO: CRUISE / ratios[1], aE: 0, aI: 0, aW: 0, aO: 0 };
+    const gearOf = (S) => Object.keys(ratios).find((g) => [...ON[g]].every((id) => S["k" + id] > 0.55));
+    // The angle of a ring from a planet inside it
+    const ringFrom = (toward, teeth, planetAngle, planet) => toward - (toward + 180 / planet - planetAngle) * planet / teeth;
+    const pose = (S) => {
+      // While one pack hands over to the next, both gears pass on a part of the force, so the parts of both are green
+      const moves = S.wO !== 0 || S.wI !== 0, g = moves ? gearOf(S) : undefined, step = S.aim && S.aim !== g ? undefined : GEARS[g]?.steps[S.way - 1], held = (id) => S["k" + id] > 0.55;
+      const tone = (yes) => (yes ? SIGNAL.power : null), path = step ? (step.parts ?? GEARS[g].ways[step.way][1]).split(" ") : moves ? Object.keys(ratios).filter((q) => [...ON[q]].every((id) => S["k" + id] > 0.03)).flatMap((q) => GEARS[q].ways.flatMap(([, parts]) => parts.split(" "))) : [], on = (key) => tone(path.includes(key)), all = (list, more) => list.forEach((p) => Object.assign(p, more));
+      // The planets of a set sit on its carrier. Each is turned by the ring or the sun, and turns the other one.
+      const roll = (n, list, carrier, { ring: q, sun: s }) => {
+        const { sun: zs, planet: zp, ring: zr } = SETS[n];
+        let other = 0;
+        list.forEach((p) => {
+          const at = carrier + p.at, turn = q === undefined ? meshed(at, zs, s, zp) : inRing(at, zr, q, zp);
+          p.place = spinZ(turn, ...polar(orbit(n), at));
+          p.tone = on("p" + n);
+          other = q === undefined ? ringFrom(at, zr, turn, zp) : sunFrom(at, zs, turn, zp);
+        });
+        return other;
+      };
+      const aM = roll(3, planets3, S.aO, { ring: S.aW }), aX = roll(2, planets2, S.aW, { sun: aM }), aY = roll(1, planets1, aX, { sun: S.aI });
+      all(input, { place: spinZ(S.aI), tone: on("in") });
+      Object.assign(drum, { place: spinZ(S.aI), tone: on("drum") });
+      Object.assign(sun1, { place: spinZ(S.aI), tone: on("s1") });
+      Object.assign(ring1, { place: spinZ(aY), tone: held(3) ? SIGNAL.held : null });
+      all([...carrier1, ring2], { place: spinZ(aX), tone: held(4) ? SIGNAL.held : on("x") });
+      all([...carrier2, ring3], { place: spinZ(S.aW), tone: held(5) ? SIGNAL.held : on("w") });
+      Object.assign(hub2, { place: spinZ(S.aW), tone: held(5) ? SIGNAL.held : on("C2") });
+      Object.assign(hub1, { place: spinZ(aM), tone: on("C1") });
+      Object.assign(main, { place: spinZ(aM), tone: on("main") });
+      Object.assign(sun2, { place: spinZ(aM), tone: on("s2") });
+      Object.assign(sun3, { place: spinZ(aM), tone: on("s3") });
+      all([...carrier3, output, parking], { place: spinZ(S.aO), tone: S.park > 0.9 ? SIGNAL.held : SIGNAL.output });
+      const inner = { 1: aM, 2: S.aW, 3: aY, 4: aX, 5: S.aW };
       plates.forEach((p) => {
         const k = S["k" + p.id];
-        p.place = spinZ(p.lined ? inner[p.id] : outer[p.id], 0, 0, p.front - 0.12 - p.i * mix(0.31, 0.235, k));
-        p.tone = k > 0.55 && !p.lined ? (p.id === "C" || p.id === "D" ? C.held : g ? C.power : null) : null;
+        p.place = spinZ(p.lined ? inner[p.id] : p.id > 2 ? 0 : S.aI, 0, 0, p.front - 0.12 - p.i * mix(0.31, 0.235, k));
+        p.tone = k > 0.55 && !p.lined ? (p.id > 2 ? SIGNAL.held : on("C" + p.id)) : null;
       });
-      pawl.place = then(swing([0, 0, 1], mix(0, -11, S.park)), shift(5.4, 5.3 - 0.1, 0));
-      pawl.hide = false;
+      Object.assign(pawl, { place: PARK.place(S.park), tone: S.park > 0.9 ? SIGNAL.held : null });
+      marks.forEach((p) => { p.place = p.owner.place; });
     };
-    const tie = (S) => { const g = gearOf(S); if (g && [...ON[g]].every((id) => S["k" + id] > 0.98)) { S.wI = S.wO * ratios[g]; S.wW = CARRIER[g][0] * S.wI + CARRIER[g][1] * S.wO; } };
+    const tie = (S) => { const g = gearOf(S); if (g && [...ON[g]].every((id) => S["k" + id] > 0.98)) { S.wI = S.wO * ratios[g]; S.wW = CARRIER[g] * S.wI; } };
     const settle = (S, dt) => {
       const g = gearOf(S);
       if (!g) { S.wE = S.wI = toward(S.wE, IDLE, 30 * dt); S.wO = toward(S.wO, 0, 8 * dt); S.wW = 0; return; }
       S.wI = toward(S.wI, g === "R" ? CREEP : CRUISE, 14 * dt);
       S.wO = S.wI / ratios[g];
       S.wE = toward(S.wE, S.wI, 40 * dt);
-      S.wW = CARRIER[g][0] * S.wI + CARRIER[g][1] * S.wO;
+      S.wW = CARRIER[g] * S.wI;
     };
     const NTH = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", 6: "6th", R: "Reverse" };
-    const WHY = {
-      1: "Clutch A drives the small sun. Brake D holds the carrier, so the planets can only turn on the spot. Small sun to big ring: the lowest gear.",
-      2: "Clutch A still drives the small sun. Now brake C holds the large sun, and the planets have to walk round it. The carrier creeps along with them and adds some speed.",
-      3: "Clutches A and B drive both suns at the same speed. The planets are trapped between them, so the whole second set turns as one block. Only the first set still gears down.",
-      4: "Clutch E turns the carrier at engine speed, while A turns the small sun a little slower. The two mix, and the ring ends up just below engine speed.",
-      5: "The carrier runs at engine speed and the large sun is slower. The planets roll on the slower sun and push the ring ahead. The output is now faster than the engine.",
-      6: "The large sun is held completely. The planets roll round it at engine speed and push the ring ahead even more: the highest gear.",
-      R: "Clutch B drives the large sun. Brake D holds the carrier, and the long planets sit alone between sun and ring, so the ring turns the other way.",
+    // What the page says about a gear: each way of the force, and then all of it together. A picked gear shows the last one.
+    const explain = (g) => {
+      if (g === "N") return [{ title: "Neutral", text: "One brake is closed and all clutches are open. Nothing gets through." }];
+      if (g === "P") return [{ title: "The pawl is in", text: "The steel tooth of the pawl sits in a notch of the parking gear and locks the output shaft to the housing. It holds the car by itself, but on a hill the handbrake should take the weight." }];
+      return [...GEARS[g].steps.map(({ title, text }) => ({ title, text })), { title: `${NTH[g]}${g === "R" ? "" : " gear"}: all together`, text: GEARS[g].all }];
     };
-    const named = (id) => CLUTCHES[id].name, Big = (text) => text[0].toUpperCase() + text.slice(1);
+    // The movement alone. The page doesn't explain it, so these steps have no text.
     const swap = (from, to) => {
-      const off = [...ON[from]].find((id) => !ON[to].includes(id)), on = [...ON[to]].find((id) => !ON[from].includes(id)), stays = [...ON[to]].find((id) => ON[from].includes(id));
-      return [
-        { title: "The computer decides", time: 1.2, gear: from, to: () => ({}), text: `Speed and throttle say it is time for ${NTH[to].toLowerCase()}. Two small valves get ready: one to empty ${named(off)}, one to fill ${named(on)}. ${Big(named(stays))} stays closed.` },
-        { title: `${Big(named(off))} hands over to ${named(on)}`, time: 2.4, gear: to, to: (S) => ({ ["k" + off]: [0, 0.1, 0.75], ["k" + on]: [1, 0.25, 0.95], wI: [S.wO * ratios[to], 0.15, 0.95], wE: [S.wO * ratios[to], 0.15, 0.95], wW: [CARRIER[to][0] * S.wO * ratios[to] + CARRIER[to][1] * S.wO, 0.15, 0.95] }),
-          text: `One lets go exactly as the other takes hold, so the pull never stops. While the plates slip, the engine is brought ${ratios[to] < ratios[from] ? "down" : "up"} to its new speed.` },
-        { title: `${NTH[to]} gear`, time: 1.8, gear: to, to: () => ({}), text: WHY[to] },
-      ];
+      const off = [...ON[from]].find((id) => !ON[to].includes(id)), on = [...ON[to]].find((id) => !ON[from].includes(id));
+      return { gear: to, to: (S) => ({ ["k" + off]: [0, 0, 0.6], ["k" + on]: [1, 0.15, 0.9], wI: [S.wO * ratios[to], 0.05, 0.9], wE: [S.wO * ratios[to], 0.05, 0.9], wW: [CARRIER[to] * S.wO * ratios[to], 0.05, 0.9] }) };
     };
-    const plan = (from, to) => {
-      const forward = (g) => Number(g) > 0, off = { kA: 0, kB: 0, kC: 0, kE: 0 };
+    const moves = (from, to) => {
+      const forward = (g) => Number(g) > 0;
       if (forward(from) && forward(to)) {
-        if ([...ON[from]].some((id) => ON[to].includes(id))) return swap(from, to);
+        if ([...ON[from]].some((id) => ON[to].includes(id))) return [swap(from, to)];
         const via = ["2", "3", "4", "5"].find((g) => g !== from && g !== to && [...ON[g]].some((id) => ON[from].includes(id)) && [...ON[g]].some((id) => ON[to].includes(id)));
-        return [...swap(from, via), ...swap(via, to)];
+        return [swap(from, via), swap(via, to)];
       }
-      if (Number(to) > 1) return [...plan(from, "1"), ...plan("1", to)]; // always pulls away in 1st
+      if (Number(to) > 1) return [...moves(from, "1"), ...moves("1", to)]; // always pulls away in 1st
       const steps = [];
       if (forward(from) || from === "R") {
-        steps.push({ title: "The car stops", time: 1.6, to: () => ({ wO: 0, wI: 0, wW: 0, wE: IDLE }), text: "You brake to a standstill. The engine idles on, because the oil in the torque converter can slip." });
-        steps.push({ title: "The clutches open", time: 1.1, to: () => ({ ...off, kD: 1, wI: [IDLE, 0.3, 1] }), text: "Only brake D stays closed. With one of the five closed, no force can get through. That is neutral." });
-      } else if (from === "P") steps.push({ title: "The pawl lifts out", time: 1.1, to: () => ({ park: 0 }), text: "A lever pulls the locking tooth out of the wheel on the output shaft. You must press the brake pedal first, or the car could roll." });
-      if (to === "P") steps.push({ title: "The pawl drops in", time: 1.3, align: () => ["aO", -((((state.aO - 11.5) % 22.5) + 22.5) % 22.5)], alignAt: [0, 0.4], to: () => ({ park: [1, 0.4, 1] }), text: "A steel tooth swings into a notched wheel on the output shaft and locks it to the housing. It holds the car by itself, but on a hill the handbrake should take the weight." });
-      else if (to === "N") { if (!steps.length) steps.push({ title: "Neutral", time: 1, to: () => ({}), text: "One brake is closed and all clutches are open. Nothing gets through." }); }
-      else {
-        const g = to, id = [...ON[g]].find((q) => q !== "D");
-        steps.push({ title: `${Big(named(id))} fills with oil`, time: 1.4, to: () => ({ ["k" + id]: 1, wI: [0, 0, 0.9] }), text: `It ${CLUTCHES[id].does}. Brake D is on already. The brakes still hold the car, so the converter slips.` });
-        steps.push({ title: `${NTH[g]} gear: off you go`, time: 2.4, to: () => ({ wE: [IDLE + 12, 0, 0.5], wO: [(IDLE + 6) / ratios[g], 0.1, 1] }), text: WHY[g] });
+        steps.push({ gear: from, to: () => ({ wO: 0, wI: 0, wW: 0, wE: IDLE }) }); // the car stops
+        steps.push({ gear: "N", to: () => ({ k1: 0, k2: 0, k3: 0, k4: 0, k5: 1, wI: [IDLE, 0.2, 1] }) });
+      } else if (from === "P") steps.push({ gear: "N", to: () => ({ park: 0 }) });
+      if (to === "P") steps.push({ gear: "P", to: () => ({ park: [1, 0.35, 1] }), align: (S) => ["aO", PARK.toNotch(S.aO)], alignAt: [0, 0.35] }); // rolls until a notch is under the pawl
+      else if (to !== "N") {
+        const id = [...ON[to]].find((q) => q !== "5");
+        steps.push({ gear: to, to: () => ({ ["k" + id]: 1, wI: [0, 0, 0.8] }) });
+        steps.push({ gear: to, to: () => ({ wE: [IDLE + 12, 0, 0.5], wO: (IDLE + 6) / ratios[to] }) }); // pulls away
       }
-      return steps.map((s) => ({ ...s, gear: s.gear ?? to }));
+      return steps;
     };
+    const plan = (from, to) => { const list = from === to ? [] : moves(from, to); return list.map((step) => ({ ...step, time: Math.min(1.2, 2.4 / list.length) })); };
     const says = (S) => {
       const g = gearOf(S);
-      return { engine: S.wE * RPM, input: S.wI * RPM, output: Math.abs(S.wO) * RPM, ratio: g ? Math.abs(ratios[g]) : null, on: ["A", "B", "C", "D", "E"].filter((id) => S["k" + id] > 0.55), pull: g ? Math.abs(ratios[g]) : [..."ABCDE"].reduce((sum, id) => sum + S["k" + id], 0) > 1.4 && S.wO > 0 ? S.wI / S.wO : 0 };
+      return { now: g, engine: S.wE * RPM, input: S.wI * RPM, output: Math.abs(S.wO) * RPM, ratio: g ? Math.abs(ratios[g]) : null, on: [..."12345"].filter((id) => S["k" + id] > 0.55), pull: g ? Math.abs(ratios[g]) : [..."12345"].reduce((sum, id) => sum + S["k" + id], 0) > 1.4 && S.wO > 0 ? S.wI / S.wO : 0 };
     };
-    return spreadOut({ gears: ["P", "R", "N", "1", "2", "3", "4", "5", "6"], tour: ["1", "2", "3", "4", "5", "6", "4", "2", "1", "N", "R", "P", "N"], start: "1", first: ["1", "2"], state, pose, tie, settle, plan, says, ratioOf: (g) => ratios[g], lockedIn: gearOf, angles: ["E", "I", "W", "O"],
-      apply: (S, g) => { for (const id of "ABCDE") S["k" + id] = ON[g].includes(id) ? 1 : 0; S.park = g === "P" ? 1 : 0; },
+    return spreadOut({ gears: ["P", "R", "N", "1", "2", "3", "4", "5", "6"], start: "1", state, pose, tie, settle, plan, says, ratioOf: (g) => ratios[g], lockedIn: gearOf, angles: ["E", "I", "W", "O"],
+      apply: (S, g) => { for (const id of "12345") S["k" + id] = ON[g].includes(id) ? 1 : 0; S.park = g === "P" ? 1 : 0; S.way = 0; }, explain, power: POWER, names: { ...NTH, ...Object.fromEntries([..."123456"].map((g) => [g, `${NTH[g]} gear`])), R: "reverse", N: "neutral", P: "Park" },
       model: { look: { yaw: 1.1, pitch: 0.24 }, parts, cut: HALF,
-        shells: [part("Transmission housing", C.light, turned([[10.5, 19], [10.8, 19], [10.8, -11], [6, -17.5], [2.4, -21], [2.2, -20.8], [5.8, -17.3], [10.5, -10.8]], 56), { place: spinZ(3) })] } }, (name, z, p) => {
-      const along = { "Input shaft": 34, "Ring gear 1": 29, "Planet gear 1": 25, "Fixed sun gear": 22, "Carrier 1": 12, "Hub of clutch E": 13, "Clutch E plate": 16, "Clutch A plate": 6, "Hub of clutch A": 4, "Small sun": 4, "Clutch B plate": 1, "Hub of clutch B": -2, "Large sun": -5, "Hub of brake C": -5, "Brake C plate": -8, "Brake drum, fixed": -10, "Brake D plate": -14, "Carrier 2": -19, "Middle shaft": -19, "Long planet": -24, "Short planet": -24, "Ring gear 2": -30, "Output shaft": -35, "Parking pawl": -35 }[name] ?? 0;
+        shells: [part("Transmission housing", C.light, turned([[11.4, 19], [11.7, 19], [11.7, -14], [6, -18.5], [2.4, -21], [2.2, -20.8], [5.8, -18.3], [11.4, -13.8]], 56), { place: spinZ(3) })] } }, (name, z, p) => {
+      const wall = { 3: 0, 4: -6, 5: -19 }, along = { "Input shaft": 38, "Clutch C1 plate": 33, "C1 hub": 28, "Main shaft": 28, "Clutch C2 plate": 27, "C2 hub": 21, "Clutch drum": 12, "Sun gear 1": 10, "Planet gear 1": 7, "Ring gear 1": 3.5, "Brake C3 plate": wall[3], "Carrier 1": -3, "Brake C4 plate": wall[4], "Ring gear 2": -9, "Planet gear 2": -12, "Sun gear 2": -15, "Carrier 2": -18, "Brake C5 plate": wall[5], "Ring gear 3": -22, "Planet gear 3": -25, "Sun gear 3": -28, "Carrier 3": -31.5, "Output shaft": -31.5, "Parking gear": -31.5, "Parking pawl": -31.5,
+        "Case wall": wall[p.pack] }[name] ?? 0;
       return [0, 0, along + (p.i !== undefined ? 1 - p.i * 0.35 : 0)];
     });
   };
@@ -421,5 +499,5 @@ const Automatics = (() => {
   };
   const gFor = (ratio) => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const g = (a + b) / 2, r1 = mix(V.low, HIGH, g); if (partner(r1) / r1 > ratio) a = g; else b = g; } return a; };
 
-  return { converter, planetary, sixSpeed, cvt, ratios, DRIVE, LOWEST };
+  return { converter, planetary, sixSpeed, cvt, ratios, DRIVE, LOWEST, PLANET, PARK, SIGNAL, POWER, SETS };
 })();

@@ -6,8 +6,8 @@ const { read } = require("../browser");
 const load = () => {
   const drawings = read("js/transmission-drawings.js"), from = drawings.indexOf("  const Player ="), to = drawings.indexOf("  /* ----------", from);
   if (from < 0 || to < 0) throw Error("Player was not found in js/transmission-drawings.js. This check cuts it out from there.");
-  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "converter-oil", "automatics", "synchro-drawing", "ratchet-drawing", "lockup-drawing"].map((name) => read(`js/${name}.js`)).join("\n");
-  return new Function(`${scripts}\nconst { clamp, span, ease, mix } = GearKit;\n${drawings.slice(from, to)}\nreturn { GearKit, Gearboxes, Automatics, SynchroDrawing, RatchetDrawing, LockupDrawing, ConverterOil, Player };`)();
+  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "converter-oil", "automatics", "synchro-drawing", "ratchet-drawing", "planet-equations", "planet-sums"].map((name) => read(`js/${name}.js`)).join("\n");
+  return new Function(`${scripts}\nconst { clamp, span, ease, mix } = GearKit;\n${drawings.slice(from, to)}\nreturn { GearKit, Gearboxes, Automatics, SynchroDrawing, RatchetDrawing, PlanetSums, PlanetEquations, ConverterOil, Player };`)();
 };
 const angle = (part) => Math.atan2(part.place.r[1], part.place.r[0]) / Math.PI * 180;
 const wrap = (a, step) => a - step * Math.round(a / step); // how far an angle is from the nearest step
@@ -51,7 +51,7 @@ const changes = (name) => async (fail) => {
   };
   const shift = (from, to) => {
     const steps = rig.plan(from, to, S), change = `${from} to ${to}`;
-    if (steps.some((step) => !step.title || !step.text)) fail(`${change}: a step has no text`);
+    if ((rig.explain?.(to) ?? steps).some((step) => !step.title || !step.text)) fail(`${change}: a step has no text`);
     player.play(steps);
     let n = 0;
     while (player.busy && n++ < 4000) { move(0.02); look(change); }
@@ -121,10 +121,8 @@ const mesh = async (fail) => {
     ...[[14, 36, 5, 1], [18, 32, 12, 2], [21, 29, 2.1, 3], [23, 27, -4.9, 4], [25, 25, -7.8, 5], [27, 23, -14.8, 6]].map(([a, b, z, g]) => [near(r, "Input gear", z), a, one(r, "Gear " + g), b]),
     [one(r, "Reverse idler"), 16, one(r, "Reverse gear"), 32], [one(r, "Reverse idler"), 16, near(r, "Input gear", -17.7), 13]]);
   test("planetary set", Automatics.planetary(), 0.25, (r) => named(r, "Planet gear").flatMap((p) => [[p, 18, one(r, "Sun gear"), 24], [p, 18, one(r, "Ring gear"), 60, true]]));
-  test("automatic", Automatics.sixSpeed(), 0.2, (r) => [
-    ...named(r, "Planet gear 1").flatMap((p) => [[p, 17, one(r, "Fixed sun gear"), 37], [p, 17, one(r, "Ring gear 1"), 71, true]]),
-    ...named(r, "Long planet").flatMap((p, i) => [[p, 24, one(r, "Large sun"), 38], [p, 24, one(r, "Ring gear 2"), 85, true], [p, 24, named(r, "Short planet")[i], 18]]),
-    ...named(r, "Short planet").map((p) => [p, 18, one(r, "Small sun"), 31])]);
+  test("automatic", Automatics.sixSpeed(), 0.15, (r) => [[1, 61, 25, 111], [2, 57, 27, 111], [3, 49, 27, 103]].flatMap(([n, s, p, q]) =>
+    named(r, `Planet gear ${n}`).flatMap((g) => [[g, p, one(r, `Sun gear ${n}`), s], [g, p, one(r, `Ring gear ${n}`), q, true]])));
   test("cvt", Automatics.cvt(), 0.17, (r) => named(r, "Inner planet").flatMap((p, i) => {
     const outer = named(r, "Outer planet")[i];
     return [[p, 12, one(r, "Sun gear"), 36], [p, 12, outer, 12], [outer, 12, one(r, "Ring gear"), 72, true]];
@@ -261,30 +259,167 @@ const ratchet = async (fail) => {
   }
 };
 
-// The lock-up clutch: the plate only moves to the side with less pressure, the engine only becomes as fast as the turbine once the
-// ring touches, and a locked clutch must hold more than the strongest jerk of the engine. The springs may never be squashed flat.
+// The lock-up clutch: the friction ring must come up to the cover when it closes, without going into it.
 const lockup = async (fail) => {
-  const { LockupDrawing: L, ConverterOil: O, Player } = load(), rig = L.build(), S = rig.state, player = Player(rig, () => {}), { SPRING, LINING, gap } = O.LOCK, seen = new Set();
-  const cover = Math.min(...O.SECTION.cover.map(([, z]) => z).filter((z) => z > 6.5)), front = Math.max(...O.SECTION.lining.map(([, z]) => z)), left = cover - front - gap;
+  const { SECTION, LOCK } = load().ConverterOil;
+  const cover = Math.min(...SECTION.cover.map(([, z]) => z).filter((z) => z > 6.5)), front = Math.max(...SECTION.lining.map(([, z]) => z)), left = cover - front - LOCK.gap;
   if (left < 0.02 || left > 0.1) fail(`the friction ring stops ${left.toFixed(2)} cm from the cover`);
-  if (Math.min(...O.SECTION.lining.map(([r]) => r)) !== LINING[0] || Math.max(...O.SECTION.lining.map(([r]) => r)) !== LINING[1]) fail("the sums use another friction ring than the drawing");
-  player.play(rig.loop, { loop: true });
-  let last = { ...S };
-  for (let t = 0; t < 50; t += 0.02) {
-    player.tick(0.02); rig.tie(S);
-    for (const k of rig.angles) S["a" + k] += S["w" + k] * 0.02;
-    rig.run(S, 0.02);
-    const moved = S.x - last.x, title = player.steps[player.at].title, slip = S.wP - S.wT, twist = L.twist(S);
-    if (Math.abs(moved) > 1e-6 && moved * (S.behind - S.front) < 0) fail(`the plate moves against the pressure (${title})`);
-    if (S.wP < last.wP - 1e-6 && S.x < 0.97) fail("the engine slows down before the ring touches");
-    if (slip < -1e-6) fail("the engine turns slower than the turbine");
-    if (slip < 1e-6 && L.holds(S) < L.passed({ ...S, front: 0, behind: 99 }) && title === "Locked") fail("the clutch is locked, but can't hold the engine");
-    if (S.x < 0.9 && L.holds(S) > 0) fail("the clutch passes something on without touching");
-    if (twist > 2 * (180 / SPRING.count - SPRING.tab) / 3) fail("the springs are squashed too far");
-    if (title === "Locked" && slip < 1e-6) seen.add(Math.round(twist));
-    last = { ...S };
-  }
-  if (seen.size < 3) fail("the springs don't work while the clutch is locked");
 };
 
-module.exports = { "gears lockup": lockup, "gears synchro": synchro, "gears lever": lever, "gears oil": oil, "gears ratchet": ratchet, ...Object.fromEntries(Object.keys(BOXES).map((name) => [`gears ${name}`, changes(name)])), "gears mesh": mesh };
+// The sums of the planetary set: nothing slips, the arrows add up, the teeth fit, and the ratios in the page are right.
+const planet = async (fail) => {
+  const { GearKit, PlanetSums: P } = load(), { s: zs, p: zp, r: zr } = P.Z, html = read("transmission.html"), same = (a, b) => Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(a));
+  for (let phase = 0; phase < 5; phase++) for (let i = 0; i <= 200; i++) {
+    const { kind, c, s, p } = P.rollingAt(phase, i / 200);
+    if (kind === 0 ? !same(p, c) || s : !same(zs * (c - s), zp * (p - c))) return fail(`step ${phase + 1}: the planet slips on the sun`);
+  }
+  const end = P.rollingAt(3, 1), { c, s, p, r } = P.RPM;
+  if (!same(end.c, P.PHI) || !same(end.s, P.EPS) || !same(end.p, 65)) fail(`all at once ends at ${end.p} degrees`);
+  if (!same(P.SPEED.c + P.SPEED.p, P.SPEED.r) || !same(P.SPEED.c - P.SPEED.p, P.SPEED.s)) fail("the arrows don't add up");
+  if (!same(zr * r, (zr + zs) * c - zs * s) || !same(zp * p, (zp + zs) * c - zs * s)) fail("the example speeds don't fit the equations");
+  const fits = (what, now) => [0, 120, 240].forEach((third) => { // the same sums as for the 3D models, which count the other way round from the right
+    const to = 90 - now.c - third, gear = 90 - now.p - third + 180 / zp;
+    if (Math.abs(wrap(gear - GearKit.meshed(to, zs, 90 - now.s, zp), 360 / zp)) > 0.01) fail(`${what}: the planet's teeth run into the sun`);
+    if (Math.abs(wrap(gear - GearKit.inRing(to, zr, 90 - now.r, zp), 360 / zp)) > 0.01) fail(`${what}: the planet's teeth run into the ring`);
+  });
+  for (const phase of [0, 6]) for (const t of [0, 0.13, 0.5, 0.91]) fits(`speeds, step ${phase + 1}`, P.speedsAt(phase, t));
+  const ratio = { ring: 1 + zr / zs, sun: 1 + zs / zr, carrier: -zr / zs };
+  for (const way of P.CASES) {
+    const now = way.at(77), { held, drives, gives } = way;
+    fits(held, now);
+    if (now[held[0]] !== 0) fail(`the ${held} should be held still`);
+    if (!same(now[drives] / now[gives], ratio[held])) fail(`${held} held: the drawing has a ratio of ${now[drives] / now[gives]}`);
+    if (!html.includes(`= ${ratio[held].toFixed(2).replace("-", "−")}</b>`)) fail(`${held} held: the page doesn't say ${ratio[held].toFixed(2)}`);
+  }
+};
+
+// The equations below the planetary drawings: with the example angles and speeds, and any size of tooth, both sides of every
+// line must be the same.
+const equations = async (fail) => {
+  const { PlanetSums: { Z, RPM, PHI, EPS }, PlanetEquations: { ROLLING, SPEEDS, pieces } } = load(), m = 1.7, turn = Z.s / Z.p;
+  const known = { m, π: Math.PI, φ: PHI, α: PHI, ε: EPS, β: turn * PHI, γ: turn * EPS, δ: PHI + turn * (PHI - EPS) };
+  for (const g of "spr") Object.assign(known, { ["z_" + g]: Z[g], ["d_" + g]: m * Z[g], ["r_" + g]: m * Z[g] / 2, ["n_" + g]: RPM[g], ["v_" + g]: Math.PI * m * Z[g] * RPM[g] });
+  Object.assign(known, { n_c: RPM.c, v_c: Math.PI * m * (Z.s + Z.p) * RPM.c, v_po: known.v_r, v_pi: known.v_s });
+  const value = (side, more) => { const all = { ...known, ...more }; return new Function(...Object.keys(all), "return " + side.replace(/\{([^/]+)\/([^}]+)\}/g, "(($1)/$2)").replace(/(\d),(\d)/g, "$1$2").replace(/·/g, "*").replace(/−/g, "-").replace(/°/g, ""))(...Object.values(all)); };
+  const words = (eq) => pieces(eq).map((p) => p.text).join(" ");
+  let count = 0;
+  for (const [step, { title, lines }] of [...ROLLING, ...SPEEDS].entries()) lines.forEach((l, i) => [].concat(l.eq).forEach((eq) => {
+    const text = words(eq), earlier = lines.slice(0, i).flatMap((q) => [].concat(q.eq)).flatMap(pieces).map((p) => p.key), ways = step === 2 ? { a: EPS * known.r_s, b: known.γ * known.r_p } : { a: PHI * known.r_s, b: known.β * known.r_p };
+    if (l.do) pieces(eq).forEach((p) => { if (p.from !== p.key && !earlier.includes(p.from)) fail(`${title}, line ${i + 1}: "${p.text}" comes from nowhere`); });
+    if (!text.includes("=")) return; // the speed of one point
+    const sides = text.split("=").map((side) => value(side, ways));
+    count++;
+    if (sides.some((v) => !(Math.abs(v - sides[0]) < 1e-9 * Math.abs(sides[0])))) fail(`${title}, line ${i + 1}: ${text} is wrong: ${sides.map((v) => v.toFixed(2)).join(" and ")}`);
+  }));
+  if (count < 55) fail(`only ${count} equations found`);
+  const end = (steps) => words(steps.at(-1).lines.findLast((l) => l.result).eq);
+  if (end(ROLLING) !== words(SPEEDS[6].lines[0].eq)) fail("the second drawing doesn't go on with the equation that the first one ends with");
+  if (end(SPEEDS) !== "z_r · n_r = (z_r + z_s) · n_c − z_s · n_s") fail("the equations don't end with the one for the whole set");
+};
+
+// The 6-speed: the ratios and the clutch table of the Allison 1000. In each gear, both halves of every closed pack must turn
+// equally fast, worked out from the teeth, and a closed brake stands still.
+const allison = async (fail) => {
+  const RATIOS = { 1: 3.10, 2: 1.81, 3: 1.41, 4: 1.00, 5: 0.71, 6: 0.61, R: -4.49 }, ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35" };
+  const { sixSpeed, SIGNAL } = load().Automatics, rig = sixSpeed(), S = rig.state, html = read("transmission.html"), table = html.slice(html.indexOf('<table class="closed">')).split("</table>")[0];
+  // Smooth parts that can turn carry stripes that turn with them. The fixed walls have none.
+  for (const k of rig.angles) S["a" + k] = 40 + k.charCodeAt(0);
+  rig.pose(S);
+  for (const name of ["Input shaft", "Clutch drum", "C1 hub", "C2 hub", "Main shaft", "Ring gear 1", "Ring gear 2", "Ring gear 3", "Carrier 1", "Carrier 2", "Carrier 3", "Output shaft"]) {
+    const all = named(rig, name), marks = all.filter((p) => p.owner);
+    if (!marks.length || all.some((p) => Math.abs(wrap(angle(p) - angle(all[0]), 360)) > 1e-6)) fail(`${name} has no stripes that turn with it`);
+  }
+  if (named(rig, "Case wall").some((p) => p.owner)) fail("the fixed walls have stripes");
+  for (const g in RATIOS) {
+    if (Math.abs(rig.ratioOf(g) - RATIOS[g]) > 0.0051) fail(`gear ${g} has a ratio of ${rig.ratioOf(g).toFixed(3)}, not ${RATIOS[g]}`);
+    const row = table.split("<tr>").find((r) => r.startsWith(`<th scope="row">${g === "R" ? "Reverse" : g}<`)), cells = row.match(/<td>.*?<\/td>/g);
+    if (cells.slice(0, 5).map((c, i) => (c.includes("On") ? i + 1 : "")).join("") !== ON[g] || !cells[5].includes(`>${Math.abs(RATIOS[g]).toFixed(2)}<`)) fail(`the table is wrong for gear ${g}`);
+    rig.apply(S, g);
+    for (let i = 0; i < 400; i++) rig.settle(S, 0.05);
+    const plates = (id) => rig.model.parts.filter((p) => p.id === id), look = () => { rig.pose(S); return [..."12345"].map((id) => [true, false].map((lined) => angle(plates(id).find((p) => p.lined === lined)))); };
+    const before = look(), dt = 0.5 / Math.abs(S.wI);
+    // The colours: the held ring is red, the output is blue, and nothing that turns is red
+    const colour = (name) => named(rig, name)[0].tone, held = { 3: "Ring gear 1", 4: "Ring gear 2", 5: "Ring gear 3" };
+    for (const id in held) if ((colour(held[id]) === SIGNAL.held) !== ON[g].includes(id)) fail(`gear ${g}: ${held[id]} has the wrong colour`);
+    if (colour("Carrier 3") !== SIGNAL.output || colour("Sun gear 3") !== SIGNAL.power) fail(`gear ${g}: the output isn't blue, or the third sun isn't green`);
+    for (const k of rig.angles) S["a" + k] += S["w" + k] * dt;
+    const places = rig.model.parts.filter((p) => p.place).map((p) => [p, p.tone, angle(p)]), turned = look().map((pair, i) => pair.map((a, k) => wrap(a - before[i][k], 360)));
+    for (const [p, tone, was] of places) if (tone === SIGNAL.held && Math.abs(wrap(angle(p) - was, 360)) > 1e-6) fail(`gear ${g}: ${p.name} is red, but it turns`);
+    for (const [i, [inner, outer]] of turned.entries()) {
+      const id = String(i + 1), closed = ON[g].includes(id);
+      if (closed && Math.abs(inner - outer) > 1e-6) fail(`gear ${g}: C${id} is closed, but it slips`);
+      if (!closed && g !== "4" && Math.abs(inner - outer) < 1e-3) fail(`gear ${g}: C${id} is open, but both sides turn equally fast`);
+      if (i > 1 && Math.abs(outer) > 1e-9) fail(`gear ${g}: the fixed plates of C${id} turn`);
+    }
+  }
+};
+
+// How the power flows through the 6-speed. The forces are worked out a second time, from the balance on every part, and must
+// give the shares on the page. In each set, what comes in goes out. Each way is a chain of parts that touch.
+const power = async (fail) => {
+  const { sixSpeed, POWER: { GEARS, FLOW, PIECES, DOES, ENDS }, SETS } = load().Automatics, rig = sixSpeed(), ON = { 1: "15", 2: "14", 3: "13", 4: "12", 5: "23", 6: "24", R: "35" };
+  const [a, b, c] = [1, 2, 3].map((n) => SETS[n].ring / SETS[n].sun), same = (x, y) => Math.abs(x - y) < 1e-9;
+  const solve = (m) => { const n = m.length; for (let i = 0; i < n; i++) { const p = m.slice(i).reduce((best, row, k) => (Math.abs(row[i]) > Math.abs(m[best][i]) ? i + k : best), i); [m[i], m[p]] = [m[p], m[i]]; m.forEach((row, j) => { if (j !== i) { const f = row[i] / m[i][i]; for (let k = i; k <= n; k++) row[k] -= f * m[i][k]; } }); } return m.map((row, i) => row[n] / row[i]); };
+  const TOUCH = ["in drum", "drum C1", "drum C2", "drum s1", "C1 main", "C2 w", "main s2", "main s3", "s1 p1", "p1 x", "x p2", "s2 p2", "p2 w", "w p3", "s3 p3", "p3 o", "o out"];
+  for (const g in ON) {
+    // forces on suns 1 to 3, clutches C1 and C2, and brakes C3 to C5. An open one carries nothing.
+    const open = [..."12345"].flatMap((id, i) => (ON[g].includes(id) ? [] : [Array.from({ length: 9 }, (_, k) => Number(k === 3 + i))]));
+    const [t1, t2, t3, c1, c2] = solve([[1, 0, 0, 1, 1, 0, 0, 0, 1], [0, 1, 1, -1, 0, 0, 0, 0, 0], [0, 1 + b, -c, 0, 1, 0, 0, 1, 0], [1 + a, -b, 0, 0, 0, 0, 1, 0, 0], [a, 0, 0, 0, 0, -1, 0, 0, 0], ...open]);
+    const { T, sets } = FLOW[g], of = (n, part) => sets[n - 1].find((m) => m.part.startsWith(part))?.power ?? 0;
+    if (![t1, t2, t3].every((t, i) => same(t, T[i]))) fail(`gear ${g}: wrong forces`);
+    if (!same((1 + c) * t3, rig.ratioOf(g)) || !same(-of(3, "Carrier"), 1)) fail(`gear ${g}: the output doesn't get all of the power`);
+    sets.forEach((members, n) => {
+      if (Math.abs(members.reduce((sum, m) => sum + m.power, 0)) > 1e-9) fail(`gear ${g}, set ${n + 1}: what comes in doesn't go out`);
+      if (!!members.length !== !!DOES[g][n]) fail(`gear ${g}, set ${n + 1}: the text doesn't fit`);
+      members.forEach((m) => { if (m.power > 0 ? !ENDS.from(g, m.part) : m.power < 0 && !ENDS.to(m.part)) fail(`gear ${g}: no word on where ${m.part} gets its power from or hands it to`); });
+    });
+    const { ways, steps } = GEARS[g], forward = ways.filter((w) => !w[2]);
+    if (!same(forward.reduce((sum, [share]) => sum + share, 0), 1)) fail(`gear ${g}: the ways don't add up to all of the power`);
+    for (const [share, parts] of ways) {
+      const keys = parts.split(" ");
+      keys.forEach((key, i) => { if (!PIECES[key] || (i && !TOUCH.includes(`${keys[i - 1]} ${key}`) && !TOUCH.includes(`${key} ${keys[i - 1]}`))) fail(`gear ${g}: the way breaks at ${key}`); });
+      const by = keys.includes("C1") ? "1" : keys.includes("C2") ? "2" : null;
+      if (by && !ON[g].includes(by)) fail(`gear ${g}: a way goes through C${by}, which is open`);
+      if (!(share > 0)) fail(`gear ${g}: a way without power`);
+    }
+    if (ways.some((_, i) => !steps.some((s) => s.way === i))) fail(`gear ${g}: a way isn't explained`);
+    const through = (key) => ways.some(([, parts]) => parts.split(" ").includes(key));
+    if (through("C1") !== Math.abs(c1) > 1e-9 || through("C2") !== Math.abs(c2) > 1e-9 || through("p1") !== Math.abs(t1) > 1e-9 || through("p2") !== Math.abs(t2) > 1e-9) fail(`gear ${g}: the ways leave out a part that carries power, or show one that doesn't`);
+  }
+};
+
+// The parking pawl: clear of the turning gear in every position but Park, and there its tooth sits in a notch and holds it.
+// It never runs into a tooth on the way, and its pin is inside the housing.
+const parking = async (fail) => {
+  const kit = load(), { GearKit: K, Automatics: { PARK } } = kit, rig = kit.Automatics.sixSpeed(), S = rig.state, player = kit.Player(rig, () => {});
+  const wheel = K.splined(PARK.teeth, PARK.root, PARK.tip, PARK.wide), pawl = named(rig, "Parking pawl")[0], gear = named(rig, "Parking gear")[0];
+  const dense = (line) => line.flatMap(([a, b], i) => { const [c, d] = line[(i + 1) % line.length]; return K.range(12, (k) => [a + (c - a) * k / 12, b + (d - b) * k / 12]); });
+  const arm = dense(PARK.pawl), rim = dense(wheel);
+  const back = ({ r, t }, [x, y]) => [r[0] * (x - t[0]) + r[1] * (y - t[1]), r[3] * (x - t[0]) + r[4] * (y - t[1])], on = (place, [x, y]) => K.applied(place, [x, y, 0]);
+  const hits = (turn = 0) => {
+    const g = K.then(gear.place, K.spinZ(turn));
+    return arm.some((p) => inside(wheel, back(g, on(pawl.place, p)))) || rim.some((p) => inside(PARK.pawl, back(pawl.place, on(g, p))));
+  };
+  if (Math.hypot(...PARK.pin) + 0.3 > PARK.room) fail("the pin of the pawl is outside the housing");
+  const go = (from, to) => {
+    player.play(rig.plan(from, to, S));
+    for (let n = 0; player.busy && n < 4000; n++) {
+      player.tick(0.02);
+      rig.tie(S);
+      for (const k of rig.angles) S["a" + k] += S["w" + k] * 0.02;
+      if (!player.busy) rig.settle(S, 0.02);
+      rig.pose(S);
+      if (hits()) return fail(`${from} to ${to}: the pawl runs into the parking gear`);
+      if (S.park > 0.3 && Math.abs(S.wO) > 0.01) return fail(`${from} to ${to}: the pawl drops while the car moves`);
+    }
+    S.gear = to;
+    for (let i = 0; i < 46; i++) if (to !== "P" && hits(i / 2)) return fail(`in ${to}, the gear can't turn freely under the pawl`);
+    if (to === "P" && !(hits(3) && hits(-3))) fail("in Park, the pawl doesn't hold the gear");
+  };
+  rig.apply(S, "N");
+  S.wO = 0;
+  const tour = ["N", "1", "P", "N", "P", "R", "P", "3", "P", "1", "N", "P", "R"];
+  tour.slice(1).forEach((to, i) => { go(tour[i], to); S.aO += 7.3 * (to !== "P"); });
+};
+
+module.exports = { "gears allison": allison, "gears power": power, "gears parking": parking, "gears equations": equations, "gears planet": planet, "gears lockup": lockup, "gears synchro": synchro, "gears lever": lever, "gears oil": oil, "gears ratchet": ratchet, ...Object.fromEntries(Object.keys(BOXES).map((name) => [`gears ${name}`, changes(name)])), "gears mesh": mesh };

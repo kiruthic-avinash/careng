@@ -1971,7 +1971,7 @@
     const tick = (time) => {
       if (!playing) return;
       if (onScreen && !chapter.hidden) {
-        const seconds = Math.min(0.1, (time - last) / 1000);
+        const seconds = Math.max(0, Math.min(0.1, (time - last) / 1000)); // the first frame can carry a time from just before Play
         const slow = slowPower && angle > 340 && angle < 540 ? 0.35 : 1;
         angle = (angle + seconds * 90 * slow * (stage.dataset.pace ?? speed.value)) % 720;
         draw();

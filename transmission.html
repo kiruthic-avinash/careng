@@ -34,6 +34,9 @@
           <label class="revs">Second gear <input type="range" data-set="teeth" min="16" max="60" step="4" value="48"><output data-out="teeth"></output></label>
         </div>
         <div class="pair-sums">
+          <div><h3>Gear ratio: teeth ÷ teeth</h3>
+            <p class="sum"><span class="is-two">Second gear</span> ÷ <span class="is-one">first gear</span></p>
+            <p class="sum">= <span class="is-two" data-out="teeth"></span> ÷ <span class="is-one">24 teeth</span> = <b class="whole"><span data-out="times"></span> : 1</b></p></div>
           <div><h3>Work: force × distance</h3>
             <p class="sum"><span class="is-one">F<sub>1</sub> × s<sub>1</sub></span> = 100 N × 1.00 m = <b>100 J</b></p>
             <p class="sum"><span class="is-two">F<sub>2</sub> × s<sub>2</sub></span> = <span data-out="force2"></span> × <span data-out="way2"></span> = <b data-out="work2"></b></p></div>
@@ -41,9 +44,9 @@
             <p class="sum"><span class="is-one">First gear</span>: 20 N·m at 60 rpm</p>
             <p class="sum"><span class="is-two">Second gear</span>: <span data-out="turn2"></span> at <span data-out="speed2"></span></p></div>
         </div>
-        <p class="aside">The two sides always come out the same. A bigger second gear lifts more weight, but not as high.</p>
+        <p class="aside">The work always comes out the same on both sides. A bigger second gear lifts more weight, but not as high.</p>
         <div class="why"><div><h3>The teeth push equally</h3><p>Where the gears touch, each pushes the other with the same force. On the bigger gear, that force acts further from the middle. <b class="whole"><span class="is-two">r<sub>2</sub></span> is longer than <span class="is-one">r<sub>1</sub></span></b>, so the same push turns the shaft harder. It is like using a longer spanner.</p></div>
-          <div><h3>The bigger gear turns slower</h3><p>The first gear has 24 teeth. If the second has 48, the first must go round twice to turn the second once. The gear ratio is 48 ÷ 24 = 2, so the turning force doubles and the speed halves.</p></div>
+          <div><h3>The bigger gear turns slower</h3><p>The gear ratio says how often the first gear goes round to turn the second one once. At a ratio of 2 : 1 it takes two turns, so the speed halves and the turning force doubles.</p></div>
           <div><h3>Nothing is free</h3><p>A gear never adds energy. In real gears a little is even lost, because the teeth rub on each other and stir the oil. That is usually one or two percent for each pair.</p></div></div>
       </div>
 
@@ -342,19 +345,17 @@
           <div><h3>Why modern ones lock up</h3><p>The lock-up plate removes the slip as soon as the car is rolling well. The next section shows how. Old automatics lacked it or used it only in top gear. That is one reason why they used so much more fuel.</p></div></div>
       </div>
 
-      <div class="stage boost gearing" id="lock-up" data-rig="lockup">
-        <div class="intro"><h2>The lock-up clutch</h2><p>The lock-up clutch is a wet clutch inside the torque converter. It joins the engine straight to the gearbox, so that the turning no longer has to go through the oil. Then nothing slips, and the engine needs less fuel.</p><p>Its main part is the lock-up plate, a steel disc between the cover and the turbine. Oil can press on either side of it, and the side with more pressure wins. When the plate is pushed forwards, a friction ring on its front grips the cover, which turns with the engine. Damper springs on its back pass the turning on to the turbine and the gearbox. Click any part to read what it does.</p></div>
-        <div class="flat-view has-parts"><div class="lock-views"><svg data-picture tabindex="0" viewBox="0 0 651 616" role="group" aria-label="The upper half of the torque converter from the side, cut through. Oil in front of the lock-up plate keeps it off the cover. When the oil turns round, the pressure behind the plate pushes it against the cover. Press Enter to go through the parts."></svg><svg data-face tabindex="0" viewBox="-308 -308 616 616" role="group" aria-label="The lock-up plate from the gearbox, inside the turning cover. Eight damper springs stand between the tabs of the plate and those of the turbine. Press Enter to go through the parts."></svg></div></div>
-        <ol class="shift-steps" data-steps aria-label="How the lock-up clutch works"></ol>
-        <div class="controls">
-          <button type="button" class="play">Pause</button>
-          <button type="button" class="resume" data-resume disabled>Resume animation</button>
-        </div>
-        <dl class="states strip"><div><dt>Oil pressure in front</dt><dd data-out="front"></dd></div><div><dt>Oil pressure behind</dt><dd data-out="behind"></dd></div><div><dt>The clutch can pass on</dt><dd data-out="holds"></dd></div><div><dt>Engine</dt><dd data-out="pump"></dd></div><div><dt>Turbine</dt><dd data-out="turbine"></dd></div></dl>
-        <p class="aside colours"><span><i class="line-key oil-low"></i>Low oil pressure</span> <span><i class="line-key oil-high"></i>High oil pressure</span> <span><i class="line-key carries"></i>Plate carries the force</span> The first picture is seen from the side, with the engine on the left. The second one is seen from the gearbox, with most of the turbine taken away. The gap is drawn larger than it is. In a car it is only a millimetre or two.</p>
+      <div class="stage boost boost-intro" id="lock-up">
+        <div class="intro"><h2>The lock-up clutch</h2><p>The lock-up clutch is a wet clutch inside the torque converter. It joins the engine straight to the gearbox, so that the turning no longer has to go through the oil. Then nothing slips, and the engine needs less fuel.</p><p>Its main part is the lock-up plate, a steel disc between the cover and the turbine. It sits on the hub of the turbine and turns with it. A friction ring on its front can grip the cover, which turns with the engine. Damper springs on its back pass the turning on to the turbine and the gearbox.</p><p>Oil moves the plate. To open the clutch, a valve sends oil in front of the plate, and that keeps it off the cover. To close it, the oil goes in behind the plate and presses it against the cover. The pressure rises slowly, so that the car doesn't jerk.</p></div>
         <div class="why"><div><h3>Why it isn't always locked</h3><p>A locked converter would stall the engine when the car stops. It also couldn't add any force. So the clutch stays open when the car pulls away, and often opens again when the driver asks for a lot of power.</p></div>
           <div><h3>Why it needs springs</h3><p>An open converter swallows the jerks of the engine, because the oil isn't a solid link. Once it is locked, the jerks would go straight into the gears, and you would hear and feel them. The springs take over that job.</p></div>
           <div><h3>Why it sometimes slips on purpose</h3><p>At low engine speeds the jerks are too strong for the springs alone. Many modern gearboxes then press the plate a little less, so that it slips slightly all the time. That costs much less fuel than an open converter.</p></div></div>
+      </div>
+
+      <div class="stage boost boost-intro" id="pump-place">
+        <div class="intro"><h2>Why the pump is at the back</h2><p>The engine drives the pump, yet the pump is the wheel furthest from the engine. The turbine sits in between, right behind the front cover. That looks the wrong way round, but there are two good reasons for it.</p></div>
+        <div class="why two"><div><h3>The pump doubles as the back of the shell</h3><p>The converter needs a closed shell that turns with the engine. It starts at the front cover, runs round the turbine and ends in a hub at the back, which drives the gearbox's oil pump. The shell must be stiff, so that it doesn't bulge under the oil pressure. It must be sealed, so that no oil gets out, and balanced, so that it doesn't shake.</p><p>With the pump at the back, its own casing is the rear half of that shell. With the pump in front, you would still need the whole shell around the turbine, and the pump as an extra part inside it.</p></div>
+          <div><h3>The lock-up clutch gets a good place</h3><p>With the pump at the back, the turbine is right next to the front cover. The cover turns with the engine, and the turbine turns the gearbox. So the lock-up plate fits neatly between them. It sits on the hub of the turbine and only has to move a tiny bit to press against the cover.</p><p>Once it grips fully, turbine and engine turn as one. Nothing slips any more when you cruise, and that saves fuel.</p></div></div>
       </div>
 
       <div class="stage boost gearing" id="planetary" data-rig="planets">
@@ -371,26 +372,61 @@
         <p class="aside colours"><span><i class="line-key carries"></i>Yellow is driven.</span> <span><i class="line-key holds"></i>Blue is held still.</span> <span><i class="line-key out"></i>Orange is the output.</span></p>
       </div>
 
-      <div class="stage boost gearing" id="six-speed" data-rig="automatic">
-        <div class="intro"><h2>A complete 6-speed</h2><p>This is everything behind the converter: two planetary sets, three clutches and two brakes, all around one line. That is enough for six gears and reverse.</p><p>The first set always slows the engine's speed down. The second is a double set with two suns, and it can be fed with that slower speed, with the engine's own speed, or with both. The clutches (A, B, E) join parts together, and the brakes (C, D) hold parts still.</p><p>Every gear needs exactly two of the five. To change gear, one opens and another closes. The tooth counts here give the ratios of a widely used 6-speed, the ZF 6HP. Click any part to read what it does.</p></div>
-        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="A 6-speed planetary transmission cut in half, with two planetary gear sets, three clutches and two brakes. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
-        <div class="pickers">
-          <div class="chips" role="group" aria-label="Selector lever"><button type="button" class="chip" data-pick="P" aria-label="Park">P</button><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="D" aria-label="Drive">D</button></div>
-          <div class="chips" role="group" aria-label="Choose a gear"><button type="button" class="chip" data-pick="1" aria-label="Gear 1">1</button><button type="button" class="chip" data-pick="2" aria-label="Gear 2">2</button><button type="button" class="chip" data-pick="3" aria-label="Gear 3">3</button><button type="button" class="chip" data-pick="4" aria-label="Gear 4">4</button><button type="button" class="chip" data-pick="5" aria-label="Gear 5">5</button><button type="button" class="chip" data-pick="6" aria-label="Gear 6">6</button></div>
-          <div class="lamps" role="img" aria-label="Which clutches and brakes are closed"><span data-lamp="A">A</span><span data-lamp="B">B</span><span data-lamp="C">C</span><span data-lamp="D">D</span><span data-lamp="E">E</span></div>
-        </div>
-        <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+      <div class="stage boost gearing" id="sums-rolling" data-rig="rolling">
+        <div class="intro"><h2>Where the ratios come from</h2><p>The gear ratios of a planetary set follow from one equation, called the Willis equation. It is harder to find than for two plain gears, because a planet does several things at once: it travels round with the carrier, it rolls on the sun, and the sun turns below it.</p><p>The trick is to look at each movement alone and then add them up. Below the drawing, the equations follow line by line. The gears are drawn as smooth rollers, which stand for the line where the teeth meet. Click any part or angle to read what it is.</p></div>
+        <div class="flat-view has-parts big"><svg data-picture tabindex="0" role="group" aria-label="A planet rolling round a sun gear, with the angles that each of them turns by. Press Enter to go through the parts."></svg></div>
+        <div class="equations" role="group" aria-label="The equations of this step"></div>
+        <ol class="shift-steps" data-steps aria-label="Steps of the sum"></ol>
         <div class="controls">
           <button type="button" class="play">Pause</button>
           <button type="button" class="resume" data-resume disabled>Resume animation</button>
-          <button type="button" class="chip" data-tour aria-pressed="true">Run through all gears</button>
+        </div>
+        <p class="aside colours"><span><i class="line-key of-sun"></i>Small s: sun.</span> <span><i class="line-key of-planet"></i>Small p: planet.</span> <span><i class="line-key of-carrier"></i>Small c: carrier.</span> The letters stand for the radius (r), the diameter (d) and the speed in rpm (n). Angle × radius gives the way along the edge when the angle is measured in radians.</p>
+      </div>
+
+      <div class="stage boost gearing" id="sums-speeds" data-rig="speeds">
+        <div class="intro"><h2>From the planet to the ring</h2><p>The first equation has the planet in it, but nobody drives or holds a planet. What you want to know is how the sun, the carrier and the ring turn. So the planet has to drop out of the equation, first its speed and then its size.</p><p>The arrows show how fast each point moves. Click any part or arrow to read what it is.</p></div>
+        <div class="flat-view has-parts big"><svg data-picture tabindex="0" role="group" aria-label="The upper part of a planetary gear set, with arrows for the speeds of the ring, the planet, the carrier and the sun. Press Enter to go through the parts."></svg></div>
+        <div class="equations" role="group" aria-label="The equations of this step"></div>
+        <ol class="shift-steps" data-steps aria-label="Steps of the sum"></ol>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="resume" data-resume disabled>Resume animation</button>
+        </div>
+        <p class="aside colours"><span><i class="line-key of-ring"></i>Small r: ring.</span> New letters here are the speed of an edge (v), the number of teeth (z) and the size of a tooth (m). The small letters po and pi stand for the planet's outer and inner edge.</p>
+      </div>
+
+      <div class="stage boost gearing" id="sums-ratios" data-rig="ratios">
+        <div class="intro"><h2>Three ratios from one equation</h2><p>Hold one part still, and its speed in the equation is zero. What is left gives the ratio i: the speed of the input divided by the speed of the output. These are the same gears as in the 3D model, with 24 teeth on the sun and 60 on the ring. The input turns equally fast in all three.</p></div>
+        <div class="flat-view has-parts ratio-cases">
+          <div class="ratio-case"><svg data-picture tabindex="0" role="group" aria-label="A planetary gear set with the ring held still. Press Enter to go through the parts."></svg><h3>The ring is held</h3><p>The sun is the input and the carrier is the output.</p><p><span>The ring's speed is zero</span><b data-sum>0 = (z_r + z_s) · n_c − z_s · n_s</b></p><p><span>Input ÷ output</span><b data-sum>i = {n_s/n_c} = {z_r + z_s/z_s}</b></p><p class="is-result"><span>So the ratio is</span><b data-sum>i = 1 + {z_r/z_s} = 3.50</b></p><p>The ring is always bigger than the sun, so this ratio is always above 2.</p></div>
+          <div class="ratio-case"><svg tabindex="0" role="group" aria-label="A planetary gear set with the sun held still. Press Enter to go through the parts."></svg><h3>The sun is held</h3><p>The ring is the input and the carrier is the output.</p><p><span>The sun's speed is zero</span><b data-sum>z_r · n_r = (z_r + z_s) · n_c</b></p><p><span>Input ÷ output</span><b data-sum>i = {n_r/n_c} = {z_r + z_s/z_r}</b></p><p class="is-result"><span>So the ratio is</span><b data-sum>i = 1 + {z_s/z_r} = 1.40</b></p><p>For the same reason, this ratio always lies between 1 and 2.</p></div>
+          <div class="ratio-case"><svg tabindex="0" role="group" aria-label="A planetary gear set with the carrier held still. Press Enter to go through the parts."></svg><h3>The carrier is held</h3><p>The sun is the input and the ring is the output.</p><p><span>The carrier's speed is zero</span><b data-sum>z_r · n_r = − z_s · n_s</b></p><p><span>Input ÷ output</span><b data-sum>i = {n_s/n_r} = − {z_r/z_s}</b></p><p class="is-result"><span>So the ratio is</span><b data-sum>i = − {z_r/z_s} = −2.50</b></p><p>The minus means that the output turns backwards. Without the minus, this ratio is always above 1.</p></div>
+        </div>
+        <div class="controls"><button type="button" class="play">Pause</button></div>
+        <p class="aside">The part with the dark colour is held still. Swap the input and the output, and you get one divided by the ratio.</p>
+      </div>
+
+      <div class="stage boost gearing" id="six-speed" data-rig="automatic">
+        <div class="intro"><h2>A complete 6-speed</h2><p>This is everything behind the converter of the Allison 1000, which is known from heavy Chevrolet and GMC pickups. It has three planetary sets in a row, two clutches and three brakes. The sets are numbered from the engine to the wheels.</p><p>The sets are linked like a chain: the carrier of one set turns the ring of the next, and the last carrier turns the wheels. The clutches (C1 and C2) send the engine's speed into the chain. The brakes (C3, C4 and C5) each hold one ring still. Allison calls all five of them clutches.</p><p>Every gear needs exactly two of the five. To change gear, one opens and another closes. The ratios follow from the tooth counts of the real gears. Pick a gear, then click its steps to follow the power one way at a time. Click any part to read what it does.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="A 6-speed planetary transmission cut in half around its whole gears, with three planetary gear sets, two clutches and three brakes. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="pickers">
+          <div class="chips" role="group" aria-label="Selector lever"><button type="button" class="chip" data-pick="P" aria-label="Park">P</button><button type="button" class="chip" data-pick="R" aria-label="Reverse">R</button><button type="button" class="chip" data-pick="N" aria-label="Neutral">N</button><button type="button" class="chip" data-pick="D" aria-label="Drive">D</button></div>
+          <div class="chips" role="group" aria-label="Choose a gear"><button type="button" class="chip" data-pick="1" aria-label="Gear 1">1</button><button type="button" class="chip" data-pick="2" aria-label="Gear 2">2</button><button type="button" class="chip" data-pick="3" aria-label="Gear 3">3</button><button type="button" class="chip" data-pick="4" aria-label="Gear 4">4</button><button type="button" class="chip" data-pick="5" aria-label="Gear 5">5</button><button type="button" class="chip" data-pick="6" aria-label="Gear 6">6</button></div>
+          <div class="lamps" role="group" aria-label="Clutches and brakes"><div><p data-lamp="1"><b>C1</b>Clutch <small>disengaged</small></p><p data-lamp="2"><b>C2</b>Clutch <small>disengaged</small></p></div><div><p data-lamp="3"><b>C3</b>Brake <small>disengaged</small></p><p data-lamp="4"><b>C4</b>Brake <small>disengaged</small></p><p data-lamp="5"><b>C5</b>Brake <small>disengaged</small></p></div></div>
+        </div>
+        <ol class="shift-steps" data-steps aria-label="Steps of the gear change"></ol>
+        <div class="flow" data-ways></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
           <label>Take apart <input type="range" data-apart-slider min="0" max="100" value="0"></label>
           <div class="chips"><button type="button" class="chip" data-look="1.1 0.24" aria-pressed="true">Cut open</button><button type="button" class="chip" data-look="1.57 0.05" aria-pressed="false">From the side</button><button type="button" class="chip" data-look="2.3 0.3" aria-pressed="false">From behind</button></div>
         </div>
         <dl class="states strip"><div><dt>Engine</dt><dd data-out="engine"></dd></div><div><dt>Input shaft</dt><dd data-out="input"></dd></div><div><dt>Output shaft</dt><dd data-out="output"></dd></div><div><dt>Gear ratio</dt><dd data-out="ratio"></dd></div></dl>
-        <p class="aside colours"><span><i class="line-key carries"></i>Yellow parts carry the power.</span> <span><i class="line-key holds"></i>Blue parts are held still.</span> <span><i class="line-key free"></i>Grey parts only turn along, or stand still.</span></p>
-        <h3 class="graph-name">Pull at the wheels over the last seconds</h3>
-        <svg class="graph pull" data-chart="pull" viewBox="0 0 900 102" role="img" aria-label="Line showing how hard the wheels are pulled during the gear changes"></svg>
+        <p class="aside colours"><span><i class="line-key driven"></i>Green parts are driven and pass the force on.</span> <span><i class="line-key stopped"></i>Red parts are held still, so the others can push against them.</span> <span><i class="line-key final"></i>Blue parts are the output.</span> <span><i class="line-key free"></i>Grey parts only turn along, or belong to the housing.</span> White stripes are painted on the parts that can turn.</p>
+        <h3 class="graph-name">How each planetary set changes the power and hands it on</h3>
+        <p class="flow-intro">A planetary set can't make power. It can only change what the power is made of: speed times turning force. If a part leaves the set slower than it came in, it leaves with more force, and the other way round. The numbers compare with the input shaft, which has speed 1.00 and force 1.00. They are rounded, friction is left out, and a minus means backwards.</p>
+        <div class="flow" data-sets></div>
         <div class="why"><div><h3>Oil does the work</h3><p>A pump driven by the converter puts the oil under pressure. Small electric valves in the valve body send it to a piston in each clutch. When the pressure drops, springs push the piston back.</p></div>
           <div><h3>A computer decides</h3><p>It looks at road speed, throttle, engine load and oil temperature. Old automatics did all of this with springs, oil channels and a spinning governor, without any electronics.</p></div>
           <div><h3>Creep and Park</h3><p>In D the converter always pulls a little, so the car creeps when you lift off the brake. Park locks the output shaft with a small steel pawl. On a slope, set the handbrake first, so the car doesn't hang on that one tooth.</p></div></div>
@@ -398,7 +434,7 @@
 
       <div class="notes">
         <h2>Which clutch and brake is on in each gear</h2>
-        <div class="table-box" tabindex="0"><table class="closed"><thead><tr><th scope="col">Gear</th><th scope="col">Clutch A</th><th scope="col">Clutch B</th><th scope="col">Clutch E</th><th scope="col">Brake C</th><th scope="col">Brake D</th><th scope="col">Ratio</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="on">On</span></td><td></td><td></td><td></td><td><span class="on">On</span></td><td>4.17</td></tr><tr><th scope="row">2</th><td><span class="on">On</span></td><td></td><td></td><td><span class="on">On</span></td><td></td><td>2.34</td></tr><tr><th scope="row">3</th><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td></td><td></td><td>1.52</td></tr><tr><th scope="row">4</th><td><span class="on">On</span></td><td></td><td><span class="on">On</span></td><td></td><td></td><td>1.14</td></tr><tr><th scope="row">5</th><td></td><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td></td><td>0.87</td></tr><tr><th scope="row">6</th><td></td><td></td><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td>0.69</td></tr><tr><th scope="row">Reverse</th><td></td><td><span class="on">On</span></td><td></td><td></td><td><span class="on">On</span></td><td>3.40</td></tr></tbody></table></div>
+        <div class="table-box" tabindex="0"><table class="closed"><thead><tr><th scope="col">Gear</th><th scope="col">Clutch C1</th><th scope="col">Clutch C2</th><th scope="col">Brake C3</th><th scope="col">Brake C4</th><th scope="col">Brake C5</th><th scope="col">Ratio</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="on">On</span></td><td></td><td></td><td></td><td><span class="on">On</span></td><td>3.10</td></tr><tr><th scope="row">2</th><td><span class="on">On</span></td><td></td><td></td><td><span class="on">On</span></td><td></td><td>1.81</td></tr><tr><th scope="row">3</th><td><span class="on">On</span></td><td></td><td><span class="on">On</span></td><td></td><td></td><td>1.41</td></tr><tr><th scope="row">4</th><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td></td><td></td><td>1.00</td></tr><tr><th scope="row">5</th><td></td><td><span class="on">On</span></td><td><span class="on">On</span></td><td></td><td></td><td>0.71</td></tr><tr><th scope="row">6</th><td></td><td><span class="on">On</span></td><td></td><td><span class="on">On</span></td><td></td><td>0.61</td></tr><tr><th scope="row">Reverse</th><td></td><td></td><td><span class="on">On</span></td><td></td><td><span class="on">On</span></td><td>4.49</td></tr></tbody></table></div>
         <p class="note">Going up or down one gear always changes just one of the two, which is what makes the change so smooth.</p>
         <h2 class="later">Advantages and disadvantages</h2>
         <div class="versus"><section><h3>Advantages</h3><ul class="pros"><li>Very smooth, as the pull never stops.</li><li>The converter adds force when pulling away and can't wear out like a clutch.</li><li>Handles high power and heavy loads.</li><li>Easy in traffic and on hills.</li></ul></section><section><h3>Disadvantages</h3><ul class="cons"><li>Heavy, complex and costly to repair.</li><li>Slip and the oil pump cost some fuel.</li><li>Needs clean oil at the right temperature.</li><li>Older ones shift slowly.</li></ul></section></div>
@@ -546,7 +582,9 @@
   <script src="js/clutch-drawings.js"></script>
   <script src="js/converter-oil.js"></script>
   <script src="js/automatics.js"></script>
-  <script src="js/lockup-drawing.js"></script>
+  <script src="js/planet-equations.js"></script>
+  <script src="js/planet-sums.js"></script>
+  <script src="js/power-flow.js"></script>
   <script src="js/chapters.js"></script>
   <script src="js/transmission-drawings.js"></script>
   <script src="js/cursor-tag.js"></script>

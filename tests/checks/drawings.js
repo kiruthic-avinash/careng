@@ -127,7 +127,7 @@ const parts = async (page, fail) => {
       names.add(is.name);
     }
     if (is.name !== first || names.size < 4) fail(`${host}: "Next part" goes through ${[...names].join(", ")}`);
-    const missing = await page.run((s, all) => [...document.querySelector(s).querySelectorAll("[data-tag]")].map((el) => el.dataset.tag).filter((n) => !all.includes(n)), sel, [...names]);
+    const missing = await page.run((s, all) => [...document.querySelector(s).querySelectorAll("[data-tag]")].filter((el) => el.style.display !== "none").map((el) => el.dataset.tag).filter((n) => !all.includes(n)), sel, [...names]);
     if (missing.length) fail(`${host}: "Next part" leaves out ${missing.join(", ")}`);
     await press(sel, "Escape");
     // Nothing stands beside an animation: no text or control at the height of its middle
@@ -147,6 +147,7 @@ const parts = async (page, fail) => {
       const { rig, S } = transmissionStages[list.closest("[data-rig]").dataset.rig].peek(), texts = new Map();
       const add = (steps) => steps.forEach((step) => { if (!texts.has(step.text)) texts.set(step.text, step.title); });
       if (rig.loop) add(rig.loop);
+      else if (rig.explain) rig.gears.forEach((gear) => add(rig.explain(gear)));
       else for (const a of rig.gears) for (const b of rig.gears) if (a !== b) { const now = { ...S }; rig.apply(S, a); add(rig.plan(a, b, S)); Object.assign(S, now); }
       const probe = list.querySelector("button").cloneNode(true), li = document.createElement("li"), room = parseFloat(getComputedStyle(list).paddingBottom);
       list.querySelectorAll("[aria-current]").forEach((b) => b.removeAttribute("aria-current"));
@@ -237,14 +238,19 @@ const moving = async (fail) => {
 };
 
 // Pause and Play only stop and start the movement. "Resume animation" is the only button that goes on with the steps.
+// The 6-speed doesn't have it.
 const buttons = async (page, fail) => {
   await hostsOf(page); // builds every model and pauses it
   (await page.run(() => {
     const wrong = [];
     for (const stage of document.querySelectorAll(".chapter:not([hidden]) .stage[data-rig]")) {
-      const play = stage.querySelector(".play"), resume = stage.querySelector("[data-resume]"), step = stage.querySelectorAll("[data-steps] button")[1], { player } = transmissionStages[stage.dataset.rig].peek();
+      const play = stage.querySelector(".play"), resume = stage.querySelector("[data-resume]"), step = stage.querySelectorAll("[data-steps] button")[1], { player, rig } = transmissionStages[stage.dataset.rig].peek();
       const is = (when, text, off, holding) => { if (play.textContent !== text || resume.disabled !== off || player.holding !== holding) wrong.push(`${stage.dataset.rig}, ${when}: ${play.textContent}, resume ${resume.disabled ? "off" : "on"}, ${player.holding ? "waiting" : "running"}`); };
       if (!play || !step) continue;
+      if (rig.explain) { // its steps are only texts, so they don't start or stop anything
+        for (const [button, text] of [[step, "Play"], [play, "Pause"], [step, "Pause"], [play, "Play"]]) { button.click(); if (play.textContent !== text) wrong.push(`${stage.dataset.rig}: shows ${play.textContent} instead of ${text}`); }
+        continue;
+      }
       if (!resume) { wrong.push(`${stage.dataset.rig} has steps, but no "Resume animation"`); continue; }
       step.click(); is("after a click on a step", "Pause", false, true);
       play.click(); is("after Pause", "Play", false, true);
