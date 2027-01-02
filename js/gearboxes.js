@@ -37,9 +37,10 @@ const Gearboxes = (() => {
         if (p.hide) continue;
         const { r, t } = p.place ?? GearKit.STILL, travel = p.travel ?? [0, 0, 0], key = travel.join();
         const own = cornersOf(p.shape).map((q) => [0, 1, 2].map((k) => r[k] * q[0] + r[k + 3] * q[1] + r[k + 6] * q[2] + t[k])), cut = model.cut && !p.whole;
-        if (cut && own.every((q) => q[0] > 0)) continue;
+        const past = (q) => Math.max(0, q[0] * model.cut.a[0] + q[1] * model.cut.a[1] + q[2] * model.cut.a[2]); // how far a place is in the half that is cut away
+        if (cut && own.every((q) => past(q) > 0)) continue;
         if (!groups.has(key)) groups.set(key, { travel, points: [] });
-        groups.get(key).points.push(...(cut ? own.map(([x, y, z]) => [Math.min(x, 0), y, z]) : own));
+        groups.get(key).points.push(...(cut ? own.map((q) => q.map((v, k) => v - past(q) * model.cut.a[k])) : own));
       }
     }
     rig.pose(Object.assign(state, rest));

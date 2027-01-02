@@ -59,6 +59,7 @@ module.exports = {
   "models engine parts": withPage(async (page, fail) => { await page.go("engine.html", 1500); (await page.run(walk, false)).forEach(fail); }),
   "models clicks": withPage(async (page, fail) => {
     await visit(page, fail, { start: "index.html", group: "drive", name: "Transmission", target: "transmission.html", back: "index.html" });
+    await visit(page, fail, { start: "index.html", group: "drive", name: "Differential", target: "differential.html", back: "index.html" });
     await visit(page, fail, { start: "engine.html", group: "crank", name: "Flywheel", target: "flywheel.html", back: "engine.html" });
     // The hood is the only part that does something straight from a click
     await page.go("index.html", 1500);

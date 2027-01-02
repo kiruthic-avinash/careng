@@ -228,6 +228,111 @@ const { RIG_PARTS, PAIR_PARTS, TEETH_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
     "Reverse brake plate": "Squeezed together, these plates hold the ring gear still, and the car goes backwards.",
   };
 
+  /* ---------- Differential ---------- */
+  const SIDES = {
+    "Drive pinion": "The drive shaft turns it. It has 11 teeth, and the ring gear has 41, so it turns 3.73 times for each turn of the ring gear.",
+    "Ring gear": "The big gear that the pinion drives. It is bolted to the case, so both always turn together.",
+    "Case": "Carries the cross pin round. It is bolted to the ring gear. It has no teeth that touch the side gears. Only its lower half is shown here.",
+    "Cross pin": "Goes straight through the case. The case pushes the pin, and the pin pushes the spider gears.",
+    "Spider gear": "Sits on the cross pin and can spin on it. It meshes with both side gears at once, and passes the same push on to each.",
+    "Left side gear": "Locked to the left axle shaft, so it always turns as fast as the left wheel.",
+    "Right side gear": "Locked to the right axle shaft, so it always turns as fast as the right wheel.",
+    "Left axle shaft": "Joins the left side gear to the left wheel. In a real car it is much longer.",
+    "Right axle shaft": "Joins the right side gear to the right wheel. In a real car it is much longer.",
+  };
+  const open = {
+    ...SIDES,
+    "Ring gear": "The big gear that the pinion drives. It is bolted to the case, so both always turn together. Only half of it is shown, so that you can see the arrows.",
+    "Case": "Carries the spider gear round. It is bolted to the ring gear, so both always turn together. Only two arms of it are shown, so that you can see the teeth.",
+    "Cross pin": "The arms of the case push it along, and it carries both spider gears. They can spin on it.",
+    "Spider gear": "Carried round by the case, and free to spin on its pin. Its teeth push both side gears at once.",
+    "Case rotation": "ω rotate: how fast the case carries the spider gear round the axle.",
+    "Gear spin": "ω spin: how fast the spider gear spins on its own pin.",
+    "Speed from case": "v rotate: the speed the teeth get because the case carries the spider gear round. It is the same on both sides, and points the same way.",
+    "Speed from spin": "v spin: the speed the teeth get because the spider gear spins. It is the same on both sides, but points forwards on the left and backwards on the right.",
+  };
+  const wheels = {
+    ...SIDES,
+    "Left wheel": "Turns with the left side gear. In a right-hand bend it is on the outside.", "Right wheel": "Turns with the right side gear. In a left-hand bend it is on the outside.",
+    "Left tire": "The only part on this side that touches the ground.", "Right tire": "The only part on this side that touches the ground.",
+  };
+  const ice = {
+    ...wheels,
+    "Left tire": "Stands on ice. It can push with no more than 350 N before it slips.", "Right tire": "Stands on dry road. It could push with 2,800 N before it slips.",
+    "Left wheel": "The wheel on the ice. It is the first one to spin.", "Right wheel": "The wheel on the road. It never gets more push than the other one.",
+    "Ice": "So smooth that a tire can push with only about a tenth of the weight on it.", "Road": "Dry and rough. A tire can push with about eight tenths of the weight on it.",
+  };
+  const PACK = {
+    "Pressure ring": "Turns with the case, and can slide a little along the axle. When the two rings are pushed apart, each one squeezes its plates.",
+    "Steel plate": "Hooked into the case, so it always turns with the case.",
+    "Friction plate": "Sits on the hub of the side gear, so it always turns as fast as that wheel. It has a rough lining on both sides.",
+    "Disc spring": "A springy steel disc. It presses the plates together a little all the time, even without any throttle.",
+  };
+  const lsd = {
+    ...SIDES, ...PACK,
+    "Ring gear": "The big gear that the pinion drives. It is bolted to the case, so both always turn together. Only its lower half is shown here.",
+    "Case": "Turns with the ring gear. It carries the pressure rings and the steel plates along. Only its lower half is shown here.",
+    "Cross pin": "Its ends sit in notches between the two pressure rings. The rings push it along, and it carries the spider gears.",
+  };
+  const limited = { ...ice, ...lsd, "Left tire": ice["Left tire"], "Right tire": ice["Right tire"], "Right wheel": "The wheel on the road. The plates give it more push than the one on the ice." };
+  const ramps = {
+    ...PACK,
+    "Case": "Turns with the ring gear. It takes the pressure rings and the steel plates along.",
+    "Cross pin": "Seen from its end. It carries the spider gears, so it feels how hard the wheels are to turn.",
+    "Drive force": "The push of the case on a pressure ring. More throttle makes it stronger.",
+    "Load on pin": "The wheels resist, so the pin is held back and presses into the ramps.",
+    "Spreading force": "The ramps turn part of the push sideways. This squeezes the plates. A little of it is always there, from the springs.",
+  };
+  const PLANETS = {
+    "Case": "Turns with the ring gear and carries the planet gears round in its pockets. Only its lower half is shown here.",
+    "Left side gear": "Locked to the left axle shaft, so it always turns as fast as the left wheel. It meshes with the three left planet gears.",
+    "Right side gear": "Locked to the right axle shaft, so it always turns as fast as the right wheel. It meshes with the three right planet gears.",
+    "Left planet gear": "Lies loose in a pocket of the case. It meshes with the left side gear, and at both ends with its partner, the right planet gear.",
+    "Right planet gear": "Lies loose in a pocket of the case. It meshes with the right side gear, and at both ends with its partner, the left planet gear.",
+    "Friction washer": "A side gear is pushed against it and rubs on it. The one in the middle does its work when the engine brakes the car.",
+  };
+  const geared = { ...SIDES, ...PLANETS, "Ring gear": lsd["Ring gear"] };
+  const gearedIce = { ...ice, ...geared, "Left tire": "On ice, it can push with no more than 350 N before it slips. In the air, it can't push at all.", "Left wheel": "The wheel without much grip. It is the first one to spin.", "Right wheel": "The wheel on the road. It can get up to three times as much push as the one on the ice." };
+  const chain = {
+    ...PLANETS,
+    "Case": "Turns with the ring gear. The gears turn inside it, and the side gears push against its ends.",
+    "Left axle shaft": SIDES["Left axle shaft"], "Right axle shaft": SIDES["Right axle shaft"],
+    "Sideways push": "The slanted teeth push each side gear outwards, against its washer. More throttle makes this push stronger.",
+  };
+  const VISCO = {
+    "Case plate": "Hooked into the case, so it always turns with the case. Its slots help the oil to grip.",
+    "Wheel plate": "Sits on the hub of the right side gear, so it always turns as fast as the right wheel. It doesn't touch the plates beside it.",
+  };
+  const viscous = {
+    ...SIDES, ...VISCO, "Ring gear": lsd["Ring gear"],
+    "Case": "Turns with the ring gear. Its right end is a sealed chamber full of thick silicone oil. Only its lower half is shown here, without the oil.",
+    "Seal": "Keeps the silicone oil in its chamber, apart from the normal oil around the gears.",
+  };
+  const viscousIce = { ...ice, ...viscous, "Left tire": ice["Left tire"], "Right tire": ice["Right tire"], "Right wheel": "The wheel on the road. Once the other wheel spins, the oil gives this one more push." };
+  const shear = {
+    ...VISCO,
+    "Silicone oil": "A thick oil that fills the gaps between the plates. In a real coupling these gaps are very thin.",
+    "Speed of oil": "Right at a plate, the oil moves along with it. In between, it gets faster from one plate to the other.",
+  };
+  const corner = {
+    "Road": "A bend to the right, seen from above. It turns the car by 90 degrees.",
+    "Car": "The engine drives its two rear wheels. They always point straight ahead, and only the front wheels steer.",
+    "Rear axle": "Joins the two rear wheels. They are 1.5 m apart.",
+    "Front wheel": "Steers the car. The engine doesn't drive it here, so each front wheel can turn as fast as it likes.",
+    "Outside rear wheel": "Farther from the middle of the bend, so it has the longer way.",
+    "Inside rear wheel": "Closer to the middle of the bend, so it has the shorter way.",
+    "Outside wheel path": "How far the outside wheel rolls in the bend. Each dot is one full turn of the wheel.",
+    "Inside wheel path": "How far the inside wheel rolls in the bend. Each dot is one full turn of the wheel.",
+  };
+  const balance = {
+    "Left side gear": "Rolled out flat. It leads to the left wheel, and moves as fast as that wheel turns.",
+    "Right side gear": "Rolled out flat. It leads to the right wheel, and moves as fast as that wheel turns.",
+    "Spider gear": "Pushed along by its pin. It leans on both side gears with the same push, whether it spins or not.",
+    "Cross pin": "The case carries it along. It pushes on the middle of the spider gear.",
+    "Push of pin": "The whole push F, from the engine.",
+    "Half the push": "What one side gear gets. It is always as much as the other one gets.",
+  };
+
   /* ---------- Flat drawings ---------- */
   /* ---------- Straight-cut and helical gears ---------- */
   const teeth = {
@@ -259,5 +364,5 @@ const { RIG_PARTS, PAIR_PARTS, TEETH_PARTS, VANE_PARTS, ROUND_PARTS } = (() => {
     ...converter,
     "Oil": "Runs in a circle, over and over: outwards in the pump, inwards in the turbine and back through the stator. It carries the engine's force to the turbine.",
   };
-  return { PAIR_PARTS, TEETH_PARTS, VANE_PARTS, ROUND_PARTS, RIG_PARTS: { teeth, pedal: CLUTCH_PARTS, disc: CLUTCH_PARTS, plates: CLUTCH_PACK_PARTS, manual, amt, synchro, dogs, sequential, ratchet, dct, converter, planets, rolling, speeds, ratios, automatic, cvt } };
+  return { PAIR_PARTS, TEETH_PARTS, VANE_PARTS, ROUND_PARTS, RIG_PARTS: { open, wheels, ice, lsd, limited, ramps, geared, gearedIce, chain, viscous, viscousIce, shear, corner, balance, teeth, pedal: CLUTCH_PARTS, disc: CLUTCH_PARTS, plates: CLUTCH_PACK_PARTS, manual, amt, synchro, dogs, sequential, ratchet, dct, converter, planets, rolling, speeds, ratios, automatic, cvt } };
 })();

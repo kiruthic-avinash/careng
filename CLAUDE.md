@@ -34,14 +34,15 @@ What the user has asked for again and again, so do it from the start:
 | `primary-and-secondary-forces.html` | Balance shafts | `primary-and-secondary-forces` | |
 | `flywheel.html` | Flywheel | `flywheel` | `crank-view`, `flywheel-drawings` |
 | `forced-induction.html` | Turbo | `forced-induction`, `turbochargers`, `superchargers` | `blowers`, `turbos`, `boost-drawings` |
-| `transmission.html` | Transmission on the car | `basics`, `clutch`, `manual`, `sequential`, `automatic`, `amt`, `dual-clutch`, `cvt` | see "Transmission page" |
+| `transmission.html` | Transmission on the car | `basics`, `gear-teeth`, `clutch`, `manual`, `sequential`, `automatic`, `amt`, `dual-clutch`, `cvt` | see "Transmission page" |
+| `differential.html` | Differential on the car | `basics`, `open-differential`, `clutch-type-lsd`, `geared-lsd`, `viscous-lsd` | see "Differential page" |
 
-Every page loads `css/style.css` (palette, drawing classes, hover tag) and `css/engine.css` (layout of all component pages). Only the transmission page has a stylesheet of its own.
+Every page loads `css/style.css` (palette, drawing classes, hover tag) and `css/engine.css` (layout of all component pages). Only the transmission page has a stylesheet of its own, and the differential page uses it too.
 
 Shared scripts:
 
 - `js/cursor-tag.js`: the hover tag. `js/chapters.js`: the chapter bar and links to sections.
-- `js/engine-animation.js`: runs the drawings on every component page except the engine and transmission pages.
+- `js/engine-animation.js`: runs the drawings on every component page except the engine, transmission and differential pages.
 - `js/solid.js`: 3D shapes from outlines. `js/flat-3d.js`: WebGL drawing, camera, dragging.
 
 Each script starts with a comment that explains how it works. Read that before you change it.
@@ -62,7 +63,7 @@ How to use it:
 
 The script also covers touch (tap a part that is not a link) and keyboard focus. It adds `.is-tagged` to the part being named, for highlight styles. A 3D canvas changes its own `data-tag` as the cursor moves over the model.
 
-One exception: when a drawing shows lines and angles for a formula, mark them with the formula's own single-letter symbols (θ, φ, r, d, s, F, M, with subscripts such as F₁) and cylinder numbers, coloured to match the formula. Their full names still go in the hover tag. See `oversquare-vs-undersquare` in `extra-engineering.html`, and `primary-and-secondary-forces.html`.
+One exception: when a drawing shows lines and angles for a formula, mark them with the formula's own single-letter symbols (θ, φ, r, d, s, v, ω, F, M, with subscripts such as F₁) and cylinder numbers, coloured to match the formula. Their full names still go in the hover tag. See `oversquare-vs-undersquare` in `extra-engineering.html`, and `primary-and-secondary-forces.html`.
 
 The page title, back button, group buttons and Front / Side / Rear switch are navigation, not labels, and keep their text. So do markings that exist on the real part, such as the number plate, "12 V" on the battery or the numbers on a rev counter.
 
@@ -82,7 +83,7 @@ Short, plain sentences that someone without technical knowledge can follow. Say 
 1. Clicking the part on the 3D model shows its definition in the side panel, like any other part. An "Explore further" button under the definition opens the page. **Never open a page straight from a click on the model.**
 2. To set that up, add `page: "name.html"` to the part in `js/engine-parts.js` or `js/car-parts.js`. The button then appears by itself.
 3. Copy the structure of a small page such as `flywheel.html`: `header.head` with the `h1` and a `.back` link, then `main` with one `<section class="chapter" id="...">` for each chapter.
-4. Every page except the home page has a "Back to ..." link in its header. Pages from the engine go back to `engine.html`, the engine page to `index.html#engine-bay`, and the transmission page to `index.html`.
+4. Every page except the home page has a "Back to ..." link in its header. Pages from the engine go back to `engine.html`, the engine page to `index.html#engine-bay`, and the transmission and differential pages to `index.html`.
 5. With more than one chapter, add a matching `<a href="#...">` in the `.chapters` bar at the top. With one chapter there is no bar.
 6. Link to the new page from other pages where they mention the part.
 7. Add the page to the map above.
@@ -168,6 +169,25 @@ Load order: `js/solid.js`, `js/flat-3d.js`, `js/blowers.js`, `js/turbos.js`, `js
 - Closed chapters give their 3D pictures back (`sleep`), because browsers allow only a few at once.
 - `window.transmissionStages` gives you the models in the browser console, by rig name.
 
+## Differential page
+
+`differential.html` opens from the differential on the 3D car. It works like the transmission page: same stylesheet, same `js/transmission-drawings.js`, same rules for drawings, boxes and buttons.
+
+- Load order: `js/solid.js`, `js/flat-3d.js`, `js/gear-kit.js`, `js/gear-view.js`, `js/gearboxes.js`, `js/clutch-parts.js`, `js/gear-parts.js`, `js/differential.js` (the 3D models: `open`, `wheels`, `ice`, `lsd`, `iceLimited`, `geared`, `iceGeared`, `viscous`, `iceViscous`), `js/corner-drawing.js` (the flat drawings: `corner`, `balance`, `ramps`, `chain`, `shear`), `js/chapters.js`, `js/transmission-drawings.js`.
+- `js/transmission-drawings.js` runs on two pages that load different models. So every entry in its tables is a function that is only called when the page has that drawing.
+- **Blue is the left wheel, green the right wheel, orange the spider gears**, in every drawing, sum and key of the page.
+- All speeds follow from the case and the left wheel (`turnsOf`). The ring gear is always the average of both wheels.
+- **"How an open differential is built" follows a picture from the user** (`resources/`): a close-up of the teeth, with arrows where the spider gear meets the side gears. v rotate points the same way on both sides, v spin points forwards on the left and backwards on the right, and ω rotate and ω spin show what causes them. The arrows are as long as their speed is high (`SUM`) and stand at the spider gear that is seen best. The symbols are `marks` in `js/gear-view.js`. The ring gear may run out of this picture, and only half of it and two arms of the case are shown, so that the arrows stay in sight. The user first had steps that put the differential together here, then arrows around the axle shafts, and wanted neither.
+- The user wanted a speed slider for each wheel instead of one for steering. The model with the wheels and the flat drawing below it share both speeds (`SPEEDS` in `js/differential.js`), and their sliders move together (`data-share`).
+- **An open differential always gives both wheels the same push.** So on ice the weaker wheel sets the limit, and more throttle only spins it (`pushes`). Only the throttle slider changes that model: the user had its steps and "Resume animation" removed. The weight and the grip are in `ICE`. Grip is a typical value, not a measured one. The checks compare the numbers in the texts with these.
+- **The clutch-type LSD** has the gears of the open differential and a clutch pack behind each side gear (`LSD` and `packAt` in `js/differential.js`). The 3D models and the flat drawing of the ramps (`ramps`) use the same sizes. Friction plates have the colour of their wheel, pressure rings are yellow. The plates are drawn apart and move too far, and the page says so. On ice, `limited` works out the push: the plates pass on that of the springs and a share of the whole push. Both are typical values. It is compared with the open differential (`pushes`) for the same throttle.
+- **The geared LSD** follows the layout in Torsen's patents: three pairs of planet gears in pockets, each with a long toothed part, a neck and a toothed end, and the two of a pair mesh at both outer ends (`GEARED`, `CELL`, `planetTurns`). Planets have a paler tone of their side's colour. All teeth are cut as one screw, or they would only fit at one place. `chain` shows one pair rolled out. It gives the road wheel `bias` times the push of the other, so nothing if that one is in the air.
+- **The viscous LSD** has its plates between the case and the right side gear only (`VISCOUS`). `oilPush` grows with the square root of the speed difference. The oil isn't drawn in the 3D model, and the page says so.
+- All three LSDs are shown on the same ice, and compared with the open differential (`SUMS`). What the engine pushes too much spins the wheel in the same way for all (`spare`). The bias of 3, the 200 N at 100 rpm and the values of the clutch-type are examples, not measured ones.
+- "Why off-road vehicles can lock their differentials" is small and text only, as the user asked.
+- **No "Take apart" slider on this page.** The user had it removed from every model here.
+- The cone-shaped gears come from `bevel`. Their points all lie in the middle of the differential, or they would not mesh. The case is cut in half through the axle, and everything else is whole.
+
 ## Checking your work
 
 The checks need Node 22 or newer and Chrome, nothing to install. They open the pages from disk in a hidden browser. Set `CHROME` to the program if it isn't found. Extensions are turned off in it: one that opens a tab of its own would push the page into the background, where Chrome slows it to one frame a second and moving things seem to stand still.
@@ -185,8 +205,9 @@ What they cover, in `tests/checks/`:
 | `models.js` | every part of the car and engine has a shape and a text, the number in the hint text, clicks, Explore further, Back |
 | `transmission.js` | every gear button, a 6-speed that shows the last step of a picked gear at once, with gears picked quickly and circles that tell the truth, the sums in basics, closed 3D pictures given back |
 | `clutch.js` | the sums behind the clutch graphs, that nothing spins |
-| `drawings.js` | every drawing of the transmission page: a text for every part, the box that opens on a click, nothing beside the drawing, room for the step texts, drawings in the middle, cut in half, no two faces in the same place, flat pictures that go on moving when the 3D model above them is out of sight |
+| `drawings.js` | every drawing of the transmission page and the differential page: a text for every part, the box that opens on a click, nothing beside the drawing, room for the step texts, drawings in the middle, cut in half, no two faces in the same place, flat pictures that go on moving when the 3D model above them is out of sight |
 | `gears.js` | every gear change worked through without a browser: ratios, teeth that fit, never two gears locked, a synchronizer that blocks until the speeds are the same, a shift lever that comes back without the drum, a lock-up plate that comes up to the cover, the ratios and the clutch table of the Allison 1000, the speed of every part in it, the colours of the two halves of the dual-clutch, the graph of its velocity beside that of a manual, where straight and slanted teeth touch, a parking pawl that holds only in Park, a planet that rolls without slipping, every line of the planetary equations, and oil that behaves as in a real converter and never runs through a vane |
+| `differential.js` | the ways of the wheels in a bend, cone-shaped gears that mesh at every angle, the ring gear as the average of both wheels, equal push, the limit of the ice, arrows at the teeth that fit the sums, the numbers in the texts, speed sliders that move both drawings, and a limited-slip differential whose plates never run into each other, whose pin stays on the ramps, and whose push on ice fits the sums, a geared one whose slanted teeth mesh all along, and a viscous one whose oil only pushes while the speeds differ |
 
 A new page is picked up by itself. Give a new kind of sum or model its own check, and break it on purpose once to see that the check notices.
 

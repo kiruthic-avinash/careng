@@ -6,6 +6,7 @@
 // - shells: see-through housings.
 // - dots: a list of { spot: [x, y, z], tone }, always of the same length, and tones: their colours. They are drawn as flat
 //   round dots. They are never cut, and whatever stands in front of them hides them.
+// - marks: symbols beside the drawing's arrows: { letter, small, tone, spot: [x, y, z], hide }. They always stand in front.
 // - cut: { a, b, at } takes away everything on the far side of both planes. Parts with whole: true are never cut.
 //   Where a solid part is cut you see the inside of its far wall. Painted in one flat colour, that looks like the cut.
 // A click on a part sends the canvas a "chosen" event with its name. choose(name) lights that part up.
@@ -116,6 +117,28 @@ const GearView = (canvas, model) => {
     list.forEach((part) => { ready(plain, part, 1); gl.drawArrays(gl.LINES, 0, part.shape.lines.length / 3); });
   };
 
+  // The symbols are letters of the page, laid over the picture
+  const signs = (model.marks ?? []).map((mark) => {
+    const el = document.createElement("span"), small = document.createElement("sub");
+    small.textContent = mark.small;
+    el.append(mark.letter, small);
+    el.style.color = mark.tone;
+    return { mark, el };
+  });
+  if (signs.length) {
+    const layer = document.createElement("div");
+    layer.className = "marks-3d";
+    layer.setAttribute("aria-hidden", "true");
+    layer.append(...signs.map(({ el }) => el));
+    canvas.after(layer);
+  }
+  const signsIn = () => signs.forEach(({ mark, el }) => {
+    const m = view.matrix, [x, y, z] = mark.spot, [a, b, w] = [0, 1, 3].map((k) => m[k] * x + m[k + 4] * y + m[k + 8] * z + m[k + 12]);
+    const left = (a / w + 1) / 2 * canvas.clientWidth, top = (1 - b / w) / 2 * canvas.clientHeight;
+    el.style.translate = `${left.toFixed(1)}px ${top.toFixed(1)}px`;
+    el.hidden = mark.hide || apart > 0.03 || left < 20 || top < 20 || top > canvas.clientHeight - 20 || left > canvas.clientWidth - 75; // never cut off at the edge
+  });
+
   const DOT = 0.35; // how wide a dot is, in cm
   const dotsIn = () => {
     const { dot } = programs, m = view.matrix;
@@ -154,6 +177,7 @@ const GearView = (canvas, model) => {
     inkIn(shells.filter((s) => !s.hide), [0.72, 0.85, 0.89, 0.42]);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
+    signsIn();
   };
 
   /* ---------- Hover tag ---------- */

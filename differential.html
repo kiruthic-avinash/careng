@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Differential | Careng</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/engine.css">
+  <link rel="stylesheet" href="css/transmission.css">
+</head>
+<body>
+  <header class="head">
+    <h1>Differential</h1>
+    <a class="back" href="index.html">Back to the car</a>
+  </header>
+  <nav class="chapters" aria-label="Chapters">
+    <a href="#basics"><span>1</span>Basics</a>
+    <a href="#open-differential"><span>2</span>Open differential</a>
+    <a href="#clutch-type-lsd"><span>3</span>Clutch-type LSD</a>
+    <a href="#geared-lsd"><span>4</span>Geared LSD</a>
+    <a href="#viscous-lsd"><span>5</span>Viscous LSD</a>
+  </nav>
+  <main>
+    <section class="chapter" id="basics" aria-labelledby="basics-title">
+      <div class="stage boost gearing" data-rig="corner">
+        <div class="intro"><h2 id="basics-title">The outside wheel has farther to go</h2><p>In a bend, the two rear wheels of a car run on two different circles. The one on the outside has the bigger circle, so it has to roll farther in the same time. It must turn faster than the one on the inside.</p><p>Here a car drives through a bend of 90 degrees, seen from above. Below the road, the ways of the two rear wheels are laid out straight. Each white dot is one full turn of the wheel. Click any part to read what it does.</p></div>
+        <div class="flat-view has-parts big"><svg class="corner" data-picture tabindex="0" viewBox="0 0 1000 530" role="group" aria-label="A car drives through a right-hand bend, seen from above. Its left rear wheel leaves a longer line than its right rear wheel. Press Enter to go through its parts."></svg></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Radius of the bend <input type="range" data-set="radius" min="4" max="14" step="1" value="6"><output data-out="radius"></output></label>
+        </div>
+        <div class="pair-sums">
+          <div><h3>Outside wheel</h3>
+            <p class="sum">¼ × 2π × <span class="is-left" data-out="rOut"></span> = <b class="is-left" data-out="wayOut"></b></p>
+            <p class="sum"><span class="is-left" data-out="wayOut"></span> ÷ 2.01 m = <b class="whole is-left"><span data-out="turnsOut"></span> turns</b></p></div>
+          <div><h3>Inside wheel</h3>
+            <p class="sum">¼ × 2π × <span class="is-right" data-out="rIn"></span> = <b class="is-right" data-out="wayIn"></b></p>
+            <p class="sum"><span class="is-right" data-out="wayIn"></span> ÷ 2.01 m = <b class="whole is-right"><span data-out="turnsIn"></span> turns</b></p></div>
+          <div><h3>The difference</h3>
+            <p class="sum"><b data-out="moreWay"></b> farther</p>
+            <p class="sum"><b class="whole"><span data-out="moreTurns"></span> turns</b> more</p></div>
+        </div>
+        <p class="aside">A bend of 90 degrees is a quarter of a circle. The wheels are 1.5 m apart, and a wheel rolls 2.01 m in one turn.</p>
+        <div class="why"><div><h3>The same in every bend</h3><p>Move the slider. A wide bend makes both ways longer, but the difference stays the same. It depends only on how far apart the wheels are and how far the car turns.</p></div>
+          <div><h3>One solid axle can't do it</h3><p>If both wheels were fixed to one axle, they would always turn equally fast. In every bend, one of them would have to slide over the road. That wears the tires, strains the axle and pushes the car straight on.</p></div>
+          <div><h3>So the axle is split</h3><p>Front wheels that aren't driven have no such problem, as each one turns on its own. But the engine has to drive both rear wheels, and still let them turn at different speeds. The part that does this is the differential.</p></div></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="open-differential" aria-labelledby="open-differential-title" hidden>
+      <div class="stage boost gearing" data-rig="open">
+        <div class="intro"><h2 id="open-differential-title">How an open differential is built</h2><p>A differential is a set of gears between the two driven wheels. It drives both of them, but lets each turn at its own speed. The open differential is the simplest kind, and most cars have one.</p><p>It sits in the middle of the axle, where the <a href="transmission.html">transmission</a>'s drive shaft ends. The drive pinion turns the big ring gear, and the case is bolted to that. Inside the case, two spider gears sit on a pin. They mesh with two side gears, one for each wheel.</p><p>Here you see the teeth from close by. Two things move those of a spider gear: the case carries it round, and it can spin on its pin. The arrows show what the side gears get from that. Click any part to read what it does.</p></div>
+        <div class="machine-3d has-parts big close-up"><canvas tabindex="0" role="img" aria-label="A spider gear between the two side gears of an open differential, carried by an arm of the case. Arrows at the teeth show the speed from the case, the same way on both sides, and the speed from the spin, forwards on the left and backwards on the right. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="pickers"><div class="chips" role="group" aria-label="What turns"><button type="button" class="chip" data-choose="turn:case" aria-pressed="false">Only the case turns</button><button type="button" class="chip" data-choose="turn:gears" aria-pressed="false">Only the gears spin</button><button type="button" class="chip" data-choose="turn:both" aria-pressed="true">Both together</button></div></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <div class="chips"><button type="button" class="chip" data-look="3.85 0.85" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button></div>
+        </div>
+        <div class="pair-sums two-wheels">
+          <div><h3>Left wheel</h3>
+            <p class="sum"><span class="is-left">v<sub>left</sub></span> = <span class="is-rotate">v<sub>rotate</sub></span> + <span class="is-spin">v<sub>spin</sub></span></p>
+            <p class="sum">= <span class="is-rotate" data-out="vRotate"></span> + <span class="is-spin" data-out="vSpin"></span> = <b class="is-left" data-out="vLeft"></b></p>
+            <p class="sum">So the wheel turns at <b class="is-left" data-out="left"></b></p></div>
+          <div><h3>Right wheel</h3>
+            <p class="sum"><span class="is-right">v<sub>right</sub></span> = <span class="is-rotate">v<sub>rotate</sub></span> − <span class="is-spin">v<sub>spin</sub></span></p>
+            <p class="sum">= <span class="is-rotate" data-out="vRotate"></span> − <span class="is-spin" data-out="vSpin"></span> = <b class="is-right" data-out="vRight"></b></p>
+            <p class="sum">So the wheel turns at <b class="is-right" data-out="right"></b></p></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key rotate"></i>From the case</span> <span><i class="line-key spin"></i>From the spin</span> <span><i class="line-key is-left"></i>Left wheel's side</span> <span><i class="line-key is-right"></i>Right wheel's side</span> <span><i class="line-key spider"></i>Spider gear</span></p>
+        <p class="aside">ω is how fast something turns, and v is how fast its teeth move: v = ω × radius. The case turns at 300 rpm, and the side gears have a radius of 35 mm. The spider gear spins at 240 rpm, with a radius of 21.9 mm. This is a right-hand bend, drawn much stronger than a real one.</p>
+        <div class="why"><div><h3>Carried by the case</h3><p>The case takes the spider gear round the axle. Its teeth push both side gears the same way, equally fast. That is v<sub>rotate</sub>.</p></div>
+          <div><h3>Spinning on the pin</h3><p>The side gears touch the spider gear on opposite sides. When it spins, its teeth move forwards on one side and backwards on the other. That is v<sub>spin</sub>.</p></div>
+          <div><h3>Both together</h3><p>In a bend, both happen at once. On the outside wheel, the two speeds add up. On the inside wheel, the spin takes away from the speed of the case.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="own-speed" data-rig="wheels">
+        <div class="intro"><h2>How each wheel gets its own speed</h2><p>Here is the same differential with two wheels. Each one can turn at its own speed. Set both speeds with the sliders, and the ring gear turns at their average. The axle is drawn much shorter than it is.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="The open differential with a wheel at each end, seen from behind the car. In a bend, one wheel turns faster and the other slower, and the spider gears spin on their pin. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <ol class="shift-steps" data-steps aria-label="Straight ahead and in bends"></ol>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="resume" data-resume disabled>Resume animation</button>
+          <label class="revs is-left">Left wheel speed <input type="range" data-hand="left" data-share="left" min="0" max="600" step="10" value="300"><output data-out="left"></output></label>
+          <label class="revs is-right">Right wheel speed <input type="range" data-hand="right" data-share="right" min="0" max="600" step="10" value="300"><output data-out="right"></output></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.42 0.55" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.4 0.4" aria-pressed="false">From the front</button></div>
+        </div>
+        <p class="big-sum"><span>Ring gear = (<span class="is-left">left</span> + <span class="is-right">right</span>) ÷ 2</span> <span>= (<span class="is-left" data-out="left"></span> + <span class="is-right" data-out="right"></span>) ÷ 2</span> <span>= <b data-out="ring"></b></span></p>
+        <p class="aside">In the two bends, one wheel turns a fifth faster than the ring gear, and the other a fifth slower. That is about the tightest bend a normal car can make. A bigger difference means that a wheel is slipping.</p>
+        <div class="why"><div><h3>The road decides</h3><p>Nobody has to control this. The tires grip the road, so the road makes the outside wheel turn faster. The side gears pass that on, and the spider gears give way by spinning.</p></div>
+          <div><h3>One gains what the other loses</h3><p>When a spider gear spins, it moves one side gear forward and the other back by the same number of teeth. So the average of both wheels is always the speed of the ring gear.</p></div>
+          <div><h3>Try it on a lifted car</h3><p>Lift both driven wheels off the ground and put the car in gear, so that the ring gear can't turn. If you turn one wheel forwards by hand, the other one turns backwards. Only the spider gears spin.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="same-force" data-rig="balance">
+        <div class="intro"><h2>Why both wheels still get force</h2><p>A spider gear works like a seesaw that is pushed in the middle. Here the two side gears are rolled out flat, with the spider gears between them. The pins push the spider gears to the right, and the spider gears push both side gears along. The speeds are the same as in the model above.</p></div>
+        <div class="flat-view has-parts big"><svg class="balance" data-picture tabindex="0" viewBox="0 0 1000 340" role="group" aria-label="Spider gears between two toothed strips. Each pin pushes its spider gear with the force F, and the gear passes half of it on to each strip, whether it spins or not. Press Enter to go through its parts."></svg></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs is-left">Left wheel speed <input type="range" data-hand="left" data-share="left" min="0" max="600" step="10" value="300"><output data-out="left"></output></label>
+          <label class="revs is-right">Right wheel speed <input type="range" data-hand="right" data-share="right" min="0" max="600" step="10" value="300"><output data-out="right"></output></label>
+        </div>
+        <div class="why"><div><h3>Half for each side</h3><p>The pin pushes the middle of the gear with a force F. The gear touches one side gear on the left and one on the right, both equally far from the middle. So each of them has to take half. If one side pushed back less, the gear would simply spin.</p></div>
+          <div><h3>Spinning changes nothing</h3><p>In a bend the spider gear rolls along between the two side gears, but the pin still pushes its middle. Both wheels go on getting the same force, even though one is turning faster.</p></div>
+          <div><h3>This is also its weak point</h3><p>An open differential can't give one wheel more than the other. As long as both tires grip, that is fine. When one of them slips, it becomes a problem.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="one-wheel-on-ice" data-rig="ice">
+        <div class="intro"><h2>One wheel on ice, one on the road</h2><p>A car drives along with its left wheels on ice and its right wheels on dry road. You would think that the right wheel could do all the work. With an open differential, it can't. Move the throttle slider to see why.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="The open differential with its left wheel on ice and its right wheel on the road, seen from behind the car. With more throttle, the left wheel spins. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="10"></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.42 0.42" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.4 0.35" aria-pressed="false">From the front</button></div>
+        </div>
+        <dl class="meters grip-used"><div class="is-left"><dt>Grip used on the ice</dt><dd><i data-meter="gripL"></i></dd></div><div class="is-right"><dt>Grip used on the road</dt><dd><i data-meter="gripR"></i></dd></div></dl>
+        <dl class="states strip"><div><dt>Left wheel, on ice</dt><dd data-out="left"></dd></div><div><dt>Right wheel, on the road</dt><dd data-out="right"></dd></div><div><dt>Ring gear</dt><dd data-out="ring"></dd></div><div><dt>Push of each wheel</dt><dd data-out="each"></dd></div></dl>
+        <p class="big-sum"><span>Push on the car = 2 × <i data-out="each"></i></span> <span>= <b data-out="total"></b></span></p>
+        <p class="aside">Each rear wheel carries 3,500 N of the car's weight. Ice lets a tire push with about a tenth of that, and dry road with about eight tenths. With both wheels on the road, the two could push with 5,600 N. Once a tire slips on ice, it really holds even a little less than here.</p>
+        <div class="why"><div><h3>The weaker side sets the limit</h3><p>A tire can only push as hard as the ground pushes back, and the ice gives way at 350 N. The spider gears are like a seesaw: if one side gives way at 350 N, you can't press harder than 350 N on the other side either. So the total stops at 700 N, although the road side could hold 2,800 N on its own. The car has twice the grip of its worst wheel, and no more.</p></div>
+          <div><h3>Where the speed goes</h3><p>The average of both wheels is still the speed of the ring gear. The right wheel can't turn faster than the car drives. So for each extra turn of the ring gear, the left wheel makes two.</p></div>
+          <div><h3>Why you can get stuck</h3><p>Going uphill or pulling away, the little push that is left may not be enough to move the car. Then one wheel spins on the ice, and the other stands still on dry road.</p></div></div>
+      </div>
+
+      <div class="stage boost boost-intro" id="locking">
+        <div class="intro"><h2>Why off-road vehicles can lock their differentials</h2><p>A locking differential has a switch that joins its two sides. Both wheels then have to turn together, as if they sat on one solid axle.</p></div>
+        <div class="why two"><div><h3>What it gains</h3><p>Off the road, one wheel is often in mud or even in the air. An open differential would just spin that wheel. With the lock on, the other wheel can't be left behind, and each one pushes as hard as its own ground allows. With one wheel on ice and one on the road, that would be up to 350 N + 2,800 N = 3,150 N, instead of 700 N.</p></div>
+          <div><h3>Why it isn't always locked</h3><p>In a bend, the outside wheel still has farther to go. On mud or sand, a tire can slip a little to make up for that. On dry road it grips too well, so the car is hard to steer, and the tires and the axle suffer. So the driver switches the lock off again on the road.</p></div></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="clutch-type-lsd" aria-labelledby="clutch-type-lsd-title" hidden>
+      <div class="stage boost gearing" data-rig="lsd">
+        <div class="intro"><h2 id="clutch-type-lsd-title">A differential with two clutches</h2><p>A limited-slip differential, or LSD, lets the wheels turn at different speeds, but only against a resistance. The clutch-type LSD is also called a Salisbury or mechanical LSD.</p><p>It has the same gears as an open differential. What is new is a pack of clutch plates behind each side gear. Move the throttle slider to see them being squeezed together. Click any part to read what it does.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="A clutch-type limited-slip differential, with the upper half of its case cut away. Behind each side gear sit a pressure ring, steel plates, friction plates and a disc spring. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.5 0.75" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button></div>
+        </div>
+        <p class="aside colours"><span><i class="line-key is-left"></i>Turns with the left wheel</span> <span><i class="line-key is-right"></i>Turns with the right wheel</span> <span><i class="line-key free"></i>Turns with the case</span> <span><i class="line-key press"></i>Presses the plates</span> <span><i class="line-key spider"></i>Spider gears</span></p>
+        <p class="aside">The gaps between the plates are only there so that you can tell them apart. In a real LSD they always touch, and you would hardly see anything move.</p>
+        <div class="why"><div><h3>Two kinds of plates</h3><p>Steel plates turn with the case. Between them sit friction plates, which turn with the wheel. So each pack is a clutch between the case and one wheel.</p></div>
+          <div><h3>Same speed: nothing rubs</h3><p>On a straight road, both wheels turn as fast as the case. All plates turn together, and the LSD works just like an open differential.</p></div>
+          <div><h3>Different speeds: the plates rub</h3><p>When one wheel turns faster, its plates slide past those of the case. The friction slows the faster wheel down and pushes the slower one along. That is the help an open differential can't give.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="ramps" data-rig="ramps">
+        <div class="intro"><h2>How the throttle presses the plates</h2><p>The engine itself squeezes the plates. The end of the cross pin sits in a notch between the two pressure rings, and the sides of that notch are ramps. Here you look at the end of the pin, with the front of the car at the top.</p></div>
+        <div class="flat-view has-parts big"><svg class="ramps" data-picture tabindex="0" viewBox="0 0 1000 470" role="group" aria-label="The cross pin in a notch between two pressure rings. With more throttle the pin presses into the ramps, the rings move apart and squeeze the plates on both sides. Press Enter to go through its parts."></svg></div>
+        <div class="controls">
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="50"></label>
+        </div>
+        <p class="aside colours"><span><i class="line-key is-left"></i>Friction plates, left wheel</span> <span><i class="line-key is-right"></i>Friction plates, right wheel</span> <span><i class="line-key press"></i>Pressure rings</span> <span><i class="line-key spread"></i>Force that squeezes the plates</span></p>
+        <div class="why"><div><h3>The ramps push the rings apart</h3><p>The case pushes the rings forwards, but the wheels hold the pin back. So the pin presses into the ramps and drives the rings apart. The harder the engine pulls, the harder the plates are squeezed.</p></div>
+          <div><h3>The springs are always there</h3><p>Without throttle, the ramps do nothing. The disc springs still press the plates together a little. This is called preload. It helps at once, even when one wheel has no grip at all.</p></div>
+          <div><h3>The ramps set the character</h3><p>With ramps on both sides of the notch, as here, the plates are also squeezed when the engine brakes the car. That is a 2-way LSD. A 1-way LSD has a ramp on one side only, and works only under throttle.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="lsd-on-ice" data-rig="limited">
+        <div class="intro"><h2>The same ice, now with an LSD</h2><p>This is the same car as in <a href="#one-wheel-on-ice">one wheel on ice, one on the road</a>. Its left wheel is on ice again, and its right wheel on dry road. Move the throttle slider and compare the push with that of an open differential.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="The limited-slip differential with its left wheel on ice and its right wheel on the road, seen from behind the car. The left wheel only spins with a lot of throttle. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="10"></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.42 0.42" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.4 0.35" aria-pressed="false">From the front</button></div>
+        </div>
+        <dl class="meters grip-used"><div class="is-left"><dt>Grip used on the ice</dt><dd><i data-meter="gripL"></i></dd></div><div class="is-right"><dt>Grip used on the road</dt><dd><i data-meter="gripR"></i></dd></div></dl>
+        <dl class="states strip"><div><dt>Left wheel, on ice</dt><dd data-out="left"></dd></div><div><dt>Right wheel, on the road</dt><dd data-out="right"></dd></div><div><dt>Push with this LSD</dt><dd data-out="total"></dd></div><div><dt>Push with an open differential</dt><dd data-out="openTotal"></dd></div></dl>
+        <p class="big-sum"><span>Push on the car = <span class="is-left" data-out="pushL"></span> + <span class="is-right" data-out="pushR"></span></span> <span>= <b data-out="total"></b></span></p>
+        <p class="aside">The plates of this LSD can pass on 200 N from the springs, plus 40 % of the whole push. At the limit that is 200 N + 40 % × 1,500 N = 800 N. So the right wheel gets up to 350 N + 800 N = 1,150 N. These are typical values, and every LSD is set up differently.</p>
+        <div class="why"><div><h3>The road wheel gets more</h3><p>The ice still holds only 350 N. But the plates now carry push straight from the case to the wheel on the road, past the spider gears. The car gets up to 1,500 N instead of 700 N, and the left wheel starts to spin much later.</p></div>
+          <div><h3>Limited, not locked</h3><p>With too much throttle, the plates slip and the ice wheel spins after all. That limit is there on purpose. In a bend, the plates can slip too, so the outside wheel still gets to turn faster.</p></div>
+          <div><h3>What it costs</h3><p>Plates that rub wear down, so they have to be replaced at some point. Most of these LSDs also need oil with a special additive. Without it, the plates stick and slip by turns, and you hear them chatter in tight corners.</p></div></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="geared-lsd" aria-labelledby="geared-lsd-title" hidden>
+      <div class="stage boost gearing" data-rig="geared">
+        <div class="intro"><h2 id="geared-lsd-title">A differential that grips with its gears</h2><p>A geared LSD has no clutch plates. Its own gears rub inside the case, and this friction holds back the wheel that wants to spin. Torsen is the best-known name for it, short for "torque sensing". The type shown here, with slanted teeth, is also called a helical LSD.</p><p>Planet gears do the work of the spider gears. They lie in pockets of the case, in three pairs. Move the slider to let the left wheel turn faster, and click any part to read what it does.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="A geared limited-slip differential, with the upper half of its case cut away. Two side gears lie end to end on the axle. Around them lie three pairs of long planet gears in pockets of the case. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Left wheel faster <input type="range" data-hand="more" min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.5 0.75" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button></div>
+        </div>
+        <dl class="states strip"><div><dt>Left wheel</dt><dd data-out="left"></dd></div><div><dt>Case</dt><dd data-out="ring"></dd></div><div><dt>Right wheel</dt><dd data-out="right"></dd></div></dl>
+        <p class="aside colours"><span><i class="line-key is-left"></i>Left side gear</span> <span><i class="line-key planet-left"></i>Left planet gears</span> <span><i class="line-key is-right"></i>Right side gear</span> <span><i class="line-key planet-right"></i>Right planet gears</span> <span><i class="line-key press"></i>Friction washers</span></p>
+        <div class="why"><div><h3>Who meshes with whom</h3><p>Each planet gear meshes with one side gear only. Its narrow neck passes the other side gear without touching it. At both ends, the two planets of a pair mesh with each other.</p></div>
+          <div><h3>Straight ahead</h3><p>The case carries the planet gears round, and they push both side gears along. They don't spin in their pockets, so nothing rubs.</p></div>
+          <div><h3>In a bend</h3><p>The left wheel turns faster and spins its planet gears. They turn their partners the other way, and those slow down the right wheel by as much. So it is a full differential, without any cone-shaped gears.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="chain" data-rig="chain">
+        <div class="intro"><h2>Where the friction comes from</h2><p>This is one pair of planet gears with both side gears, rolled out flat and laid one under the other. Any difference in speed has to go through this whole chain of gears. The throttle makes the chain hard to turn.</p></div>
+        <div class="flat-view has-parts big"><svg class="gear-chain" data-picture tabindex="0" viewBox="0 0 1000 470" role="group" aria-label="The left side gear, the left planet gear, the right planet gear and the right side gear, rolled out one under the other. Each turns the opposite way to the one above it. With more throttle, the slanted teeth push both side gears outwards against their washers. Press Enter to go through its parts."></svg></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="50"></label>
+          <label class="revs">Left wheel faster <input type="range" data-hand="more" min="0" max="100" value="30"></label>
+        </div>
+        <p class="aside colours"><span><i class="line-key is-left"></i>Left side gear</span> <span><i class="line-key planet-left"></i>Left planet gear</span> <span><i class="line-key planet-right"></i>Right planet gear</span> <span><i class="line-key is-right"></i>Right side gear</span> <span><i class="line-key press"></i>Friction washers</span> <span><i class="line-key spread"></i>Sideways push</span></p>
+        <div class="why"><div><h3>Slanted teeth push sideways</h3><p>When slanted teeth push each other, they also slide apart along the axle. So the throttle presses each side gear against its washer, and it rubs there.</p></div>
+          <div><h3>The pockets hold on</h3><p>The same forces press the planet gears against the walls of their pockets. They have no bearings, so they rub there too, and their teeth rub on each other.</p></div>
+          <div><h3>It reacts at once</h3><p>The friction grows with the throttle, by itself and before a wheel spins. With little throttle there is hardly any, so the wheels can turn freely in a tight corner.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="geared-on-ice" data-rig="gearedIce">
+        <div class="intro"><h2>The same ice, now with a geared LSD</h2><p>The left wheel is on ice and the right wheel on dry road, as in the chapters before. You can also lift the left wheel off the ground, to see the weak spot of this LSD.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="The geared limited-slip differential with its left wheel on ice or in the air and its right wheel on the road, seen from behind the car. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="pickers"><div class="chips" role="group" aria-label="Left wheel"><button type="button" class="chip" data-choose="ground:ice" aria-pressed="true">Left wheel on ice</button><button type="button" class="chip" data-choose="ground:air" aria-pressed="false">Left wheel in the air</button></div></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="10"></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.42 0.42" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.4 0.35" aria-pressed="false">From the front</button></div>
+        </div>
+        <dl class="meters grip-used"><div class="is-left"><dt>Grip used on the left side</dt><dd><i data-meter="gripL"></i></dd></div><div class="is-right"><dt>Grip used on the road</dt><dd><i data-meter="gripR"></i></dd></div></dl>
+        <dl class="states strip"><div><dt>Left wheel</dt><dd data-out="left"></dd></div><div><dt>Right wheel, on the road</dt><dd data-out="right"></dd></div><div><dt>Push with this LSD</dt><dd data-out="total"></dd></div><div><dt>Push with an open differential</dt><dd data-out="openTotal"></dd></div></dl>
+        <p class="big-sum"><span>Push on the car = <span class="is-left" data-out="pushL"></span> + <span class="is-right" data-out="pushR"></span></span> <span>= <b data-out="total"></b></span></p>
+        <p class="aside">This LSD can give one wheel 3 times as much push as the other. On ice that is 3 × 350 N = 1,050 N for the right wheel. This number is called the torque bias ratio. The 3 is an example, and every LSD is built for its own ratio.</p>
+        <div class="why"><div><h3>It multiplies the grip</h3><p>The wheel on the ice still holds only 350 N. The friction lets the other wheel have three times as much. The car gets up to 1,400 N instead of 700 N.</p></div>
+          <div><h3>No grip, no help</h3><p>A wheel in the air holds nothing, and 3 × 0 N is still 0 N. Then it works like an open differential, and the car stays where it is. Braking a little helps, because the brake gives the spinning wheel something to push against.</p></div>
+          <div><h3>No plates to replace</h3><p>It has no clutch plates that wear down, and makers such as Quaife say that it runs in normal gear oil. It also never locks fully, so it works smoothly in bends.</p></div></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="viscous-lsd" aria-labelledby="viscous-lsd-title" hidden>
+      <div class="stage boost gearing" data-rig="viscous">
+        <div class="intro"><h2 id="viscous-lsd-title">A differential with thick oil</h2><p>A viscous LSD, or VLSD, holds the wheels together with thick oil. "Viscous" means thick and slow to flow, like honey. It has the same gears as an open differential, and a sealed chamber of silicone oil at one end of the case.</p><p>In the chamber, thin plates stand close together without touching. Move the slider to let the left wheel turn faster, and click any part to read what it does.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="A viscous limited-slip differential, with the upper half of its case cut away. Beside the gears sits a sealed chamber with thin slotted plates, every second one joined to the right wheel. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Left wheel faster <input type="range" data-hand="more" min="0" max="100" value="0"></label>
+          <div class="chips"><button type="button" class="chip" data-look="2.8 0.75" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button></div>
+        </div>
+        <dl class="states strip"><div><dt>Left wheel</dt><dd data-out="left"></dd></div><div><dt>Case</dt><dd data-out="ring"></dd></div><div><dt>Right wheel</dt><dd data-out="right"></dd></div></dl>
+        <p class="aside colours"><span><i class="line-key is-left"></i>Turns with the left wheel</span> <span><i class="line-key is-right"></i>Turns with the right wheel</span> <span><i class="line-key free"></i>Turns with the case</span> <span><i class="line-key spider"></i>Spider gears</span></p>
+        <p class="aside">The oil is left out here, so that you can see the plates. They are also fewer and farther apart than in a real one.</p>
+        <div class="why"><div><h3>Two sets of plates</h3><p>Every second plate turns with the case. The others turn with the right wheel. The oil fills all the gaps between them.</p></div>
+          <div><h3>One chamber is enough</h3><p>If the left wheel turns faster than the case, the right wheel must turn slower by as much. So the plates on the right feel every difference between the two wheels.</p></div>
+          <div><h3>Same speed: no effect</h3><p>On a straight road, all plates and the oil turn together. The differential then works just like an open one.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="shear" data-rig="shear">
+        <div class="intro"><h2>How oil can pull a plate along</h2><p>Here you look at a few plates from the side, as if the case stood still. The oil sticks to every plate. So between two plates with different speeds, the oil is dragged apart, and it resists. That pulls the slow plate along and holds the fast one back.</p></div>
+        <div class="flat-view has-parts big"><svg class="shear" data-picture tabindex="0" viewBox="0 0 1000 470" role="group" aria-label="Five plates from the side with oil between them. Every second plate moves. Arrows in the oil are longer the nearer they are to a moving plate. Press Enter to go through its parts."></svg></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Speed difference <input type="range" data-hand="diff" min="0" max="700" step="10" value="100"></label>
+        </div>
+        <dl class="meters grip-used"><div class="is-right"><dt>Push the oil passes on</dt><dd><i data-meter="share"></i></dd></div></dl>
+        <dl class="states strip"><div><dt>Difference between the wheels</dt><dd data-out="diff"></dd></div><div><dt>Push the oil passes on</dt><dd data-out="oil"></dd></div></dl>
+        <p class="aside colours"><span><i class="line-key free"></i>Plates of the case</span> <span><i class="line-key is-right"></i>Plates of the right wheel</span> <span><i class="line-key silicone"></i>Silicone oil</span></p>
+        <div class="why"><div><h3>No difference, no push</h3><p>The oil only resists while it is being dragged apart. So a viscous LSD can't help before one wheel already turns faster.</p></div>
+          <div><h3>The first bit counts most</h3><p>The push grows with the speed difference, but less and less. In this example, 100 rpm give 200 N, and it takes 400 rpm to get 400 N.</p></div>
+          <div><h3>When the oil gets hot</h3><p>If a wheel spins for long, the oil heats up and expands. In some couplings, this presses the plates together until they touch, and the coupling almost locks. Engineers call this the hump.</p></div></div>
+      </div>
+
+      <div class="stage boost gearing" id="viscous-on-ice" data-rig="viscousIce">
+        <div class="intro"><h2>The same ice, now with a viscous LSD</h2><p>The left wheel is on ice and the right wheel on dry road once more. Move the throttle slider slowly, and watch when the help begins.</p></div>
+        <div class="machine-3d has-parts big"><canvas tabindex="0" role="img" aria-label="The viscous limited-slip differential with its left wheel on ice and its right wheel on the road, seen from behind the car. Drag it, or use the arrow keys, to see it from another side. Press Enter to go through its parts."></canvas><p class="sorry">The 3D model can't be shown because WebGL is turned off in this browser.</p></div>
+        <div class="controls">
+          <button type="button" class="play">Pause</button>
+          <label class="revs">Throttle <input type="range" data-hand="gas" min="0" max="100" value="10"></label>
+          <div class="chips"><button type="button" class="chip" data-look="3.42 0.42" aria-pressed="true">From behind</button><button type="button" class="chip" data-look="3.14 1.15" aria-pressed="false">From above</button><button type="button" class="chip" data-look="0.4 0.35" aria-pressed="false">From the front</button></div>
+        </div>
+        <dl class="meters grip-used"><div class="is-left"><dt>Grip used on the ice</dt><dd><i data-meter="gripL"></i></dd></div><div class="is-right"><dt>Grip used on the road</dt><dd><i data-meter="gripR"></i></dd></div></dl>
+        <dl class="states strip"><div><dt>Left wheel</dt><dd data-out="left"></dd></div><div><dt>Right wheel, on the road</dt><dd data-out="right"></dd></div><div><dt>Push with this LSD</dt><dd data-out="total"></dd></div><div><dt>Push with an open differential</dt><dd data-out="openTotal"></dd></div></dl>
+        <p class="big-sum"><span>Push on the car = <span class="is-left" data-out="pushL"></span> + <span class="is-right" data-out="pushR"></span></span> <span>= <b data-out="total"></b></span></p>
+        <p class="aside">With an open differential, the left wheel would spin at 850 rpm at full throttle. The oil holds it back to about 750 rpm, and passes on about 490 N. These are example values. The push depends on the oil, the plates and the heat.</p>
+        <div class="why"><div><h3>The help comes late</h3><p>Up to 700 N, nothing is different from an open differential. Only when the left wheel spins does the oil start to pull the right wheel along. Then the car gets up to about 1,190 N.</p></div>
+          <div><h3>Soft and smooth</h3><p>The oil has no sudden grip, so the driver hardly feels it working. That makes it easy to drive with, but it is the weakest of the three LSDs here.</p></div>
+          <div><h3>It gets weaker with age</h3><p>Too much heat can ruin the oil for good. After about 100,000 km, many of these work almost like an open differential. The chamber is sealed, so the whole unit has to be replaced.</p></div></div>
+      </div>
+    </section>
+  </main>
+  <script src="js/solid.js"></script>
+  <script src="js/flat-3d.js"></script>
+  <script src="js/gear-kit.js"></script>
+  <script src="js/gear-view.js"></script>
+  <script src="js/gearboxes.js"></script>
+  <script src="js/clutch-parts.js"></script>
+  <script src="js/gear-parts.js"></script>
+  <script src="js/differential.js"></script>
+  <script src="js/corner-drawing.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/transmission-drawings.js"></script>
+  <script src="js/cursor-tag.js"></script>
+</body>
+</html>

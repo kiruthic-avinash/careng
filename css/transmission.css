@@ -338,6 +338,59 @@
 .grip-line { border-left: 8px solid #7fd1a8; }
 .grip-line[data-state="slips"] { border-color: #ff8577; }
 
+/* ---------- Differential: blue is the left wheel, green the right one ---------- */
+.is-left { --half: #3f9cf0; }
+.is-right { --half: #4fae62; }
+:is(.pair-sums, .big-sum, .controls) .is-left { color: #7cc4f2; }
+:is(.pair-sums, .big-sum, .controls) .is-right { color: #7fd694; }
+.aside.colours > span { display: inline-block; }
+.pair-sums .is-rotate { color: #6fe3f0; }
+.pair-sums .is-spin { color: #ff9dc4; }
+.line-key.rotate { color: #35d6e8; }
+.line-key.spin { color: #ff86b6; }
+.pair-sums sub, .aside sub, .why sub { font-size: 0.72em; line-height: 0; }
+.has-parts > canvas, .marks-3d { grid-area: 1 / 1; }
+.close-up canvas { border-radius: 9px; background: var(--bay); }
+.marks-3d { position: relative; align-self: stretch; overflow: hidden; pointer-events: none; }
+.marks-3d span { position: absolute; top: 0; left: 0; margin: -0.8em 0 0 -0.5em; font-size: clamp(1.05rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.5; white-space: nowrap; -webkit-text-stroke: 5px var(--ink); paint-order: stroke; }
+.marks-3d sub { font-size: 0.6em; line-height: 0; }
+.two-wheels { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.line-key:is(.is-left, .is-right) { color: var(--half); }
+.line-key.spider { color: #e08a3c; }
+.corner-road { fill: #3b525c; }
+.corner-way { fill: none; stroke: var(--half); stroke-width: 12; }
+.corner-way.is-faint { stroke-opacity: 0.25; }
+.corner-dots { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
+.corner-glass { fill: var(--glass); }
+.corner-roof { fill: var(--paint-shade); }
+.corner-axle { fill: none; stroke: var(--ink); stroke-width: 6; }
+.corner-tire { fill: #101c21; }
+.corner-rear { fill: var(--half); stroke: var(--ink); stroke-width: 1.5; }
+.corner-tread { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.corner-tire + .corner-tread { stroke: #5f818c; }
+.rack { fill: var(--half); }
+.spider-cog { fill: #e08a3c; }
+.push-arrow { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.lsd-case { fill: #56707b; }
+.lsd-ring { fill: #f0c552; }
+.lsd-steel { fill: var(--alloy); }
+.lsd-spring { fill: none; stroke: #9fb0b6; stroke-width: 9; }
+.push-arrow.is-spread { fill: #35d6e8; }
+.chain-planet.is-left { fill: #9fd0fb; }
+.chain-planet.is-right { fill: #a5dcae; }
+.chain-shaft { fill: #7f949c; }
+.chain-tooth { fill: var(--ink); opacity: 0.35; pointer-events: none; }
+.shear-oil { fill: #a8741f; }
+.shear-arrow { fill: #fff; }
+.line-key.planet-left { color: #9fd0fb; }
+.line-key.planet-right { color: #a5dcae; }
+.line-key.silicone { color: #a8741f; }
+.line-key.press { color: #f0c552; }
+.line-key.spread { color: #35d6e8; }
+.push-letter { fill: #fff; font-size: 24px; font-weight: 700; dominant-baseline: central; paint-order: stroke; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; pointer-events: none; }
+.flat-view.big svg:is(.corner, .balance, .ramps, .gear-chain, .shear) { height: auto; }
+.grip-used { margin-top: 1.5rem; }
+
 /* No room at the right: the box opens under the drawing */
 @media (max-width: 75rem) {
   .ratio-cases .part-box { grid-column: 1 / -1; }

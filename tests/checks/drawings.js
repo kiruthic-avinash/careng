@@ -1,4 +1,4 @@
-// What all drawings of the transmission page have in common. "rigs ..." works without a browser: a text for every part, models
+// What all drawings of the transmission page and the differential page have in common. "rigs ..." works without a browser: a text for every part, models
 // cut in half, and no two faces in the same place. "transmission parts ..." clicks the parts and reads the box, and checks
 // that nothing stands beside a drawing, that only the torque converter has a Speed slider and that every step's text fits into its room.
 // "transmission moving" scrolls down to the flat pictures and checks that they still move.
@@ -7,11 +7,12 @@
 const { openBrowser, read, chaptersOf } = require("../browser");
 
 const load = () => {
-  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "clutch-parts", "gear-parts", "clutch-drawings", "gear-teeth", "converter-oil", "automatics"].map((name) => read(`js/${name}.js`)).join("\n");
-  return new Function(`${scripts}\nreturn { Clutches, Gearboxes, GearTeeth, Automatics, RIG_PARTS, STILL: GearKit.STILL };`)();
+  const scripts = ["solid", "gear-kit", "gearboxes", "clutches", "clutch-parts", "gear-parts", "clutch-drawings", "gear-teeth", "converter-oil", "automatics", "differential"].map((name) => read(`js/${name}.js`)).join("\n");
+  return new Function(`${scripts}\nreturn { Clutches, Gearboxes, GearTeeth, Automatics, Differential, RIG_PARTS, STILL: GearKit.STILL };`)();
 };
 const RIGS = {
-  teeth: (k) => k.GearTeeth.pairs(),
+  teeth: (k) => k.GearTeeth.pairs(), open: (k) => k.Differential.open(), wheels: (k) => k.Differential.wheels(), ice: (k) => k.Differential.ice(), lsd: (k) => k.Differential.lsd(), limited: (k) => k.Differential.iceLimited(),
+  geared: (k) => k.Differential.geared(), gearedIce: (k) => k.Differential.iceGeared(), viscous: (k) => k.Differential.viscous(), viscousIce: (k) => k.Differential.iceViscous(),
   pedal: (k) => k.Clutches.dry(), disc: (k) => k.Clutches.disc(), plates: (k) => k.Clutches.multi(),
   manual: (k) => k.Gearboxes.manual(), amt: (k) => k.Gearboxes.manual(true), sequential: (k) => k.Gearboxes.sequential(), dogs: (k) => k.Gearboxes.dogBox(), dct: (k) => k.Gearboxes.dualClutch(),
   converter: (k) => k.Automatics.converter(), planets: (k) => k.Automatics.planetary(), automatic: (k) => k.Automatics.sixSpeed(), cvt: (k) => k.Automatics.cvt(),
@@ -20,15 +21,17 @@ const RIGS = {
 const STATES = {
   pedal: [{ p: 0 }, { p: 0.5 }, { p: 1 }], disc: [{ p: 0 }, { p: 0.5 }, { p: 1 }, { p: 1, cushion: "no" }], plates: [{ k: 1 }, { k: 0.5 }, { k: 0 }],
   dogs: [{ x: -1, aA: -26, aO: 0 }, { x: 0 }, { x: 1, aB: -26, aO: 0 }], converter: [{ lock: 0 }, { lock: 1 }], planets: [{}], teeth: [{}],
+  open: [{ turn: "both" }, { turn: "gears" }], wheels: [{ left: 3, right: 3 }, { left: 6, right: 0 }], ice: [{ way: 0 }, { way: 5 }], lsd: [{ press: 0 }, { press: 0.5 }, { press: 1 }], limited: [{ press: 0 }, { press: 1 }],
+  geared: [{}, {}, {}], gearedIce: [{ ground: "ice" }, { ground: "air" }], viscous: [{}, {}, {}], viscousIce: [{}, {}],
   cvt: [{ g: 0, kF: 1 }, { g: 1, kF: 0, kR: 1 }],
 };
-const CUT = ["pedal", "disc", "plates", "dct", "converter", "automatic", "cvt"];
+const CUT = ["pedal", "disc", "plates", "dct", "converter", "automatic", "cvt", "open", "wheels", "ice", "lsd", "limited", "geared", "gearedIce", "viscous", "viscousIce"];
 
 const sound = (name) => async (fail) => {
   const kit = load(), rig = RIGS[name](kit), texts = kit.RIG_PARTS[name], { model, state } = rig, CLOSE = 0.012, STEP = 1, found = new Set();
   [...model.parts, ...(model.shells ?? [])].forEach((part) => { if (!texts[part.name]) fail(`"${part.name}" has no text`); });
   if (CUT.includes(name) !== !!model.cut || (model.cut && model.cut.a.join() !== model.cut.b.join())) fail("is not cut in half");
-  if (!model.parts.some((part) => part.travel?.some(Boolean))) fail("can't be taken apart");
+  if (!["open", "wheels", "ice", "lsd", "limited", "geared", "gearedIce", "viscous", "viscousIce"].includes(name) && !model.parts.some((part) => part.travel?.some(Boolean))) fail("can't be taken apart");
   const states = STATES[name] ?? ["N", "1", "R"].map((g) => () => {
     rig.apply(state, g);
     const step = g !== "N" && rig.plan("N", g, state).find((s) => s.align);
@@ -65,10 +68,10 @@ const sound = (name) => async (fail) => {
 };
 
 /* ---------- In the browser, chapter by chapter ---------- */
-const withPage = (chapter, task) => async (fail) => {
+const withPage = (chapter, task, file = "transmission.html") => async (fail) => {
   const page = await openBrowser({ width: 1440, height: 1000 });
   try {
-    await page.go("transmission.html#" + chapter, 900);
+    await page.go(`${file}#${chapter}`, 900);
     await task(page, fail);
     page.errors.forEach((text) => fail("error: " + text));
   } finally { await page.close(); }
@@ -170,8 +173,11 @@ const centred = async (page, fail) => {
   for (const { sel, name, rig } of await hostsOf(page)) {
     await page.run((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), sel);
     if (!rig) {
-      const off = await page.run((s) => {
-        const svg = document.querySelector(s), box = svg.getBoundingClientRect(), all = [...svg.querySelectorAll("[data-tag], text")].map((el) => el.getBoundingClientRect()).filter((b) => b.width);
+      const off = await page.run(async (s) => {
+        const svg = document.querySelector(s), frame = () => new Promise(requestAnimationFrame), own = svg.matches("[data-picture]") && transmissionStages[svg.closest("[data-rig]").dataset.rig];
+        for (let i = 0; i < 300 && own && !own.peek().view; i++) await frame(); // it is only drawn once it has come into sight
+        for (let i = 0; i < 3; i++) await frame();
+        const box = svg.getBoundingClientRect(), all = [...svg.querySelectorAll("[data-tag], text")].map((el) => el.getBoundingClientRect()).filter((b) => b.width);
         const left = Math.max(box.left, Math.min(...all.map((b) => b.left))), right = Math.min(box.right, Math.max(...all.map((b) => b.right)));
         return ((left + right) / 2 - (box.left + box.right) / 2) / box.width * 100;
       }, sel);
@@ -201,10 +207,12 @@ const centred = async (page, fail) => {
       const looks = [...stage.querySelectorAll("[data-look]")];
       for (const button of looks) { button.click(); await settle(); measure(button.textContent); }
       looks[0].click();
-      slider.value = slider.max;
-      slider.dispatchEvent(new Event("input", { bubbles: true }));
-      await settle();
-      measure("taken apart");
+      if (slider) { // the differential page has none
+        slider.value = slider.max;
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        await settle();
+        measure("taken apart");
+      }
       const only = stage.querySelector("[data-only]");
       if (only) {
         only.click(); await settle(); measure("only some parts, taken apart");
@@ -220,7 +228,7 @@ const centred = async (page, fail) => {
   }
 };
 
-const chapters = chaptersOf("transmission.html"), each = (name, task) => Object.fromEntries(chapters.map((id) => [`transmission ${name} ${id}`, withPage(id, task)]));
+const each = (name, task) => Object.fromEntries(["transmission", "differential"].flatMap((file) => chaptersOf(file + ".html").map((id) => [`${file} ${name} ${id}`, withPage(id, task, file + ".html")])));
 // The flat pictures below the converter must go on moving when its 3D model is out of sight
 const moving = async (fail) => {
   const page = await openBrowser({ width: 1440, height: 700 });

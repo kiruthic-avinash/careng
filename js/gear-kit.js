@@ -26,8 +26,8 @@ const GearKit = (() => {
   };
   // Straight or slanted teeth on a disc with a hole. slant is how far the rim shifts sideways for each cm of width.
   // web makes the disc thinner between the rim and the hub: [rim radius, hub radius, how deep on each side].
-  const gear = (teeth, r, from, to, { bore, slant = 0, web } = {}) => {
-    const outline = toothed(teeth, r), n = outline.length, middle = (from + to) / 2, cuts = slant ? 4 : 1, tris = [];
+  const gear = (teeth, r, from, to, { bore, slant = 0, web, cuts = slant ? 4 : 1 } = {}) => {
+    const outline = toothed(teeth, r), n = outline.length, middle = (from + to) / 2, tris = [];
     const angles = outline.map(([x, y]) => Math.atan2(y, x) / RAD), radii = outline.map(([x, y]) => Math.hypot(x, y));
     const twist = (z) => slant * (z - middle) / r / RAD;
     const outer = range(cuts + 1, (k) => { const z = mix(from, to, k / cuts); return angles.map((a, i) => [...polar(radii[i], a + twist(z)), z]); });

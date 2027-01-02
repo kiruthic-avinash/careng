@@ -1,12 +1,12 @@
-// Runs every drawing on transmission.html. A .stage with data-rig="name" shows one model from js/gearboxes.js,
-// js/clutches.js or js/automatics.js, and this file gives it its controls:
+// Runs every drawing on transmission.html and differential.html. A .stage with data-rig="name" shows one model from js/gearboxes.js,
+// js/clutches.js, js/automatics.js or js/differential.js, and this file gives it its controls. Each page loads only the models it shows:
 // - data-steps: the list of steps. They light up as they play, and a click plays that one and waits there.
 // - .play stops and starts all movement. data-resume goes on with the steps after a click on one, or after the pedal was used.
 // - data-pick="3" picks a gear, data-shift="1" goes up one, data-tour runs through all gears. Without that button, and without tour and first in the
 //   model, the gear only changes when one is picked. With explain in the
 //   model, its steps don't play the change: they explain the picked gear and wait for a click.
 // - data-set="key" (a slider) and data-choose="key:value" (a button) change a number of the model.
-// - data-hand (the pedal) takes over from the steps. data-out="key" shows a value, data-lamp and data-meter light up.
+// - data-hand (the pedal) takes over from the steps. Sliders on two stages with the same data-share move together. data-out="key" shows a value, data-lamp and data-meter light up.
 // The two gears of the basics chapter are a flat drawing, made by twoGears. The synchronizer and the shift ratchet are flat too
 // (js/synchro-drawing.js, js/ratchet-drawing.js), and so are the sums of the planetary set (js/planet-sums.js), but they have steps, so they have a data-rig and an svg marked with data-picture in place of the canvas. Those of the clutch chapter are in js/clutch-drawings.js.
 // - data-ways: the ways through the gearbox and the speed of each part (js/gear-ways.js).
@@ -20,10 +20,14 @@
 
   /* ---------- The 3D models ---------- */
   const BUILD = {
-    teeth: GearTeeth.pairs,
-    pedal: Clutches.dry, disc: Clutches.disc, plates: Clutches.multi,
-    manual: () => Gearboxes.manual(), synchro: SynchroDrawing.build, sequential: Gearboxes.sequential, ratchet: RatchetDrawing.build, dogs: Gearboxes.dogBox, amt: () => Gearboxes.manual(true), dct: Gearboxes.dualClutch,
-    converter: Automatics.converter, planets: Automatics.planetary, rolling: PlanetSums.rolling, speeds: PlanetSums.speeds, ratios: PlanetSums.ratios, automatic: Automatics.sixSpeed, cvt: Automatics.cvt,
+    teeth: () => GearTeeth.pairs(),
+    pedal: () => Clutches.dry(), disc: () => Clutches.disc(), plates: () => Clutches.multi(),
+    manual: () => Gearboxes.manual(), synchro: () => SynchroDrawing.build(), sequential: () => Gearboxes.sequential(), ratchet: () => RatchetDrawing.build(), dogs: () => Gearboxes.dogBox(), amt: () => Gearboxes.manual(true), dct: () => Gearboxes.dualClutch(),
+    converter: () => Automatics.converter(), planets: () => Automatics.planetary(), rolling: () => PlanetSums.rolling(), speeds: () => PlanetSums.speeds(), ratios: () => PlanetSums.ratios(), automatic: () => Automatics.sixSpeed(), cvt: () => Automatics.cvt(),
+    corner: () => CornerDrawing.corner(), balance: () => CornerDrawing.balance(), open: () => Differential.open(), wheels: () => Differential.wheels(), ice: () => Differential.ice(),
+    lsd: () => Differential.lsd(), ramps: () => CornerDrawing.ramps(), limited: () => Differential.iceLimited(),
+    geared: () => Differential.geared(), chain: () => CornerDrawing.chain(), gearedIce: () => Differential.iceGeared(),
+    viscous: () => Differential.viscous(), shear: () => CornerDrawing.shear(), viscousIce: () => Differential.iceViscous(),
   };
 
   /* ---------- Numbers as text ---------- */
@@ -265,6 +269,7 @@
       if (one("[data-ways]")) extra.push(GearWays(stage, rig.ways, rig.names));
       if (one("[data-bite]")) extra.push(ClutchDrawings.bite(one("[data-bite]")));
       view = rig.draw ? rig.draw(canvas) : GearView(canvas, rig.model);
+      S.camera = view.camera; // for a model that shows something at the side you look at
       if (rig.model && canvas.parentElement.matches(".has-parts")) {
         const names = () => [...new Set([...rig.model.parts, ...(rig.model.shells ?? [])].filter((p) => !p.hide).map((p) => p.name))];
         box = PartBox(canvas.parentElement, [canvas], names, RIG_PARTS[stage.dataset.rig], view.choose);
@@ -291,7 +296,7 @@
     const show = () => {
       const says = { ...S, ...rig.says(S) };
       outs.forEach((el) => {
-        const key = el.dataset.out, v = says[key], text = v === undefined ? "" : key in SAY ? SAY[key](v) : rpm(v);
+        const key = el.dataset.out, v = says[key], text = v === undefined ? "" : typeof v === "string" && !(key in SAY) ? v : key in SAY ? SAY[key](v) : rpm(v);
         if (el.textContent !== text) el.textContent = text;
       });
       lamps.forEach((el) => {
@@ -376,12 +381,14 @@
       refresh();
     }));
     all("[data-choose]").forEach((b) => b.addEventListener("click", () => { if (rig) { choose(b); refresh(); } }));
-    all("[data-hand]").forEach((input) => input.addEventListener("input", () => {
+    all("[data-hand]").forEach((input) => input.addEventListener("input", (e) => {
+      const shared = e.detail === "shared"; // moved on another stage
+      if (!shared && input.dataset.share) document.querySelectorAll(`[data-share="${input.dataset.share}"]`).forEach((other) => { if (other !== input) { other.value = input.value; other.dispatchEvent(new CustomEvent("input", { detail: "shared" })); } });
       if (!rig) return;
       player.stop();
       S.focus = 0;
       S[input.dataset.hand] = Number(input.value) / 100;
-      resume();
+      if (shared) { label(); refresh(); } else resume();
     }));
     one("[data-apart-slider]")?.addEventListener("input", (e) => { stage.dataset.apart = e.target.value; refresh(); });
     const speed = one(".speed"), slower = one("[data-slower]");
@@ -503,7 +510,7 @@
   };
 
   document.querySelectorAll(".stage:has([data-pair])").forEach(twoGears);
-  for (const [mark, start] of [["beats", ClutchDrawings.damper], ["surface", ClutchDrawings.surfaces], ["kind", ClutchDrawings.grip], ["touch", GearTeeth.meeting]]) document.querySelectorAll(`.stage:has([data-${mark}])`).forEach((stage) => start(stage, calm));
+  for (const [mark, start] of [["beats", (...of) => ClutchDrawings.damper(...of)], ["surface", (...of) => ClutchDrawings.surfaces(...of)], ["kind", (...of) => ClutchDrawings.grip(...of)], ["touch", (...of) => GearTeeth.meeting(...of)]]) document.querySelectorAll(`.stage:has([data-${mark}])`).forEach((stage) => start(stage, calm));
   const stages = [...document.querySelectorAll(".stage[data-rig]")].map((stage) => [stage, setUp(stage)]);
   addEventListener("hashchange", () => stages.forEach(([, s]) => s.sleep()));
   window.transmissionStages = Object.fromEntries(stages.map(([stage, s]) => [stage.dataset.rig, s])); // for looking at the models from the console

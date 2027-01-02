@@ -282,7 +282,7 @@ const CAR_PARTS = [
   { id: "center-bearing", name: "Center bearing", group: "drive", count: 1,
     what: "Holds up the middle of the drive shaft and lets it spin freely. Its rubber ring soaks up shaking.",
     fails: "A worn bearing hums, and cracked rubber lets the shaft knock." },
-  { id: "differential", name: "Differential", group: "drive", count: 1,
+  { id: "differential", name: "Differential", group: "drive", count: 1, page: "differential.html",
     what: "Turns the drive through a corner, from the drive shaft to the wheels. In a bend the outer wheel has farther to go, and the gears inside let it turn faster than the inner one.",
     fails: "Old or low oil wears the gears, and they whine." },
   { id: "axle-shaft", name: "Axle shaft", group: "drive", count: 2,
